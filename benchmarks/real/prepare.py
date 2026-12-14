@@ -420,11 +420,11 @@ save(
 save(
     "blot-2",
     "blot",
-    dict(image="zc3h4.png"),
+    dict(image="zc3h4-lower.png"),
     "H. Vlaming et al., Fig. 3B source, doi:10.5281/zenodo.15330521, CC BY 4.0.",
-    "ZC3H4 single-channel scan of two gels acquired together. Lane labels follow the supplied map. The lower gel was used by the authors. Marker channels and quantitative measurements are not inferred.",
+    "ZC3H4 lower gel from the paired scan, original rows 600 through 1099. Lanes follow the source order on blot 2. Marker positions are estimated from the companion scan. No molecular mass or quantification inferred.",
     lanes=lane(
-        [127, 209, 290, 376, 458, 539, 620, 702, 788, 869, 951, 1032],
+        [218, 301, 383, 470, 555, 643, 725, 809, 891, 973, 1055, 1138],
         [
             "Marker",
             "Ctrl 50%",
@@ -441,7 +441,7 @@ save(
         ],
     ),
     orientation="as supplied",
-    image_size=[1368, 1100],
+    image_size=[1368, 500],
 )
 
 from zipfile import ZipFile

@@ -23,11 +23,11 @@ class AtlasTests(unittest.TestCase):
 
     def test_corpus(self):
         rows = json.loads(atlas.ATLAS.read_bytes())
-        self.assertEqual(len(rows), 500)
+        self.assertEqual(len(rows), 1000)
         for key in ("pmc", "pmid", "doi"):
             self.assertEqual(len({r[key].lower() for r in rows}), len(rows))
         records = {(p["pmc"][3:], f["number"]): f for p in rows for f in p["figures"]}
-        self.assertEqual(len(records), 600)
+        self.assertEqual(len(records), 1100)
         self.assertTrue(
             set.union(*atlas.DETAILS.values())
             <= {k for k, r in records.items() if "detail" in r}
@@ -37,7 +37,12 @@ class AtlasTests(unittest.TestCase):
                 sum(any("detail" in f for f in p["figures"]) for p in rows[i : i + 20]),
                 4,
             )
+        self.assertEqual(len({f["sha256"] for f in records.values()}), 1100)
+        self.assertEqual(sum("detail" in f for f in records.values()), 93)
         for item in records.values():
+            self.assertLessEqual(len(item["ink"]), 4)
+            for color in item["ink"]:
+                self.assertRegex(color, r"^#[A-F0-9]{6}$")
             self.assertTrue(
                 item["anchor"] and item["overview"] and min(item["pixels"]) > 0
             )

@@ -70,6 +70,8 @@ def validate(spec):
         "question",
         "structure",
         "meaning",
+        "experiment",
+        "significance",
         "evidence",
         "delivery",
         "fixed",
@@ -79,10 +81,10 @@ def validate(spec):
     }
     if not isinstance(spec, dict) or set(spec) - allowed:
         raise ValueError("Unknown brief fields or invalid format")
-    if ("structure" in spec or "meaning" in spec) and (
+    if any(k in spec for k in ("structure","meaning","experiment","significance")) and (
         "evidence" in spec or "delivery" in spec
     ):
-        raise ValueError("Keep delivery settings separate from the three-part brief")
+        raise ValueError("Keep delivery settings separate from the scientific brief")
     for key in ("fixed", "checks", "ideas", "watch"):
         if not isinstance(spec.get(key, []), list):
             raise TypeError(f"Expected a list in {key}")
@@ -94,12 +96,15 @@ def validate(spec):
 def build(spec):
     """Return the worker text only. Never concatenate the entire plan into a prompt."""
     validate(spec)
-    simple = "structure" in spec or "meaning" in spec
+    simple = any(k in spec for k in ("structure","meaning","experiment","significance"))
     fields = (
         ("structure", "meaning", "question")
         if simple
         else ("question", "evidence", "delivery")
     )
+    if "experiment" in spec or "significance" in spec:
+        fields = [k for k in ("structure","meaning","experiment","question","significance")
+                  if k in spec or k in ("structure","question")]
     parts = [_text(spec.get(k), k) for k in fields]
     issues = scan("\n\n".join(parts))
     if issues:

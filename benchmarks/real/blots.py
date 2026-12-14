@@ -20,4 +20,9 @@ with pymupdf.open(root / "blot.pdf") as d:
     pymupdf.Pixmap(d, 15).save(str(out / "load.png"))
 with pymupdf.open(root / "wb2.pdf") as d:
     assert d[0].get_image_info(xrefs=True)[0]["xref"] == 7
-    pymupdf.Pixmap(d, 7).save(str(out / "zc3h4.png"))
+    full = pymupdf.Pixmap(d, 7)
+    assert (full.width, full.height, full.n, full.stride) == (1368, 1100, 3, 4104)
+    full.save(str(out / "zc3h4.png"))
+    # Blot 2 is shifted relative to blot 1. Keep the entire width and source x positions.
+    lower = pymupdf.Pixmap(pymupdf.csRGB, 1368, 500, full.samples[600 * full.stride:], False)
+    lower.save(str(out / "zc3h4-lower.png"))

@@ -84,6 +84,9 @@ def core(report):
         arm.pop("at_risk", None)
     design = dict(report["design"])
     design.pop("reading_order", None)
+    if "art" in design:
+        design["art"] = dict(design["art"])
+        design["art"].pop("layout_trial", None)
     return fingerprint([report["kind"], report["inputs"], m, design])
 
 

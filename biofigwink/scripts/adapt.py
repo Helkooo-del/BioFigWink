@@ -70,6 +70,18 @@ def adapt(job, groups=None):
         if item["kind"] == kind
         and item.get("focus") == (focus if focus in ("change", "levels") else None)
     )
+    if __package__:
+        from .evidence import art_direction
+    else:
+        from evidence import art_direction
+    goal = {"paired":focus or "levels_and_change", "embedding":"identity",
+            "trace":"course", "field":"localization"}[kind]
+    if kind == "paired" and goal not in {"change","levels","levels_and_change"}:
+        goal = "levels_and_change"
+    facts = {"width_mm":job.get("width_mm")}
+    if kind == "embedding" and groups is not None:
+        facts["groups"] = len(set(groups))
+    plan = art_direction(kind,goal,facts)
     colors = ref["colors"]
     additions = {}
     if kind in ("paired", "trace") and "accent" not in job:
@@ -80,7 +92,10 @@ def adapt(job, groups=None):
             raise ValueError(
                 "No matching reference palette. Supply a complete group palette"
             )
-        additions["palette"] = distinct_colors(labels, colors)
+        if len(labels) <= 5:
+            additions["palette"] = dict(zip(labels, plan["adapted_colours"], strict=True))
+        else:
+            additions["palette"] = distinct_colors(labels, colors)
     if kind == "field" and not all("color" in c for c in job["channels"]):
         if len(job["channels"]) != 2 or any("color" in c for c in job["channels"]):
             raise ValueError(
@@ -97,6 +112,11 @@ def adapt(job, groups=None):
         if len(set(rgb)) != len(rgb):
             raise ValueError("Indistinguishable group colors")
     selection = {"kind": kind, "color_source": "job", "automatic": list(additions)}
+    selection["art"] = plan
+    if kind == "embedding" and "palette" in additions and len(additions["palette"]) <= 5:
+        selection["palette_basis"] = plan["evidence"]
+    if kind in ("paired","trace") and "accent" in additions:
+        selection["rendered_accent_source"] = ref["panel"]
     if additions or kind == "trace":
         selection["reference"] = ref
     if additions:

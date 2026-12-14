@@ -28,9 +28,10 @@ DETAILS = {
 
 
 def lookup(design, limit=3, *, journal=None, year=None):
-    if not isinstance(limit, int) or not 1 <= limit <= 500:
-        raise ValueError("Use a limit between 1 and 500")
+    if not isinstance(limit, int) or not 1 <= limit <= 1000:
+        raise ValueError("Use a limit between 1 and 1000")
     key = ALIASES.get(design, design)
+    checks = {(r["doi"],r["fig"]): r for r in json.loads((ATLAS.parent / "readings.json").read_bytes())}
     matches = []
     for paper in json.loads(ATLAS.read_bytes()):
         if journal and paper["journal"].casefold() != journal.casefold():
@@ -49,12 +50,17 @@ def lookup(design, limit=3, *, journal=None, year=None):
                 "year": paper["year"],
                 "url": link,
                 "figure": figure["number"],
+                "whole_figure_samples": figure["ink"],
                 "evidence": "figure_lead",
             }
             if "cues" in figure:
                 rec["caption_cues"] = figure["cues"]
             if panel:
                 rec.update(figure["detail"], evidence="panel_observation")
+            inspected = checks.get((paper["doi"],figure["number"]))
+            if inspected:
+                rec["separate_panel_reading"] = {k:inspected[k] for k in
+                    ("panel","question","style","transfer","avoid","review_flags")}
             matches.append(rec)
     # Prefer specific observations. Diversify journals without demoting stronger evidence.
     picks, seen, journals = [], set(), set()

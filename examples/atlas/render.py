@@ -206,14 +206,14 @@ def protein():
 
 def microscopy():
     from matplotlib.patches import Rectangle
-    page(174,139)
+    page(174,132)
     details=[]
     for i,r in enumerate(['A','E']):
         left=16+79.1*i
-        text(left+38.3,135,['MCF7','A549'][i],fontweight='bold',fontsize=9)
+        text(left+38.3,128,['MCF7','A549'][i],fontweight='bold',fontsize=9)
         for j,c in enumerate(['12','01']):
             x=left+j*38.6
-            text(x+18.9,129.4,['0','100'][j],fontsize=8)
+            text(x+18.9,122.4,['0','100'][j],fontsize=8)
             def channel(k):
                 return np.asarray(Image.open(data/(r+c+k+'.png')),dtype=float)
             n=channel('2')
@@ -230,7 +230,7 @@ def microscopy():
             f=np.clip((f-9)/168,0,1)
             rgb=np.stack([f,n,f*.72+n*.28],axis=-1)
             for k,im in enumerate([rgb,n,f,rgb]):
-                y=127-(k+1)*28.5-k*.88
+                y=120-(k+1)*28.5-k*.88
                 a=box(x,y,37.8,28.5,True)
                 if k:
                     im=im[y0:y0+340,x0:x0+452]
@@ -239,11 +239,8 @@ def microscopy():
                     a.add_patch(Rectangle((x0-.5,y0-.5),452,340,edgecolor='white',lw=.65,fill=False))
                 if not i and not j:
                     text(13.8,y+14.25,['Field','DAPI','NF-κB','Merge'][k],ha='right')
-    text(14.1,129.4,'TNF-α',ha='right',fontsize=7.1)
-    text(14.1,126.1,'(ng/mL)',ha='right',fontsize=6.8)
-    for j,(label,color) in enumerate([('DAPI','#00F044'),('NF-κB','#FF00B8')]):
-        fig.patches.append(Rectangle(((76+j*18)/W,3.8/H),2.1/W,2.1/H,transform=fig.transFigure,fc=color))
-        text(79.4+j*18,4.85,label,ha='left',fontsize=7.3)
+    text(14.1,122.4,'TNF-α',ha='right',fontsize=7.1)
+    text(14.1,119.1,'(ng/mL)',ha='right',fontsize=6.8)
     with (out/'regions.csv').open('w',newline='') as f:
         w=csv.writer(f)
         w.writerow(['well','x','y','width','height'])

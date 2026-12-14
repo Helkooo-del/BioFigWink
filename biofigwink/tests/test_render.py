@@ -124,6 +124,10 @@ class PortableTests(unittest.TestCase):
         fig, stats = render.draw_embedding([p], job, 125)
         self.assertEqual(stats["groups"], {"T": 1, "B": 1})
         self.assertEqual(fig.axes[0].get_aspect(), 1)
+        self.assertEqual(len(fig.axes), 1)
+        self.assertEqual({s.get_text() for s in fig.axes[0].get_legend().get_texts()}, {"T","B"})
+        counted, _ = render.draw_embedding([p], dict(job, show_counts=True), 125)
+        self.assertEqual(counted.axes[1].get_xlabel(), "Cells")
         with self.assertRaises(ValueError):
             render.draw_embedding([p], dict(job, palette={"B": "green"}), 125)
         self.write("a,0,3,T\na,1,2,T", "id,x,y,g")

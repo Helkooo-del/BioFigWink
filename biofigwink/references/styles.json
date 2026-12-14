@@ -1,0 +1,214 @@
+{
+ "paired.change": {
+  "mode": "mono",
+  "adapted": [
+   "#242424"
+  ],
+  "en": "Keep zero visible. Use one ink for signed differences. Direction comes from position. Stack ties without changing values.",
+  "zh": "零线分开增减，密集时改累计分布，保留方向和单位。",
+  "check": "zero_visible"
+ },
+ "paired.levels": {
+  "mode": "mono",
+  "adapted": [
+   "#242424"
+  ],
+  "en": "Keep both observations on one scale. Use shape or position for condition and thin neutral links for identity.",
+  "zh": "两次读数同尺，以位置区分条件，细灰线只连接真实配对。",
+  "check": "same_limits"
+ },
+ "paired.levels_and_change": {
+  "mode": "mono",
+  "adapted": [
+   "#242424"
+  ],
+  "en": "Align endpoint and signed-change views by subject. At high density split the views before adding hue.",
+  "zh": "两端读数和变化量按对象对齐。宽度不足先拆视图，保留同一顺序。",
+  "check": "ids_aligned"
+ },
+ "independent.spread": {
+  "mode": "accent",
+  "adapted": [
+   "#313131",
+   "#B61D60"
+  ],
+  "en": "Reserve dark ink for the reference and one berry accent for the focus. Center caps and mean. Dodge solid points on both sides.",
+  "zh": "对照用深灰，重点组可用莓红。实心点分列居中均值及样本SD两侧，偏态改分位数。",
+  "check": "unit_marks"
+ },
+ "trace.course": {
+  "mode": "series",
+  "adapted": [
+   "#292929",
+   "#B61D60"
+  ],
+  "en": "Carry identity with solid circles and squares on uninterrupted observed runs. Keep line stronger than uncertainty and event bands.",
+  "zh": "用圆与方冗余区分组别，保留真实间隔和缺口。轨迹最醒目，误差带次之，事件窗最淡。",
+  "check": "runs_preserved"
+ },
+ "sensor.response": {
+  "mode": "series",
+  "adapted": [
+   "#373737",
+   "#C63D4E"
+  ],
+  "en": "Use one ink per measured signal. Split different units into aligned strips. Keep the calibration fit distinct from the sampled trace.",
+  "zh": "时间响应和浓度校准分开，异量纲上下对时，拟合与原始读数分层。",
+  "check": "units_separate"
+ },
+ "embedding.identity": {
+  "mode": "categorical",
+  "adapted": [
+   "#9C355A",
+   "#267D93",
+   "#A2BA5C",
+   "#492D6E",
+   "#C58C22"
+  ],
+  "en": "Use one compact key in cell-type order. Keep the same projection and aspect. Fade context to grey in a paired inset for rare groups.",
+  "zh": "分类键按细胞身份排序，坐标等比固定。稀有群另开同坐标灰背景高亮图。",
+  "check": "fixed_projection"
+ },
+ "markers.expression": {
+  "mode": "sequential",
+  "adapted": [
+   "#F0EDF6",
+   "#B7A2D4",
+   "#725299",
+   "#41296C"
+  ],
+  "en": "Use a white matrix with oblique genes. Draw area for detection and luminance for expression. Reserve a second key for area.",
+  "zh": "白底斜列基因名，点面积表示检出率，明度表示表达。两套键分开，行多按模块分块。",
+  "check": "both_keys"
+ },
+ "spatial.location": {
+  "mode": "native",
+  "adapted": [],
+  "en": "Hold the tissue frame, aspect and masks fixed. Map classes with a shared key. Separate abundance from overlap.",
+  "zh": "底片和遮罩同向同框。组织分类共用类别键，丰度用连续色尺，共富集直接画交叠。",
+  "check": "tissue_frame"
+ },
+ "field.localization": {
+  "mode": "native",
+  "adapted": [],
+  "en": "Align channels by column and conditions by row. Preserve original display ranges. For a standalone merge identify each colour once.",
+  "zh": "行写条件，列写通道。原始单通道不重着色，独立合并图一次交代通道颜色。",
+  "check": "channels_keyed"
+ },
+ "histology.architecture": {
+  "mode": "native",
+  "adapted": [],
+  "en": "Keep stain colours. Box the actual crop once and pair overview with detail. Give each scale its own calibrated bar.",
+  "zh": "保留染色本色，概览框选真实区域，各倍率分别标尺。细线只描必要边界。",
+  "check": "calibrated_detail"
+ },
+ "field.tracking": {
+  "mode": "native",
+  "adapted": [],
+  "en": "Use registered frames with a common crop and actual elapsed time. Anchor one shared event and keep channel contrast constant.",
+  "zh": "同视野同范围，标实际时间。共享事件作零点，缺帧留缺口，通道显示范围固定。",
+  "check": "elapsed_labels"
+ },
+ "blot.abundance": {
+  "mode": "native",
+  "adapted": [],
+  "en": "Keep the image achromatic when acquired in grayscale. Align real lanes, span matched groups once and place target names beside bands.",
+  "zh": "原始灰阶与真实泳道对齐，同组跨列短标题，蛋白名贴行。定量沿用泳道顺序。",
+  "check": "lane_alignment"
+ },
+ "survival.course": {
+  "mode": "series",
+  "adapted": [
+   "#146E79",
+   "#D25E6E"
+  ],
+  "en": "Use distinct steps and censor ticks. Keep intervals light. If needed align the risk table to time ticks underneath.",
+  "zh": "阶梯和删失刻线优先，区间淡化。需要在险人数时按时间刻度正下方对齐。",
+  "check": "step_key"
+ },
+ "genome.alignment": {
+  "mode": "tracks",
+  "adapted": [
+   "#6974AD",
+   "#B51368",
+   "#3D3D3D"
+  ],
+  "en": "One coordinate frame. Use fill and outline for overlays, grey for ratios on separate tracks, guides only at loci of interest.",
+  "zh": "共享基因组坐标，叠轨用填充和轮廓区分，比值单列灰轨，每轨标量程。",
+  "check": "loci_aligned"
+ },
+ "flow.frequency": {
+  "mode": "native",
+  "adapted": [],
+  "en": "Retain the verified transform and gate. Label the parent. Keep event density separate from sample identity. Summaries alone use columns.",
+  "zh": "保留原门及变换，交代父群。事件密度和样本身份分开编码。只有频率时用竖柱及可用个体点。",
+  "check": "parent_visible"
+ },
+ "differential.contrast": {
+  "mode": "direction",
+  "adapted": [
+   "#5154A5",
+   "#A5A5A5",
+   "#CD536B"
+  ],
+  "en": "Mute the background cloud. Distinguish signed effects from threshold status. Use sparse labels and define the reference.",
+  "zh": "非重点点云浅灰，方向和阈值分开编码。标出分母，只标必要基因，重复比较共用范围。",
+  "check": "effect_reference"
+ },
+ "dose.response": {
+  "mode": "series",
+  "adapted": [
+   "#292929",
+   "#A53272"
+  ],
+  "en": "Place observed summaries on the actual dose scale. Use circle and square keys. Distinguish empirical connections from validated fits.",
+  "zh": "实测剂量定位，圆方兼区组线。零剂量单独处理，区分均值连线和经验证拟合。",
+  "check": "dose_spacing"
+ },
+ "mechanism.relation": {
+  "mode": "accent",
+  "adapted": [
+   "#333333",
+   "#C63D4E"
+  ],
+  "en": "Anchor repeated structures in the same position. Desaturate context. Give changed elements one accent and distinguish evidence by line type.",
+  "zh": "相同结构同位，背景低饱和，变化部位单一重点色。线型区分观测与推断。",
+  "check": "relation_key"
+ },
+ "structure.geometry": {
+  "mode": "structural",
+  "adapted": [
+   "#949494",
+   "#6C76B1",
+   "#983660"
+  ],
+  "en": "Keep the global reference grey. Retain chain identity in a magnified inset. Label contacts only in the close-up.",
+  "zh": "参照用灰，链色从整体延续到局部。视角固定，接触与残基标注放局部。",
+  "check": "common_view"
+ },
+ "forest.effects": {
+  "mode": "mono",
+  "adapted": [
+   "#242424"
+  ],
+  "en": "Align estimates, intervals and the correct null. Keep the same scale within estimands. Distinguish clipped limits explicitly.",
+  "zh": "同类效应按行对齐，区间清楚，差值零线和比值一线分别处理。超界端用箭头。",
+  "check": "null_line"
+ },
+ "correlation.association": {
+  "mode": "mono",
+  "adapted": [
+   "#364F78"
+  ],
+  "en": "Keep raw marks quiet and any justified fit black. When marks saturate use hexagonal counts with a labelled luminance scale.",
+  "zh": "低密度实点配有依据的黑拟合线，高重叠改六边形计数，保留低密度尾部和计数键。",
+  "check": "overlap_readable"
+ },
+ "composite.evidence": {
+  "mode": "native",
+  "adapted": [],
+  "en": "Pair source and quantification in the same order. Keep native channels in images. Assign a single group key to quantitative panels.",
+  "zh": "原图和定量按相同组序。图像保留通道色，定量共用组色。单栏上下，双栏可左右。",
+  "check": "order_shared"
+ }
+}

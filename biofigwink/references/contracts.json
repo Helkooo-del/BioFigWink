@@ -1,0 +1,600 @@
+{
+ "paired.change": {
+  "requires": "matched_ids",
+  "view": "ordered_change",
+  "check": "signed",
+  "choose": "只有变化量时以零为基准，读数过密换累计分布",
+  "avoid": "打乱配对或把比值基线放在零",
+  "verify": "保留配对方向与完整配对数",
+  "examples": [
+   {
+    "doi": "10.1016/j.cmet.2023.02.008",
+    "figure": 6,
+    "region": "A",
+    "observation": "灰和浅棕窄柱叠黑色配对线，短比较线与星号",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10028225/#fig6",
+    "id": 248
+   },
+   {
+    "doi": "10.1016/j.cmet.2024.02.009",
+    "figure": 2,
+    "region": "A",
+    "observation": "左黑实圆右空心圆，深色细线逐对连接，纵轴从10000起，顶部括号星号",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010431/#F2",
+    "id": 748
+   }
+  ]
+ },
+ "paired.levels": {
+  "requires": "matched_ids",
+  "view": "shared_levels",
+  "check": "common_scale",
+  "choose": "两条件共用量尺，按同一批完整对象展示",
+  "avoid": "分别删除两侧缺失值再比较",
+  "verify": "区分水平和个体变化",
+  "examples": [
+   {
+    "doi": "10.1016/j.cmet.2024.02.009",
+    "figure": 2,
+    "region": "A",
+    "observation": "左黑实圆右空心圆，深色细线逐对连接，纵轴从10000起，顶部括号星号",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010431/#F2",
+    "id": 748
+   },
+   {
+    "doi": "10.1016/j.cmet.2023.02.008",
+    "figure": 6,
+    "region": "A",
+    "observation": "灰和浅棕窄柱叠黑色配对线，短比较线与星号",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10028225/#fig6",
+    "id": 248
+   }
+  ]
+ },
+ "paired.levels_and_change": {
+  "requires": "matched_ids",
+  "view": "aligned_values",
+  "check": "matched_order",
+  "choose": "少量配对直接保留每个对象两值与方向，大样本分开展示",
+  "avoid": "依数值独立排序重配",
+  "verify": "按对象键回读前后值",
+  "examples": [
+   {
+    "doi": "10.1016/j.cmet.2023.02.008",
+    "figure": 6,
+    "region": "A",
+    "observation": "灰和浅棕窄柱叠黑色配对线，短比较线与星号",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10028225/#fig6",
+    "id": 248
+   },
+   {
+    "doi": "10.1016/j.cmet.2024.02.009",
+    "figure": 2,
+    "region": "A",
+    "observation": "左黑实圆右空心圆，深色细线逐对连接，纵轴从10000起，顶部括号星号",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010431/#F2",
+    "id": 748
+   }
+  ]
+ },
+ "independent.spread": {
+  "requires": "independent_units",
+  "view": "individual_summary",
+  "check": "spread",
+  "choose": "小样本均值问题用居中均值和样本 SD，点在两侧；偏态用原值和分位数",
+  "avoid": "把细胞数当作供者数",
+  "verify": "独立单位、中心与离散度",
+  "examples": [
+   {
+    "doi": "10.1038/s41467-025-67169-7",
+    "figure": 5,
+    "region": "a",
+    "observation": "并排两坐标，黑与玫红空柱配同色实点，短括号标比较",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12827274/#Fig5",
+    "id": 84
+   },
+   {
+    "doi": "10.1038/s41556-024-01558-w",
+    "figure": 5,
+    "region": "a",
+    "observation": "左灰红竖柱黑点，右细小提琴红均线，配灰阶实图白尺",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735399/#Fig5",
+    "id": 125
+   }
+  ]
+ },
+ "trace.course": {
+  "requires": "ordered_time",
+  "view": "series",
+  "check": "gap_policy",
+  "choose": "保留真实时间间隔，组级折线和个体轨迹分开",
+  "avoid": "跨缺测段插值或串联重复",
+  "verify": "核对缺口和观测时刻",
+  "examples": [
+   {
+    "doi": "10.1016/j.cell.2022.04.039",
+    "figure": 4,
+    "region": "A,B",
+    "observation": "黑圆粉方细折线，按日同步，端帽及星号，双图异量程",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9240327/#fig4",
+    "id": 325
+   },
+   {
+    "doi": "10.1038/s41556-023-01311-9",
+    "figure": 4,
+    "region": "a",
+    "observation": "灰浅橙为普通、黑红棕为高脂，圆点细线端帽，色键靠右，分周P竖排，纵轴始于20",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10791580/#Fig4",
+    "id": 1041
+   }
+  ]
+ },
+ "sensor.response": {
+  "requires": "signal_units",
+  "view": "trace_or_calibration",
+  "check": "readout_role",
+  "choose": "区分时间响应、浓度校准和干扰，峰值和稳态另定义",
+  "avoid": "把时间轴当作浓度轴",
+  "verify": "量纲、空白、响应定义",
+  "examples": [
+   {
+    "doi": "10.1038/s41551-023-01095-1",
+    "figure": 3,
+    "region": "a",
+    "observation": "黑圆实测点和红拟合直线，横轴mM，纵轴μA负值向上，红字R²=0.99置空处",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10589098/#Fig3",
+    "id": 1040
+   },
+   {
+    "doi": "10.1038/s41477-022-01301-z",
+    "figure": 3,
+    "region": "a",
+    "observation": "红黑两线和方点，蓝个体点，恢复箭头，双纵轴",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873566/#Fig3",
+    "id": 167
+   }
+  ]
+ },
+ "embedding.identity": {
+  "requires": "fixed_coordinates",
+  "view": "embedding",
+  "check": "equal_aspect",
+  "choose": "同一坐标框按注释层叠加，共用类别键",
+  "avoid": "不同投影直接比较位移",
+  "verify": "点与细胞标识一一对应",
+  "examples": [
+   {
+    "doi": "10.1038/s43018-023-00544-9",
+    "figure": 2,
+    "region": "a",
+    "observation": "橙浆、浅蓝单核、紫T、绿其他，细点满幅，左下箭轴右下圆键",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10212768/#Fig2",
+    "id": 411
+   },
+   {
+    "doi": "10.1038/s41593-023-01479-1",
+    "figure": 6,
+    "region": "a",
+    "observation": "左右同一UMAP，当前群用红橙蓝绿等点标号，另一群浅灰，角落嵌原始彩色投影",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6",
+    "id": 702
+   }
+  ]
+ },
+ "markers.expression": {
+  "requires": "group_denominator",
+  "view": "bubble_matrix",
+  "check": "two_keys",
+  "choose": "面积编码检出率，颜色编码强度，白底斜列名",
+  "avoid": "均值排除零却沿用全部细胞分母",
+  "verify": "色标变换和面积图例",
+  "examples": [
+   {
+    "doi": "10.1038/s41593-023-01479-1",
+    "figure": 6,
+    "region": "b",
+    "observation": "两模块共用细胞类型行，白底蓝色深浅对应平均表达，面积表示表达细胞比例，右侧双键",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6",
+    "id": 702
+   },
+   {
+    "doi": "10.1038/s41551-021-00770-5",
+    "figure": 1,
+    "region": "D",
+    "observation": "白底稀疏矩阵，行列分别为基因和细胞亚群，颜色随亚群列变化。图注未说明点径的精确定义",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9894531/#F1",
+    "id": 1008
+   }
+  ]
+ },
+ "spatial.location": {
+  "requires": "registration",
+  "view": "registered_maps",
+  "check": "fixed_frame",
+  "choose": "分区和共富集应同框比较，阈值敏感性另核查",
+  "avoid": "由多细胞捕获点推断单细胞共表达",
+  "verify": "图像尺寸、方向和坐标",
+  "examples": [
+   {
+    "doi": "10.1126/sciadv.adp3059",
+    "figure": 2,
+    "region": "A",
+    "observation": "左多色密点，右低饱和蓝绿粉区块，细引线连同色区名，方向一致",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12674124/#F2",
+    "id": 673
+   },
+   {
+    "doi": "10.1038/s41551-025-01479-5",
+    "figure": 5,
+    "region": "a,b",
+    "observation": "组织底图叠彩色规则点，中央数字圆键，表皮沿边标，下接同色比例饼",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279266/#Fig5",
+    "id": 462
+   }
+  ]
+ },
+ "field.localization": {
+  "requires": "registered_channels",
+  "view": "channels_merge",
+  "check": "shared_lut",
+  "choose": "单通道和合并图共享视野，按列写通道名",
+  "avoid": "各条件单独拉伸",
+  "verify": "同通道共用显示范围及原图校准",
+  "examples": [
+   {
+    "doi": "10.1016/j.molcel.2021.05.018",
+    "figure": 6,
+    "region": "A",
+    "observation": "行按条件，列蓝核、绿目标、红参照及合并，黑底细白隙，10 µm",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8260207/#fig6",
+    "id": 510
+   },
+   {
+    "doi": "10.1038/s41556-024-01367-1",
+    "figure": 5,
+    "region": "a",
+    "observation": "黑底三行，左品红黄蓝叠图，中青色复染，右蓝通道，白角框和100 µm尺",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10940163/#Fig5",
+    "id": 449
+   }
+  ]
+ },
+ "histology.architecture": {
+  "requires": "section_identity",
+  "view": "overview_detail",
+  "check": "roi_match",
+  "choose": "先全景后同切片局部，按标定添加比例尺",
+  "avoid": "裁剪后比例尺沿用旧像素",
+  "verify": "检查 ROI 和切片身份",
+  "examples": [
+   {
+    "doi": "10.1038/s41477-023-01360-w",
+    "figure": 1,
+    "region": "a",
+    "observation": "紫染横切四格，黑虚线示最近分裂、红虚线示外界，v点名导管，50 µm",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10119023/#Fig1",
+    "id": 472
+   },
+   {
+    "doi": "10.1038/s41586-025-09875-2",
+    "figure": 4,
+    "region": "a",
+    "observation": "左粉紫H&E引线标解剖，右同向点阵深蓝低红高，独立竖尺，500 µm",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893920/#Fig4",
+    "id": 307
+   }
+  ]
+ },
+ "field.tracking": {
+  "requires": "time_registered",
+  "view": "time_strip",
+  "check": "time_order",
+  "choose": "同视野按时间排列，缺跟踪坐标时仅示序列",
+  "avoid": "把不同细胞视野串成轨迹",
+  "verify": "检查帧号、方向和投影方法",
+  "examples": [
+   {
+    "doi": "10.1038/s41467-025-67645-0",
+    "figure": 2,
+    "region": "A",
+    "observation": "绿LifeAct、品红Dextran，双列按分钟读，10 µm",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12830778/#Fig2",
+    "id": 281
+   },
+   {
+    "doi": "10.1126/science.add6162",
+    "figure": 2,
+    "region": "A",
+    "observation": "黑底紫边缘绿局部，白字相对时刻，行左标基因型，白尺",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10328556/#F2",
+    "id": 148
+   }
+  ]
+ },
+ "blot.abundance": {
+  "requires": "lane_map",
+  "view": "aligned_bands",
+  "check": "lane_match",
+  "choose": "条件表头共用，靶标靠行，独立定量对应组别",
+  "avoid": "凭代表性泳道推断重复数",
+  "verify": "检查来源图与条带中心",
+  "examples": [
+   {
+    "doi": "10.1126/sciadv.ady6275",
+    "figure": 6,
+    "region": "A",
+    "observation": "黑白四行膜，组名下横线跨两泳道，Left和Right重复，β-actin垫底",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12680055/#F6",
+    "id": 697
+   },
+   {
+    "doi": "10.1016/j.cmet.2022.07.012",
+    "figure": 6,
+    "region": "A",
+    "observation": "两列共用顶端组名，黑带灰底，细黑框分行，右侧大字直接标蛋白",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10068808/#F6",
+    "id": 390
+   }
+  ]
+ },
+ "survival.course": {
+  "requires": "event_definition",
+  "view": "steps",
+  "check": "censor_key",
+  "choose": "用阶梯曲线，风险表按查数需要对齐或随附",
+  "avoid": "平滑事件或隐去删失定义",
+  "verify": "事件编码和风险集",
+  "examples": [
+   {
+    "doi": "10.1016/j.xcrm.2025.102242",
+    "figure": 5,
+    "region": "A",
+    "observation": "同高双阶梯细红蓝线，短删失刻线，横轴下对齐风险人数",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12432364/#fig5",
+    "id": 226
+   },
+   {
+    "doi": "10.1038/s41592-025-02795-z",
+    "figure": 5,
+    "region": "a",
+    "observation": "多面板共年轴，珊瑚青阶梯加同色淡带，删失短划，半数虚线",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12446070/#Fig5",
+    "id": 187
+   }
+  ]
+ },
+ "genome.alignment": {
+  "requires": "assembly",
+  "view": "tracks",
+  "check": "interval_match",
+  "choose": "同一坐标版本、方向、区间，信号归一化写清",
+  "avoid": "不同参考系强制对齐",
+  "verify": "坐标偏移和链向",
+  "examples": [
+   {
+    "doi": "10.1016/j.molcel.2022.04.021",
+    "figure": 6,
+    "region": "A",
+    "observation": "浅紫面积叠洋红轮廓，灰色差值另轨，黑箭头示方向",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9380774/#fig6",
+    "id": 217
+   },
+   {
+    "doi": "10.1038/s41588-024-01743-5",
+    "figure": 2,
+    "region": "a",
+    "observation": "53.2 kb共享横轴，上蓝点，下灰黑峰，两侧浅米竖带贯穿显著窗，独立纵标",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11176074/#Fig2",
+    "id": 607
+   }
+  ]
+ },
+ "flow.frequency": {
+  "requires": "parent_counts",
+  "view": "gate_or_frequency",
+  "check": "denominator",
+  "choose": "有验证门时保留父子群和变换，只有计数时画频率",
+  "avoid": "手绘未经核验的门",
+  "verify": "事件成员与父群分母",
+  "examples": [
+   {
+    "doi": "10.1126/sciadv.ady3070",
+    "figure": 5,
+    "region": "A",
+    "observation": "深灰对照与紫、浅灰、蓝、橙样本分格叠峰，门线配区间百分数，横轴对数，纵轴计数",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12700205/#F5",
+    "id": 166
+   },
+   {
+    "doi": "10.1016/j.immuni.2020.06.002",
+    "figure": 1,
+    "region": "A",
+    "observation": "左蓝点黑门，虚箭接右tSNE，红蓝紫橙簇，灰余点，斜体基因名",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7445430/#fig1",
+    "id": 382
+   }
+  ]
+ },
+ "differential.contrast": {
+  "requires": "contrast_order",
+  "view": "effect_map",
+  "check": "direction",
+  "choose": "突出方向和阈值，表达模式随问题选择",
+  "avoid": "把原始 P 标为校正 P",
+  "verify": "检查零值、缺失和筛选方向",
+  "examples": [
+   {
+    "doi": "10.1038/s41590-025-02182-y",
+    "figure": 7,
+    "region": "a",
+    "observation": "灰点衬红升391、蓝降622，零虚线和同色引线，右上下列总数",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208919/#Fig7",
+    "id": 531
+   },
+   {
+    "doi": "10.1038/s41551-021-00770-5",
+    "figure": 1,
+    "region": "A",
+    "observation": "上下火山图横log2FC纵负log10 P，虚线示零与阈值，红绿点分层，黑字标部分基因",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9894531/#F1",
+    "id": 1008
+   }
+  ]
+ },
+ "dose.response": {
+  "requires": "numeric_dose",
+  "view": "dose_curve",
+  "check": "series_order",
+  "choose": "以真实剂量为横轴，分组连接汇总值或叠加有依据的曲线",
+  "avoid": "离散类别等距摆放剂量、串联独立读数或用竖杆",
+  "verify": "核对剂量顺序、零值、重复和拟合范围",
+  "examples": [
+   {
+    "doi": "10.1038/s41594-023-01136-y",
+    "figure": 3,
+    "region": "a",
+    "observation": "横轴对数μM，纵轴百分数，黑圆下降曲线与粉点近水平线，左下点线键",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10643123/#Fig3",
+    "id": 691
+   },
+   {
+    "doi": "10.1038/s41590-020-0765-7",
+    "figure": 7,
+    "region": "A",
+    "observation": "红圆蓝方细实线，键置左上，误差帽，原图倍增剂量等距",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081071/#F7",
+    "id": 97
+   }
+  ]
+ },
+ "mechanism.relation": {
+  "requires": "evidence_status",
+  "view": "state_diagram",
+  "check": "edge_meaning",
+  "choose": "按状态变化组织方向，区分已知和假说",
+  "avoid": "用箭头表示仅有相关的关系",
+  "verify": "核对证据和方向",
+  "examples": [
+   {
+    "doi": "10.1038/s41564-022-01208-7",
+    "figure": 2,
+    "region": "a",
+    "observation": "灰黑弧箭成环，关键名称粗体，红框与红字局部聚焦",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9519441/#Fig2",
+    "id": 218
+   },
+   {
+    "doi": "10.1126/sciadv.adj1896",
+    "figure": 1,
+    "region": "A",
+    "observation": "上虚框内紫细胞与黄肌肉分行，细黑箭汇合，粉绿器件，下红色组织背景",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13097791/#F1",
+    "id": 424
+   }
+  ]
+ },
+ "structure.geometry": {
+  "requires": "reference_frame",
+  "view": "structure_views",
+  "check": "same_view",
+  "choose": "固定参照视角，局部放大标清链与残基",
+  "avoid": "对不同视角比较几何差异",
+  "verify": "核对来源结构与残基编号",
+  "examples": [
+   {
+    "doi": "10.1038/s41586-025-09746-w",
+    "figure": 5,
+    "region": "a",
+    "observation": "粉蓝渐变带与灰带黑细边重叠，标题字色对应，紧下标RMSD 1.1 Å",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727532/#Fig5",
+    "id": 314
+   },
+   {
+    "doi": "10.1038/s41594-023-01011-w",
+    "figure": 1,
+    "region": "a",
+    "observation": "黑色主体，蓝粉链，黑虚框引出局部棒状结构，短虚线标接触",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10352132/#Fig1",
+    "id": 230
+   }
+  ]
+ },
+ "forest.effects": {
+  "requires": "interval_definition",
+  "view": "interval_rows",
+  "check": "null_value",
+  "choose": "差值参照 0，比值参照 1，区间按行对齐",
+  "avoid": "对数轴放零值",
+  "verify": "效应区间类型和参照",
+  "examples": [
+   {
+    "doi": "10.1038/s41588-024-01899-0",
+    "figure": 4,
+    "region": "无字母主图",
+    "observation": "双列森林图，竖虚线0，绿有利红不利，深色显著，灰距零≤1SE，余浅色",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11525176/#Fig4",
+    "id": 616
+   },
+   {
+    "doi": "10.1038/s41467-025-67622-7",
+    "figure": 3,
+    "region": "A",
+    "observation": "粗体分结局，蓝方点黑横线、灰线HR=1，右列精确HR及区间，超界箭头",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12830646/#Fig3",
+    "id": 1020
+   }
+  ]
+ },
+ "correlation.association": {
+  "requires": "paired_variables",
+  "view": "xy",
+  "check": "unit_pair",
+  "choose": "逐行匹配两个变量，依据模型决定回归线",
+  "avoid": "个体内重复当成独立点做推断",
+  "verify": "重合点、独立性和尺度",
+  "examples": [
+   {
+    "doi": "10.1038/s41591-025-03565-2",
+    "figure": 3,
+    "region": "a",
+    "observation": "并列同年龄轴，深蓝小点叠黑平滑线与浅灰区间，纵轴分别标两比值",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092275/#Fig3",
+    "id": 936
+   },
+   {
+    "doi": "10.1126/science.abj9090",
+    "figure": 4,
+    "region": "A",
+    "observation": "六边形按计数紫绿黄渐变，右置Count，横纵零虚线，右上PCC −0.22及P",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9990141/#F4",
+    "id": 928
+   }
+  ]
+ },
+ "composite.evidence": {
+  "requires": "panel_roles",
+  "view": "linked_panels",
+  "check": "common_key",
+  "choose": "图像证据和对应结果按共同组序排版",
+  "avoid": "同一来源的多种视图冒充独立验证",
+  "verify": "跨面板的组序和色义",
+  "examples": [
+   {
+    "doi": "10.1016/j.cmet.2020.05.001",
+    "figure": 5,
+    "region": "A",
+    "observation": "上灰阶两行印迹，横线归组，下黑红实柱带同色端帽，倍数从零起，顶部双星",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7272126/#fig5",
+    "id": 921
+   },
+   {
+    "doi": "10.1038/s41467-025-67707-3",
+    "figure": 5,
+    "region": "a",
+    "observation": "绿蓝合并，白框细线接绿局部，红通道独列，顶部通道名直接着色",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12847955/#Fig5",
+    "id": 251
+   }
+  ]
+ }
+}

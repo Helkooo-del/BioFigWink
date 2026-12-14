@@ -1,3 +1,13 @@
+# BioFigWink changes
+
+## Main branch after 1.0.0
+
+- Link 23 reader questions to design choices, source panels and failure conditions. Inspect the [guide](biofigwink/references/art-direction.md) and [retrieval examples](biofigwink/references/atlas.md).
+- Index 1,100 focused readings across 1,000 papers. Flag uncertain source details and keep local reference images outside the repository.
+- Preserve ordered measurements, distinguish group summaries from paired changes and show a compact identity key for embeddings by default.
+- Add a [reproducible kinetics example](examples/kinetics/README.md) at two manuscript widths and use plain channel labels in the [microscopy gallery](examples/atlas/README.md).
+- Refresh the English and Chinese [portable instructions](portable/README.md). The archived 1.0.0 packages remain unchanged.
+
 # BioFigWink 1.0.0
 
 ## Start with a real figure

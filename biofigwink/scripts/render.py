@@ -394,7 +394,31 @@ def draw_embedding(paths, job, w):
         * 25.4
         / 72
     )
+    counts = job.get("show_counts", False)
     tall = w < 92 + longest
+    if not counts:
+        # The identity key is sufficient. Area and count would change the question.
+        cols = max(1, min(len(n), int((w-12)/(longest+10))))
+        rows_key = (len(n)+cols-1)//cols
+        base = min(96, w-10) if tall else min(108, w-longest-25)
+        fig = new_figure(w, base + (rows_key*5+9 if tall else 0), layout="constrained")
+        ax = fig.subplots()
+        from matplotlib.lines import Line2D
+        handles = []
+        for label in sorted(palette, key=lambda name: -n[name]):
+            pts = xy[group == label]
+            artist = ax.scatter(*pts.T, s=max(1.4, min(5, 5500/len(xy))),
+                                color=palette[label], edgecolors="none", lw=0)
+            verify_points(artist, pts)
+            handles.append(Line2D([], [], color=palette[label], marker="o",
+                                  markeredgewidth=0, markersize=4, linewidth=0, label=label))
+        ax.set_aspect("equal", adjustable="box")
+        ax.set(xlabel=job["xlabel"], ylabel=job["ylabel"], xticks=[], yticks=[])
+        ax.spines[["right","top"]].set_visible(False)
+        ax.legend(handles=handles, loc="upper center" if tall else "center left",
+                  bbox_to_anchor=(.5,-.10) if tall else (1.03,.5), ncol=cols if tall else 1,
+                  frameon=False, handlelength=.8, handletextpad=.35, columnspacing=1)
+        return fig, {"cells":len(rows),"groups":n}
     h = max(44, min(79, w * 0.55)) if tall else max(w * 0.43, len(n) * 5.4 + 12)
     fig = new_figure(w, h + len(n) * 5 + 14 if tall else h, layout="constrained")
     ax, key = (
@@ -692,7 +716,7 @@ def run(config, destination):
                             "Update caption to match the empirical distribution"
                         )
         else:
-            design["decision"] = decide(kind, job.get("reader_goal"))
+            design["decision"] = decide(kind, job.get("reader_goal"), files=paths)
         if kind == "embedding":
             design["palette"] = job["palette"]
             design["color_checks"] = palette_check(job["palette"])

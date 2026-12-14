@@ -6,13 +6,17 @@ from pathlib import Path
 
 if __package__:
     from .atlas import lookup
+    from .evidence import contract, retrieve, art_direction
+    from .workflow import workflow
 else:
     from atlas import lookup
+    from evidence import contract, retrieve, art_direction
+    from workflow import workflow
 
 LIBRARY = Path(__file__).resolve().parents[1] / "references" / "decisions.json"
 
 
-def decide(design, goal=None):
+def decide(design, goal=None, files=(), *, verified=False, export_only=False, width_mm=None, groups=None, terms=None):
     """Return a reading list, a competing layout and limits. No text-mined visual claims."""
     if design == "distribution":
         design = "independent"
@@ -22,16 +26,21 @@ def decide(design, goal=None):
         if item["design"] != design or (goal and item["goal"] != goal):
             continue
         entry = dict(item)
+        entry["decision_rule"] = contract(design, item["goal"])
+        facts = {k:v for k,v in {"width_mm":width_mm,"groups":groups,"terms":terms}.items() if v is not None}
+        entry["art"] = art_direction(design, item["goal"], facts)
         refs = []
         for citation in entry.pop("panels"):
             code, figure = citation.split(" ", 1)
             refs.append({"url": index["sources"][code], "figure": figure})
         candidates.append({**entry, "references": refs})
     return {
+        "workflow": workflow(design, files, verified=verified, export_only=export_only),
         "readout": [r["readout"] for r in candidates],
         "status": "inspect_panels" if candidates else "search_required",
         "candidates": candidates,
         "related_figures": lookup(design) if candidates else [],
+        "region_leads": retrieve(design=design, limit=2) if candidates else [],
         "scope": "Check the panel, units, denominator and scale before transfer.",
         "visual_review": "pending",
     }
@@ -75,5 +84,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("design")
     parser.add_argument("goal", nargs="?")
+    parser.add_argument("--files", nargs="*", default=[])
+    parser.add_argument("--export-only", action="store_true")
+    parser.add_argument("--verified", action="store_true")
+    parser.add_argument("--width-mm", type=float)
+    parser.add_argument("--groups", type=int)
+    parser.add_argument("--terms", nargs="+")
     args = parser.parse_args()
-    print(json.dumps(decide(args.design, args.goal), ensure_ascii=False, indent=2))
+    print(json.dumps(decide(**vars(args)), ensure_ascii=False, indent=2))

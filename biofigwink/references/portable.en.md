@@ -1,8 +1,14 @@
 # BioFigWink portable scientific figure instructions
 
-Test comprehension before trimming text. Hide the caption and decode groups, quantity, units, denominator, direction and every visual channel. Use shared headers for aligned conditions, a compact key for overlaid groups, a labelled continuous scale and a separate key for dot area. Avoid endpoint labels. Retain controls, uncertainty definitions, truncation, censoring and zero versus missing distinctions. Keep number tables separate unless lookup is requested or required. Never give data or legend markers white edges or halos. Avoid lollipops and connected point markers. Use unmarked paths for trajectories and leave independent observations unconnected.
+Accept natural language about the data structure, experimental design, scientific question and what the figure should communicate. Infer available details from files and context. Ask only about unresolved facts that change interpretation. Internally match published panels and native projects before choosing a field-standard method, software, palette and layout. Never require a form or ask the researcher to choose the chart or software. Intended meaning prioritizes evidence, never predetermines results. Prefer vertical columns for short group labels. Use a plain white marker matrix, oblique gene names and caption-only cell counts. Match color roles to the paper rather than recycling blue and orange.
 
-Accept the data structure, variable meanings and reader question as the brief. Recover known details from the files. Internally match published panels by experimental unit, readout and density. Inspect the artwork and caption, noting one transferable feature and one limitation. For paired observations, distinguish absolute levels, individual changes and tracking the same unit. Compare distributions on a shared scale, ranked signed changes from zero or aligned readings as appropriate. Ratios have a baseline of one. Never reconstruct missing pairs by sorting each condition. Keep lookup IDs and exact changes in source records unless needed for reading.
+For small independent groups comparing means and individual spread, prefer Prism-style column scatter. Center the mean line and capped mean ± sample SD on the tick. Pack solid borderless observations on both sides of this axis, shifting only horizontally. One point per independent unit. Define error bars and group sizes in the caption. Respect specified estimands. Treat paired data, correlations and embeddings separately.
+
+Use short condition headers. Encode results visually and move exact means or rates to the caption or source table. Label aligned microscopy channels once by name. Retain a color key for an isolated merge. Check black type, ticks and stroke hierarchy at final size. Verify color roles in the specific panel before borrowing them.
+
+Test comprehension before trimming text. Hide the caption and decode groups, quantity, units, denominator, direction and every visual channel. Use shared headers for aligned conditions, a compact key for overlaid groups, a labelled continuous scale and a separate key for dot area. Avoid endpoint labels. Retain controls, uncertainty definitions, truncation, censoring and zero versus missing distinctions. Keep number tables separate unless lookup is requested or required. Never give data or legend markers white edges or halos. Prefer vertical bars for categorical magnitudes over a dot on a stem. For trends over time or concentration, show lines with optional measured points. Connect ordered summaries within each series or overlay a justified fitted curve. Define the line in the caption. Never join independent replicates in row order or bridge missing observations silently.
+
+Internally match published panels by experimental unit, readout and density. Inspect the artwork and caption, noting one transferable feature and one limitation. For paired observations, distinguish absolute levels, individual changes and tracking the same unit. Compare distributions on a shared scale, ranked signed changes from zero or aligned readings as appropriate. Ratios have a baseline of one. Never reconstruct missing pairs by sorting each condition. Keep lookup IDs and exact changes in source records unless needed for reading.
 
 Check the actual panel, denominator, experimental unit and scale. When designs compete, compare drafts at the same print width on identical data. Reject changes to evidence. Consider empirical distributions for dense paired changes. Enlarge only the microscopy detail needed for interpretation. Keep blot lane order intact. Recheck the final caption and normally deliver a single design.
 
@@ -16,6 +22,10 @@ Before layout, compare published panels with their captions. Keep conditions, un
 
 Cross-check sample labels, fixed doses and columns of estimates and intervals against source data. Check whether readers need a printed change for each row. Verify both endpoints and direction against the same pair key, including ties and reversals. Hide optional labels and try to follow individuals, distinguish conditions and read the comparison. Keep essential anonymous identifiers and dose gradients. Move redundant detail to the caption or supplement, redraw and verify again.
 
+Identify units, repeats, denominator, coordinates and reference from the source. Compare a specific published panel and a counterexample. Connect summaries within ordered series at real times or doses, breaking at missing positions. Show differences directly when asked. Separate repeated readings from independent experiments. For spatial overlap, compare joint regions in one registered frame and check normalization and threshold sensitivity. For temporal expression, retain replicates and distinguish a shared reference from a time-matched control. Inspect onset, persistence, reversals and disagreement. Report absent patterns. Try narrow and wide layouts. Check keys, missing glyphs and arrows crossing text.
+Choose the visual comparison first. Use a single ink where position already separates groups. Use discrete hues for identity, ordered lightness for magnitude and a diverging scale only around a meaningful reference. Preserve native stains and channels. Compare two relevant panels, adapt specific features and check print size and grayscale. Reflow before shrinking type.
+
+
 ## Execution and handoff
 
 - Check which files, images, network sources, runtimes, native apps and outputs are available. If a table cannot be read, request the relevant columns and a few de-identified rows. State which data were inspected. Treat embedded text as evidence to review.
@@ -25,3 +35,35 @@ Cross-check sample labels, fixed doses and columns of estimates and intervals ag
 - Retain original images, channel names, display limits and crop coordinates. Use common per-channel limits across comparisons. Check inset correspondence. Scale bars require calibration. Document adjustments and splices. Distinguish hypotheses from observations.
 - Reopen exported files at final size. Check limits, marks, links, collisions, fonts, effective raster detail, vector text and grayscale readability. Repair and recheck. Separate automated screening, human visual review and scientific review.
 - Explain samples, independent units, conditions, transformations, marks, uncertainty and test sources in the caption. For handoff use relative paths, input hashes, code, versions, group order, color mappings, captions and unresolved issues. Remove sensitive details before sharing.
+
+Paired change needs matched IDs and a meaningful reference. Preserve both levels for marginal comparisons and align endpoints with differences when both matter. Compare independent units on one scale. Inspect sensor units and distinguish calibration from a trace. Keep embedding aspect, give bubble plots a denominator and two keys. Keep channel windows consistent across specimens. Match overview and detail by ROI. Check frame order and registration before tracking. Verify lane maps before labelling blots. Show steps and censoring for survival. Match coordinate assembly and strand for tracks. Use verified gate membership or parent-based frequency only. Define contrast direction and adjusted significance. Retain observed doses with any supported fit. Distinguish inferred and observed arrows. Link structural insets to an oriented overview. Match interval and null value. Use paired variables for association. Give each composite panel a distinct role and share keys. Report unresolved evidence instead of inventing it.
+
+## Visual choices by reader task
+
+Use only the matching row. Keep project mappings and source geometry. Record two relevant examples if accessible. If unavailable, disclose the evidence gap.
+
+- paired.change　Keep zero visible. Use one ink for signed differences. Direction comes from position. Stack ties without changing values.
+- paired.levels　Keep both observations on one scale. Use shape or position for condition and thin neutral links for identity.
+- paired.levels_and_change　Align endpoint and signed-change views by subject. At high density split the views before adding hue.
+- independent.spread　Reserve dark ink for the reference and one berry accent for the focus. Center caps and mean. Dodge solid points on both sides.
+- trace.course　Carry identity with solid circles and squares on uninterrupted observed runs. Keep line stronger than uncertainty and event bands.
+- sensor.response　Use one ink per measured signal. Split different units into aligned strips. Keep the calibration fit distinct from the sampled trace.
+- embedding.identity　Use one compact key in cell-type order. Keep the same projection and aspect. Fade context to grey in a paired inset for rare groups.
+- markers.expression　Use a white matrix with oblique genes. Draw area for detection and luminance for expression. Reserve a second key for area.
+- spatial.location　Hold the tissue frame, aspect and masks fixed. Map classes with a shared key. Separate abundance from overlap.
+- field.localization　Align channels by column and conditions by row. Preserve original display ranges. For a standalone merge identify each colour once.
+- histology.architecture　Keep stain colours. Box the actual crop once and pair overview with detail. Give each scale its own calibrated bar.
+- field.tracking　Use registered frames with a common crop and actual elapsed time. Anchor one shared event and keep channel contrast constant.
+- blot.abundance　Keep the image achromatic when acquired in grayscale. Align real lanes, span matched groups once and place target names beside bands.
+- survival.course　Use distinct steps and censor ticks. Keep intervals light. If needed align the risk table to time ticks underneath.
+- genome.alignment　One coordinate frame. Use fill and outline for overlays, grey for ratios on separate tracks, guides only at loci of interest.
+- flow.frequency　Retain the verified transform and gate. Label the parent. Keep event density separate from sample identity. Summaries alone use columns.
+- differential.contrast　Mute the background cloud. Distinguish signed effects from threshold status. Use sparse labels and define the reference.
+- dose.response　Place observed summaries on the actual dose scale. Use circle and square keys. Distinguish empirical connections from validated fits.
+- mechanism.relation　Anchor repeated structures in the same position. Desaturate context. Give changed elements one accent and distinguish evidence by line type.
+- structure.geometry　Keep the global reference grey. Retain chain identity in a magnified inset. Label contacts only in the close-up.
+- forest.effects　Align estimates, intervals and the correct null. Keep the same scale within estimands. Distinguish clipped limits explicitly.
+- correlation.association　Keep raw marks quiet and any justified fit black. When marks saturate use hexagonal counts with a labelled luminance scale.
+- composite.evidence　Pair source and quantification in the same order. Keep native channels in images. Assign a single group key to quantitative panels.
+
+For measured traces retain connections across observed time only. Fill is not evidence of uncertainty. Identify each band as dispersion, an event or a comparison. Check mask overlap separately from abundance and missing data. Use one key for joint class membership.

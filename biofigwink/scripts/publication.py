@@ -97,7 +97,7 @@ def pdf_fonts(resources, seen=None):
 
 
 def export_figure(fig: Figure, stem, expected_mm, dpi=600,
-                  sources=(), config=None, review=None):
+                  sources=(), config=None, review=None, *, allow_table=False):
     """Write PNG, PDF, SVG, QC JSON. Raise if structural checks fail.
 
     Caller must visually inspect outputs and validate data, statistics, overlap,
@@ -109,7 +109,7 @@ def export_figure(fig: Figure, stem, expected_mm, dpi=600,
         from .readout import check
     else:
         from readout import check
-    check(fig, strict=False)
+    check(fig, strict=False, allow_table=allow_table)
     if not math.isfinite(dpi) or dpi <= 0:
         raise ValueError('DPI must be finite and positive.')
     width, height = map(float, expected_mm)

@@ -1,124 +1,110 @@
 # BioFigWink
 
-[中文](README.zh-CN.md)　[Release 1.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0)　[Public data gallery](examples/atlas/README.md)　[MIT license](LICENSE)
+[简体中文](README.zh-CN.md)　[Quick start](#quick-start)　[Figure gallery](examples/atlas/README.md)　[Design guide](biofigwink/references/art-direction.md)　[MIT license](LICENSE)
 
-Create publication figures from biological data. BioFigWink uses the experimental design to choose a plot, draws on comparable papers for color and scale, and checks the result at its final print width. Export high-resolution PNG, editable SVG and PDF.
+[![Figure checks](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)
 
-![UMAP of peripheral blood immune cells beside a dot plot of 16 marker genes](examples/atlas/pbmc.png)
+**Scientific figures from biological data.** Give your AI assistant the data, the experimental design and the comparison that matters. BioFigWink helps it choose a visual approach, check the evidence and export figures at manuscript size. Use the installed skill, portable instructions or local Python tools.
 
-**Single-cell immunology** — 2,638 cells from one donor. The UMAP retains eight Scanpy annotations. The dot plot matches the same barcodes to counts for 16 markers. Dot area shows the fraction of cells expressing each gene and color shows mean log expression. [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Methods and legends](examples/atlas/README.md)
+> At which substrate concentration do the treated and untreated reaction rates differ most?
 
-**Start with the scientific question** — Describe the structure of the data, the measurements and what the reader needs to learn. The [decision guide](biofigwink/references/decision-guide.md) matches these to [published panels](biofigwink/references/decisions.json) and compares alternatives. On main, the paired renderer supports absolute distributions, signed changes and linked observations. The assistant interprets the question and checks the references.
+![Two panels show reaction rates and the difference between condition means at six substrate concentrations](examples/kinetics/kinetics-180.png)
 
-**On main, 500 research papers**　[Search the evidence index](biofigwink/references/atlas.md) covering 600 figures in 26 journals. The [decision table](biofigwink/references/decisions.json) covers 23 reader questions. [Compare internal drafts](biofigwink/scripts/drafts.py) for paired changes, microscopy and survival. Inspect each figure and caption before borrowing a design.
+The gap peaks at **0.56 ppm** among the measured concentrations. The first panel keeps all 23 readings and the true concentration spacing. The second shows the difference directly. [Reproduce both widths](examples/kinetics/README.md) or [view the single-column figure](examples/kinetics/kinetics-89.png).
 
-**Source-aware review on main** — [Compare editable SVG labels with CSV columns](biofigwink/references/brief.md). The renderer flags fixed doses, repeated interval summaries and sample identifiers for review. Check which identifiers readers need to follow a sample. The audit runs locally and leaves the artwork intact.
+## Quick start
 
-**On main** — [Check a draft brief](biofigwink/scripts/brief.py) before handoff to keep internal checks out of the drawing instructions. The [label placement guide](biofigwink/references/information-placement.md) compares panels from nine papers to decide what belongs in the artwork, caption, methods and source records. Use short group names when they identify a single treatment. Keep dose and time in the caption unless the comparison depends on them. Paired plots hide internal IDs by default. Blots can share a label across confirmed adjacent lanes. Survival plots export risk.csv by default. Set risk_table to inline for aligned on-figure counts. Use the main branch for these changes. The 1.0.0 downloads are unchanged.
+**Use the current version**　[Download main](https://github.com/Helkooo-del/BioFigWink/archive/refs/heads/main.zip) or clone the repository. The [v1.0.0 release](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0) is an earlier snapshot.
 
-## Choose your workflow
-
-- **Codex** — [Download the skill](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.0.0/BioFigWink-1.0.0-skill.zip), extract the `biofigwink` folder into your skills directory and install the Python requirements below. Invoke it with `$biofigwink`.
-- **Other AI assistants** — [Download portable instructions](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.0.0/BioFigWink-1.0.0-portable.zip) or paste [Lite](portable/BioFigWink-Lite.en.md). Choose a [workflow for your environment](portable/README.md) based on file, image and execution access.
-- **Python** — [Download the full source](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.0.0.zip) and open the extracted repository. With Arial installed, run the included GEO example. Use a fresh output folder for each run.
-
-```bash
-python -m pip install -r biofigwink/requirements.txt
-python biofigwink/scripts/doctor.py
-python biofigwink/scripts/render.py examples/geo/paired.json geo-output
-```
-
-Open `geo-output/figure.pdf` to check the four pairs and three closely spaced control values. Browse [14 example configurations](examples/jobs/README.md). Once you assign column roles, `kind=auto` can select pairs, traces, embeddings or fluorescence fields. The [ten specialized plots](biofigwink/references/advanced.md) use explicit types.
-
-## Figures from public data
-
-### Paired RNA sequencing in Prism and Python
-
-![Paired RNA-seq data in Prism and Matplotlib](examples/geo.png)
-
-**Four airway smooth muscle cell lines, eight libraries.** Native Prism export on the left, independent Matplotlib rendering on the right. Both use identical CPM values and axis limits. Three control values overlap. [Data, scripts and methods](examples/geo/README.md)
-
-Prism is optional and requires a licensed Windows installation. The [Prism bridge](biofigwink/references/prism.md) reopens a saved paired project and checks both condition labels and every value. Bring your own project template.
-
-### Fluorescence microscopy
-
-![Fluorescence microscopy](examples/atlas/microscopy.png)
-
-MCF7 and A549 cells at two TNF-α concentrations. Full fields, boxed details and single channels. Images by Ilya Ravkin, [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Cropped, pseudocolored and annotated.
-
-### Spatial transcriptomics
-
-![Spatial transcriptomics](examples/atlas/spatial.png)
-
-One coronal mouse brain section and 2,702 spots. Cropped H&E and expression maps from [10x Genomics](https://www.10xgenomics.com/datasets/mouse-brain-section-coronal-1-standard-1-1-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-## Release evidence
-
-- **Rendering** — [29 cases across 12 areas](benchmarks/real/README.md) produced 58 figures at 85 and 174 mm. Some tasks share study data.
-- **Revisions** — [Three manuscript exercises](benchmarks/real/results/papers.jsonl) each used two main figures and a supplement. Changing only Fig2 left the six other figures byte-identical. We then verified inputs, key metrics and color mappings after reflowing all three sets at 89 mm.
-- **Software** — [Six release jobs passed](https://github.com/Helkooo-del/BioFigWink/actions/runs/49209524548) on Windows, macOS and Linux with Python 3.11 and 3.12. The public-data batch ran separately on Windows.
-- **AI environments** — Qwen and DeepSeek have setup guidance and [four offline exercises](portable/README.md). Inference with these models remains untested.
-
-### Blinded reader comparison
-
-Hold the data, user prompt, model, time budget and tool permissions constant. Vary only the active skill. Show the first drafts in random order and record the reader's choice before reviewing the data. Report preference and scientific accuracy separately. A [single-reader protocol](benchmarks/reader/README.md) and [blank ballot](benchmarks/reader/ballot.csv) are available. No reader results have been collected.
-
-## What it checks
-
-- **Observations** — missing values, repeated IDs, incomplete pairing, overplotting and discrepancies between source coordinates and plotted points.
-- **Design** — choose the biological unit, compare layouts, and review annotations at the final physical size. The skill guides these decisions. The Python functions provide measurements and warnings.
-- **Export** — fixed-size PNG, SVG and PDF, embedded PDF font streams, editable text, grayscale and color-vision previews, and JSON review records.
-
-## Install the skill
-
-Clone the repository and copy the inner [biofigwink](biofigwink/) directory into your Codex skills folder. Keep existing customizations separate. Install Python dependencies in the environment used for plotting. The instructions inside the skill are in Chinese. Ask for responses in your preferred language.
+| Environment | How to start |
+| --- | --- |
+| Codex | Install the inner [biofigwink](biofigwink/) folder in your skills directory. Invoke `$biofigwink` with your data and question. |
+| Other assistants | Paste [Lite](portable/BioFigWink-Lite.en.md) or attach [Universal](portable/BioFigWink-Universal.en.md). [Choose by tool access](portable/README.md). |
+| Python | Run the example below with Arial installed. The repository includes the input table and configuration. |
 
 ```bash
 git clone https://github.com/Helkooo-del/BioFigWink.git
 cd BioFigWink
 python -m pip install -r biofigwink/requirements.txt
+python biofigwink/scripts/doctor.py
+python biofigwink/scripts/render.py examples/geo/paired.json geo-output
 ```
 
-For the default skill location on macOS or Linux, run `mkdir -p ~/.codex/skills && cp -R biofigwink ~/.codex/skills/`. In Windows PowerShell, run `New-Item -ItemType Directory -Force "$HOME/.codex/skills" | Out-Null` then `Copy-Item -Recurse biofigwink "$HOME/.codex/skills/"`. Restart Codex if needed.
+Open `geo-output/figure.pdf` to check the four matched cell lines. The folder also contains a PNG, an editable SVG, a caption and check reports. Use a fresh output folder for a second run.
 
-Try this prompt with the included [real paired data](examples/geo/GSE52778.csv).
+<details>
+<summary>Install the skill in Codex</summary>
 
-> $biofigwink Plot CRISPLD2 CPM from examples/geo/GSE52778.csv. Match samples by cell and show both dex conditions. Check the overlapping controls at single-column size.
+From the repository root, copy the folder with the command for your system. Back up any local customizations first.
 
-[Try a manuscript revision](CHANGELOG.md) and review the [scope of journal checks](biofigwink/references/journal-specs.md).
+**macOS or Linux**
 
-## More figures
+```bash
+mkdir -p ~/.codex/skills
+cp -R biofigwink ~/.codex/skills/
+```
 
-### Structural biology
+**Windows PowerShell**
 
-![Structural biology](examples/atlas/hemoglobin.png)
+```powershell
+New-Item -ItemType Directory -Force "$HOME/.codex/skills" | Out-Null
+Copy-Item -Recurse biofigwink "$HOME/.codex/skills/"
+```
 
-The deoxyhemoglobin tetramer and a heme pocket from [PDB 4HHB](https://www.rcsb.org/structure/4HHB).
+Restart Codex if needed. Try this with the [included table](examples/geo/GSE52778.csv).
 
-### Paired RNA sequencing
+> $biofigwink Each of four airway cell lines was measured under control and dexamethasone treatment. Use examples/geo/GSE52778.csv to show how CRISPLD2 expression changes within each line.
 
-![Paired RNA sequencing](examples/atlas/airway.png)
+</details>
 
-Dexamethasone response in four paired cell lines from GSE52778.
+## How the assistant chooses a figure
 
-### Ecology
+The current [decision guide](biofigwink/references/routing.md) covers **23 reader questions across 20 experimental designs**. For example, paired measurements can show absolute levels, within-subject changes or both. A time course needs meaningful connections and visible gaps. A microscopy panel needs aligned fields and consistent channel ranges.
 
-![Ecology](examples/atlas/penguins.png)
+The [literature index](biofigwink/references/atlas.md) covers **1,000 papers in 26 journals**. Each of the 1,100 indexed figures has a [focused reading](biofigwink/references/readings.json) of a panel or panel group. Notes cover colour roles, layout, experimental units and limits on reuse. The reference library contains no journal images or full captions.
 
-Bill and flipper measurements with species-specific distributions for 342 Palmer penguins.
+```bash
+python biofigwink/scripts/decide.py dose response --width-mm 89
+python biofigwink/scripts/evidence.py --design spatial --terms Visium --limit 2
+```
 
-### Plant physiology
+The first command returns a design recommendation, examples and checks. The second retrieves observations for related panels. The assistant still needs to check the source and choose a suitable analysis. [See the design rules and their sources](biofigwink/references/art-direction.md).
 
-![Plant physiology](examples/atlas/grass.png)
+## Figures from public data
 
-Twelve plants at seven ambient carbon dioxide concentrations.
+### Single-cell immunology
 
-## Reproduce the examples
+![UMAP of peripheral blood immune cells and expression of 16 markers in eight cell populations](examples/atlas/pbmc.png)
 
-[Public data, full legends and commands](examples/atlas/README.md)　[Offline software tests](examples/README.md)
+The two panels use the same 2,638 cells from one donor. The UMAP preserves eight Scanpy annotations. Dot area encodes the fraction of cells expressing a gene. Colour encodes mean log-normalized expression, including zeros. [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Methods](examples/atlas/README.md)
 
-## Scope and privacy
+### Fluorescence microscopy
 
-Python tools run offline after installation. Literature lookup by an agent requires access to the selected sources. QC reports may contain paths and labels. Inspect them before sharing. Automated checks cannot establish biological validity, select a statistical test or guarantee publication.
+![MCF7 and A549 fields with matched DAPI, NF-κB and merged crops](examples/atlas/microscopy.png)
 
-[Skill instructions](biofigwink/SKILL.md)  [Python interfaces](biofigwink/references/tools.md)  [Dependency notes](DEPENDENCIES.md)  [Contributing](CONTRIBUTING.md)
+MCF7 and A549 cells at 0 and 100 ng/mL TNF-α. White boxes identify the regions shown below. In the composites, DAPI is green and NF-κB is magenta. Each condition shows one field. No physical calibration was provided. Images by Ilya Ravkin, [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Cropping, display ranges and pseudocolouring](examples/atlas/README.md#fluorescence-microscopy)
+
+### Paired RNA sequencing in Prism and Python
+
+![Native Prism and Matplotlib renderings of the same four paired airway cell lines](examples/geo.png)
+
+Eight libraries from four matched cell lines in GSE52778. Native Prism and Matplotlib use the same CPM values and axis limits. Three controls nearly overlap. [Data and scripts](examples/geo/README.md)　[Prism bridge](biofigwink/references/prism.md)
+
+Prism is optional. Native automation requires a licensed Windows installation and a compatible project template.
+
+### Spatial transcriptomics
+
+![Mouse brain histology and three expression maps sharing the same tissue orientation](examples/atlas/spatial.png)
+
+One coronal mouse brain section and 2,702 spots. Cropped H&E and expression maps from [10x Genomics](https://www.10xgenomics.com/datasets/mouse-brain-section-coronal-1-standard-1-1-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[Structural biology](examples/atlas/hemoglobin.png)　[Ecology](examples/atlas/penguins.png)　[Plant physiology](examples/atlas/grass.png)　[Full legends and code](examples/atlas/README.md)
+
+## Checks and limits
+
+- **Development checks.** The current update passed 133 local Python tests and four offline instruction checks. [CI runs](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml) report platform-specific results. [Earlier real-data exercises](benchmarks/real/README.md) document export and revision checks.
+- **Literature review.** A second AI session rechecked each of 100 sampled papers. The library flags 42 readings from 39 papers for source discrepancies or unclear definitions. Check the original panel before borrowing its design.
+- **First drafts.** A three-task pilot with one reader identified redundant colour keys in fluorescence panels. Review channel labels at final size. The pilot provides no general ranking. [Reader protocol](benchmarks/reader/README.md)
+- **Privacy.** Python rendering runs locally after setup. Inspect reports for paths and identifiers before sharing. Scientific interpretation and final visual approval remain with the researcher.
+
+[Example configurations](examples/jobs/README.md)　[Python tools](biofigwink/references/tools.md)　[Journal checks](biofigwink/references/journal-specs.md)　[Dependencies](DEPENDENCIES.md)　[Changes](CHANGELOG.md)　[Contributing](CONTRIBUTING.md)

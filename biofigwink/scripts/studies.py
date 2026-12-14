@@ -221,14 +221,23 @@ def flow(files, j, w):
                 ticker.FuncFormatter(lambda x, p: f"{x / 1000:g}k" if x else "0")
             )
     pct = 100 * pos / n
-    points = bar.scatter(pct, range(len(rows)), s=16, c="black")
-    verify_points(points, np.column_stack([pct, np.arange(len(rows))]))
-    bar.set_yticks(range(len(rows)), names)
-    bar.set_ylim(len(rows) - 0.45, -0.55)
-    bar.set(xlim=(-6, 106), xlabel="% of " + j["parent"], title=j["population"])
-    bar.set_xticks([0, 50, 100])
-    bar.spines["left"].set_visible(False)
-    bar.tick_params(axis="y", length=0)
+    if len(names) <= 6 and max(map(len, names)) <= 10:
+        bars = bar.bar(range(len(rows)), pct, width=0.64, color="0.86",
+                       edgecolor="black", linewidth=0.65)
+        need(np.allclose([b.get_height() for b in bars], pct), "Wrong frequency")
+        bar.set_xticks(range(len(names)), names,
+                       rotation=45 if len(names) > 3 or max(map(len,names)) > 4 else 0)
+        bar.set(ylim=(0, 100), ylabel="% of " + j["parent"], title=j["population"])
+        bar.tick_params(axis="x", length=0)
+    else:
+        points = bar.scatter(pct, range(len(rows)), s=16, c="black", lw=0)
+        verify_points(points, np.column_stack([pct, np.arange(len(rows))]))
+        bar.set_yticks(range(len(rows)), names)
+        bar.set_ylim(len(rows) - 0.45, -0.55)
+        bar.set(xlim=(-6, 106), xlabel="% of " + j["parent"], title=j["population"])
+        bar.set_xticks([0, 50, 100])
+        bar.spines["left"].set_visible(False)
+        bar.tick_params(axis="y", length=0)
     return fig, dict(
         parent=n.astype(int).tolist(),
         positive=pos.astype(int).tolist(),
@@ -271,7 +280,7 @@ def markers(files, j, w):
     ax.set_xticks(
         range(len(genes)),
         genes,
-        rotation=90 if w < 115 else 55,
+        rotation=60 if w < 115 else 45,
         ha="right",
         rotation_mode="anchor",
     )

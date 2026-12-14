@@ -42,8 +42,9 @@ class Readout(unittest.TestCase):
 
     def test_lines(self):
         self.ax.plot([1,2],"o-")
+        self.assertTrue(check(self.fig))
         with self.assertRaisesRegex(ValueError,"connected"):
-            check(self.fig)
+            check(self.fig, independent_axes=[self.ax])
         self.ax.clear()
         self.ax.stem([1,2])
         with self.assertRaisesRegex(ValueError,"stem"):
