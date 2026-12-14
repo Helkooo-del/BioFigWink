@@ -21,6 +21,8 @@ description: Design, audit, and export scientific figures, plots, multi-panel la
 - 数据图先读[数据与图型选择](references/data-design.md)。机制、图像、组图、配色和布局读[视觉设计与案例](references/design.md)。复杂设计或交付前读[方案比较与验收](references/review.md)。执行脚本时读[工具接口](references/tools.md)。
 - 文件路径以本技能根目录为准。使用项目工作目录保存输入清单、草图和中间文件，避免在技能目录写入项目数据。工具可按需使用，其他绘图环境完成等效检查。
 
+- 生存、差异表达、标志基因、空间转录组、流式、组织图、免疫印迹、血红素结构、传感器与物种分布先读[专项输入和多图修订](references/advanced.md)。整篇论文用 [project.py](scripts/project.py) 固定数据、图号与共享约定，局部改图后核对其他面板。环境检查可运行 [doctor.py](scripts/doctor.py)。
+
 ## 首次交付流程
 
 1. **锁定科学问题。** 在工作记录写出读者要比较什么、哪项证据回答它、什么会改变判断。每个面板对应明确的来源、单位、实验单位、比较和读出。核查源数据、已有脚本及参考图。只在信息无法推断且影响科学正确性时询问，继续独立工作。

@@ -1,0 +1,3 @@
+{"study": "airway", "untouched": ["Fig1", "FigS1"], "revision": {"Fig2": ["width_mm"]}, "reflow": {"Fig1": ["width_mm"], "Fig2": ["width_mm"], "FigS1": ["width_mm"]}, "input_and_metric_checks": "pass"}
+{"study": "pbmc", "untouched": ["Fig1", "FigS1"], "revision": {"Fig2": ["width_mm"]}, "reflow": {"Fig1": ["width_mm"], "Fig2": ["width_mm"], "FigS1": ["width_mm"]}, "input_and_metric_checks": "pass"}
+{"study": "sensor", "untouched": ["Fig1", "FigS1"], "revision": {"Fig2": ["width_mm"]}, "reflow": {"Fig1": ["width_mm"], "Fig2": ["width_mm"], "FigS1": ["width_mm"]}, "input_and_metric_checks": "pass"}

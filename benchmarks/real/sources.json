@@ -1,0 +1,58 @@
+{
+  "1HHO.pdb": {
+    "url": "https://files.rcsb.org/download/1HHO.pdb",
+    "sha256": "f2d60a04ac027f55f20295790197fa31b290fe8ddaca6c1287ce373fcb040ed1"
+  },
+  "node_filtered_feature_bc_matrix.h5": {
+    "url": "https://cf.10xgenomics.com/samples/spatial-exp/1.1.0/V1_Human_Lymph_Node/V1_Human_Lymph_Node_filtered_feature_bc_matrix.h5",
+    "sha256": "86fd533eb907450e7125b9820183a0ca73776eeafcc5eddae5695b6aabfd9139"
+  },
+  "node_spatial.tar.gz": {
+    "url": "https://cf.10xgenomics.com/samples/spatial-exp/1.1.0/V1_Human_Lymph_Node/V1_Human_Lymph_Node_spatial.tar.gz",
+    "sha256": "812808883366ff9623dc8354847a7211b0d922b2bfc4c9359d6e12e993ea6a73"
+  },
+  "8_color_ICS.wsp": {
+    "url": "https://raw.githubusercontent.com/whitews/FlowKit/f2159043b6a56e527d4baacf97490caf8354618e/data/8_color_data_set/8_color_ICS.wsp",
+    "sha256": "b2715caff97e3a2d6c44077d4e1801296c58c0c762ccb2111a802fcd4213d239"
+  },
+  "101_DEN084Y5_15_E01_008_clean.fcs": {
+    "url": "https://raw.githubusercontent.com/whitews/FlowKit/f2159043b6a56e527d4baacf97490caf8354618e/data/8_color_data_set/fcs_files/101_DEN084Y5_15_E01_008_clean.fcs",
+    "sha256": "55e2e1231e6a2b310856ef0722b59bb938277c446fe392f53dc007983ecead6d"
+  },
+  "101_DEN084Y5_15_E03_009_clean.fcs": {
+    "url": "https://raw.githubusercontent.com/whitews/FlowKit/f2159043b6a56e527d4baacf97490caf8354618e/data/8_color_data_set/fcs_files/101_DEN084Y5_15_E03_009_clean.fcs",
+    "sha256": "d089c36358716d8c9ec5efc8f3c56b21e318aaff9fa0e7dc515bf3eff54009da"
+  },
+  "101_DEN084Y5_15_E05_010_clean.fcs": {
+    "url": "https://raw.githubusercontent.com/whitews/FlowKit/f2159043b6a56e527d4baacf97490caf8354618e/data/8_color_data_set/fcs_files/101_DEN084Y5_15_E05_010_clean.fcs",
+    "sha256": "3eec1cb3f72477aa35a2ecf0d72361af2e4d502832228336a72464e8af9a563a"
+  },
+  "A2004Analysis.xml": {
+    "url": "https://raw.githubusercontent.com/RGLab/flowWorkspaceData/cb0c7218b7259df031ba570621f2f3dca030a494/inst/extdata/A2004Analysis.xml",
+    "sha256": "d4fb29ddef19f38d5478b7b04f8539443d00c5192ad1bc6105af921b494cf79e"
+  },
+  "a2004_O1T2pb05i_A1_A01.fcs": {
+    "url": "https://raw.githubusercontent.com/RGLab/flowWorkspaceData/cb0c7218b7259df031ba570621f2f3dca030a494/inst/extdata/a2004_O1T2pb05i_A1_A01.fcs",
+    "sha256": "58270974f571ffa9871333bab1cc980a0de29e7310b1ce883550d32abb3d18d2"
+  },
+  "a2004_O1T2pb05i_A2_A02.fcs": {
+    "url": "https://raw.githubusercontent.com/RGLab/flowWorkspaceData/cb0c7218b7259df031ba570621f2f3dca030a494/inst/extdata/a2004_O1T2pb05i_A2_A02.fcs",
+    "sha256": "6c558b64a39d313565cc622c25fd335202b813df8a843f4b74c9eaa17396f195"
+  },
+  "blot.pdf": {
+    "url": "https://zenodo.org/api/records/18074079/files/Uncropped%20western%20blots%201225.pdf/content",
+    "sha256": "c148b131002f2f28aa8e25eaaaccab68014ce6c040a7be8381536dfd776128a9"
+  },
+  "wb2.pdf": {
+    "url": "https://zenodo.org/api/records/15330521/files/Mimoso-Vlaming-2025_Figure3B_uncroppedblots.pdf/content",
+    "sha256": "e75ce8ff1cc1be94c2b97228f4626fa51e045ec41c80bb949f4b949c3521612e"
+  },
+  "sensor.zip": {
+    "url": "https://zenodo.org/api/records/22942809/files/MINIATURA%209%20Rebis.zip/content",
+    "sha256": "95ad0daf9d9a4fa22fd38ca1c3924a4a792f58e903357761618c1affeda215cb"
+  },
+  "sensor.txt": {
+    "url": "https://zenodo.org/api/records/22942809/files/README_Zenodo.txt/content",
+    "sha256": "11adab20f40ee892126b4a3c036621db2caa251fb2a8c24effa9ebebb377de24"
+  }
+}

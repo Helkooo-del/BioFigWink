@@ -2,6 +2,12 @@
 
 开始作图前确认目标期刊、文章类型、图的用途、单栏或双栏、版心宽高、字体与最小字号、文件格式、图像类型和最小有效分辨率。优先阅读当前期刊作者指南，保留核查日期和链接。示例不代表期刊强制规定。
 
+核查记录截至 2026 年 12 月 14 日。按当前稿件阶段重新确认。
+
+- Nature [终稿说明](https://www.nature.com/nature/for-authors/final-submission)列出的标准宽度为 89、183 mm，也可采用 120 至 136 mm。整页深度为 247 mm，仍需给图注留空间。[制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/)要求普通文字 5 至 7 pt，分图字母 8 pt 小写正体加粗，照片最低 300 dpi，导出清单列出 450 dpi。分别记录原生像素与交付分辨率。
+- Science 初投核对图在正文中的顺序、图注首行、分图大写字母与逐项说明。自动检测只覆盖文件与所附图注存在性，全文内容另核。
+- Cell 指南本次未取得可核实的完整条款，尺寸、分辨率和版面需另查。不要把工作预设写成投稿要求。
+
 - [Cell](https://www.cell.com/figureguidelines)
 - [Nature](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/)
 - [Science](https://www.science.org/content/page/instructions-preparing-initial-manuscript)

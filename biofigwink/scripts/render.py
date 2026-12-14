@@ -18,14 +18,21 @@ from PIL import Image
 
 if __package__:
     from .adapt import adapt, choose_kind, field_layout
+    from .comparisons import VIEWS as comparison_views
     from .figure_data import verify_points
     from .publication import apply_style, export_figure, new_figure
+    from .studies import VIEWS as base_views
     from .visual_qc import palette_check
 else:
     from adapt import adapt, choose_kind, field_layout
+    from comparisons import VIEWS as comparison_views
     from figure_data import verify_points
     from publication import apply_style, export_figure, new_figure
+    from studies import VIEWS as base_views
     from visual_qc import palette_check
+
+
+VIEWS = base_views | comparison_views
 
 
 def read_table(path, names):
@@ -86,7 +93,24 @@ def draw_pairs(paths, job, w):
         raise ValueError("Need two distinct condition labels")
     a, b = np.array([p[1:] for p in pairs]).T
     y = np.arange(len(pairs))
-    h = max(46, len(pairs) * 4.1 + 22)
+    wrap = job.get("_wrap", 0)
+    h = max(46, len(pairs) * 4.1 + 22) + (16 if wrap else 0)
+
+    def fit(label, n):
+        if not wrap:
+            return label
+        import textwrap
+
+        return "\n".join(
+            textwrap.fill(
+                line,
+                width=max(9, int(n * w / 85)),
+                break_long_words=False,
+                break_on_hyphens=False,
+            )
+            for line in label.split("\n")
+        )
+
     fig = new_figure(w, h, layout="constrained")
     ax, delta = fig.subplots(1, 2, sharey=True, width_ratios=[1.35, 1])
     ax.hlines(y, a, b, lw=0.9, color="#898989")
@@ -98,14 +122,14 @@ def draw_pairs(paths, job, w):
             edgecolors="k",
             facecolors=["white", "k"][k],
             linewidth=0.7,
-            label=labels[k],
+            label=fit(labels[k], 22),
             zorder=4 + k,
         )
         verify_points(points, np.column_stack([vals, y]))
     ax.legend(
         loc="lower center",
         bbox_to_anchor=(0.5, 1.01),
-        ncol=2,
+        ncol=1 if wrap else 2,
         handlelength=1,
         columnspacing=1,
         borderaxespad=0,
@@ -113,15 +137,15 @@ def draw_pairs(paths, job, w):
     )
     ax.set_yticks(y, [p[0] for p in pairs])
     ax.set_ylim(len(pairs) - 0.45, -0.55)
-    ax.set_xlabel(job["ylabel"])
+    ax.set_xlabel(fit(job["ylabel"], 23))
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.margins(x=0.12)
     delta.spines["left"].set_visible(False)
     delta.tick_params(left=False)
     delta.axvline(0, lw=0.7, color="k")
-    delta.set_title(f"{labels[1]} − {labels[0]}", pad=5)
-    delta.set_xlabel(job["change_label"])
+    delta.set_title(fit(f"{labels[1]} − {labels[0]}", 18), pad=5)
+    delta.set_xlabel(fit(job["change_label"], 18))
     bars = delta.barh(y, b - a, height=0.44, color=job["accent"])
     for bar, (uid, before, after) in zip(bars, pairs):
         if bar.get_width() != after - before:
@@ -163,6 +187,10 @@ def segments(path, job):
 def draw_traces(paths, job, w):
     groups = list(segments(paths[0], job))
     strip_mm = min(34, max(19, (w - 20) / job.get("_aspect", 4.87)))
+    if len(groups) > 6:
+        strip_mm = min(strip_mm, 198 / len(groups))
+        if strip_mm < 13:
+            raise ValueError("Split series into readable panels")
     fig = new_figure(w, strip_mm * len(groups) + 13, layout="constrained")
     axes = fig.subplots(len(groups), 1, sharex=True, sharey=True, squeeze=False)[:, 0]
     stats = {}
@@ -183,7 +211,7 @@ def draw_traces(paths, job, w):
         ax.spines["bottom"].set_visible(ax is axes[-1])
         ax.tick_params(bottom=ax is axes[-1])
         stats[uid] = {"observations": sum(map(len, parts)), "breaks": len(parts) - 1}
-    fig.supylabel(job["ylabel"], fontsize=7.5)
+    fig.supylabel(job["ylabel"], fontsize=7)
     axes[-1].set_xlabel(job["xlabel"])
     return fig, {"series": stats}
 
@@ -293,6 +321,12 @@ def draw_group_key(embedding, stats, w):
 
 def draw_field(paths, job, w):
     channels = job["channels"]
+    labels = [c["label"].strip().casefold() for c in channels]
+    if not all(labels) or len(set(labels)) != len(labels) or "merge" in labels:
+        raise ValueError("Use distinct channel labels")
+    rgb_keys = [to_rgb(c["color"]) for c in channels]
+    if len(set(rgb_keys)) != len(channels) or (0.0, 0.0, 0.0) in rgb_keys:
+        raise ValueError("Channel colors would hide or conflate signal")
     roi = job["roi"]
     if len(roi) != 4 or not all(type(a) is int for a in roi):
         raise ValueError("Use integer x, y, width, height")
@@ -301,7 +335,7 @@ def draw_field(paths, job, w):
         raise ValueError("Invalid crop")
     if not 2 <= len(channels) <= 3:
         raise ValueError("Supply two or three monochrome channels")
-    planes, inputs = [], set()
+    planes, inputs, profiles = [], set(), []
     shape = None
     for spec, path in zip(channels, paths):
         frame = spec.get("frame", 0)
@@ -322,6 +356,11 @@ def draw_field(paths, job, w):
         lo, hi = map(number, spec["range"])
         if hi <= lo:
             raise ValueError("Invalid intensity range")
+        if job.get("roi_profile"):
+            need_y, need_x = y + s, x + r
+            if need_y > a.shape[0] or need_x > a.shape[1]:
+                raise ValueError("Crop exceeds field")
+            profiles.append(a[y:need_y, x:need_x].mean(axis=0))
         planes.append(np.clip((a - lo) / (hi - lo), 0, 1))
     height, width = shape
     if x + r > width or y + s > height:
@@ -332,11 +371,12 @@ def draw_field(paths, job, w):
     minimum = number(job.get("min_native_dpi", 300))
     mode, full, crop, initial = field_layout(w, cols, width, height, r, s, minimum)
     fh, ch = full * height / width, crop * s / r
-    canvas_h = (fh + ch + 1.5 if mode == "rows" else max(fh, ch)) + 8
+    offset = 43 if profiles else 0
+    canvas_h = (fh + ch + 1.5 if mode == "rows" else max(fh, ch)) + 8 + offset
     fig = new_figure(w, canvas_h, layout="none")
 
     def panel(x0, y0, dx, dy):
-        return fig.add_axes([x0 / w, y0 / canvas_h, dx / w, dy / canvas_h])
+        return fig.add_axes([x0 / w, (y0 + offset) / canvas_h, dx / w, dy / canvas_h])
 
     for i, (label, plane) in enumerate(
         zip([c["label"] for c in channels] + ["Merge"], planes + [merged])
@@ -361,7 +401,30 @@ def draw_field(paths, job, w):
                 )
             )
         fig.text(mid / w, 1 - 3.25 / canvas_h, label, ha="center", va="center")
+    if profiles:
+        profile_ax = fig.add_axes([14 / w, 11 / canvas_h, (w - 20) / w, 24 / canvas_h])
+        for i, (channel, profile) in enumerate(zip(channels, profiles)):
+            (line,) = profile_ax.plot(
+                np.arange(r),
+                profile,
+                label=channel["label"],
+                lw=0.75,
+                color=["#111111", "#656565", "#303030"][i],
+                ls=["-", "--", ":"][i],
+            )
+            verify_points(line, np.column_stack((np.arange(r), profile)))
+        profile_ax.legend(
+            ncol=len(channels),
+            loc="lower center",
+            bbox_to_anchor=(0.5, 1),
+            borderaxespad=0,
+            columnspacing=0.9,
+            handletextpad=0.4,
+        )
+        profile_ax.set(xlabel="Column in crop (px)", ylabel="Mean intensity (a.u.)")
+        profile_ax.locator_params(nbins=4)
     return fig, {
+        "raw_profiles": [v.tolist() for v in profiles],
         "layout": mode,
         "initial_dpi": round(initial, 1),
         "minimum_dpi": minimum,
@@ -386,14 +449,22 @@ def run(config, destination):
     dest = Path(destination)
     job = json.loads(config.read_text(encoding="utf-8-sig"))
     kind = choose_kind(job)
-    if job.get("version") != 1 or kind not in DRAW:
+    if job.get("version") != 1 or kind not in DRAW and kind not in VIEWS:
         raise ValueError("Unknown job type or version")
-    if not job.get("source") or not job.get("caption"):
+    if not all(
+        isinstance(job.get(k), str) and job[k].strip() for k in ("source", "caption")
+    ):
         raise ValueError("Provide source and caption")
     w = number(job["width_mm"])
     if not 70 <= w <= 240:
         raise ValueError("Pilot width must be between 70 and 240 mm")
-    files = [c["file"] for c in job["channels"]] if kind == "field" else [job["file"]]
+    files = (
+        [c["file"] for c in job["channels"]]
+        if kind == "field"
+        else ([] if kind in VIEWS else [job["file"]])
+    )
+    if kind in VIEWS:
+        files = list(job["files"].values())
     paths = [(config.parent / n).resolve(strict=True) for n in files]
     if any(
         Path(n).is_absolute() or not p.is_relative_to(config.parent)
@@ -408,7 +479,10 @@ def run(config, destination):
         groups = None
         if kind == "embedding" and "palette" not in job:
             groups = [row[0] for row in read_table(paths[0], [job["group"]])]
-        job, design = adapt(job, groups)
+        if kind in VIEWS:
+            design = {"kind": kind, "color_source": "job or method preset"}
+        else:
+            job, design = adapt(job, groups)
         if kind == "embedding":
             design["palette"] = job["palette"]
             design["color_checks"] = palette_check(job["palette"])
@@ -416,23 +490,59 @@ def run(config, destination):
             design["channel_colors"] = [c["color"] for c in job["channels"]]
         if kind in ("paired", "trace"):
             design["accent"] = job["accent"]
-        fig, stats = DRAW[kind](paths, job, w)
+        job.pop("_wrap", None)
+        if kind in VIEWS:
+            fig, stats = VIEWS[kind](dict(zip(job["files"], paths)), job, w)
+        else:
+            fig, stats = DRAW[kind](paths, job, w)
         try:
             dest.mkdir(parents=True, exist_ok=False)
-            size = tuple(fig.get_size_inches() * 25.4)
-            qc = export_figure(
-                fig,
-                dest / "figure",
-                size,
-                sources=[config] + paths,
-                review={"min_pt": 6, "min_dpi": stats.get("minimum_dpi", 300)},
-            )
+            attempts = []
+            for attempt in range(2):
+                size = tuple(fig.get_size_inches() * 25.4)
+                try:
+                    qc = export_figure(
+                        fig,
+                        dest / "figure",
+                        size,
+                        sources=[config] + paths,
+                        review={"min_pt": 6, "min_dpi": stats.get("minimum_dpi", 300)},
+                    )
+                except RuntimeError:
+                    if not (dest / "figure.qc.json").exists():
+                        raise
+                    qc = json.loads(
+                        (dest / "figure.qc.json").read_text(encoding="utf8")
+                    )
+                    if qc["structural_status"] != "fail" or any(
+                        not c["passed"] and c["name"] != "visible_text_inside_canvas"
+                        for c in qc["checks"]
+                    ):
+                        raise
+                issues = sorted({item["code"] for item in qc["screening"]["flags"]})
+                attempts.append(
+                    dict(issues=issues, width_mm=w, structure=qc["structural_status"])
+                )
+                if (
+                    attempt == 0
+                    and kind == "paired"
+                    and set(issues) & {"text_collision", "outside", "data_overlap"}
+                ):
+                    plt.close(fig)
+                    fig, after = draw_pairs(paths, dict(job, _wrap=True), w)
+                    if after != stats:
+                        raise RuntimeError("Repair changed the evidence")
+                    continue
+                if qc["structural_status"] != "pass":
+                    raise RuntimeError("Text does not fit. Inspect figure.qc.json")
+                break
             report = dict(
                 version=1,
                 kind=kind,
                 job_sha256=qc["sources"][0]["sha256"],
                 inputs=dict(zip(files, [f["sha256"] for f in qc["sources"][1:]])),
                 metrics=stats,
+                attempts=attempts,
                 design=design,
                 rasters=qc["screening"]["raster_estimates"],
                 size_mm=[round(float(s), 3) for s in size],
@@ -477,6 +587,8 @@ def run(config, destination):
                     if stats["layout"] == "rows"
                     else "Each pair shows the field on the left and its matching crop on the right."
                 )
+                if job.get("roi_profile"):
+                    reading += " Lines show mean raw intensity per column of the marked crop, before display scaling. Pixels are not biological replicates."
                 design["reading_order"] = reading
             (dest / "caption.txt").write_text(
                 job["caption"]

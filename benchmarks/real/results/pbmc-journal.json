@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "guide_snapshot": "2026-12-14",
+  "figures": {
+    "Fig1": {
+      "size_mm": [
+        89.0,
+        102.95
+      ],
+      "fonts_embedded": true,
+      "detected_text_range_pt": [
+        6.5,
+        7.0
+      ],
+      "minimum_axes_raster_dpi": null,
+      "nature": {
+        "standard_width": true,
+        "within_page_depth": true,
+        "detected_text_outside_body_range": [],
+        "raster_450_target": null
+      },
+      "science": {
+        "caption_present": true,
+        "source_present": true
+      },
+      "cell": {
+        "rules": "unverified"
+      }
+    },
+    "Fig2": {
+      "size_mm": [
+        89.0,
+        71.0
+      ],
+      "fonts_embedded": true,
+      "detected_text_range_pt": [
+        6.0,
+        6.5
+      ],
+      "minimum_axes_raster_dpi": null,
+      "nature": {
+        "standard_width": true,
+        "within_page_depth": true,
+        "detected_text_outside_body_range": [],
+        "raster_450_target": null
+      },
+      "science": {
+        "caption_present": true,
+        "source_present": true
+      },
+      "cell": {
+        "rules": "unverified"
+      }
+    },
+    "FigS1": {
+      "size_mm": [
+        89.0,
+        71.0
+      ],
+      "fonts_embedded": true,
+      "detected_text_range_pt": [
+        6.0,
+        6.5
+      ],
+      "minimum_axes_raster_dpi": null,
+      "nature": {
+        "standard_width": true,
+        "within_page_depth": true,
+        "detected_text_outside_body_range": [],
+        "raster_450_target": null
+      },
+      "science": {
+        "caption_present": true,
+        "source_present": true
+      },
+      "cell": {
+        "rules": "unverified"
+      }
+    }
+  },
+  "sources": {
+    "nature": [
+      "https://www.nature.com/nature/for-authors/final-submission",
+      "https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/"
+    ],
+    "science": [
+      "https://www.science.org/content/page/instructions-preparing-initial-manuscript"
+    ],
+    "cell": [
+      "https://www.cell.com/figureguidelines"
+    ]
+  },
+  "manual_checks": [
+    "Nature panel letters, symbols, source rasters, visual dimensions and legend space",
+    "Science initial manuscript panel letters, caption order, statistics and placement in text",
+    "Cell current article-specific instructions and all technical limits",
+    "Biological interpretation, permissions and all unparsed typography"
+  ],
+  "submission_review": "pending"
+}

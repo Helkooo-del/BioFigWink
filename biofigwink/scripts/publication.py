@@ -42,7 +42,9 @@ def apply_style(journal='cell', chinese=False, palette=None):
         'axes.unicode_minus': True, 'savefig.bbox': None,
         'savefig.facecolor': 'white', 'figure.facecolor': 'white',
         'savefig.transparent': False, 'text.usetex': False,
-        'mathtext.fontset': 'dejavusans',
+        'mathtext.fontset': 'custom', 'mathtext.rm': 'Arial',
+        'mathtext.it': 'Arial:italic', 'mathtext.bf': 'Arial:bold',
+        'mathtext.cal': 'Arial', 'mathtext.sf': 'Arial', 'mathtext.tt': 'Arial',
     })
     return {'journal_working_preset': journal, 'fonts': resolved, 'palette': palette,
             'panel_size_pt': 8 if journal == 'nature' else 9,
@@ -118,7 +120,13 @@ def export_figure(fig: Figure, stem, expected_mm, dpi=600,
     stem = Path(stem)
     stem.parent.mkdir(parents=True, exist_ok=True)
     paths = {ext: Path(str(stem) + '.' + ext) for ext in ('png', 'pdf', 'svg')}
-    fig.canvas.draw()
+    import warnings
+    with warnings.catch_warnings():
+        warnings.filterwarnings("error", message="Glyph .* missing from font.*")
+        try:
+            fig.canvas.draw()
+        except UserWarning as error:
+            raise ValueError(f"Resolve missing glyph before export: {error}") from error
     renderer = fig.canvas.get_renderer()
     visible_labels = []
     outside = []

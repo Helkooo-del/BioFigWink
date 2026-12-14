@@ -135,7 +135,20 @@ def inspect_figure(fig, min_pt=5, min_dpi=300, aligned=(), palette=None):
         for coll in ax.collections:
             if isinstance(coll, PathCollection) and coll.get_visible():
                 pts = np.ma.asarray(coll.get_offsets(), dtype=float).filled(np.nan)
-                test_points(coll.get_offset_transform().transform(pts), "scatter")
+                rendered = coll.get_offset_transform().transform(pts)
+                test_points(rendered, "scatter")
+                if (coll.get_clip_on() and len(pts) and len(coll.get_sizes())
+                        and len(coll.get_paths()) == 1):
+                    bounds = coll.get_paths()[0].get_extents()
+                    radius = np.sqrt(np.resize(coll.get_sizes(), len(pts))) * fig.dpi / 72
+                    stroke = np.resize(coll.get_linewidths(), len(pts)) * fig.dpi / 144
+                    x,y = rendered.T
+                    cut = ((x+bounds.x0*radius-stroke < ax.bbox.x0-.5) |
+                           (x+bounds.x1*radius+stroke > ax.bbox.x1+.5) |
+                           (y+bounds.y0*radius-stroke < ax.bbox.y0-.5) |
+                           (y+bounds.y1*radius+stroke > ax.bbox.y1+.5))
+                    if np.any(cut):
+                        flag("clipped_marker", axes=index, count=int(cut.sum()))
         for line in ax.lines:
             if line.get_visible():
                 path = line.get_transform().transform_path(line.get_path())

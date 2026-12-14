@@ -1,0 +1,212 @@
+"""Render or revise a set of paper figures with locked evidence and captions."""
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+if __package__:
+    from .render import run
+else:
+    from render import run
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def safe(root, name):
+    value = Path(name)
+    if value.is_absolute() or ".." in value.parts:
+        raise ValueError("Expected a project-relative input")
+    file = (root / value).resolve(strict=True)
+    if not file.is_relative_to(root) or not file.is_file():
+        raise ValueError("Input leaves the project")
+    return file
+
+
+def inputs(job):
+    if "channels" in job:
+        return [c["file"] for c in job["channels"]]
+    if "files" in job:
+        return list(job["files"].values())
+    return [job["file"]]
+
+
+def check_name(name):
+    if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{0,62}", name):
+        raise ValueError("Use simple, unique figure keys")
+
+
+def validate(spec):
+    if (
+        spec.get("version") != 1
+        or not isinstance(spec.get("figures"), dict)
+        or not spec["figures"]
+    ):
+        raise ValueError("Expected version 1 and named figures")
+    if len(set(k.casefold() for k in spec["figures"])) != len(spec["figures"]):
+        raise ValueError("Figure keys collide")
+    style = {}
+    for name, job in spec["figures"].items():
+        check_name(name)
+        if not job.get("caption", "").strip() or not job.get("source", "").strip():
+            raise ValueError("Missing caption or source for " + name)
+        for key, value in job.get("palette", {}).items():
+            if style.setdefault(key, value) != value:
+                raise ValueError("Conflicting group color for " + key)
+    for rule in spec.get("shared", []):
+        vals = [spec["figures"][k][rule["attribute"]] for k in rule["figures"]]
+        if not vals or not all(x == vals[0] for x in vals):
+            raise ValueError("Project disagreement on " + rule["attribute"])
+
+
+def fingerprint(data):
+    return hashlib.sha256(
+        json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
+    ).hexdigest()
+
+
+def core(report):
+    # Orientation and printed tick positions vary with available space.
+    m = json.loads(json.dumps(report["metrics"]))
+    for k in ("layout", "initial_dpi", "days"):
+        m.pop(k, None)
+    for arm in m.get("arms", {}).values():
+        arm.pop("at_risk", None)
+    design = dict(report["design"])
+    design.pop("reading_order", None)
+    return fingerprint([report["kind"], report["inputs"], m, design])
+
+
+def revisions(old, new, allowed):
+    permitted = {"width_mm", "caption", "xlabel", "ylabel", "change_label"}
+    changes = {}
+    if old.keys() != new.keys() or any(old[k] != new[k] for k in old if k != "figures"):
+        raise ValueError("Keep the project contract fixed during a revision")
+    if list(old["figures"]) != list(new["figures"]):
+        raise ValueError("Figure identity or order changed")
+    for name, job in new["figures"].items():
+        before = old["figures"][name]
+        modified = [
+            k
+            for k in set(job) | set(before)
+            if k not in before
+            or k not in job
+            or fingerprint(job[k]) != fingerprint(before[k])
+        ]
+        if not set(modified) <= permitted or not all(
+            (name, k) in allowed for k in modified
+        ):
+            raise ValueError(f"Unapproved changes in {name}: {modified}")
+        if modified:
+            changes[name] = sorted(modified)
+    return changes
+
+
+def validate_bundle(path):
+    lock = read(path / "lock.json")
+    validate(lock["spec"])
+    if set(lock["spec"]["figures"]) != set(lock["figures"]):
+        raise ValueError("Incomplete locked project")
+    for name, entry in lock["figures"].items():
+        check_name(name)
+        for fn, digest in entry["exports"].items():
+            f = safe(path, name + "/" + fn)
+            if sha(f) != digest:
+                raise ValueError(f"Changed output {name}/{fn}")
+    return lock
+
+
+def build(config, target, previous=None, allow=()):
+    config = Path(config).resolve(strict=True)
+    target = Path(target).resolve()
+    if target.exists():
+        raise FileExistsError("Use a fresh project destination")
+    spec = read(config)
+    validate(spec)
+    old = None
+    changes = {}
+    if previous is not None:
+        previous = Path(previous).resolve(strict=True)
+        old = validate_bundle(previous)
+        changes = revisions(old["spec"], spec, {tuple(v.split(".", 1)) for v in allow})
+    files = {}
+    for name, job in spec["figures"].items():
+        files[name] = {s: sha(safe(config.parent, s)) for s in inputs(job)}
+        if old and old["figures"][name]["inputs"] != files[name]:
+            raise ValueError("Input bytes changed for " + name)
+    lock = {"version": 1, "spec": spec, "changes": changes, "figures": {}}
+    target.parent.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=target.parent) as scratch:
+        root = Path(scratch)
+        done = root / "paper"
+        done.mkdir()
+        for name, job in spec["figures"].items():
+            dst = done / name
+            if old and name not in changes:
+                dst.mkdir()
+                for key in old["figures"][name]["exports"]:
+                    shutil.copyfile(previous / name / key, dst / key)
+            else:
+                work = root / ("input-" + name)
+                work.mkdir()
+                for source in files[name]:
+                    p = work / source
+                    p.parent.mkdir(exist_ok=True, parents=True)
+                    shutil.copyfile(safe(config.parent, source), p)
+                jobfile = work / "job.json"
+                if jobfile.exists():
+                    raise ValueError("Reserved name job.json")
+                jobfile.write_text(
+                    json.dumps(job, ensure_ascii=False, indent=2), encoding="utf8"
+                )
+                report = run(jobfile, dst)
+                if report["flags"] or report.get("group_key", {}).get("flags"):
+                    raise ValueError(
+                        f"{name} needs layout review: {report['flags']} {report.get('group_key', {}).get('flags', [])}"
+                    )
+                for qc in dst.glob("*.qc.json"):
+                    qc.unlink()
+            result = read(dst / "result.json")
+            if result["inputs"] != files[name]:
+                raise ValueError("Evidence changed during render")
+            if old and core(result) != old["figures"][name]["evidence"]:
+                raise ValueError("Unexpected scientific or color change in " + name)
+            if job["caption"] not in (dst / "caption.txt").read_text(encoding="utf8"):
+                raise ValueError("Caption mismatch")
+            exports = {f.name: sha(f) for f in sorted(dst.iterdir())}
+            lock["figures"][name] = dict(
+                inputs=files[name], exports=exports, evidence=core(result)
+            )
+        (done / "lock.json").write_text(
+            json.dumps(lock, ensure_ascii=False, indent=2), encoding="utf8"
+        )
+        validate_bundle(done)
+        done.rename(target)
+    return lock
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("project", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("--previous", type=Path)
+    p.add_argument(
+        "--allow",
+        action="append",
+        default=[],
+        help="Exact figure.field, repeated as needed",
+    )
+    args = p.parse_args()
+    report = build(args.project, args.output, args.previous, args.allow)
+    print(
+        json.dumps({"changes": report["changes"], "figures": list(report["figures"])})
+    )
