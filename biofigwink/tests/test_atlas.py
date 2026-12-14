@@ -5,6 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
@@ -114,7 +115,23 @@ class AtlasTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render.plan("embedding", {"show_counts": "true"})
 
+    def portable_export_style(self):
+        # Exercise the file checks even on runners without proprietary fonts.
+        # Production still resolves the requested publication font strictly.
+        self.enterContext(patch.object(render, "apply_style"))
+        self.enterContext(
+            render.mpl.rc_context(
+                {
+                    "font.family": "DejaVu Sans",
+                    "font.size": 7,
+                    "pdf.fonttype": 42,
+                    "svg.fonttype": "none",
+                }
+            )
+        )
+
     def test_caption_follows_export(self):
+        self.portable_export_style()
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in ("a.png", "b.png"):
@@ -162,6 +179,7 @@ class AtlasTests(unittest.TestCase):
                 self.assertNotIn(forbidden, caption)
 
     def test_draft_comparison(self):
+        self.portable_export_style()
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             with self.assertRaises(ValueError):
