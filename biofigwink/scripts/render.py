@@ -90,7 +90,8 @@ def paired(path, job):
 
 def draw_pairs(paths, job, w):
     pairs = paired(paths[0], job)
-    labels = job["labels"]
+    review = plan("paired", job)
+    labels = review["group_plan"]["labels"] if "group_plan" in review else job["labels"]
     if not isinstance(labels, list) or len(labels) != 2 or labels[0] == labels[1]:
         raise ValueError("Need two distinct condition labels")
     a, b = np.array([p[1:] for p in pairs]).T
@@ -137,7 +138,7 @@ def draw_pairs(paths, job, w):
         borderaxespad=0,
         handletextpad=0.35,
     )
-    if plan("paired", job)["row_ids"] == "visible":
+    if review["row_ids"] == "visible":
         ax.set_yticks(y, [p[0] for p in pairs])
     else:
         ax.set_yticks([])

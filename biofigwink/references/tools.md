@@ -2,6 +2,20 @@
 
 在能使用所需依赖的 Python 环境运行。依赖见 [requirements.txt](../requirements.txt)。以下命令以技能目录为参照，替换为项目实际路径。运行项目脚本时把本技能的 scripts 目录加入 Python 搜索路径。输出始终落到项目目录。图形引擎使用 Matplotlib，批处理推荐 Agg。原生 R 或 Prism 任务继续用原绘图栈，按相同项目验收，勿声称已运行 Matplotlib 检查。
 
+## 处理条件的短标签
+
+用 [conditions.py](../scripts/conditions.py) 的 condition_labels 处理已核实的生物学组名和参数。每组一项，保持显示顺序。返回 labels 和同序的 caption_details，后者逐组交代在图注和相应正文里。只用 Python 标准库，适用于显微图、印迹、定量图和自定义脚本。函数不推断对照身份、剂量单位或等效性。
+
+    from conditions import condition_labels
+    groups = [{"name": "Control"}, {"name": "TNF-α", "dose": "100 ng/mL"}]
+    result = condition_labels(groups)
+    assert result["labels"] == ["Control", "TNF-α"]
+    assert result["caption_details"][1]["dose"] == "100 ng/mL"
+
+同名组间变化的 dose 或 time 自动保留。比较剂量本身时给每组提供带单位的值并传 compare=["dose"]，比较时间用 compare=["time"]。复杂组合、不同对照和必须保留的参数优先用明确的组名。出图后核对标注与原表的一一对应。
+
+paired 配置可用 group_details 数组替代 labels，顺序对应 conditions。可选 label_factors 对应 compare。result.json 中的 information_review.group_plan 记录结果。图注需逐字包含移出的参数值。脚本只能检查值是否出现，仍需对照图注核实归属及单位。
+
 ## 按配置复现
 
     python scripts/render.py path/to/job.json new-output

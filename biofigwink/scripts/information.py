@@ -1,5 +1,12 @@
 """Semantic prompts for the pre-draw review. No inference from raw column names."""
 
+import re
+
+if __package__:
+    from .conditions import condition_labels
+else:
+    from conditions import condition_labels
+
 # These are review questions, never claims about the contents of the data.
 # Each row specifies information to decode on sight, interpret and reproduce.
 CHECKS = {
@@ -86,7 +93,26 @@ def plan(kind, job):
         "caption": caption,
         "methods": methods,
         "records": "source mapping, internal keys and QC history",
+        "conditions": "Use verified group names. Keep dose or time visible if compared or needed to distinguish groups. Account for deferred details in the caption.",
     }
+    if "label_factors" in job and (kind != "paired" or not job.get("group_details")):
+        raise ValueError("label_factors requires paired group_details")
+    if "group_details" in job:
+        if kind != "paired" or "labels" in job:
+            raise ValueError("Use paired group_details in place of labels")
+        result = condition_labels(
+            job["group_details"], compare=job.get("label_factors", [])
+        )
+        if len(result["labels"]) != 2:
+            raise ValueError("Provide exactly two ordered paired conditions")
+        for details in result["caption_details"]:
+            for value in details.values():
+                if not re.search(
+                    r"(?<![\w.])" + re.escape(value) + r"(?!\w)",
+                    job.get("caption") or "",
+                ):
+                    raise ValueError(f"Include deferred condition in caption: {value}")
+        review["group_plan"] = result
     if kind == "paired":
         review["row_ids"] = "visible" if job.get("show_ids") else "records only"
     if kind == "blot":
