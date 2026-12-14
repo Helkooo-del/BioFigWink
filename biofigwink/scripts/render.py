@@ -19,6 +19,7 @@ from PIL import Image
 
 if __package__:
     from .adapt import adapt, choose_kind, field_layout
+    from .audit_labels import audit as audit_labels
     from .comparisons import VIEWS as comparison_views
     from .figure_data import verify_points
     from .information import plan
@@ -27,6 +28,7 @@ if __package__:
     from .visual_qc import palette_check
 else:
     from adapt import adapt, choose_kind, field_layout
+    from audit_labels import audit as audit_labels
     from comparisons import VIEWS as comparison_views
     from figure_data import verify_points
     from information import plan
@@ -544,6 +546,11 @@ def run(config, destination):
                 if qc["structural_status"] != "pass":
                     raise RuntimeError("Text does not fit. Inspect figure.qc.json")
                 break
+            csv_inputs = [p for p in paths if p.suffix.lower() == ".csv"]
+            if csv_inputs:
+                information["source_label_review"] = audit_labels(
+                    dest / "figure.svg", csv_inputs
+                )
             report = dict(
                 version=1,
                 kind=kind,

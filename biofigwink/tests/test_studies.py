@@ -82,6 +82,9 @@ class RealViewTests(unittest.TestCase):
         ):
             report = render.run(path, out)
         self.assertIn("risk.csv", (out / "caption.txt").read_text(encoding="utf8"))
+        review = report["information_review"]["source_label_review"]
+        self.assertEqual(review["tables_checked"], 1)
+        self.assertFalse(review["findings"])
         self.assertEqual(report["outputs"]["risk_csv"], project.sha(out / "risk.csv"))
         with (out / "risk.csv").open(encoding="utf8") as stream:
             rows = list(csv.DictReader(stream))
