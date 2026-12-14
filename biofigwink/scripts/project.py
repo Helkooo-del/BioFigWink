@@ -88,7 +88,7 @@ def core(report):
 
 
 def revisions(old, new, allowed):
-    permitted = {"width_mm", "caption", "xlabel", "ylabel", "change_label"}
+    permitted = {"width_mm", "caption", "xlabel", "ylabel", "change_label", "risk_table"}
     changes = {}
     if old.keys() != new.keys() or any(old[k] != new[k] for k in old if k != "figures"):
         raise ValueError("Keep the project contract fixed during a revision")

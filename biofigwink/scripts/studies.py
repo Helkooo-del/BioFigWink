@@ -12,9 +12,11 @@ from PIL import Image
 
 if __package__:
     from .figure_data import verify_points
+    from .information import risk_placement
     from .publication import new_figure
 else:
     from figure_data import verify_points
+    from information import risk_placement
     from publication import new_figure
 
 
@@ -82,8 +84,12 @@ def survival(files, j, w):
     )
     colors = j["palette"]
     need(set(colors) == set(groups) and len(groups) <= 4, "Supply up to four strata")
-    fig = new_figure(w, 62 + 5 * len(groups), layout="constrained")
-    ax, tab = fig.subplots(2, 1, sharex=True, height_ratios=[43, len(groups) * 5])
+    inline = risk_placement(j) == "inline"
+    fig = new_figure(w, 62 + (5 * len(groups) if inline else 0), layout="constrained")
+    if inline:
+        ax, tab = fig.subplots(2, 1, sharex=True, height_ratios=[43, len(groups) * 5])
+    else:
+        ax = fig.subplots()
     end = max(float(r["days"]) for r in rows)
     need(end > 0, "No follow-up")
     ticks = ticker.MaxNLocator(nbins=4 if w < 120 else 6, integer=True).tick_values(
@@ -106,8 +112,9 @@ def survival(files, j, w):
         verify_points(line, np.column_stack((np.r_[0, x], np.r_[1, s])))
         ax.plot(x[c > 0], s[c > 0], "|", color=colors[g], ms=4, mew=0.8)
         at = [int((times >= t).sum()) for t in ticks]
-        for t, v in zip(ticks, at):
-            tab.text(t, k, str(v), ha="center", va="center", size=6.5)
+        if inline:
+            for t, v in zip(ticks, at):
+                tab.text(t, k, str(v), ha="center", va="center", size=6.5)
         stats[g] = dict(
             n=len(z), events=int(d.sum()), censored=int(c.sum()), at_risk=at
         )
@@ -125,11 +132,12 @@ def survival(files, j, w):
         ncol=min(2, len(groups)),
         borderaxespad=0,
     )
-    tab.set_yticks(range(len(groups)), groups)
-    tab.set_ylim(len(groups) - 0.5, -0.5)
-    tab.tick_params(length=0, labelbottom=False)
-    tab.spines[:].set_visible(False)
-    tab.set_title("Number at risk", loc="left", pad=2)
+    if inline:
+        tab.set_yticks(range(len(groups)), groups)
+        tab.set_ylim(len(groups) - 0.5, -0.5)
+        tab.tick_params(length=0, labelbottom=False)
+        tab.spines[:].set_visible(False)
+        tab.set_title("Number at risk", loc="left", pad=2)
     return fig, dict(arms=stats, days=ticks.tolist(), time_origin=j["time_origin"])
 
 

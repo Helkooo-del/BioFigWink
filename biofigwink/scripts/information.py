@@ -31,7 +31,7 @@ CHECKS = {
         "display limits and registration",
     ),
     "survival": (
-        "time unit, endpoint, group, censoring and risk counts",
+        "time unit, endpoint, group and censoring",
         "time origin, events and uncertainty",
         "censoring rules and model",
     ),
@@ -83,6 +83,13 @@ CHECKS = {
 }
 
 
+def risk_placement(job):
+    placement = job.get("risk_table", "supplement")
+    if placement not in ("inline", "supplement"):
+        raise ValueError("risk_table must be inline or supplement")
+    return placement
+
+
 def plan(kind, job):
     for key, target in (("show_ids", "paired"), ("group_runs", "blot")):
         if key in job and (kind != target or type(job[key]) is not bool):
@@ -94,7 +101,16 @@ def plan(kind, job):
         "methods": methods,
         "records": "source mapping, internal keys and QC history",
         "conditions": "Use verified group names. Keep dose or time visible if compared or needed to distinguish groups. Account for deferred details in the caption.",
+        "numbers": "Keep exact values in the data. Print a value only if the reader needs it here or the brief requires it.",
     }
+    if kind == "survival":
+        review["risk_table"] = risk_placement(job)
+        if review["risk_table"] == "inline":
+            review["canvas"] += ", aligned numbers at risk"
+        else:
+            review["records"] += ", numbers at risk in risk.csv"
+    elif "risk_table" in job:
+        raise ValueError("risk_table applies only to survival")
     if "label_factors" in job and (kind != "paired" or not job.get("group_details")):
         raise ValueError("label_factors requires paired group_details")
     if "group_details" in job:

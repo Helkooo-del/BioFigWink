@@ -2,9 +2,15 @@
 
 [中文评测方法](README.zh-CN.md)　[Blank score sheet](ballot.csv)
 
-**Status** — protocol only. No reader votes or comparative results have been collected.
+**Status** — public protocol and blank ballot. No individual votes or comparative results are published here.
 
 The question for each task is **Which first draft would you put in a paper with the least revision, and why?** The reader sees anonymous figures. The person or system generating them knows which skill ran. Report a project contributor's preferences as such.
+
+## Check the brief before freezing it
+
+Separate the reader’s question from the coordinator’s checks. Give every arm the same source values, study design, endpoints and delivery constraints. Keep the numerical answer key outside the art brief. Check coordinates, intervals, annotations, captions and supplied tables against that key. Requiring a number in an audit file does not require printing it on a figure.
+
+When testing layout judgment, leave the number of panels, plot form and label placement open unless an actual submission or user constraint fixes them. A task prescribing those decisions measures compliance. Record that limitation and exclude it from claims about autonomous design. Record an all-rejected set without assigning a winner. A revision informed by the reader belongs to development.
 
 ## Prepare a round
 

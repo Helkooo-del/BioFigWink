@@ -4,7 +4,7 @@
 
 | kind | files 所需键 | 数据与其他参数 |
 |---|---|---|
-| survival | data | CSV 含 id、days、event、arm。每人一行，事件 1，右删失 0。指定 arms、palette、time_origin。仅支持统一起点的单终点右删失。禁止把延迟入组、多状态或竞争风险数据直接套用。 |
+| survival | data | CSV 含 id、days、event、arm。每人一行，事件 1，右删失 0。指定 arms、palette、time_origin。主分支的 risk_table 默认 supplement，将各组各刻度事件前的在险人数导出至 risk.csv，图注附索引。临床报告或需在图中判断随访支持度时显式选择 inline，与时间轴对齐。两种方式都保留完整在险计数记录。仅支持统一起点的单终点右删失。禁止把延迟入组、多状态或竞争风险数据直接套用。 |
 | markers | data | CSV 每行一个 barcode，含 group 和非负表达列。指定 genes、groups、units，可用 labels 映射显示名，donors 记录供者数。面积表示大于零的比例，均值含零。 |
 | spatial | data、image | CSV 含 barcode、x、y、total 和两个基因的非负计数。按左上角像素原点提供已经配准的坐标。指定 genes、image_size、stain、diameter_px。展示 log1p 每万计数，两个基因共享色标。 |
 | histology | image | roi 依次为左上角 x、y、宽、高。标尺需要 um_per_pixel、bar_um、calibration_source。无可靠标定时保留无标尺版并说明。 |
@@ -25,6 +25,6 @@
     python scripts/project.py revised.json revision --previous draft --allow Fig2.width_mm
     python scripts/journal.py revision
 
-只授权实际要求修改的字段，可重复使用 --allow。支持 width_mm、caption、xlabel、ylabel、change_label。核对文字中的单位与统计事实。更改结果、门限、组序或分析方法需要另立经批准的输入版本。程序比较输入字节、关键指标和颜色，复用未改图，核对输出哈希。检查失败会停止该次项目导出。lock.json 含相对文件名、源信息和配置，交接前脱敏并另行提供获准输入。
+只授权实际要求修改的字段，可重复使用 --allow。支持 width_mm、caption、xlabel、ylabel、change_label、risk_table。核对文字中的单位与统计事实。更改结果、门限、组序或分析方法需要另立经批准的输入版本。程序比较输入字节、关键指标和颜色，复用未改图，核对输出哈希。检查失败会停止该次项目导出。lock.json 含相对文件名、源信息和配置，交接前脱敏并另行提供获准输入。
 
 journal.py 输出技术检查范围和人工待查项。只对工具能测量的文件与图元负责，不能替代投稿前逐项核查。

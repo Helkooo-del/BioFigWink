@@ -1,6 +1,7 @@
 {
   "version": 1,
   "kind": "survival",
+  "risk_table": "inline",
   "width_mm": 85,
   "source": "R survival::lung, NCCTG lung cancer study",
   "caption": "Kaplan-Meier estimates of survival since study entry. Vertical ticks indicate censoring times. Tied events precede censoring. Risk counts are immediately before each indicated time. Descriptive curves only.",

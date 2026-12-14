@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import time
@@ -598,10 +599,27 @@ def run(config, destination):
                 if job.get("roi_profile"):
                     reading += " Lines show mean raw intensity per column of the marked crop, before display scaling. Pixels are not biological replicates."
                 design["reading_order"] = reading
+            risk_note = ""
+            if kind == "survival" and information["risk_table"] == "supplement":
+                with (dest / "risk.csv").open(
+                    "w", encoding="utf8", newline=""
+                ) as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow(["arm", "days", "at_risk"])
+                    for group, summary in stats["arms"].items():
+                        for day, count in zip(
+                            stats["days"], summary["at_risk"], strict=True
+                        ):
+                            writer.writerow([group, day, count])
+                report["outputs"]["risk_csv"] = hashlib.sha256(
+                    (dest / "risk.csv").read_bytes()
+                ).hexdigest()
+                risk_note = "Numbers at risk just before each time point are provided in risk.csv.\n"
             (dest / "caption.txt").write_text(
                 job["caption"]
                 + "\n"
                 + (design["reading_order"] + "\n" if kind == "field" else "")
+                + risk_note
                 + job["source"]
                 + "\n",
                 encoding="utf-8",

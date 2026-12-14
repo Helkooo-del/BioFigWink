@@ -1,5 +1,6 @@
 """Exercise evidence boundaries and revisions with artificial fault cases."""
 
+import csv
 import json
 import sys
 import unittest
@@ -42,6 +43,50 @@ class RealViewTests(unittest.TestCase):
         for t, e in [([1], [2]), ([-1], [0]), ([1, 3], [1])]:
             with self.assertRaises(ValueError):
                 studies.curve(t, e)
+
+    def test_risk_table_does_not_change_curves(self):
+        files = self.write("id,arm,days,event\n1,A,1,1\n2,A,2,0\n3,A,2,1\n")
+        job = {"arms": ["A"], "palette": {"A": "black"}, "time_origin": "entry"}
+        plain, counts = studies.survival(files, job, 95)
+        full, other = studies.survival(files, dict(job, risk_table="inline"), 95)
+        self.assertEqual(counts, other)
+        self.assertEqual(len(plain.axes), 1)
+        self.assertEqual(len(full.axes), 2)
+        self.assertEqual(full.axes[1].get_title(loc="left"), "Number at risk")
+        for i in (0, 1):
+            np.testing.assert_array_equal(
+                plain.axes[0].lines[i].get_xydata(), full.axes[0].lines[i].get_xydata()
+            )
+        with self.assertRaisesRegex(ValueError, "risk_table"):
+            studies.survival(files, dict(job, risk_table="hide"), 95)
+
+    def test_export_risk_counts_outside_canvas(self):
+        self.write("id,arm,days,event\n1,A,1,1\n2,A,2,0\n3,A,2,1\n")
+        path = self.root / "job.json"
+        job = {
+            "version": 1,
+            "kind": "survival",
+            "files": {"data": "input.csv"},
+            "arms": ["A"],
+            "palette": {"A": "black"},
+            "time_origin": "entry",
+            "width_mm": 95,
+            "source": "Fixture",
+            "caption": "Survival since entry.",
+        }
+        path.write_text(json.dumps(job), encoding="utf8")
+        out = self.root / "result"
+        with (
+            patch.object(render, "apply_style"),
+            matplotlib.rc_context({"font.family": "DejaVu Sans", "font.size": 7}),
+        ):
+            report = render.run(path, out)
+        self.assertIn("risk.csv", (out / "caption.txt").read_text(encoding="utf8"))
+        self.assertEqual(report["outputs"]["risk_csv"], project.sha(out / "risk.csv"))
+        with (out / "risk.csv").open(encoding="utf8") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([int(r["at_risk"]) for r in rows], [3, 3, 2])
+        self.assertEqual([float(r["days"]) for r in rows], [0, 1, 2])
 
     def test_marker_identity_and_zeros(self):
         job = dict(groups=["B", "A"], genes=["X"], units="Counts")
