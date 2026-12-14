@@ -11,7 +11,7 @@
 | flow | counts、events | CSV 含 sample、parent、count。NPZ 的 xy 为代表样本全部父群事件，vertices 为同坐标门多边形，无可靠门线时留空数组。指定 sample、parent、population、transform、bounds、xlabel、ylabel。检查分母与范围外事件，图注注明。 |
 | differential | data、heat、samples | 结果表含 id、log2FoldChange、padj，可有 symbol。heat 为 id 与各样本的非负归一化计数，samples 含 Run、dex，可有配对键 cell。指定 conditions、labels、gene、alpha。第二条件相对第一条件，方向必须先从原分析核实。零 P 值需明确处理，禁止静默替换。 |
 | distribution | data | CSV 指定 group、x、y、xlabel、ylabel、palette。每组相同位置的点面积按重数显示。核对未展示的缺失行。 |
-| blot | image | 输入连续原片，orientation 为 as supplied，image_size 为宽高像素。lanes 为从左到右的 id、x、label 记录。可选 kda 为由上到下的分子量、像素 y 对。禁止推测条带、改动信号或隐去拼接。 |
+| blot | image | 输入连续原片，orientation 为 as supplied，image_size 为宽高像素。lanes 为从左到右的 id、x、label 记录。label 使用可读条件名，默认逐道标在下方。确认记录完整且相邻条目就是相邻泳道、同名重复可合并时，设 group_runs 为 true。仅连续的同名泳道共用组标，空道、未列出的泳道或需逐样本核对时保持默认值。可选 kda 为由上到下的分子量、像素 y 对。禁止推测条带、改动信号或隐去拼接。 |
 | structure | coordinates、overview、detail | PDB 文本及两张已核验的结构渲染图。该适配器检查 pdb、chain 和单个血红素铁。其他结构保留原生脚本，按配体及链验证。 |
 | sensor | 每个读出一个 CSV | 每表含 x、y。readouts 逐表提供 mode（points 或 trace）、xlabel、ylabel。轨迹另需 max_gap 和 color。技术重复、独立器件和独立实验分别说明。 |
 

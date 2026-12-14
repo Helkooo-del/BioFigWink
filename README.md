@@ -8,6 +8,8 @@ Create publication figures from biological data. BioFigWink uses the experimenta
 
 **Single-cell immunology** — 2,638 cells from one donor. The UMAP retains eight Scanpy annotations. The dot plot matches the same barcodes to counts for 16 markers. Dot area shows the fraction of cells expressing each gene and color shows mean log expression. [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Methods and legends](examples/atlas/README.md)
 
+**On main** — The [label placement guide](biofigwink/references/information-placement.md) compares panels from seven papers to decide what belongs in the artwork, caption, methods and source records. Paired plots hide internal IDs by default. Blots can share a label across confirmed adjacent lanes. Use the main branch for these changes. The 1.0.0 downloads are unchanged.
+
 ## Choose your workflow
 
 - **Codex** — [Download the skill](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.0.0/BioFigWink-1.0.0-skill.zip), extract the `biofigwink` folder into your skills directory and install the Python requirements below. Invoke it with `$biofigwink`.

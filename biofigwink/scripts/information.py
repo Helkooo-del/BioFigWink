@@ -1,0 +1,108 @@
+"""Semantic prompts for the pre-draw review. No inference from raw column names."""
+
+# These are review questions, never claims about the contents of the data.
+# Each row specifies information to decode on sight, interpret and reproduce.
+CHECKS = {
+    "paired": (
+        "condition key, units and signed change",
+        "pairing unit and number of complete pairs",
+        "matching and missingness",
+    ),
+    "trace": (
+        "time and response units, series and breaks",
+        "intervention and replication",
+        "sampling interval and gap rule",
+    ),
+    "embedding": (
+        "population key and coordinate identity",
+        "cells versus donors and annotation basis",
+        "embedding and filtering",
+    ),
+    "field": (
+        "condition, channels, ROI link and calibrated scale if available",
+        "specimen, field selection and calibration status",
+        "display limits and registration",
+    ),
+    "survival": (
+        "time unit, endpoint, group, censoring and risk counts",
+        "time origin, events and uncertainty",
+        "censoring rules and model",
+    ),
+    "flow": (
+        "markers, gates, population and percentage denominator",
+        "parent population and independent samples",
+        "transform, controls and gate definitions",
+    ),
+    "markers": (
+        "groups, genes, size key and color scale",
+        "fraction denominator and expression summary",
+        "expression layer and scaling",
+    ),
+    "spatial": (
+        "section, orientation, feature key and calibrated scale if available",
+        "specimen and sampling",
+        "coordinate transform and registration",
+    ),
+    "histology": (
+        "stain, condition, ROI link and calibrated scale if available",
+        "specimen and sampling",
+        "crop and acquisition",
+    ),
+    "differential": (
+        "contrast direction, axes, selected features and threshold keys",
+        "selection criteria and adjustment",
+        "model, filtering and transformations",
+    ),
+    "distribution": (
+        "groups, axes with units and point area key",
+        "sampling scope and exclusions",
+        "coordinate units and coincident point counts",
+    ),
+    "blot": (
+        "lane conditions, targets and documented mass markers",
+        "material, normalization and biological replicates",
+        "exposure and densitometry",
+    ),
+    "structure": (
+        "chain, ligand and detail link",
+        "structure identity and evidence",
+        "selection and view parameters",
+    ),
+    "sensor": (
+        "analyte, axes with units and intervention times",
+        "device count, matrix and summary",
+        "calibration range and fitting",
+    ),
+}
+
+
+def plan(kind, job):
+    for key, target in (("show_ids", "paired"), ("group_runs", "blot")):
+        if key in job and (kind != target or type(job[key]) is not bool):
+            raise ValueError(f"{key} requires a boolean for {target} only")
+    canvas, caption, methods = CHECKS[kind]
+    review = {
+        "canvas": canvas,
+        "caption": caption,
+        "methods": methods,
+        "records": "source mapping, internal keys and QC history",
+    }
+    if kind == "paired":
+        review["row_ids"] = "visible" if job.get("show_ids") else "records only"
+    if kind == "blot":
+        review["lane_labels"] = (
+            "confirmed adjacent runs" if job.get("group_runs") else "individual lanes"
+        )
+    return review
+
+
+def lane_labels(lanes, combine):
+    """Only the submitter can confirm that adjacent records are adjacent lanes."""
+    runs = []
+    for item in lanes:
+        x, label = item["x"], item["label"].strip()
+        if combine and runs and runs[-1][2] == label:
+            runs[-1] = (runs[-1][0], x, label)
+        else:
+            runs.append((x, x, label))
+    return runs

@@ -8,6 +8,8 @@
 
 **单细胞免疫学**　同一位供者的 2,638 个细胞。左图沿用 Scanpy 的八类注释，右图按细胞条形码匹配 16 个标志基因的计数。圆面积表示检出比例，颜色表示平均对数表达量。[10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[处理方法与图注](examples/atlas/图注.md)
 
+**主分支开发版**　[图上该留什么](biofigwink/references/information-placement.md)用七篇论文的实例区分图内标注、图注、方法和源记录。配对图默认隐藏内部编号，免疫印迹可合并连续同组的标签。使用这些更新请取主分支源码。1.0.0 下载包保持原版。
+
 ## 选择使用方式
 
 - **Codex**　[下载技能包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.0.0/BioFigWink-1.0.0-skill.zip)，将解压出的 `biofigwink` 文件夹放入技能目录，按下文安装绘图依赖。输入 `$biofigwink` 调用。

@@ -5,10 +5,12 @@ from PIL import Image
 
 if __package__:
     from .figure_data import verify_points
+    from .information import lane_labels, plan
     from .publication import new_figure
     from .studies import need, numbers, table, unique
 else:
     from figure_data import verify_points
+    from information import lane_labels, plan
     from publication import new_figure
     from studies import need, numbers, table, unique
 
@@ -226,20 +228,44 @@ def blot(files, j, w):
         )
     width = min(w - 13 if marks else w - 5, b * 25.4 / 301)
     height = width * h / b
-    head = max(18, max(len(a["label"]) for a in lanes) * 1.35 + 6)
-    fig = new_figure(w, height + head + 3, layout="none")
+    plan("blot", j)
+    runs = lane_labels(
+        [dict(a, x=float(v)) for a, v in zip(lanes, x)], j.get("group_runs", False)
+    )
+    centers = [(lo + hi) / 2 for lo, hi, _ in runs]
+    names = [label for _, _, label in runs]
+    # Conservative horizontal fit in mm. Retain a vertical fallback for dense scans.
+    spans = [len(label) * 1.65 + 1 for label in names]
+    space = np.diff(centers) * width / b
+    rotate = any(gap < (a + c) / 2 for gap, a, c in zip(space, spans, spans[1:]))
+    rotate |= any(
+        min(v + 0.5, b - 0.5 - v) * width / b < span / 2
+        for v, span in zip(centers, spans)
+    )
+    head = max(12, max(spans) + 5) if rotate else 7
+    top = 5 if marks else 2
+    fig = new_figure(w, height + head + top, layout="none")
     ax = fig.add_axes(
         [
             ((w - width) / 2 + (3 if marks else 0)) / w,
-            1.5 / (height + head + 3),
+            head / (height + head + top),
             width / w,
-            height / (height + head + 3),
+            height / (height + head + top),
         ]
     )
     ax.imshow(im, interpolation="none")
-    ax.set_xticks(x, [a["label"] for a in lanes], rotation=90, va="bottom")
-    ax.xaxis.tick_top()
-    ax.tick_params(axis="x", pad=2, length=2, width=0.5)
+    ax.set_xticks(centers, names, rotation=90 if rotate else 0, va="top")
+    ax.tick_params(axis="x", pad=4, length=0)
+    for lo, hi, _ in runs:
+        if hi > lo:
+            ax.plot(
+                [lo, hi],
+                [-0.9 / height] * 2,
+                transform=ax.get_xaxis_transform(),
+                color="black",
+                linewidth=0.6,
+                clip_on=False,
+            )
     if marks:
         ax.set_yticks(ys, [f"{v:g}" for v in mass])
         ax.text(

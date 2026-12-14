@@ -20,6 +20,7 @@ if __package__:
     from .adapt import adapt, choose_kind, field_layout
     from .comparisons import VIEWS as comparison_views
     from .figure_data import verify_points
+    from .information import plan
     from .publication import apply_style, export_figure, new_figure
     from .studies import VIEWS as base_views
     from .visual_qc import palette_check
@@ -27,6 +28,7 @@ else:
     from adapt import adapt, choose_kind, field_layout
     from comparisons import VIEWS as comparison_views
     from figure_data import verify_points
+    from information import plan
     from publication import apply_style, export_figure, new_figure
     from studies import VIEWS as base_views
     from visual_qc import palette_check
@@ -135,7 +137,10 @@ def draw_pairs(paths, job, w):
         borderaxespad=0,
         handletextpad=0.35,
     )
-    ax.set_yticks(y, [p[0] for p in pairs])
+    if plan("paired", job)["row_ids"] == "visible":
+        ax.set_yticks(y, [p[0] for p in pairs])
+    else:
+        ax.set_yticks([])
     ax.set_ylim(len(pairs) - 0.45, -0.55)
     ax.set_xlabel(fit(job["ylabel"], 23))
     ax.tick_params(axis="y", length=0)
@@ -451,6 +456,7 @@ def run(config, destination):
     kind = choose_kind(job)
     if job.get("version") != 1 or kind not in DRAW and kind not in VIEWS:
         raise ValueError("Unknown job type or version")
+    information = plan(kind, job)
     if not all(
         isinstance(job.get(k), str) and job[k].strip() for k in ("source", "caption")
     ):
@@ -542,6 +548,7 @@ def run(config, destination):
                 job_sha256=qc["sources"][0]["sha256"],
                 inputs=dict(zip(files, [f["sha256"] for f in qc["sources"][1:]])),
                 metrics=stats,
+                information_review=information,
                 attempts=attempts,
                 design=design,
                 rasters=qc["screening"]["raster_estimates"],

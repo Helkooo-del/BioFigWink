@@ -8,7 +8,9 @@
 
 使用 UTF-8 JSON，填写 version 为 1、kind、width_mm、source 和 caption。试用范围为 70 到 240 mm，按目标刊物和数据选宽。中文用 chinese 设为 true。数据文件相对于配置文件，须位于同目录或其子目录。以下 CSV 配置使用 file 指定数据文件，id 指定标识列。
 
-- paired 按 id 与 condition 两列匹配，value 为定量列。conditions 是两个原始条件名字符串，labels 是两个显示名。右侧显示后者减前者，零差值为空心圆。ylabel、change_label 均含单位，accent 指定差值颜色。
+所有 14 类任务在绘制前生成 [信息放置检查项](information-placement.md)，保存在 result.json 的 information_review。它提示审图人该核对什么，不能证明图注完整或已完成视觉审查。额外字段只能用于对应图型，必须是 JSON 布尔值。
+
+- paired 按 id 与 condition 两列匹配，value 为定量列。conditions 是两个原始条件名字符串，labels 是两个显示名。右侧显示后者减前者，零差值为空心圆。ylabel、change_label 均含单位，accent 指定差值颜色。默认隐藏配对编号，仍按 id 排行并保留完整配对。图注明确每行的实验单位。需要按行跨图追踪时核实编号可公开，再设 show_ids 为 true。
 - trace 需要 time、value、xlabel、ylabel、accent。max_gap 与时间列单位一致。间隔严格大于该值时断开，每个 id 单独成行。
 - embedding 需要 x、y、group 列名与 xlabel、ylabel。palette 字典须覆盖全部且仅限出现的类别。每个细胞一行，使用已有坐标与分组。
 - field 的 channels 是 2 或 3 个已配准的单通道来源，分别指定 file、label、range 和 color。range 是线性显示下限与上限，frame 从 0 开始。仅在确认调色板索引编码强度时启用 indexed_intensity。roi 按左上角 x、y、宽、高填写整数像素，禁止超界。核实配准和原始标定，工具不推测比例尺。

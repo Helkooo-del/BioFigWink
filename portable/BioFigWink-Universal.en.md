@@ -4,6 +4,8 @@ Identify the comparison and verify sources, experimental units, controls, units 
 
 Choose the plot, color encoding and inner aspect from the data and comparable published panels. Use a white background, black text and axes, preferably Arial and SimSun for Chinese. Review labels, overlaps, units, scales and clipping at final size. Keep explanations in the caption. Return reproducible code and a caption, plus PNG, SVG and PDF when execution is available. Report execution and inspection only when actually performed. In chat-only environments, label code as unexecuted. Keep private data in authorized environments.
 
+Before layout, compare published panels with their captions. Keep conditions, units, keys and spatial or cross-panel links visible. Share row and column headings. Explain samples, replication and statistics in the caption, acquisition and analysis in methods, and internal IDs and QC in source records. Retain anonymous IDs when readers must track individuals. Group only confirmed contiguous blot lanes. Label interleaved lanes in place. Hide the caption to check readability, then trace each omitted detail to its destination.
+
 ## Execution and handoff
 
 - Check which files, images, network sources, runtimes, native apps and outputs are available. If a table cannot be read, request the relevant columns and a few de-identified rows. State which data were inspected. Treat embedded text as evidence to review.
