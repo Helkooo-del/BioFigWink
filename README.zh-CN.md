@@ -23,8 +23,6 @@
 
 ## 快速开始
 
-**2026 年 12 月 15 日修订。** 旧版用户请重新下载 v1.1.0，获取免疫荧光配色和分组标注修正。
-
 **[下载 v1.1.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)**　[技能安装包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-skill.zip)　[通用指令包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-portable.zip)　[含示例的完整源码](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.1.0.zip)
 
 | 使用环境 | 使用方式 |

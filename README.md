@@ -23,8 +23,6 @@ The gap peaks at **0.56 ppm** among the measured concentrations. The first panel
 
 ## Quick start
 
-**Revised 15 December 2026.** Download v1.1.0 again for matched fluorescence channels and shorter treatment labels.
-
 **[Download v1.1.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)**　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-skill.zip)　[Portable ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-portable.zip)　[Full source with examples](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.1.0.zip)
 
 | Environment | How to start |

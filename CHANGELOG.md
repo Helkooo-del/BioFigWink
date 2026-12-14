@@ -4,7 +4,7 @@
 
 [Release packages](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)　[Compare with 1.0.0](https://github.com/Helkooo-del/BioFigWink/compare/v1.0.0...v1.1.0)
 
-- **15 December 2026, in-place revision.** Replaced both v1.1.0 downloads and checksums. The original build was a2f3556. Individual fluorescence channels now share the merge colors by default. The gallery labels Control and TNF-α, keeps the fixed concentration in the caption and preserves all four original fields and crops. For explicit dose comparisons, retain dose labels.
+- Individual fluorescence channels now share the merge colors by default. The gallery labels Control and TNF-α, keeps the fixed concentration in the caption and preserves all four original fields and crops. For explicit dose comparisons, retain dose labels.
 - Link 23 reader questions to design choices, source panels and failure conditions. Inspect the [guide](biofigwink/references/art-direction.md) and [retrieval examples](biofigwink/references/atlas.md).
 - Index 1,100 focused readings across 1,000 papers. Flag uncertain source details and keep local reference images outside the repository.
 - Preserve ordered measurements, distinguish group summaries from paired changes and show a compact identity key for embeddings by default.
