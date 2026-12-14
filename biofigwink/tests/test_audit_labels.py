@@ -96,6 +96,20 @@ class AuditTests(unittest.TestCase):
                 self.run_audit(INTERVALS, first, label)["state"], "no_matches"
             )
 
+    def test_signed_differences_preserve_pairing(self):
+        data = "pair_id,before,after\nX1,1,1.25\nX2,1,0.7\nX3,1.2,2\n"
+        for numbers in (["+0.25", "−0.30", "+0.8"], ["+25", "-30", "+80"]):
+            result = self.run_audit(data, "X1", "X2", "X3", *numbers)
+            self.assertEqual(result["findings"][0]["rule"], "printed_changes")
+            self.assertEqual(result["identity_links"][0]["distinct"], 3)
+        for labels in (["+25", "-30", "+0.8"], ["+25", "-30", "-80"]):
+            self.assertEqual(self.run_audit(data, *labels)["state"], "no_matches")
+
+    def test_ambiguous_followup_is_not_selected(self):
+        data = "subject,pre,post,follow_up\nu,1,3,5\nv,1,4,6\nw,1,2,7\n"
+        result = self.run_audit(data, "+1", "+2", "+3")
+        self.assertEqual(result["state"], "no_matches")
+
     def test_axes_and_hidden_text(self):
         for wrap in [
             '<g id="xtick_4">{}</g>',

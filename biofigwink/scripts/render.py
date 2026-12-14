@@ -119,7 +119,13 @@ def draw_pairs(paths, job, w):
 
     fig = new_figure(w, h, layout="constrained")
     ax, delta = fig.subplots(1, 2, sharey=True, width_ratios=[1.35, 1])
-    ax.hlines(y, a, b, lw=0.9, color="#898989")
+    links = ax.hlines(y, a, b, lw=0.9, color="#898989")
+    expected_links = [
+        [(i_before, row), (i_after, row)]
+        for row, (_, i_before, i_after) in enumerate(pairs)
+    ]
+    if not np.array_equal(links.get_segments(), expected_links):
+        raise ValueError("Connector endpoints disagree with matched pairs")
     for k, vals in enumerate([a, b]):
         points = ax.scatter(
             vals,
@@ -131,7 +137,7 @@ def draw_pairs(paths, job, w):
             label=fit(labels[k], 22),
             zorder=4 + k,
         )
-        verify_points(points, np.column_stack([vals, y]))
+        verify_points(points, [(pair[k + 1], row) for row, pair in enumerate(pairs)])
     ax.legend(
         loc="lower center",
         bbox_to_anchor=(0.5, 1.01),
@@ -156,8 +162,13 @@ def draw_pairs(paths, job, w):
     delta.set_title(fit(f"{labels[1]} − {labels[0]}", 18), pad=5)
     delta.set_xlabel(fit(job["change_label"], 18))
     bars = delta.barh(y, b - a, height=0.44, color=job["accent"])
-    for bar, (uid, before, after) in zip(bars, pairs):
-        if bar.get_width() != after - before:
+    for row, (bar, (_, before, after)) in enumerate(zip(bars, pairs, strict=True)):
+        center = bar.get_y() + bar.get_height() / 2
+        if (
+            bar.get_x() != 0
+            or not math.isclose(center, row, rel_tol=0, abs_tol=1e-9)
+            or bar.get_width() != after - before
+        ):
             raise ValueError("Delta disagrees with matched values")
     if np.any(a == b):
         delta.use_sticky_edges = False

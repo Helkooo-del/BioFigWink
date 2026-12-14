@@ -26,6 +26,8 @@ IDS = {
     "lane",
     "plot",
     "animal",
+    "pair",
+    "participant",
 }
 GROUPS = {
     "group",
@@ -120,6 +122,19 @@ def interval_match(numbers, triple):
     return False
 
 
+def change_columns(keys):
+    """Only use unambiguous, wide before/after data. Never join separate rows."""
+    before = [i for i, k in enumerate(keys) if k in {"baseline", "before", "pre"}]
+    after = [
+        i
+        for i, k in enumerate(keys)
+        if k in {"after", "post", "followup", "oneyear", "year1", "endpoint"}
+    ]
+    if len(before) == len(after) == 1:
+        return before[0], after[0]
+    return None
+
+
 def check_table(path, labels):
     """Read relevant columns only. Never infer identities or exposure groups."""
     with path.open(encoding="utf-8-sig", newline="") as f:
@@ -148,8 +163,18 @@ def check_table(path, labels):
             for group in (CENTER, LOWER, UPPER)
         ]
         intervals = all(len(part) == 1 for part in idx)
-        if not ids and not units and not intervals:
+        pair = change_columns(keys)
+        if not ids and not units and not intervals and not pair:
             return [], False
+        signed = {
+            round(v, 8)
+            for s in labels
+            if s.startswith(("+", "-", "−"))
+            and (v := parse_number(s.replace("−", "-"))) is not None
+        }
+        # Numeric matching is advisory. Require a common display scale for all hits.
+        changes = {scale: set() for scale in (1, 100)}
+        check_changes = pair and len(signed) >= 3
         hits = set()
         numbers = set(
             re.findall(
@@ -164,6 +189,13 @@ def check_table(path, labels):
                 continue
             if len(row) != len(keys):
                 raise ValueError("Invalid row width")
+            if check_changes:
+                start, end = (parse_number(row[i]) for i in pair)
+                if start is not None and end is not None:
+                    for scale, found in changes.items():
+                        value = round((end - start) * scale, 8)
+                        if value in signed:
+                            found.add(value)
             for i, matches in ids.items():
                 v = norm(row[i])
                 if v and v in labels:
@@ -188,6 +220,9 @@ def check_table(path, labels):
                 ):
                     hits.add(vals)
     results = []
+    n_changes = max(map(len, changes.values()))
+    if n_changes >= 3:
+        results.append({"rule": "printed_changes", "distinct": n_changes})
     for i, matches in ids.items():
         role = keys[i]
         has_header = any(field(s) in {role, role + "id"} for s in labels)

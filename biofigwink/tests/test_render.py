@@ -60,6 +60,26 @@ class PortableTests(unittest.TestCase):
         self.assertEqual(stats["equal"], 1)
         self.assertEqual([p.get_width() for p in ax.patches], [0, -2])
 
+    def test_detect_swapped_connectors_with_unchanged_marginals(self):
+        original = plt.Axes.hlines
+
+        def swapped(ax, y, start, end, **kwargs):
+            return original(ax, y, start, end[::-1], **kwargs)
+
+        with patch.object(plt.Axes, "hlines", swapped):
+            with self.assertRaisesRegex(ValueError, "Connector endpoints"):
+                render.draw_pairs([self.path], self.spec, 89)
+
+    def test_detect_shifted_difference_bars(self):
+        original = plt.Axes.barh
+
+        def shifted(ax, y, width, **kwargs):
+            return original(ax, y[::-1], width, **kwargs)
+
+        with patch.object(plt.Axes, "barh", shifted):
+            with self.assertRaisesRegex(ValueError, "Delta disagrees"):
+                render.draw_pairs([self.path], self.spec, 89)
+
     def test_refuse_silent_data_loss(self):
         for bad in [
             "1,A,1\n1,A,2\n1,B,3",
