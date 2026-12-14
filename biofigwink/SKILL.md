@@ -15,7 +15,7 @@ description: Design, audit, and export scientific figures, plots, multi-panel la
 ## 按任务进入
 
 - 需要跨平台使用或转交给其他助手时，提供[中文通用指令](references/portable.zh.md)或[英文通用指令](references/portable.en.md)。先核实当前环境能否看图、执行代码和返回文件。
-- 已明确输入与版式的配对比较、分段时间序列、单细胞嵌入和荧光通道图可用 [render.py](scripts/render.py) 复现。调用前核对[输入约定](references/tools.md)，检查导出结果中的警告。
+- 配对比较、分段时间序列、单细胞嵌入和荧光通道图可用 [render.py](scripts/render.py) 复现。调用前核对[输入约定](references/tools.md)，检查导出结果中的警告。已确认列含义且未锁定图型时可用 kind=auto。优先核实项目实际文献，检查自动映射、灰度分组图与显微图阅读顺序。
 
 - 新图和实质性重绘走下列流程。简单修字、改色、换尺寸只处理受影响的部分并复检，不反复索要批准。审图先给具体位置、影响和修正建议。仅写图注时直接对照原图和源结果。
 - 数据图先读[数据与图型选择](references/data-design.md)。机制、图像、组图、配色和布局读[视觉设计与案例](references/design.md)。复杂设计或交付前读[方案比较与验收](references/review.md)。执行脚本时读[工具接口](references/tools.md)。

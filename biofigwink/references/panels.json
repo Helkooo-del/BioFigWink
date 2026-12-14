@@ -1,0 +1,49 @@
+[
+  {
+    "kind": "paired",
+    "panel": "Himes et al. Fig 3A",
+    "url": "https://doi.org/10.1371/journal.pone.0099625.g003",
+    "notes": "Two-condition comparison. Grayscale separates conditions. The matched rows and difference panel are adaptations. Approximate axes 50 by 60 px on the inspected proof.",
+    "colors": [
+      "#505050"
+    ]
+  },
+  {
+    "kind": "trace",
+    "panel": "Hall et al. Fig 2d",
+    "url": "https://doi.org/10.1371/journal.pbio.2005143.g002",
+    "notes": "Stacked glucose profiles. One strip approximately 219 by 45 px in the reviewed proof. Blue segments sampled near #78A0E8, darkened here. No imported class assignments.",
+    "aspect": 4.87,
+    "colors": [
+      "#385FA2"
+    ]
+  },
+  {
+    "kind": "embedding",
+    "panel": "Seurat PBMC3k tutorial, annotated DimPlot",
+    "url": "https://satijalab.org/seurat/articles/pbmc3k_tutorial",
+    "notes": "Software example, not a journal article. Nine observed hue fills in a 1548 by 803 px axis. An additional neutral is a design adaptation for larger sets. Retain input coordinate aspect and use a separate lookup. Assignment adapts the colors to the supplied groups.",
+    "colors": [
+      "#F8766D",
+      "#619CFF",
+      "#00BA38",
+      "#DB72FB",
+      "#D39200",
+      "#00B9E3",
+      "#FF61C3",
+      "#93AA00",
+      "#00C19F",
+      "#555555"
+    ]
+  },
+  {
+    "kind": "field",
+    "panel": "Jambor et al. Fig 7, row 4",
+    "url": "https://doi.org/10.1371/journal.pbio.3001161.g007",
+    "notes": "Two-channel green and magenta composite in the normal vision column. Preserve grayscale single channels and native aspect. Never infer channel identities.",
+    "colors": [
+      "#00FF00",
+      "#FF00FF"
+    ]
+  }
+]

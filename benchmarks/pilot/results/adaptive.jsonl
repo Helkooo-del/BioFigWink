@@ -1,0 +1,16 @@
+{"name": "paired-1", "width_mm": 85, "verified_counts": true, "colors": "reference adaptation"}
+{"name": "paired-1", "width_mm": 174, "verified_counts": true, "colors": "reference adaptation"}
+{"name": "paired-2", "width_mm": 85, "verified_counts": true, "colors": "reference adaptation"}
+{"name": "paired-2", "width_mm": 174, "verified_counts": true, "colors": "reference adaptation"}
+{"name": "trace-1", "width_mm": 85, "verified_counts": true, "colors": "reference adaptation"}
+{"name": "trace-1", "width_mm": 174, "verified_counts": true, "colors": "reference adaptation"}
+{"name": "trace-2", "width_mm": 85, "verified_counts": true, "colors": "reference adaptation"}
+{"name": "trace-2", "width_mm": 174, "verified_counts": true, "colors": "reference adaptation"}
+{"name": "embedding-1", "width_mm": 85, "verified_counts": true, "colors": "reference adaptation", "group_key_checked": true, "simulation_warnings": 0, "original_view_warnings": 6}
+{"name": "embedding-1", "width_mm": 174, "verified_counts": true, "colors": "reference adaptation", "group_key_checked": true, "simulation_warnings": 0, "original_view_warnings": 6}
+{"name": "embedding-2", "width_mm": 85, "verified_counts": true, "colors": "reference adaptation", "group_key_checked": true, "simulation_warnings": 0, "original_view_warnings": 11}
+{"name": "embedding-2", "width_mm": 174, "verified_counts": true, "colors": "reference adaptation", "group_key_checked": true, "simulation_warnings": 0, "original_view_warnings": 11}
+{"name": "field-1", "width_mm": 85, "verified_counts": true, "colors": "reference adaptation", "layout": "rows", "pdf_min_dpi": 436.0}
+{"name": "field-1", "width_mm": 174, "verified_counts": true, "colors": "reference adaptation", "layout": "pairs", "pdf_min_dpi": 426.1}
+{"name": "field-2", "width_mm": 85, "verified_counts": true, "colors": "job", "layout": "rows", "pdf_min_dpi": 335.6}
+{"name": "field-2", "width_mm": 174, "verified_counts": true, "colors": "job", "layout": "pairs", "pdf_min_dpi": 330.5}

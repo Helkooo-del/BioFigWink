@@ -16,6 +16,8 @@
 python biofigwink/scripts/render.py examples/geo/paired.json geo-output
 ```
 
+确认各列含义后可将 `kind` 设为 `auto`。程序按实验结构选择图型，结合[分图记录](biofigwink/references/panels.json)调整配色，并根据显微图原始像素重新排版。
+
 [八组真实数据测试记录](benchmarks/pilot/README.md)涵盖配对实验、连续监测、单细胞分群和荧光显微图，分别记录了文件检查和目视复查结果。
 
 ### 细胞荧光显微成像

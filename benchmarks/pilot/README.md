@@ -2,7 +2,7 @@
 
 Eight real-data jobs exercise four rendering paths. Each job fixes the input, display settings and intended comparison. This is an engineering regression set. Its performance cannot establish first-attempt success on unseen studies or rank AI assistants.
 
-## Results
+## Initial results at [d9b1d2c](https://github.com/Helkooo-del/BioFigWink/tree/d9b1d2c)
 
 The [original CSV profiler](results/baseline.jsonl) at [014c807](https://github.com/Helkooo-del/BioFigWink/tree/014c807) found four and ten complete pairs and flagged uneven sampling in both traces. Image inspection falls outside its scope. Timings cover only the named operation on one Windows host.
 
@@ -21,7 +21,7 @@ All eight [first renders](results/first.jsonl) passed structural checks. Visual 
 
 Traces use the first three sorted IDs and the first 24 hours per subject, breaking intervals over 7.5 min. Cell counts describe the displayed subsets. Both fields use linear display ranges, grayscale channels and an additive merge. No calibration was assumed. See [the job definitions](prepare.py) for all ranges, colors and crop coordinates. Source terms apply to the data.
 
-## Reproduce
+## Reproduce the original pilot
 
 Start in the repository root with Python 3.12, Rscript on PATH, Arial and network access. Use fresh output directories. The atlas preparation fetches additional data for the original gallery.
 
@@ -42,3 +42,22 @@ To probe the baseline, use `python ../benchmarks/pilot/baseline.py jobs PATH_TO_
 ## Portability
 
 The Python path was exercised on Windows with Python 3.12 and Arial. A separate chat-only trial with the [Chinese Lite instructions](../../portable/BioFigWink-Lite.zh.md) and the shuffled sleep table returned code marked unexecuted. Running it locally reproduced 20 values and ten matched differences. Both trials used the same model family. Other AI providers and local models remain untested. Run `python tools/portable.py --check` from the repository root to check the standalone instructions against their sources.
+
+## Adaptive layout experiment
+
+The follow-up uses the same eight datasets at 85 and 174 mm. The widths are test settings. The engine chooses the chart family from specified column roles and rejects ambiguous designs. It uses a [small offline reference list](../../biofigwink/references/panels.json) with three journal figures and one software tutorial. Colors are adapted to the data. Three-channel RGB keeps its explicit order. The experiment does not test live literature search.
+
+[Export audit](results/adaptive.jsonl) covers 16 renders. The independent script rereads the data, checks summary counts or ROI coordinates and source fingerprints, and reopens the output files. For microscopy it measures the original pixels and print boxes embedded in each PDF. In the two 174 mm layouts the lowest native resolution improved from 205.4 to 426.1 dpi and from 157.1 to 330.5 dpi. Full images sit beside their crops at the wider size. Image bounds and display ranges stay fixed.
+
+The two automatic UMAP mappings triggered zero distance warnings in the simulated protan and deutan views. The original-view screen still flagged 6 and 11 pairs respectively for similar lightness or low color distance. The renderer exports separate black-on-gray panels for each group, retaining the original positions and highlighting the named group. These are internal checks. Independent human reviews, local-model execution and cross-provider tests remain open.
+
+After preparing the jobs as above, run these commands from the work directory with the current checkout. Use an independent Python environment with PyMuPDF for the final audit if needed.
+
+```bash
+python ../benchmarks/pilot/adaptive.py jobs adaptive
+python ../benchmarks/pilot/run.py adaptive single --width 85
+python ../benchmarks/pilot/run.py adaptive double --width 174
+python ../benchmarks/pilot/audit.py adaptive single double
+```
+
+The [single](results/adaptive-85.jsonl) and [double](results/adaptive-174.jsonl) logs show rendering times and screen flags. See the separate audit for color warnings. Only reviewed public test inputs should be used with these development scripts.

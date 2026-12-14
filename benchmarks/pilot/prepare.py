@@ -113,7 +113,7 @@ save(
     "field",
     85,
     "ImageJ FluorescentCells.tif, https://imagej.net/ij/images/FluorescentCells.zip",
-    "Three planes shown as grayscale and an additive RGB display. Full field above the same central crop. Channel identities and physical calibration are not assigned. The lower-right note is part of the source.",
+    "Three planes shown as grayscale and an additive RGB display. Full field and matching central crop. Channel identities and physical calibration are not assigned. The lower-right note is part of the source.",
     roi=[128, 128, 256, 256],
     channels=[
         dict(

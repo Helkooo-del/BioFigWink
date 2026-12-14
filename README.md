@@ -16,6 +16,8 @@
 python biofigwink/scripts/render.py examples/geo/paired.json geo-output
 ```
 
+Set `kind` to `auto` after assigning column roles. The renderer can choose a layout, adapt colors from the [reference list](biofigwink/references/panels.json) and reflow microscopy panels to preserve native resolution.
+
 [Eight real-data development cases](benchmarks/pilot/README.md) cover pairs, traces, embeddings and fluorescence images. The report separates file checks from visual review and lists untested environments.
 
 ### Fluorescence microscopy

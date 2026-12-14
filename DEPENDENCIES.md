@@ -17,3 +17,5 @@ The offline simulation suite also uses SciPy and scikit-learn (BSD-3-Clause) and
 The optional Prism bridge uses a separately installed Windows application. No GraphPad program or template is bundled. The real-data example credits the original GEO study and Bioconductor data processing in [the example notes](examples/geo/README.md). MIT covers the project code, not third-party software or upstream datasets.
 
 The [public-data gallery](examples/atlas/README.md) additionally uses h5py, SciPy and xlrd. R datasets, Bioconductor DESeq2 and PyMOL are separate tools for regenerating the tables and structures. Source data require network access on first use. The annotated BBBC014 fields are adapted from Ilya Ravkin (CC BY 3.0). The 10x Genomics tissue image and count-based figures use CC BY 4.0 data. See the linked captions for attribution, changes and original terms.
+
+The optional development audit in benchmarks/pilot/audit.py uses [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) in a separate environment to inspect exported PDFs. Review the upstream terms before use. Neither the renderer nor the installed skill requires it.

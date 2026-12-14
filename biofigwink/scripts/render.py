@@ -17,11 +17,15 @@ from matplotlib.patches import Rectangle
 from PIL import Image
 
 if __package__:
+    from .adapt import adapt, choose_kind, field_layout
     from .figure_data import verify_points
     from .publication import apply_style, export_figure, new_figure
+    from .visual_qc import palette_check
 else:
+    from adapt import adapt, choose_kind, field_layout
     from figure_data import verify_points
     from publication import apply_style, export_figure, new_figure
+    from visual_qc import palette_check
 
 
 def read_table(path, names):
@@ -158,13 +162,20 @@ def segments(path, job):
 
 def draw_traces(paths, job, w):
     groups = list(segments(paths[0], job))
-    fig = new_figure(w, 24 * len(groups) + 11, layout="constrained")
+    strip_mm = min(34, max(19, (w - 20) / job.get("_aspect", 4.87)))
+    fig = new_figure(w, strip_mm * len(groups) + 13, layout="constrained")
     axes = fig.subplots(len(groups), 1, sharex=True, sharey=True, squeeze=False)[:, 0]
     stats = {}
     for ax, (uid, parts) in zip(axes, groups):
+        density = sum(map(len, parts)) / max(1, w - 20)
         for xy in parts:
             (line,) = ax.plot(
-                *xy.T, color=job["accent"], lw=0.88, marker="o", ms=1.55, mew=0
+                *xy.T,
+                color=job["accent"],
+                lw=0.8,
+                marker="o" if len(xy) == 1 or density < 1.5 else None,
+                ms=1.45,
+                mew=0,
             )
             verify_points(line, xy)
         ax.margins(x=0.015, y=0.1)
@@ -187,7 +198,25 @@ def draw_embedding(paths, job, w):
     if set(group) != set(palette):
         raise ValueError("Palette must identify all and only the displayed groups")
     n = {g: int(np.sum(group == g)) for g in palette}
-    tall = w < 120
+    from matplotlib.textpath import TextPath
+
+    longest = (
+        max(
+            TextPath(
+                (0, 0),
+                label,
+                size=mpl.rcParams["ytick.labelsize"]
+                if isinstance(mpl.rcParams["ytick.labelsize"], (int, float))
+                else 6.5,
+            )
+            .get_extents()
+            .width
+            for label in palette
+        )
+        * 25.4
+        / 72
+    )
+    tall = w < 92 + longest
     h = max(44, min(79, w * 0.55)) if tall else max(w * 0.43, len(n) * 5.4 + 12)
     fig = new_figure(w, h + len(n) * 5 + 14 if tall else h, layout="constrained")
     ax, key = (
@@ -222,6 +251,44 @@ def draw_embedding(paths, job, w):
     key.tick_params(axis="y", length=0)
     key.locator_params(axis="x", nbins=3)
     return fig, {"cells": len(rows), "groups": n}
+
+
+def draw_group_key(embedding, stats, w):
+    """Reuse the verified artists. Black cells belong to the named group."""
+    import textwrap
+
+    order = sorted(stats["groups"], key=lambda g: -stats["groups"][g])
+    layers = [
+        np.asarray(layer.get_offsets()) for layer in embedding.axes[0].collections
+    ]
+    if [len(layer) for layer in layers] != [stats["groups"][g] for g in order]:
+        raise ValueError("Inconsistent group layers")
+    ncol = 2 if w < 120 else (5 if len(order) == 10 else 4)
+    ncol = min(ncol, len(order))
+    nrow = math.ceil(len(order) / ncol)
+    h = nrow * (min(32, w / ncol * 0.74) + 10)
+    fig = new_figure(w, h, layout="constrained")
+    grid = fig.subplots(nrow, ncol, squeeze=False, sharex=True, sharey=True)
+    for i, axis in enumerate(grid.flat):
+        axis.set_axis_off()
+        if i >= len(order):
+            continue
+        axis.set_aspect("equal", adjustable="box")
+        for k in sorted(range(len(order)), key=lambda k: k == i):
+            xy = layers[k]
+            artist = axis.scatter(
+                *xy.T,
+                s=1.4 if k == i else 1,
+                color="black" if k == i else "#D5D5D5",
+                lw=0,
+                rasterized=len(order) * stats["cells"] > 4800,
+            )
+            verify_points(artist, xy)
+        label = textwrap.fill(
+            order[i], width=max(15, int(w / ncol / 1.65)), break_long_words=False
+        )
+        axis.set_title(label, fontsize=6.5, pad=2)
+    return fig
 
 
 def draw_field(paths, job, w):
@@ -262,13 +329,28 @@ def draw_field(paths, job, w):
     rgb = sum(a[..., None] * to_rgb(c["color"]) for a, c in zip(planes, channels))
     merged = np.clip(rgb, 0, 1)
     cols = len(channels) + 1
-    unit = (w - 12) / cols
-    fig = new_figure(w, unit * (height / width + s / r) + 14, layout="constrained")
-    axes = fig.subplots(2, cols, height_ratios=[height / width, s / r])
+    minimum = number(job.get("min_native_dpi", 300))
+    mode, full, crop, initial = field_layout(w, cols, width, height, r, s, minimum)
+    fh, ch = full * height / width, crop * s / r
+    canvas_h = (fh + ch + 1.5 if mode == "rows" else max(fh, ch)) + 8
+    fig = new_figure(w, canvas_h, layout="none")
+
+    def panel(x0, y0, dx, dy):
+        return fig.add_axes([x0 / w, y0 / canvas_h, dx / w, dy / canvas_h])
+
     for i, (label, plane) in enumerate(
         zip([c["label"] for c in channels] + ["Merge"], planes + [merged])
     ):
-        ax, detail = axes[:, i]
+        if mode == "rows":
+            left = 1.5 + i * (full + 1.5)
+            ax = panel(left, 1.5 + ch + 1.5, full, fh)
+            detail = panel(left, 1.5, crop, ch)
+            mid = left + full / 2
+        else:
+            left = 1.5 + i * (full + 1 + crop + 3.2)
+            ax = panel(left, 1.5 + (max(fh, ch) - fh) / 2, full, fh)
+            detail = panel(left + full + 1, 1.5 + (max(fh, ch) - ch) / 2, crop, ch)
+            mid = left + (full + crop + 1) / 2
         for target, arr in [(ax, plane), (detail, plane[y : y + s, x : x + r])]:
             target.set_axis_off()
             target.imshow(arr, interpolation="none", cmap="gray", vmin=0, vmax=1)
@@ -278,8 +360,11 @@ def draw_field(paths, job, w):
                     (x - 0.5, y - 0.5), r, s, edgecolor="white", lw=0.65, fill=False
                 )
             )
-        ax.set_title(label)
+        fig.text(mid / w, 1 - 3.25 / canvas_h, label, ha="center", va="center")
     return fig, {
+        "layout": mode,
+        "initial_dpi": round(initial, 1),
+        "minimum_dpi": minimum,
         "pixels": [width, height],
         "roi": roi,
         "calibration": "no physical scale drawn",
@@ -300,7 +385,7 @@ def run(config, destination):
     config = Path(config).resolve()
     dest = Path(destination)
     job = json.loads(config.read_text(encoding="utf-8-sig"))
-    kind = job["kind"]
+    kind = choose_kind(job)
     if job.get("version") != 1 or kind not in DRAW:
         raise ValueError("Unknown job type or version")
     if not job.get("source") or not job.get("caption"):
@@ -320,6 +405,17 @@ def run(config, destination):
     with mpl.rc_context():
         apply_style(chinese=bool(job.get("chinese")))
         mpl.rcParams.update({"figure.dpi": 144, "svg.hashsalt": "biofigwink"})
+        groups = None
+        if kind == "embedding" and "palette" not in job:
+            groups = [row[0] for row in read_table(paths[0], [job["group"]])]
+        job, design = adapt(job, groups)
+        if kind == "embedding":
+            design["palette"] = job["palette"]
+            design["color_checks"] = palette_check(job["palette"])
+        if kind == "field":
+            design["channel_colors"] = [c["color"] for c in job["channels"]]
+        if kind in ("paired", "trace"):
+            design["accent"] = job["accent"]
         fig, stats = DRAW[kind](paths, job, w)
         try:
             dest.mkdir(parents=True, exist_ok=False)
@@ -329,7 +425,7 @@ def run(config, destination):
                 dest / "figure",
                 size,
                 sources=[config] + paths,
-                review={"min_pt": 6},
+                review={"min_pt": 6, "min_dpi": stats.get("minimum_dpi", 300)},
             )
             report = dict(
                 version=1,
@@ -337,6 +433,8 @@ def run(config, destination):
                 job_sha256=qc["sources"][0]["sha256"],
                 inputs=dict(zip(files, [f["sha256"] for f in qc["sources"][1:]])),
                 metrics=stats,
+                design=design,
+                rasters=qc["screening"]["raster_estimates"],
                 size_mm=[round(float(s), 3) for s in size],
                 structure=qc["structural_status"],
                 flags=qc["screening"]["flags"],
@@ -346,8 +444,47 @@ def run(config, destination):
                 outputs={k: v["sha256"] for k, v in qc["files"].items()},
                 elapsed_seconds=round(time.perf_counter() - start, 3),
             )
+            if (
+                kind == "embedding"
+                and design["color_checks"]
+                and len(stats["groups"]) <= 10
+            ):
+                proof = draw_group_key(fig, stats, w)
+                try:
+                    key = export_figure(
+                        proof,
+                        dest / "groups",
+                        tuple(proof.get_size_inches() * 25.4),
+                        sources=[config] + paths,
+                        review={"min_pt": 6},
+                    )
+                    report["group_key"] = {
+                        "structure": key["structural_status"],
+                        "flags": key["screening"]["flags"],
+                        "outputs": {k: v["sha256"] for k, v in key["files"].items()},
+                    }
+                    (dest / "groups.txt").write_text(
+                        "Each panel highlights the named group in black. Remaining cells are gray. Coordinates and scale are shared.\n"
+                        + job["source"]
+                        + "\n",
+                        encoding="utf8",
+                    )
+                finally:
+                    plt.close(proof)
+            if kind == "field":
+                reading = (
+                    "Each channel shows the field above its matching crop."
+                    if stats["layout"] == "rows"
+                    else "Each pair shows the field on the left and its matching crop on the right."
+                )
+                design["reading_order"] = reading
             (dest / "caption.txt").write_text(
-                job["caption"] + "\n" + job["source"] + "\n", encoding="utf-8"
+                job["caption"]
+                + "\n"
+                + (design["reading_order"] + "\n" if kind == "field" else "")
+                + job["source"]
+                + "\n",
+                encoding="utf-8",
             )
             (dest / "result.json").write_text(
                 json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False),
