@@ -1,6 +1,8 @@
 # BioFigWink changes
 
-## Main branch after 1.0.0
+## BioFigWink 1.1.0
+
+[Release packages](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)　[Compare with 1.0.0](https://github.com/Helkooo-del/BioFigWink/compare/v1.0.0...v1.1.0)
 
 - Link 23 reader questions to design choices, source panels and failure conditions. Inspect the [guide](biofigwink/references/art-direction.md) and [retrieval examples](biofigwink/references/atlas.md).
 - Index 1,100 focused readings across 1,000 papers. Flag uncertain source details and keep local reference images outside the repository.

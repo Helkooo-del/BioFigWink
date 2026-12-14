@@ -14,7 +14,7 @@ The gap peaks at **0.56 ppm** among the measured concentrations. The first panel
 
 ## Quick start
 
-**Use the current version**　[Download main](https://github.com/Helkooo-del/BioFigWink/archive/refs/heads/main.zip) or clone the repository. The [v1.0.0 release](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0) is an earlier snapshot.
+**[Download v1.1.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)**　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-skill.zip)　[Portable ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-portable.zip)　[Full source with examples](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.1.0.zip)
 
 | Environment | How to start |
 | --- | --- |

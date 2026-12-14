@@ -27,7 +27,7 @@ def package(destination):
             not in names
         ):
             raise ValueError("Missing entry point")
-        target = destination / f"BioFigWink-1.0.0-{kind}.zip"
+        target = destination / f"BioFigWink-1.1.0-{kind}.zip"
         with zipfile.ZipFile(target, "w") as archive:
             for path in sorted(names):
                 info = zipfile.ZipInfo(

@@ -14,7 +14,7 @@
 
 ## 快速开始
 
-**使用当前版本**　[下载 main 分支](https://github.com/Helkooo-del/BioFigWink/archive/refs/heads/main.zip)或克隆仓库。[v1.0.0 发布包](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0)保留了较早版本。
+**[下载 v1.1.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)**　[技能安装包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-skill.zip)　[通用指令包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-portable.zip)　[含示例的完整源码](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.1.0.zip)
 
 | 使用环境 | 使用方式 |
 | --- | --- |
