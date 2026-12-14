@@ -1,0 +1,22 @@
+# Run from the gallery working directory after fetch.py.
+suppressPackageStartupMessages(library(DESeq2))
+dir.create("data", showWarnings=FALSE)
+write.csv(datasets::CO2, "data/grass.csv", row.names=FALSE)
+load("input/airway.RData")
+x <- assay(airway)
+m <- as.data.frame(colData(airway))
+stopifnot(all(colnames(x)==as.character(m$Run)), all(m$albut=="untrt"),
+          ncol(x)==8, all(table(m$cell,m$dex)==1), !anyDuplicated(rownames(x)))
+m$dex <- relevel(factor(m$dex), "untrt")
+dds <- DESeqDataSetFromMatrix(x, m, ~cell + dex)
+dds <- DESeq(dds)
+res <- results(dds, contrast=c("dex","trt","untrt"), alpha=0.05)
+print(summary(res))
+tab <- data.frame(id=rownames(res), symbol=rowData(airway)$symbol, as.data.frame(res))
+write.csv(tab, "data/dex.csv", row.names=FALSE)
+sel <- order(tab$padj,tab$id,na.last=NA)[1:16]
+print(tab[sel,])
+norm <- counts(dds, normalized=TRUE)
+write.csv(data.frame(id=tab$id[sel], norm[sel,]),"data/heat.csv",row.names=FALSE)
+write.csv(data.frame(m[,c("Run","SampleName","dex","cell")],sizeFactor=sizeFactors(dds)),"data/libraries.csv",row.names=FALSE)
+writeLines(capture.output(sessionInfo()),"data/R-version.txt")

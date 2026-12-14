@@ -4,9 +4,19 @@
 
 **Scientific figures from the data up.** A Codex skill and standalone Python tools for choosing a plot, arranging panels and checking the exported files. Designed for researchers who want to keep control of the evidence and edit the result.
 
-![UMAP, detection fractions, marker expression and four feature maps of simulated blood cells](examples/singlecell.png)
+[Seven figures from public data](examples/atlas/README.md) with sources, processing steps and full legends.
 
-**Single-cell RNA-seq.** A 3,600-cell simulation. A count matrix drives the embedding, dot plot and four expression maps. Labels come from the simulation. [Reproduce this figure](examples/README.md#single-cell-rna-seq)
+### Fluorescence microscopy
+
+![Fluorescence microscopy](examples/atlas/microscopy.png)
+
+MCF7 and A549 cells at two TNF-α concentrations. Full fields, boxed details and single channels. Images by Ilya Ravkin, [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Cropped, pseudocolored and annotated.
+
+### Spatial transcriptomics
+
+![Spatial transcriptomics](examples/atlas/spatial.png)
+
+One coronal mouse brain section and 2,702 spots. Cropped H&E and expression maps from [10x Genomics](https://www.10xgenomics.com/datasets/mouse-brain-section-coronal-1-standard-1-1-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Real data from GEO
 
@@ -34,41 +44,45 @@ python -m pip install -r biofigwink/requirements.txt
 
 For the default skill location on macOS or Linux, run `mkdir -p ~/.codex/skills && cp -R biofigwink ~/.codex/skills/`. In Windows PowerShell, run `New-Item -ItemType Directory -Force "$HOME/.codex/skills" | Out-Null` then `Copy-Item -Recurse biofigwink "$HOME/.codex/skills/"`. Restart Codex if needed.
 
-Try this prompt with the included [paired dataset](examples/synthetic.csv).
+Try this prompt with the included [real paired data](examples/geo/GSE52778.csv).
 
-> $biofigwink Plot examples/synthetic.csv. Match each unit by id. Show the original levels and direction of change. Compare layouts at 85 mm, check every coordinate, and return the best figure with source code.
+> $biofigwink Plot CRISPLD2 CPM from examples/geo/GSE52778.csv. Match samples by cell and show both dex conditions. Check the overlapping controls at single-column size.
 
-## Run without an agent
+## More figures
 
-From the repository root, use a fresh Python 3.12 environment. Use empty output directories.
+### Structural biology
 
-```bash
-python -m unittest discover -s biofigwink/tests -v
-python biofigwink/scripts/demo.py demo-pairs
-python examples/gallery.py demo-output/gallery
-python -m pip install -r examples/requirements.txt
-python examples/biology.py demo-output/biology
-```
+![Structural biology](examples/atlas/hemoglobin.png)
 
-The last two commands add the biology examples. The first UMAP run may take longer while Numba compiles. Examples fall back to DejaVu Sans when Arial is unavailable.
+The deoxyhemoglobin tetramer and a heme pocket from [PDB 4HHB](https://www.rcsb.org/structure/4HHB).
 
-## More examples
+### Single-cell immunology
 
-All figures and data below are synthetic. [Code, denominators and generation details](examples/README.md)
+![Single-cell immunology](examples/atlas/pbmc.png)
 
-### Flow cytometry
-![Two CD4 CD8 quadrant plots and a matched comparison of eight synthetic samples](examples/flow.png)
+2,638 cells from one donor, matched by barcode to raw UMI counts for 16 markers. [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with Scanpy annotations.
 
-### Cell imaging
-![Procedurally simulated reporter redistribution and paired field medians](examples/imaging.png)
+### Paired RNA sequencing
 
-### Sensor characterization
-![Simulated time courses, plateau responses, deviations and paired differences](examples/sensor.png)
+![Paired RNA sequencing](examples/atlas/airway.png)
 
-### Two questions, one dataset
-<img src="examples/paired.png" width="47%" alt="Paired levels"><img src="examples/changes.png" width="47%" alt="Signed changes">
+Dexamethasone response in four paired cell lines from GSE52778.
 
-The left view retains each starting value. The right view makes the one decrease easy to find.
+### Ecology
+
+![Ecology](examples/atlas/penguins.png)
+
+Bill and flipper measurements with species-specific distributions for 342 Palmer penguins.
+
+### Plant physiology
+
+![Plant physiology](examples/atlas/grass.png)
+
+Twelve plants at seven ambient carbon dioxide concentrations.
+
+## Reproduce the examples
+
+[Public data, full legends and commands](examples/atlas/README.md)　[Offline software tests](examples/README.md)
 
 ## Scope and privacy
 

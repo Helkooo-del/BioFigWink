@@ -1,0 +1,4 @@
+-r ../../biofigwink/requirements.txt
+h5py>=3.11
+scipy>=1.13
+xlrd>=2.0.1

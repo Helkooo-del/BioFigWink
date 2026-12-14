@@ -4,9 +4,19 @@
 
 一套面向生命科学研究者的 Codex 科研绘图技能和 Python 工具。从原始观测与实验设计出发，选择图型、排列证据、检查成图，导出可编辑的 PDF、SVG 和高清 PNG。
 
-![单细胞转录组示例](examples/singlecell.png)
+[七组真实数据的完整图注](examples/atlas/图注.md)　[数据来源与复现步骤](examples/atlas/README.md)
 
-**单细胞转录组**　模拟 3,600 个细胞和 120 个基因。UMAP、气泡图和四张表达图来自同一计数矩阵。细胞身份来自模拟设定。点面积表示检出比例，颜色表示平均对数归一化表达量。
+### 细胞荧光显微成像
+
+![细胞荧光显微成像](examples/atlas/microscopy.png)
+
+MCF7 与 A549 的 NF-κB 免疫荧光。首行白框对应下方两个单通道和合并图。原片由 Ilya Ravkin 提供，来自 [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014)，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 裁切、伪彩合并和标注。
+
+### 空间转录组
+
+![空间转录组](examples/atlas/spatial.png)
+
+同一张小鼠脑冠状切片的 H&E 组织图与 2,702 个测点的空间表达。根据 [10x Genomics](https://www.10xgenomics.com/datasets/mouse-brain-section-coronal-1-standard-1-1-0) 原图裁切和计数重绘，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
 ## 真实数据实例
 
@@ -33,47 +43,41 @@ Copy-Item -Recurse biofigwink "$HOME/.codex/skills/"
 
 macOS 和 Linux 可用 `mkdir -p ~/.codex/skills && cp -R biofigwink ~/.codex/skills/`。需要时重新启动 Codex。尝试以下指令。
 
-> $biofigwink 请用 examples/synthetic.csv 画配对数据，按 id 匹配处理前后观测。保留每个样本的原始水平和变化方向，按 85 mm 栏宽比较方案，核对数据后交付成图和源码。
+> $biofigwink 请用 examples/geo/GSE52778.csv 中的 CPM 绘图，按 cell 配对两种 dex 条件。保留各细胞系的表达值与变化方向，检查单栏尺寸下的重合点。
 
-## 生命科学示例
+## 更多真实数据图例
 
-以下示例均为程序模拟。数值和图像仅用于演示图形设计及数据核对。
+### 结构生物学
 
-### 免疫学
+![结构生物学](examples/atlas/hemoglobin.png)
 
-![模拟流式细胞术](examples/flow.png)
+根据 [PDB 4HHB](https://www.rcsb.org/structure/4HHB) 晶体坐标呈现人脱氧血红蛋白四聚体与血红素口袋。
 
-左侧为第一对样本在 CD3+ 父群中的 CD4 与 CD8 四象限分布，右侧为 8 对样本中 CD8 单阳性细胞占父群的百分比。每个条件每个样本模拟 6,500 个事件。
+### 单细胞免疫学
 
-### 细胞生物学
+![单细胞免疫学](examples/atlas/pbmc.png)
 
-![模拟荧光与核质比](examples/imaging.png)
+按条形码将 2,638 个细胞的 Scanpy 注释与 16 个标志基因的原始计数匹配。数据来自 [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
-左侧为第一对模拟视野，青色为 DNA，红色为报告信号，白色标尺代表模拟空间中的 10 μm。右侧每个点代表一个视野中 12 个细胞核质比的中位数。共 6 对视野，配对单位为模拟样本。
+### 配对转录组
 
-### 生物传感器
+![配对转录组](examples/atlas/airway.png)
 
-![模拟传感器数据](examples/sensor.png)
+GSE52778 的四个细胞系，按细胞系配对比较地塞米松处理和对照。
 
-六支传感器的时间响应、平台电流、各传感器相对同浓度均值的偏差，以及浓度从 0 升至 40 μM 的电流变化。
+### 生态学
 
-### 配对数据的两种画法
+![生态学](examples/atlas/penguins.png)
 
-<img src="examples/paired.png" width="47%" alt="配对水平"><img src="examples/changes.png" width="47%" alt="配对变化量">
+342 只南极企鹅的形态实测值与各物种的边缘分布。
 
-左图保留原始水平和个体变化方向，右图更容易定位唯一下降的样本。
+### 植物生理学
 
-## 离线复现
+![植物生理学](examples/atlas/grass.png)
 
-从仓库根目录运行。每次使用空输出目录。首次计算 UMAP 需等待编译。
+12 株稗草在七个二氧化碳浓度下的光合响应。
 
-```bash
-python -m unittest discover -s biofigwink/tests -v
-python biofigwink/scripts/demo.py demo-pairs
-python examples/gallery.py demo-output/gallery
-python -m pip install -r examples/requirements.txt
-python examples/biology.py demo-output/biology
-```
+[完整图注](examples/atlas/图注.md)　[复现命令](examples/atlas/README.md)　[离线测试](examples/README.md)
 
 [工具接口](biofigwink/references/tools.md)　[选图方法](biofigwink/references/data-design.md)　[视觉复核](biofigwink/references/review.md)
 

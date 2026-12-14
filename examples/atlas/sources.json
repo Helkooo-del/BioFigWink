@@ -1,0 +1,89 @@
+{
+  "urls": {
+    "pbmc.h5ad": "https://raw.githubusercontent.com/chanzuckerberg/cellxgene/main/example-dataset/pbmc3k.h5ad",
+    "4HHB.pdb": "https://files.rcsb.org/download/4HHB.pdb",
+    "penguins.csv": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv",
+    "spatial.h5": "https://cf.10xgenomics.com/samples/spatial-exp/1.1.0/V1_Adult_Mouse_Brain/V1_Adult_Mouse_Brain_filtered_feature_bc_matrix.h5",
+    "positions.tar.gz": "https://cf.10xgenomics.com/samples/spatial-exp/1.1.0/V1_Adult_Mouse_Brain/V1_Adult_Mouse_Brain_spatial.tar.gz",
+    "pbmcraw.tar.gz": "https://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz",
+    "airway.RData": "https://raw.githubusercontent.com/bioc/airway/devel/data/airway.RData",
+    "plate.xls": "https://data.broadinstitute.org/bbbc/BBBC014/BBBC014_v1_platemap.xls"
+  },
+  "archive": "https://data.broadinstitute.org/bbbc/BBBC014/BBBC014_v1_images.zip",
+  "fields": [
+    [
+      "E012",
+      62554357,
+      501609,
+      297479131,
+      "BBBC014_v1_images/Channel 2-49-E-01-00.Bmp"
+    ],
+    [
+      "A122",
+      71791214,
+      595490,
+      4230513336,
+      "BBBC014_v1_images/Channel 2-12-A-12-00.Bmp"
+    ],
+    [
+      "E121",
+      86091196,
+      641534,
+      3314735934,
+      "BBBC014_v1_images/Channel 1-60-E-12-00.Bmp"
+    ],
+    [
+      "A012",
+      86732823,
+      508339,
+      3621386314,
+      "BBBC014_v1_images/Channel 2-01-A-01-00.Bmp"
+    ],
+    [
+      "E011",
+      95551818,
+      694911,
+      1920091978,
+      "BBBC014_v1_images/Channel 1-49-E-01-00.Bmp"
+    ],
+    [
+      "E122",
+      98930936,
+      437891,
+      1276071191,
+      "BBBC014_v1_images/Channel 2-60-E-12-00.Bmp"
+    ],
+    [
+      "A121",
+      100032453,
+      735565,
+      3127921102,
+      "BBBC014_v1_images/Channel 1-12-A-12-00.Bmp"
+    ],
+    [
+      "A011",
+      115115114,
+      680534,
+      716279437,
+      "BBBC014_v1_images/Channel 1-01-A-01-00.Bmp"
+    ]
+  ],
+  "sha256": {
+    "E012.bmp": "21c337f54a223ca6c8b28955e4a02816231e2620f9a2b3b1f1f49683e7e823d2",
+    "spatial.h5": "eb78379e02dcf48036abf05b67233e73ecb0d880787feb82f76ff16f6ce01eb3",
+    "plate.xls": "d37615ea43f5d078ab5aec92df6eb54c80e1d00aa03ef543b39f43a9dd4029fb",
+    "A122.bmp": "353e1e72d277217a02fc08f1c8994bc00a9c47e78e6253f3514135e46175917f",
+    "A011.bmp": "06067157a0aec3c53e83dd2c41d1ae2b85b664ec5ae5de384f261fe4f7a578d7",
+    "pbmcraw.tar.gz": "847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5",
+    "pbmc.h5ad": "0db367b991dd95809732b218539ede489bea99113807f62ebd7ccc970025fe38",
+    "A121.bmp": "3f72c2b47e62504c4c2e494e616f06e59fe716a35e6151cb0970c1c2297547c3",
+    "penguins.csv": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+    "4HHB.pdb": "abf382e0fd84b53bd4c08b373d37c0d7fe9fbe1a9a9c3851b2f5f2fbbe627101",
+    "A012.bmp": "8c32d2228e4eb4775e8821ebfe9c49b7d6fc3534b858633b4737830441ca057d",
+    "E121.bmp": "2d1ec8111f036eb4f5a49c27d1347a6e94c584a42ad0a97849b771213394a616",
+    "E011.bmp": "7bcc50eb6bc22366077f8be4ce1f5882a7c9a52e07f6a7b790ea63dd1b72a282",
+    "positions.tar.gz": "46d6b05ba740f232d6bf4b27b9a8846815851e000985fb878f1364bab04e5bd4",
+    "airway.RData": "98d05e82867ae4bed92295eb8863ab6c1aa694876f2b29b455c30a559f801cd0",
+    "E122.bmp": "effd93fb1f17125eb1516095153b5e8e47ec510695207ee43b432c5c3e650f25"
+  }
+}
