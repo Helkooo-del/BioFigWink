@@ -234,15 +234,44 @@ def blot(files, j, w):
     )
     centers = [(lo + hi) / 2 for lo, hi, _ in runs]
     names = [label for _, _, label in runs]
-    # Conservative horizontal fit in mm. Retain a vertical fallback for dense scans.
-    spans = [len(label) * 1.65 + 1 for label in names]
-    space = np.diff(centers) * width / b
-    rotate = any(gap < (a + c) / 2 for gap, a, c in zip(space, spans, spans[1:]))
-    rotate |= any(
-        min(v + 0.5, b - 0.5 - v) * width / b < span / 2
-        for v, span in zip(centers, spans)
+    from matplotlib.font_manager import FontProperties
+    from matplotlib.textpath import TextToPath
+
+    # Check the actual font at print size before rotating dense lane labels.
+    font = FontProperties(size=7)
+    path = TextToPath()
+
+    def span(label):
+        return (
+            max(
+                path.get_text_width_height_descent(line, font, False)[0]
+                for line in label.splitlines()
+            )
+            * 25.4
+            / 72
+            + 1.2
+        )
+
+    def fits(lines):
+        sizes = [span(label) for label in lines]
+        return all(
+            gap >= (a + c) / 2
+            for gap, a, c in zip(np.diff(centers) * width / b, sizes, sizes[1:])
+        ) and all(
+            min(v + 0.5, b - 0.5 - v) * width / b >= size / 2
+            for v, size in zip(centers, sizes)
+        )
+
+    rotate = not fits(names)
+    if rotate and all("\n" not in v for v in names):
+        wrapped = [label.replace(" ", "\n", 1) for label in names]
+        if fits(wrapped):
+            names, rotate = wrapped, False
+    head = (
+        max(12, max(map(span, names)) + 5)
+        if rotate
+        else 5 + 3.2 * max(len(v.splitlines()) for v in names)
     )
-    head = max(12, max(spans) + 5) if rotate else 7
     top = 5 if marks else 2
     fig = new_figure(w, height + head + top, layout="none")
     ax = fig.add_axes(
@@ -254,7 +283,7 @@ def blot(files, j, w):
         ]
     )
     ax.imshow(im, interpolation="none")
-    ax.set_xticks(centers, names, rotation=90 if rotate else 0, va="top")
+    ax.set_xticks(centers, names, rotation=90 if rotate else 0, va="top", fontsize=7)
     ax.tick_params(axis="x", pad=4, length=0)
     for lo, hi, _ in runs:
         if hi > lo:

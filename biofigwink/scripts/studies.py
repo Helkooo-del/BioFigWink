@@ -210,12 +210,11 @@ def flow(files, j, w):
                 ticker.FuncFormatter(lambda x, p: f"{x / 1000:g}k" if x else "0")
             )
     pct = 100 * pos / n
-    bar.hlines(range(len(rows)), 0, pct, color=".73", lw=1)
     points = bar.scatter(pct, range(len(rows)), s=16, c="black")
     verify_points(points, np.column_stack([pct, np.arange(len(rows))]))
     bar.set_yticks(range(len(rows)), names)
     bar.set_ylim(len(rows) - 0.45, -0.55)
-    bar.set(xlim=(-6, 106), xlabel=j["parent"] + " (%)", title=j["population"])
+    bar.set(xlim=(-6, 106), xlabel="% of " + j["parent"], title=j["population"])
     bar.set_xticks([0, 50, 100])
     bar.spines["left"].set_visible(False)
     bar.tick_params(axis="y", length=0)
@@ -321,6 +320,8 @@ def spatial(files, j, w):
         upper > 0 and np.isfinite(upper) and upper >= v.max(),
         "Shared maximum would clip values",
     )
+    diameter = float(j["diameter_px"])
+    need(0 < diameter <= min(h, b), "Check the native spot diameter")
     canvas = w / 3 * h / b + 21
     fig = new_figure(w, canvas, layout="none")
     axes = [
@@ -339,10 +340,14 @@ def spatial(files, j, w):
         if k == 0:
             ax.imshow(image, interpolation="none")
         else:
+            # Preserve spot centres and footprint. Dark neutral separates signal from gaps.
+            ax.add_patch(
+                Rectangle((-0.5, -0.5), b, h, facecolor="#202020", lw=0, zorder=0)
+            )
             artist = ax.scatter(
                 *xy.T,
                 c=v[:, k - 1],
-                s=(w / 3 * 2.835 * j["diameter_px"] / b) ** 2 * 0.79,
+                s=((w / 3 - 2.6) * 72 / 25.4 * diameter / b) ** 2,
                 cmap="viridis",
                 norm=norm,
                 lw=0,

@@ -91,7 +91,12 @@ def risk_placement(job):
 
 
 def plan(kind, job):
-    for key, target in (("show_ids", "paired"), ("group_runs", "blot")):
+    for key, target in (
+        ("show_counts", "embedding"),
+        ("detail_channels", "field"),
+        ("show_ids", "paired"),
+        ("group_runs", "blot"),
+    ):
         if key in job and (kind != target or type(job[key]) is not bool):
             raise ValueError(f"{key} requires a boolean for {target} only")
     canvas, caption, methods = CHECKS[kind]
@@ -129,19 +134,29 @@ def plan(kind, job):
                 ):
                     raise ValueError(f"Include deferred condition in caption: {value}")
         review["group_plan"] = result
+    if kind != "paired" and "change_view" in job:
+        raise ValueError("change_view applies only to paired change")
     if kind == "paired":
         focus = job.get("reader_goal", "levels_and_change")
+        if "change_view" in job and focus != "change":
+            raise ValueError("change_view applies only to paired change")
         if focus not in ("levels_and_change", "change", "levels"):
             raise ValueError("Unknown paired reader_goal")
         if focus in ("change", "levels"):
             if job.get("show_ids"):
                 raise ValueError("Use a linked view if readers need sample IDs")
         if focus == "levels":
-            review["canvas"] = "measurement units, condition names and distribution scale"
-            review["caption"] = "paired sampling, marginal distributions and denominator"
+            review["canvas"] = (
+                "measurement units, condition names and distribution scale"
+            )
+            review["caption"] = (
+                "paired sampling, marginal distributions and denominator"
+            )
         if focus == "change":
             review["canvas"] = "signed change with units, zero and observational unit"
-            review["caption"] = "second condition minus first, one bar per pair, descending order"
+            review["caption"] = (
+                "second condition minus first, one bar per pair, descending order"
+            )
             review["records"] += ", both original values and pair key"
         review["paired_focus"] = focus
         review["row_ids"] = "visible" if job.get("show_ids") else "records only"

@@ -4,11 +4,18 @@ import argparse
 import json
 from pathlib import Path
 
+if __package__:
+    from .atlas import lookup
+else:
+    from atlas import lookup
+
 LIBRARY = Path(__file__).resolve().parents[1] / "references" / "decisions.json"
 
 
 def decide(design, goal=None):
     """Return a reading list, a competing layout and limits. No text-mined visual claims."""
+    if design == "distribution":
+        design = "independent"
     index = json.loads(LIBRARY.read_text(encoding="utf-8"))
     candidates = []
     for item in index["routes"]:
@@ -23,8 +30,19 @@ def decide(design, goal=None):
     return {
         "status": "inspect_panels" if candidates else "search_required",
         "candidates": candidates,
+        "related_figures": lookup(design) if candidates else [],
+        "scope": "Check the panel, units, denominator and scale before transfer.",
         "visual_review": "pending",
     }
+
+
+def change_view(count, width_mm, requested="auto"):
+    """Conservative draft heuristic, not a publisher standard."""
+    if requested not in {"auto", "ranked", "ecdf"} or count < 1:
+        raise ValueError("Expected complete pairs and auto, ranked or ecdf")
+    if requested != "auto":
+        return requested
+    return "ecdf" if (width_mm - 17) / count < 0.6 else "ranked"
 
 
 def paired_review(pairs, width_mm, goal):
@@ -32,6 +50,8 @@ def paired_review(pairs, width_mm, goal):
     record = decide("paired", goal)
     if not record["candidates"]:
         raise ValueError("Unknown paired reader goal")
+    if not pairs:
+        raise ValueError("No complete observations")
     changes = [b - a for _, a, b in pairs]
     notes = []
     if len(set(changes)) == 1:

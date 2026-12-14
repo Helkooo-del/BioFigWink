@@ -12,7 +12,21 @@
     "fluor": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4707368/",
     "dose": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11084272/",
     "km": "https://www.nejm.org/doi/full/10.1056/NEJMoa1713709",
-    "glucose": "https://doi.org/10.1371/journal.pbio.2005143.g002"
+    "glucose": "https://doi.org/10.1371/journal.pbio.2005143.g002",
+    "pmc7267778f2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7267778/#fig2",
+    "pmc11147770f3": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11147770/#Fig3",
+    "pmc10518256f2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10518256/#Fig2",
+    "pmc12847955f4": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12847955/#Fig4",
+    "pmc11779641f4": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779641/#Fig4",
+    "pmc13097791f1": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13097791/#F1",
+    "pmc7617692f7": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617692/#F7",
+    "pmc12727532f5": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727532/#Fig5",
+    "pmc7617805f2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617805/#F2",
+    "pmc12092251f4": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092251/#Fig4",
+    "pmc7927916f2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7927916/#fig2",
+    "pmc7772752f4": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7772752/#fig4",
+    "pmc9912939f1": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9912939/#F1",
+    "pmc7612807f2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612807/#F2"
   },
   "routes": [
     {
@@ -189,6 +203,100 @@
       "limit": "核对版本、链方向和坐标原点，未对齐的证据不可叠加。",
       "panels": [
         "genome 3"
+      ]
+    },
+    {
+      "design": "flow",
+      "goal": "frequency",
+      "question": "门内群体占母群的比例如何变化",
+      "first": "代表性门图与各生物学重复的比例",
+      "alternative": "门已在方法中定义且只比较频率时，用独立样本分布",
+      "limit": "核对母门、变换和分母。门图只说明选择，不能由单个视野推算组间变异。",
+      "panels": [
+        "pmc7267778f2 2H–I",
+        "pmc11147770f3 3b–c"
+      ]
+    },
+    {
+      "design": "differential",
+      "goal": "contrast",
+      "question": "效应大小与统计证据是否同时突出",
+      "first": "全量效应与校正后显著性的二维分布",
+      "alternative": "已选基因在样本间的方向与一致性用表达矩阵",
+      "limit": "需有对应层级的样本值才能画矩阵。记录零值和缺失处理，不能把未检验项画成阴性。",
+      "panels": [
+        "pmc10518256f2 2d",
+        "pmc12847955f4 4b"
+      ]
+    },
+    {
+      "design": "dose",
+      "goal": "response",
+      "question": "浓度是否改变响应幅度",
+      "first": "按真实浓度比较多组响应",
+      "alternative": "没有可靠拟合时按剂量展示各组观测和汇总",
+      "limit": "区分浓度梯度与固定处理。零剂量不能取对数，未证明平台时不估半效浓度。",
+      "panels": [
+        "pmc11779641f4 4h"
+      ]
+    },
+    {
+      "design": "mechanism",
+      "goal": "relation",
+      "question": "关键关系的方向和证据等级",
+      "first": "在对应区室标明过程和方向",
+      "alternative": "按状态变化对齐前后结构或分阶段展示",
+      "limit": "区分推测和直接观察。不得由共现添加因果箭头，示意曲线不能冒充实测。",
+      "panels": [
+        "pmc13097791f1 1A",
+        "pmc7617692f7 7C"
+      ]
+    },
+    {
+      "design": "structure",
+      "goal": "geometry",
+      "question": "构象与位点几何是否变化",
+      "first": "同一坐标系内叠合并突出局部",
+      "alternative": "整体定位加同向局部放大",
+      "limit": "记录参照链、残基编号和对齐范围。单一构象不足以证明动态机制。",
+      "panels": [
+        "pmc12727532f5 5a–c",
+        "pmc7617805f2 2A"
+      ]
+    },
+    {
+      "design": "forest",
+      "goal": "effects",
+      "question": "不同终点的效应及不确定性",
+      "first": "共用效应尺度的区间图",
+      "alternative": "不可合并的估计量分面并分别标背景值",
+      "limit": "确认区间水平、参照组和调整变量。比值以一为无效值，差值以零为无效值。",
+      "panels": [
+        "pmc12092251f4 4d"
+      ]
+    },
+    {
+      "design": "correlation",
+      "goal": "association",
+      "question": "连续变量的关联及偏离",
+      "first": "保留原始观测和适用的拟合",
+      "alternative": "重叠密集时改用二维分箱并给出计数尺度",
+      "limit": "核对独立性和尺度。拟合仅在模型成立时显示，关联不代表因果。",
+      "panels": [
+        "pmc7927916f2 2B",
+        "pmc7772752f4 4D"
+      ]
+    },
+    {
+      "design": "composite",
+      "goal": "evidence",
+      "question": "如何将主证据与独立验证关联",
+      "first": "代表性原图与对应统计量成组",
+      "alternative": "先呈现总览再对齐局部证据",
+      "limit": "图像与定量保持语义一致，标明不同样本集。不要为填满版面添加次要终点。",
+      "panels": [
+        "pmc9912939f1 1B–C",
+        "pmc7612807f2 2A–B"
       ]
     }
   ]

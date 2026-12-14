@@ -21,7 +21,7 @@ if __package__:
     from .adapt import adapt, choose_kind, field_layout
     from .audit_labels import audit as audit_labels
     from .comparisons import VIEWS as comparison_views
-    from .decide import decide, paired_review
+    from .decide import decide, paired_review, change_view
     from .figure_data import verify_points
     from .information import plan
     from .publication import apply_style, export_figure, new_figure
@@ -31,7 +31,7 @@ else:
     from adapt import adapt, choose_kind, field_layout
     from audit_labels import audit as audit_labels
     from comparisons import VIEWS as comparison_views
-    from decide import decide, paired_review
+    from decide import decide, paired_review, change_view
     from figure_data import verify_points
     from information import plan
     from publication import apply_style, export_figure, new_figure
@@ -91,6 +91,46 @@ def paired(path, job):
     if all(s.isdecimal() for s in order):
         order.sort(key=int)
     return [(u, groups[u][keys[0]], groups[u][keys[1]]) for u in order]
+
+
+def draw_change_distribution(pairs, job, w):
+    """Keep the full empirical distribution when individual bars would merge."""
+    if not isinstance(job.get("change_label"), str) or not job["change_label"].strip():
+        raise ValueError("Missing change_label")
+    values = np.sort(np.array([b - a for _, a, b in pairs], dtype=float))
+    if not np.isfinite(values).all():
+        raise ValueError("Nonfinite paired change")
+    x, counts = np.unique(values, return_counts=True)
+    lo, hi = min(x[0], 0), max(x[-1], 0)
+    pad = (hi - lo) * 0.05 or 1.0
+    edges = np.r_[lo - pad, x, hi + pad]
+    fig = new_figure(w, max(51, 0.68 * w), layout="constrained")
+    ax = fig.subplots()
+    ax.axvline(0, color="black", ls="--", lw=0.6)
+    (line,) = ax.step(
+        edges,
+        np.r_[0.0, counts.cumsum() / len(values), 1.0],
+        where="post",
+        color=job["accent"],
+    )
+    verify_points(
+        line,
+        np.column_stack(
+            [edges, np.searchsorted(values, edges, side="right") / len(values)]
+        ),
+    )
+    ax.set(
+        xlim=(edges[0], edges[-1]),
+        ylim=(0, 1.04),
+        xlabel=job["change_label"],
+        ylabel="Cumulative proportion",
+    )
+    return fig, dict(
+        pairs=len(values),
+        positive=int(sum(values > 0)),
+        negative=int(sum(values < 0)),
+        equal=int(sum(values == 0)),
+    )
 
 
 def draw_changes(pairs, job, w):
@@ -183,6 +223,8 @@ def draw_pairs(paths, job, w):
     if not isinstance(labels, list) or len(labels) != 2 or labels[0] == labels[1]:
         raise ValueError("Need two distinct condition labels")
     if review["paired_focus"] == "change":
+        if change_view(len(pairs), w, job.get("change_view", "auto")) == "ecdf":
+            return draw_change_distribution(pairs, job, w)
         return draw_changes(pairs, job, w)
     if review["paired_focus"] == "levels":
         return draw_levels(pairs, job, labels, w)
@@ -370,20 +412,21 @@ def draw_embedding(paths, job, w):
         )
         verify_points(artist, points)
         key.barh(k, n[g], color=color, height=0.62)
-        key.annotate(
-            str(n[g]),
-            (n[g], k),
-            xytext=(3, 0),
-            textcoords="offset points",
-            va="center",
-            size=6.5,
-        )
+        if job.get("show_counts", False):
+            key.annotate(
+                str(n[g]),
+                (n[g], k),
+                xytext=(3, 0),
+                textcoords="offset points",
+                va="center",
+                size=6.5,
+            )
     ax.set_aspect("equal", adjustable="box")
     ax.set(xlabel=job["xlabel"], ylabel=job["ylabel"])
     ax.locator_params(axis="both", nbins=4)
     key.set_yticks(range(len(items)), items)
     key.set_ylim(len(items) - 0.4, -0.6)
-    key.set_xlim(0, max(n.values()) * 1.36)
+    key.set_xlim(0, max(n.values()) * (1.36 if job.get("show_counts") else 1.05))
     key.set_xlabel("Cells")
     key.tick_params(axis="y", length=0)
     key.locator_params(axis="x", nbins=3)
@@ -479,6 +522,14 @@ def draw_field(paths, job, w):
     cols = len(channels) + 1
     minimum = number(job.get("min_native_dpi", 300))
     mode, full, crop, initial = field_layout(w, cols, width, height, r, s, minimum)
+    compact = (
+        job.get("reader_goal") == "localization"
+        and not profiles
+        and not job.get("detail_channels", False)
+    )
+    cell = (w - 3 - cols * 1.5) / (cols + 1)
+    if compact and min(r, width) * 25.4 / cell >= minimum and r < width and cell >= 16:
+        mode, full, crop = "overview", cell, cell
     fh, ch = full * height / width, crop * s / r
     offset = 43 if profiles else 0
     canvas_h = (fh + ch + 1.5 if mode == "rows" else max(fh, ch)) + 8 + offset
@@ -490,7 +541,23 @@ def draw_field(paths, job, w):
     for i, (label, plane) in enumerate(
         zip([c["label"] for c in channels] + ["Merge"], planes + [merged])
     ):
-        if mode == "rows":
+        if mode == "overview":
+            left = 1.5 + i * (full + 1.5)
+            ax = panel(left, 1.5 + (max(fh, ch) - fh) / 2, full, fh)
+            mid = left + full / 2
+            detail = None
+            if i == cols - 1:
+                detail = panel(
+                    left + full + 1.5, 1.5 + (max(fh, ch) - ch) / 2, crop, ch
+                )
+                fig.text(
+                    (mid + full + 1.5) / w,
+                    1 - 3.25 / canvas_h,
+                    "Detail",
+                    ha="center",
+                    va="center",
+                )
+        elif mode == "rows":
             left = 1.5 + i * (full + 1.5)
             ax = panel(left, 1.5 + ch + 1.5, full, fh)
             detail = panel(left, 1.5, crop, ch)
@@ -501,6 +568,8 @@ def draw_field(paths, job, w):
             detail = panel(left + full + 1, 1.5 + (max(fh, ch) - ch) / 2, crop, ch)
             mid = left + (full + crop + 1) / 2
         for target, arr in [(ax, plane), (detail, plane[y : y + s, x : x + r])]:
+            if target is None:
+                continue
             target.set_axis_off()
             target.imshow(arr, interpolation="none", cmap="gray", vmin=0, vmax=1)
         if i == cols - 1:
@@ -597,8 +666,34 @@ def run(config, destination):
             design["decision"] = paired_review(
                 paired(paths[0], job), w, information["paired_focus"]
             )
-        elif "reader_goal" in job:
-            design["decision"] = decide(kind, job["reader_goal"])
+            if information["paired_focus"] == "change":
+                count = len(paired(paths[0], job))
+                view = change_view(count, w, job.get("change_view", "auto"))
+                design["decision"].update(
+                    draft=view, estimated_pitch_mm=round((w - 17) / count, 3)
+                )
+                if view == "ecdf":
+                    information["canvas"] = (
+                        "signed change, units, zero and cumulative proportion"
+                    )
+                    information["caption"] = (
+                        "second minus first, paired denominator and empirical cumulative distribution"
+                    )
+                    if any(
+                        s in job["caption"].casefold()
+                        for s in (
+                            "one bar",
+                            "each bar",
+                            "ranked bar",
+                            "每根柱",
+                            "排序柱",
+                        )
+                    ):
+                        raise ValueError(
+                            "Update caption to match the empirical distribution"
+                        )
+        else:
+            design["decision"] = decide(kind, job.get("reader_goal"))
         if kind == "embedding":
             design["palette"] = job["palette"]
             design["color_checks"] = palette_check(job["palette"])
@@ -709,6 +804,8 @@ def run(config, destination):
                     if stats["layout"] == "rows"
                     else "Each pair shows the field on the left and its matching crop on the right."
                 )
+                if stats["layout"] == "overview":
+                    reading = "Individual channels are followed by their merge. The final image enlarges the boxed region of the merge."
                 if job.get("roi_profile"):
                     reading += " Lines show mean raw intensity per column of the marked crop, before display scaling. Pixels are not biological replicates."
                 design["reading_order"] = reading
@@ -727,7 +824,12 @@ def run(config, destination):
                     f"Each bar shows one paired change ({labels[1]} minus {labels[0]}), "
                     "ordered from largest to smallest.\n"
                 )
-                if stats["equal"]:
+                if design["decision"]["draft"] == "ecdf":
+                    change_note = (
+                        f"The curve shows the fraction of {stats['pairs']} paired changes "
+                        f"({labels[1]} minus {labels[0]}) at or below each value. The dashed line marks zero.\n"
+                    )
+                elif stats["equal"]:
                     change_note += (
                         "Short black marks at zero indicate unchanged pairs.\n"
                     )
