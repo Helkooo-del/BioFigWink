@@ -8,7 +8,7 @@ The question for each task is **Which first draft would you put in a paper with 
 
 ## Check the brief before freezing it
 
-Separate the reader’s question from the coordinator’s checks. Give every arm the same source values, study design, endpoints and delivery constraints. Keep the numerical answer key outside the art brief. Check coordinates, intervals, annotations, captions and supplied tables against that key. Requiring a number in an audit file does not require printing it on a figure.
+Before freezing the task, [check the brief](../../biofigwink/scripts/brief.py) and save its checksum. Separate the reader’s question from the coordinator’s checks. Give every arm the same source values, study design, endpoints and delivery constraints. Keep the numerical answer key outside the art brief. Check coordinates, intervals, annotations, captions and supplied tables against that key. Requiring a number in an audit file does not require printing it on a figure.
 
 When testing layout judgment, leave the number of panels, plot form and label placement open unless an actual submission or user constraint fixes them. A task prescribing those decisions measures compliance. Record that limitation and exclude it from claims about autonomous design. Record an all-rejected set without assigning a winner. A revision informed by the reader belongs to development.
 
