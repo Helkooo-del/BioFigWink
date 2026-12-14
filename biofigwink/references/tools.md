@@ -2,6 +2,19 @@
 
 在能使用所需依赖的 Python 环境运行。依赖见 [requirements.txt](../requirements.txt)。以下命令以技能目录为参照，替换为项目实际路径。运行项目脚本时把本技能的 scripts 目录加入 Python 搜索路径。输出始终落到项目目录。图形引擎使用 Matplotlib，批处理推荐 Agg。原生 R 或 Prism 任务继续用原绘图栈，按相同项目验收，勿声称已运行 Matplotlib 检查。
 
+## 按配置复现
+
+    python scripts/render.py path/to/job.json new-output
+
+使用 UTF-8 JSON，填写 version 为 1、kind、width_mm、source 和 caption。试用范围为 70 到 240 mm，按目标刊物和数据选宽。中文用 chinese 设为 true。数据文件相对于配置文件，须位于同目录或其子目录。以下 CSV 配置使用 file 指定数据文件，id 指定标识列。
+
+- paired 按 id 与 condition 两列匹配，value 为定量列。conditions 是两个原始条件名字符串，labels 是两个显示名。右侧显示后者减前者，零差值为空心圆。ylabel、change_label 均含单位，accent 指定差值颜色。
+- trace 需要 time、value、xlabel、ylabel、accent。max_gap 与时间列单位一致。间隔严格大于该值时断开，每个 id 单独成行。
+- embedding 需要 x、y、group 列名与 xlabel、ylabel。palette 字典须覆盖全部且仅限出现的类别。每个细胞一行，使用已有坐标与分组。
+- field 的 channels 是 2 或 3 个已配准的单通道来源，分别指定 file、label、range 和 color。range 是线性显示下限与上限，frame 从 0 开始。仅在确认调色板索引编码强度时启用 indexed_intensity。roi 按左上角 x、y、宽、高填写整数像素，禁止超界。核实配准和原始标定，工具不推测比例尺。
+
+新目录包含 PNG、SVG、PDF、caption.txt 和 result.json。图注沿用输入原文，逐项核对后交付。复查 flags，尤其是局部放大的有效分辨率。figure.qc.json 含本机路径，公开前移除。结构通过后仍需检查图像、意图和科学内容。
+
 ## 数据
 
     python scripts/figure_data.py data.csv --y response --group condition --unit donor --design paired

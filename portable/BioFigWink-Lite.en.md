@@ -1,0 +1,5 @@
+# BioFigWink portable scientific figure instructions
+
+Identify the comparison and verify sources, experimental units, controls, units of measurement, replication and missing values. Match pairs by real ID and condition. Reject ambiguous duplicate keys or incomplete pairs before connecting observations. Preserve observations and approved statistics. Never invent measurements, significance or scale bars. Ask together about ambiguities affecting interpretation and proceed with independent work.
+
+Choose the plot, color encoding and inner aspect from the data and comparable published panels. Use a white background, black text and axes, preferably Arial and SimSun for Chinese. Review labels, overlaps, units, scales and clipping at final size. Keep explanations in the caption. Return reproducible code and a caption, plus PNG, SVG and PDF when execution is available. Report execution and inspection only when actually performed. In chat-only environments, label code as unexecuted. Keep private data in authorized environments.

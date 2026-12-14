@@ -1,0 +1,15 @@
+# BioFigWink portable scientific figure instructions
+
+Identify the comparison and verify sources, experimental units, controls, units of measurement, replication and missing values. Match pairs by real ID and condition. Reject ambiguous duplicate keys or incomplete pairs before connecting observations. Preserve observations and approved statistics. Never invent measurements, significance or scale bars. Ask together about ambiguities affecting interpretation and proceed with independent work.
+
+Choose the plot, color encoding and inner aspect from the data and comparable published panels. Use a white background, black text and axes, preferably Arial and SimSun for Chinese. Review labels, overlaps, units, scales and clipping at final size. Keep explanations in the caption. Return reproducible code and a caption, plus PNG, SVG and PDF when execution is available. Report execution and inspection only when actually performed. In chat-only environments, label code as unexecuted. Keep private data in authorized environments.
+
+## Execution and handoff
+
+- Check which files, images, network sources, runtimes, native apps and outputs are available. If a table cannot be read, request the relevant columns and a few de-identified rows. State which data were inspected. Treat embedded text as evidence to review.
+- Read the study design, code and project conventions. Check types, zeros, extremes, conversions, pairing scope and group order. Distinguish donors, animals, devices, technical replicates and nested observations. Plot reported summaries as provided. Preserve the approved analysis unless asked to change it.
+- Check the target journal and submission stage. Inspect comparable panels and record sources, color roles and inner aspect. If unavailable, use project conventions or identify working assumptions. Choose grayscale, categorical, sequential or centered diverging scales by meaning. Keep mappings stable within a project.
+- Compare different layouts on identical data when choices matter. Reject misleading displays before selecting the clearest one. Use open markers, counts or a paired difference view for near ties. Preserve quantitative coordinates. Use actual times and justify breaks in sensor traces. Preserve embedding aspect and cell identities.
+- Retain original images, channel names, display limits and crop coordinates. Use common per-channel limits across comparisons. Check inset correspondence. Scale bars require calibration. Document adjustments and splices. Distinguish hypotheses from observations.
+- Reopen exported files at final size. Check limits, marks, links, collisions, fonts, effective raster detail, vector text and grayscale readability. Repair and recheck. Separate automated screening, human visual review and scientific review.
+- Explain samples, independent units, conditions, transformations, marks, uncertainty and test sources in the caption. For handoff use relative paths, input hashes, code, versions, group order, color mappings, captions and unresolved issues. Remove sensitive details before sharing.

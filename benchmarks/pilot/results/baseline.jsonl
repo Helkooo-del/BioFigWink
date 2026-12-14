@@ -1,0 +1,8 @@
+{"case": "paired-1", "rows": 8, "warnings": [], "shared": 4, "seconds": 0.00926}
+{"case": "paired-2", "rows": 20, "warnings": [], "shared": 10, "seconds": 0.00095}
+{"case": "trace-1", "rows": 772, "warnings": ["Unequal sampling times. Verify visit schedules before drawing connected lines."], "shared": 3, "seconds": 0.00477}
+{"case": "trace-2", "rows": 864, "warnings": ["Unequal sampling times. Verify visit schedules before drawing connected lines."], "shared": 3, "seconds": 0.00476}
+{"case": "embedding-1", "rows": 2638, "warnings": [], "shared": 0, "seconds": 0.03688}
+{"case": "embedding-2", "rows": 700, "warnings": [], "shared": 0, "seconds": 0.00548}
+{"case": "field-1", "status": "outside CSV profiler"}
+{"case": "field-2", "status": "outside CSV profiler"}

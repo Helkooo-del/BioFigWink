@@ -1,0 +1,18 @@
+{
+  "5.rda": {
+    "url": "https://raw.githubusercontent.com/irinagain/iglu/f4151a786cbd2ad67e06bee21e7177301a87dc11/data/example_data_5_subject.rda",
+    "sha256": "1eeb7e14883faa78745ee141592f6b06d63613614c7ba29e947f4055535742de"
+  },
+  "hall.rda": {
+    "url": "https://raw.githubusercontent.com/irinagain/iglu/f4151a786cbd2ad67e06bee21e7177301a87dc11/data/example_data_hall.rda",
+    "sha256": "294cc45bbb97812855751fd060f52f6f3012d9faf4cd9d5dfbe6b0d0c4897211"
+  },
+  "sample.zip": {
+    "url": "https://imagej.net/ij/images/FluorescentCells.zip",
+    "sha256": "38507fab9787016fad6204239fb0e56437e7513f57d362cec644cd363faadda7"
+  },
+  "68k.h5ad": {
+    "url": "https://raw.githubusercontent.com/scverse/scanpy/1.11.5/src/scanpy/datasets/10x_pbmc68k_reduced.h5ad",
+    "sha256": "e71d41e737c941559b7c57c9243bdb3d2c889c2adfdf00e3422ac6b46783676f"
+  }
+}

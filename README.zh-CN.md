@@ -2,9 +2,21 @@
 
 [English](README.md)　[示例与复现说明](examples/README.md)　[MIT 许可证](LICENSE)
 
-一套面向生命科学研究者的 Codex 科研绘图技能和 Python 工具。从原始观测与实验设计出发，选择图型、排列证据、检查成图，导出可编辑的 PDF、SVG 和高清 PNG。
+面向生命科学研究者的通用 AI 绘图指令、Codex 技能和 Python 工具。从原始观测与实验设计出发，选择图型、排列证据、检查成图，导出可编辑的 PDF、SVG 和高清 PNG。
 
 [七组真实数据的完整图注](examples/atlas/图注.md)　[数据来源与复现步骤](examples/atlas/README.md)
+
+## 选择使用方式
+
+- **普通 AI 对话**　粘贴[精简版](portable/BioFigWink-Lite.zh.md)，或随任务附上[完整版](portable/BioFigWink-Universal.zh.md)。仅支持对话的平台可以生成绘图代码和图注，执行与看图能力取决于平台。
+- **Codex**　按下文安装[技能](biofigwink/)，用 `$biofigwink` 调用。
+- **Python**　安装依赖和 Arial 后，在仓库根目录执行以下命令即可用真实 GEO 数据出图。每次指定新的输出目录。
+
+```bash
+python biofigwink/scripts/render.py examples/geo/paired.json geo-output
+```
+
+[八组真实数据测试记录](benchmarks/pilot/README.md)涵盖配对实验、连续监测、单细胞分群和荧光显微图，分别记录了文件检查和目视复查结果。
 
 ### 细胞荧光显微成像
 

@@ -2,9 +2,21 @@
 
 [中文](README.zh-CN.md)   [Figure gallery](examples/README.md)   [MIT license](LICENSE)
 
-**Scientific figures from the data up.** A Codex skill and standalone Python tools for choosing a plot, arranging panels and checking the exported files. Designed for researchers who want to keep control of the evidence and edit the result.
+**Scientific figures from the data up.** Portable AI instructions, a Codex skill and standalone Python tools for choosing a plot, arranging panels and checking the exported files. Designed for researchers who want to keep control of the evidence and edit the result.
 
 [Seven figures from public data](examples/atlas/README.md) with sources, processing steps and full legends.
+
+## Use BioFigWink in your environment
+
+- **Chat** — paste [Lite](portable/BioFigWink-Lite.en.md) or attach [Universal](portable/BioFigWink-Universal.en.md) with your task. Without execution, ask for runnable code and a caption. File access and rendering depend on your host.
+- **Codex** — install the [skill](biofigwink/) below. Use `$biofigwink` to invoke it.
+- **Python** — with dependencies and Arial installed, run the paired example below from the repository root. Choose a fresh output folder.
+
+```bash
+python biofigwink/scripts/render.py examples/geo/paired.json geo-output
+```
+
+[Eight real-data development cases](benchmarks/pilot/README.md) cover pairs, traces, embeddings and fluorescence images. The report separates file checks from visual review and lists untested environments.
 
 ### Fluorescence microscopy
 
