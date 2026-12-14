@@ -1,39 +1,34 @@
 # BioFigWink
 
-[English](README.md)　[示例与复现说明](examples/README.md)　[MIT 许可证](LICENSE)
+[English](README.md)　[1.0.0 正式版](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0)　[真实数据图集](examples/atlas/图注.md)　[MIT 许可证](LICENSE)
 
-面向生命科学研究者的通用 AI 绘图指令、Codex 技能和 Python 工具。从原始观测与实验设计出发，选择图型、排列证据、检查成图，导出可编辑的 PDF、SVG 和高清 PNG。
+用真实生物数据绘制论文插图。BioFigWink 根据实验设计选择图型，参考同类文献确定配色和比例，按最终栏宽检查成图，导出高清 PNG、可编辑 SVG 和 PDF。
 
-[下载 1.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0)　[快速上手与改稿](CHANGELOG.md)　[14 种绘图配置](examples/jobs/README.md)　[不同 AI 的用法](portable/README.md)
+![外周血免疫细胞的 UMAP 分群和 16 个标志基因的表达点图](examples/atlas/pbmc.png)
 
-[七组真实数据的完整图注](examples/atlas/图注.md)　[数据来源与复现步骤](examples/atlas/README.md)
+**单细胞免疫学**　同一位供者的 2,638 个细胞。左图沿用 Scanpy 的八类注释，右图按细胞条形码匹配 16 个标志基因的计数。圆面积表示检出比例，颜色表示平均对数表达量。[10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[处理方法与图注](examples/atlas/图注.md)
 
 ## 选择使用方式
 
-- **普通 AI 对话**　粘贴[精简版](portable/BioFigWink-Lite.zh.md)，或随任务附上[完整版](portable/BioFigWink-Universal.zh.md)。仅支持对话的平台可以生成绘图代码和图注，执行与看图能力取决于平台。
-- **Codex**　按下文安装[技能](biofigwink/)，用 `$biofigwink` 调用。
-- **Python**　安装依赖和 Arial 后，在仓库根目录执行以下命令即可用真实 GEO 数据出图。每次指定新的输出目录。
+- **Codex**　[下载技能包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.0.0/BioFigWink-1.0.0-skill.zip)，将解压出的 `biofigwink` 文件夹放入技能目录，按下文安装绘图依赖。输入 `$biofigwink` 调用。
+- **其他 AI 助手**　[下载中英文通用包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.0.0/BioFigWink-1.0.0-portable.zip)，或直接粘贴[精简版](portable/BioFigWink-Lite.zh.md)。按[当前环境的能力](portable/README.md)选择生成脚本或直接执行绘图。
+- **Python**　[下载完整源码](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.0.0.zip)，进入解压后的仓库目录。安装 Arial 后，可用自带的 GEO 数据生成第一张图。重复运行时换一个输出目录。
 
 ```bash
+python -m pip install -r biofigwink/requirements.txt
+python biofigwink/scripts/doctor.py
 python biofigwink/scripts/render.py examples/geo/paired.json geo-output
 ```
 
-确认各列含义后可将 `kind` 设为 `auto`。程序按实验结构选择图型，结合[分图记录](biofigwink/references/panels.json)调整配色，并根据显微图原始像素重新排版。
+打开 `geo-output/figure.pdf`，核对四个细胞系的配对关系和三个相近的对照值。[14 种绘图配置](examples/jobs/README.md)中，配对、时间序列、细胞嵌入和荧光通道图在指定列含义后可用 `kind=auto`。其他十类需[明确指定图型](biofigwink/references/advanced.md)。
 
-## 1.0 验证范围
+## 真实数据实例
 
-用 [12 个领域的 29 个真实数据案例](benchmarks/real/README.md)分别绘制 85 mm 和 174 mm 两版，共 58 张主图。另用三套稿件验证改稿流程。单改 Fig2 时，其他六张图的文件逐字节一致。整组改为 89 mm 后，再核对输入、关键指标和颜色映射。[早期试验记录](benchmarks/pilot/README.md)与[跨系统测试](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)可查。
+### 用 Prism 和 Python 绘制同一组配对数据
 
-[专项绘图与整篇改稿](biofigwink/references/advanced.md)支持显微、组织、流式、单细胞、空间转录组、生存曲线等任务。可用下列命令体验局部换栏及[期刊检查](biofigwink/references/journal-specs.md)。Nature 部分尺寸可自动检查，Science 提供清单，Cell 具体要求需核对当前指南。
+![GEO 配对数据对照](examples/geo.png)
 
-```bash
-python biofigwink/scripts/doctor.py --chinese
-python biofigwink/scripts/project.py examples/geo/paper.json draft
-python biofigwink/scripts/project.py examples/geo/single.json revision --previous draft --allow Fig1.width_mm
-python biofigwink/scripts/journal.py revision
-```
-
-Qwen 和 DeepSeek 已有使用指引与离线核对题，本版未实测模型推理，未组织独立人工盲评。
+GSE52778 中 4 个气道平滑肌细胞系的 8 个样本。左图由 Prism 10.6 原生导出，右图用 Python 独立绘制。两者使用相同 CPM 和纵轴范围，保留三个接近的对照值。查看[基因计数与复现说明](examples/geo/README.md)以及 [Prism 调用说明](biofigwink/references/prism.md)。Prism 需另行安装并使用合适的项目模板。
 
 ### 细胞荧光显微成像
 
@@ -47,11 +42,27 @@ MCF7 与 A549 的 NF-κB 免疫荧光。首行白框对应下方两个单通道�
 
 同一张小鼠脑冠状切片的 H&E 组织图与 2,702 个测点的空间表达。根据 [10x Genomics](https://www.10xgenomics.com/datasets/mouse-brain-section-coronal-1-standard-1-1-0) 原图裁切和计数重绘，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
-## 真实数据实例
+## 1.0 验证记录
 
-![GEO 配对数据对照](examples/geo.png)
+- **绘图与换栏**　[12 个领域的 29 个案例](benchmarks/real/README.md)各绘制 85 mm 和 174 mm 两版，共 58 张图。部分案例共用同一研究的数据。
+- **整篇改稿**　[三套测试稿件](benchmarks/real/results/papers.jsonl)各含两张主图和一张补图。单改 Fig2 后，其他六张图的导出文件逐字节一致。整组改为 89 mm 后核对了输入、关键指标和颜色映射。
+- **软件测试**　[正式版的 6 组测试](https://github.com/Helkooo-del/BioFigWink/actions/runs/49209524548)全部通过，覆盖 Windows、macOS、Linux 和 Python 3.11、3.12。真实数据批量绘图另在 Windows 上完成。
+- **跨模型**　提供 Qwen 和 DeepSeek 的使用指引与[四道离线核对题](portable/README.md)。两款模型的实际推理表现尚未验证。
 
-GSE52778 中 4 个气道平滑肌细胞系的 8 个样本。左图由 Prism 10.6 原生导出，右图用 Python 独立绘制。两者使用相同 CPM 和纵轴范围，保留三个接近的对照值。查看[基因计数与复现说明](examples/geo/README.md)以及 [Prism 调用说明](biofigwink/references/prism.md)。Prism 需另行安装并使用合适的项目模板。
+### 匿名读图评测
+
+同一组数据和提示词，固定模型、时间和工具权限，只更换绘图技能。每题随机排列两张匿名首稿，先由读者选择，再核对数据。第一眼偏好和科学准确性分开记录。目前已提供[单人评测方法](benchmarks/reader/README.zh-CN.md)与[空白评分表](benchmarks/reader/ballot.csv)，尚无评测结果。
+
+### 试一次局部改稿
+
+[专项绘图与整篇改稿](biofigwink/references/advanced.md)支持显微、组织、流式、单细胞、空间转录组、生存曲线等任务。可用下列命令体验局部换栏及[期刊检查](biofigwink/references/journal-specs.md)。Nature 部分尺寸可自动检查，Science 提供清单，Cell 具体要求需核对当前指南。
+
+```bash
+python biofigwink/scripts/doctor.py --chinese
+python biofigwink/scripts/project.py examples/geo/paper.json draft
+python biofigwink/scripts/project.py examples/geo/single.json revision --previous draft --allow Fig1.width_mm
+python biofigwink/scripts/journal.py revision
+```
 
 ## 安装
 
@@ -81,12 +92,6 @@ macOS 和 Linux 可用 `mkdir -p ~/.codex/skills && cp -R biofigwink ~/.codex/sk
 ![结构生物学](examples/atlas/hemoglobin.png)
 
 根据 [PDB 4HHB](https://www.rcsb.org/structure/4HHB) 晶体坐标呈现人脱氧血红蛋白四聚体与血红素口袋。
-
-### 单细胞免疫学
-
-![单细胞免疫学](examples/atlas/pbmc.png)
-
-按条形码将 2,638 个细胞的 Scanpy 注释与 16 个标志基因的原始计数匹配。数据来自 [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
 ### 配对转录组
 

@@ -1,30 +1,36 @@
 # BioFigWink
 
-[中文](README.zh-CN.md)   [Figure gallery](examples/README.md)   [MIT license](LICENSE)
+[中文](README.zh-CN.md)　[Release 1.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0)　[Public data gallery](examples/atlas/README.md)　[MIT license](LICENSE)
 
-**Scientific figures from the data up.** Portable AI instructions, a Codex skill and standalone Python tools for choosing a plot, arranging panels and checking the exported files. Designed for researchers who want to keep control of the evidence and edit the result.
+Create publication figures from biological data. BioFigWink uses the experimental design to choose a plot, draws on comparable papers for color and scale, and checks the result at its final print width. Export high-resolution PNG, editable SVG and PDF.
 
-[Download 1.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0)　[Quick start and revisions](CHANGELOG.md)　[14 plot configurations](examples/jobs/README.md)　[AI setup by environment](portable/README.md)
+![UMAP of peripheral blood immune cells beside a dot plot of 16 marker genes](examples/atlas/pbmc.png)
 
-[Seven figures from public data](examples/atlas/README.md) with sources, processing steps and full legends.
+**Single-cell immunology** — 2,638 cells from one donor. The UMAP retains eight Scanpy annotations. The dot plot matches the same barcodes to counts for 16 markers. Dot area shows the fraction of cells expressing each gene and color shows mean log expression. [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Methods and legends](examples/atlas/README.md)
 
-## Use BioFigWink in your environment
+## Choose your workflow
 
-- **Chat** — paste [Lite](portable/BioFigWink-Lite.en.md) or attach [Universal](portable/BioFigWink-Universal.en.md) with your task. Without execution, ask for runnable code and a caption. File access and rendering depend on your host.
-- **Codex** — install the [skill](biofigwink/) below. Use `$biofigwink` to invoke it.
-- **Python** — with dependencies and Arial installed, run the paired example below from the repository root. Choose a fresh output folder.
+- **Codex** — [Download the skill](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.0.0/BioFigWink-1.0.0-skill.zip), extract the `biofigwink` folder into your skills directory and install the Python requirements below. Invoke it with `$biofigwink`.
+- **Other AI assistants** — [Download portable instructions](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.0.0/BioFigWink-1.0.0-portable.zip) or paste [Lite](portable/BioFigWink-Lite.en.md). Choose a [workflow for your environment](portable/README.md) based on file, image and execution access.
+- **Python** — [Download the full source](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.0.0.zip) and open the extracted repository. With Arial installed, run the included GEO example. Use a fresh output folder for each run.
 
 ```bash
+python -m pip install -r biofigwink/requirements.txt
+python biofigwink/scripts/doctor.py
 python biofigwink/scripts/render.py examples/geo/paired.json geo-output
 ```
 
-Set `kind` to `auto` after assigning column roles. The renderer can choose a layout, adapt colors from the [reference list](biofigwink/references/panels.json) and reflow microscopy panels to preserve native resolution.
+Open `geo-output/figure.pdf` to check the four pairs and three closely spaced control values. Browse [14 example configurations](examples/jobs/README.md). Once you assign column roles, `kind=auto` can select pairs, traces, embeddings or fluorescence fields. The [ten specialized plots](biofigwink/references/advanced.md) use explicit types.
 
-## What has been tested
+## Figures from public data
 
-[29 public-data cases in 12 areas](benchmarks/real/README.md) produced 58 figures at 85 and 174 mm. In three manuscript projects we changed only Fig2, checked untouched exports byte for byte and reflowed each set at 89 mm. [Earlier pilot](benchmarks/pilot/README.md) and [software checks](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml).
+### Paired RNA sequencing in Prism and Python
 
-The [project tool](biofigwink/references/advanced.md) locks input hashes, units encoded in the configuration, group colors and captions across revisions. [Journal checks](biofigwink/references/journal-specs.md) are partial. The portable prompts include Qwen and DeepSeek workflows. Model inference and independent blind evaluation remain untested.
+![Paired RNA-seq data in Prism and Matplotlib](examples/geo.png)
+
+**Four airway smooth muscle cell lines, eight libraries.** Native Prism export on the left, independent Matplotlib rendering on the right. Both use identical CPM values and axis limits. Three control values overlap. [Data, scripts and methods](examples/geo/README.md)
+
+Prism is optional and requires a licensed Windows installation. The [Prism bridge](biofigwink/references/prism.md) reopens a saved paired project and checks both condition labels and every value. Bring your own project template.
 
 ### Fluorescence microscopy
 
@@ -38,13 +44,16 @@ MCF7 and A549 cells at two TNF-α concentrations. Full fields, boxed details and
 
 One coronal mouse brain section and 2,702 spots. Cropped H&E and expression maps from [10x Genomics](https://www.10xgenomics.com/datasets/mouse-brain-section-coronal-1-standard-1-1-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## Real data from GEO
+## Release evidence
 
-![Paired RNA-seq data in Prism and Matplotlib](examples/geo.png)
+- **Rendering** — [29 cases across 12 areas](benchmarks/real/README.md) produced 58 figures at 85 and 174 mm. Some tasks share study data.
+- **Revisions** — [Three manuscript exercises](benchmarks/real/results/papers.jsonl) each used two main figures and a supplement. Changing only Fig2 left the six other figures byte-identical. We then verified inputs, key metrics and color mappings after reflowing all three sets at 89 mm.
+- **Software** — [Six release jobs passed](https://github.com/Helkooo-del/BioFigWink/actions/runs/49209524548) on Windows, macOS and Linux with Python 3.11 and 3.12. The public-data batch ran separately on Windows.
+- **AI environments** — Qwen and DeepSeek have setup guidance and [four offline exercises](portable/README.md). Inference with these models remains untested.
 
-**Four airway smooth muscle cell lines, eight libraries.** Native Prism export on the left, independent Matplotlib rendering on the right. Both use identical CPM values and axis limits. Three control values overlap. [Data, scripts and methods](examples/geo/README.md)
+### Blinded reader comparison
 
-Prism is optional and requires a licensed Windows installation. The [Prism bridge](biofigwink/references/prism.md) reopens a saved paired project and checks both condition labels and every value. Bring your own project template.
+Hold the data, user prompt, model, time budget and tool permissions constant. Vary only the active skill. Show the first drafts in random order and record the reader's choice before reviewing the data. Report preference and scientific accuracy separately. A [single-reader protocol](benchmarks/reader/README.md) and [blank ballot](benchmarks/reader/ballot.csv) are available. No reader results have been collected.
 
 ## What it checks
 
@@ -68,6 +77,8 @@ Try this prompt with the included [real paired data](examples/geo/GSE52778.csv).
 
 > $biofigwink Plot CRISPLD2 CPM from examples/geo/GSE52778.csv. Match samples by cell and show both dex conditions. Check the overlapping controls at single-column size.
 
+[Try a manuscript revision](CHANGELOG.md) and review the [scope of journal checks](biofigwink/references/journal-specs.md).
+
 ## More figures
 
 ### Structural biology
@@ -75,12 +86,6 @@ Try this prompt with the included [real paired data](examples/geo/GSE52778.csv).
 ![Structural biology](examples/atlas/hemoglobin.png)
 
 The deoxyhemoglobin tetramer and a heme pocket from [PDB 4HHB](https://www.rcsb.org/structure/4HHB).
-
-### Single-cell immunology
-
-![Single-cell immunology](examples/atlas/pbmc.png)
-
-2,638 cells from one donor, matched by barcode to raw UMI counts for 16 markers. [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with Scanpy annotations.
 
 ### Paired RNA sequencing
 
