@@ -21,6 +21,7 @@ if __package__:
     from .adapt import adapt, choose_kind, field_layout
     from .audit_labels import audit as audit_labels
     from .comparisons import VIEWS as comparison_views
+    from .decide import decide, paired_review
     from .figure_data import verify_points
     from .information import plan
     from .publication import apply_style, export_figure, new_figure
@@ -30,6 +31,7 @@ else:
     from adapt import adapt, choose_kind, field_layout
     from audit_labels import audit as audit_labels
     from comparisons import VIEWS as comparison_views
+    from decide import decide, paired_review
     from figure_data import verify_points
     from information import plan
     from publication import apply_style, export_figure, new_figure
@@ -91,12 +93,99 @@ def paired(path, job):
     return [(u, groups[u][keys[0]], groups[u][keys[1]]) for u in order]
 
 
+def draw_changes(pairs, job, w):
+    """Show signed within-pair differences in the input units."""
+    for key in ("change_label", "unit_label"):
+        if not isinstance(job.get(key), str) or not job[key].strip():
+            raise ValueError(f"Missing {key} for paired change")
+    ordered = sorted(pairs, key=lambda p: p[2] - p[1], reverse=True)
+    values = np.array([after - before for _, before, after in ordered])
+    if not np.isfinite(values).all():
+        raise ValueError("Nonfinite paired change")
+    rows = np.arange(len(values))
+    height = max(43, (w - 17) / 1.94 + 13)
+    fig = new_figure(w, height, layout="constrained")
+    ax = fig.subplots()
+    ax.spines["bottom"].set_visible(False)
+    ax.set_xticks([])
+    ax.set_xlim(-0.7, len(rows) - 0.3)
+    ax.set_xlabel(job["unit_label"], labelpad=3)
+    ax.set_ylabel(job["change_label"])
+    ax.axhline(0, color="black", lw=0.6, zorder=3)
+    bars = ax.bar(rows, values, width=0.77, color=job["accent"], linewidth=0)
+    for row, (bar, (_, first, second)) in enumerate(zip(bars, ordered, strict=True)):
+        center = bar.get_x() + bar.get_width() / 2
+        if (
+            not math.isclose(center, row, rel_tol=0, abs_tol=1e-9)
+            or bar.get_y() != 0
+            or bar.get_height() != second - first
+        ):
+            raise ValueError("Ranked change disagrees with matched values")
+    equal = values == 0
+    if equal.any():
+        ax.hlines(
+            np.zeros(equal.sum()),
+            rows[equal] - 0.35,
+            rows[equal] + 0.35,
+            color="black",
+            linewidth=2,
+            zorder=4,
+        )
+    if equal.all():
+        ax.set_yticks([0])
+    ax.use_sticky_edges = False
+    ax.margins(y=0.085)
+    return fig, {
+        "pairs": len(pairs),
+        "positive": int(sum(values > 0)),
+        "negative": int(sum(values < 0)),
+        "equal": int(equal.sum()),
+    }
+
+
+def draw_levels(pairs, job, labels, w):
+    """Marginal empirical distributions. Never interpret them as individual changes."""
+    if not isinstance(job.get("ylabel"), str) or not job["ylabel"].strip():
+        raise ValueError("Supply a label with measurement units")
+    a, b = np.array([p[1:] for p in pairs]).T
+    fig = new_figure(w, max(51, 0.68 * w), layout="constrained")
+    ax = fig.subplots()
+    left, right = min(a.min(), b.min()), max(a.max(), b.max())
+    pad = (right - left) * 0.05 or abs(left) * 0.05 or 1
+    for values, label, color, style in zip(
+        (a, b), labels, (job["accent"], "black"), ("-", "--"), strict=True
+    ):
+        x, counts = np.unique(values, return_counts=True)
+        edges = np.r_[left - pad, x, right + pad]
+        cumulative = np.r_[0, counts.cumsum() / len(values), 1]
+        (line,) = ax.step(
+            edges, cumulative, where="post", color=color, ls=style, label=label
+        )
+        expected = np.searchsorted(np.sort(values), edges, side="right") / len(values)
+        verify_points(line, np.column_stack([edges, expected]))
+    ax.set_xlim(left - pad, right + pad)
+    ax.set_ylim(0, 1.04)
+    ax.set_xlabel(job["ylabel"])
+    ax.set_ylabel("Cumulative proportion")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncol=2)
+    return fig, {
+        "pairs": len(pairs),
+        "positive": int(sum(b > a)),
+        "negative": int(sum(b < a)),
+        "equal": int(sum(b == a)),
+    }
+
+
 def draw_pairs(paths, job, w):
     pairs = paired(paths[0], job)
     review = plan("paired", job)
     labels = review["group_plan"]["labels"] if "group_plan" in review else job["labels"]
     if not isinstance(labels, list) or len(labels) != 2 or labels[0] == labels[1]:
         raise ValueError("Need two distinct condition labels")
+    if review["paired_focus"] == "change":
+        return draw_changes(pairs, job, w)
+    if review["paired_focus"] == "levels":
+        return draw_levels(pairs, job, labels, w)
     a, b = np.array([p[1:] for p in pairs]).T
     y = np.arange(len(pairs))
     wrap = job.get("_wrap", 0)
@@ -504,6 +593,12 @@ def run(config, destination):
             design = {"kind": kind, "color_source": "job or method preset"}
         else:
             job, design = adapt(job, groups)
+        if kind == "paired":
+            design["decision"] = paired_review(
+                paired(paths[0], job), w, information["paired_focus"]
+            )
+        elif "reader_goal" in job:
+            design["decision"] = decide(kind, job["reader_goal"])
         if kind == "embedding":
             design["palette"] = job["palette"]
             design["color_checks"] = palette_check(job["palette"])
@@ -618,6 +713,24 @@ def run(config, destination):
                     reading += " Lines show mean raw intensity per column of the marked crop, before display scaling. Pixels are not biological replicates."
                 design["reading_order"] = reading
             risk_note = ""
+            change_note = ""
+            if information.get("paired_focus") == "levels":
+                change_note = (
+                    "Curves show the fraction at or below each value for the same "
+                    f"{stats['pairs']} paired units at both conditions.\n"
+                )
+            if information.get("paired_focus") == "change":
+                labels = (
+                    information.get("group_plan", {}).get("labels") or job["labels"]
+                )
+                change_note = (
+                    f"Each bar shows one paired change ({labels[1]} minus {labels[0]}), "
+                    "ordered from largest to smallest.\n"
+                )
+                if stats["equal"]:
+                    change_note += (
+                        "Short black marks at zero indicate unchanged pairs.\n"
+                    )
             if kind == "survival" and information["risk_table"] == "supplement":
                 with (dest / "risk.csv").open(
                     "w", encoding="utf8", newline=""
@@ -637,6 +750,7 @@ def run(config, destination):
                 job["caption"]
                 + "\n"
                 + (design["reading_order"] + "\n" if kind == "field" else "")
+                + change_note
                 + risk_note
                 + job["source"]
                 + "\n",

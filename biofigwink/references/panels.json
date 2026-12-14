@@ -9,6 +9,23 @@
     ]
   },
   {
+    "kind": "paired",
+    "focus": "change",
+    "panel": "J Infect Dis 228, Fig 2D and 2L",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629703/figure/jiad251-F2/",
+    "notes": "Approximate solid blue sampled inside bars in 2D. Use a linear zero for absolute differences as in 2L, never a ratio reference at one. A wider layout follows the 338 by 174 px plotting area in Cancer Immunol Res 12, Fig 1A, https://pmc.ncbi.nlm.nih.gov/articles/PMC11148544/ . That panel compares log fold changes in cell proportions across arms. Only the ranked bar geometry transfers.",
+    "aspect": 1.94,
+    "colors": ["#094C9B"]
+  },
+  {
+    "kind": "paired",
+    "focus": "levels",
+    "panel": "J Infect Dis 228, Fig 2A and 2B",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629703/figure/jiad251-F2/",
+    "notes": "Two observed distributions on a shared scale. Blue adapted from 2B. The cumulative alternative for crowded values is an implementation choice.",
+    "colors": ["#094C9B"]
+  },
+  {
     "kind": "trace",
     "panel": "Hall et al. Fig 2d",
     "url": "https://doi.org/10.1371/journal.pbio.2005143.g002",

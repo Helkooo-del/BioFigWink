@@ -1,0 +1,195 @@
+{
+  "sources": {
+    "jid": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629703/figure/jiad251-F2/",
+    "cir": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148544/",
+    "pbmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8238499/",
+    "skin": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7391009/",
+    "crc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479520/",
+    "tumor": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3776390/",
+    "brain": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3817409/",
+    "genome": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9186530/",
+    "blot": "https://elifesciences.org/articles/82951/figures#fig5",
+    "fluor": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4707368/",
+    "dose": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11084272/",
+    "km": "https://www.nejm.org/doi/full/10.1056/NEJMoa1713709",
+    "glucose": "https://doi.org/10.1371/journal.pbio.2005143.g002"
+  },
+  "routes": [
+    {
+      "design": "paired",
+      "goal": "change",
+      "question": "个体增减幅度及方向",
+      "first": "按差值排序的零基线柱",
+      "alternative": "差值的经验累积分布",
+      "limit": "差值须有意义。原始水平、受试者身份、严格时间顺序是重点时，单独排序会丢失信息。",
+      "panels": [
+        "jid 2K–L",
+        "cir 1A"
+      ]
+    },
+    {
+      "design": "paired",
+      "goal": "levels",
+      "question": "两次测量的绝对水平和分布",
+      "first": "同轴分组分布，保留实测值",
+      "alternative": "同尺度经验累积分布",
+      "limit": "组间分布无法回答多少人升高。图注说明配对设计。",
+      "panels": [
+        "jid 2A–B",
+        "jid 2I–J"
+      ]
+    },
+    {
+      "design": "paired",
+      "goal": "levels_and_change",
+      "question": "两次读数与个体变化须相互对应",
+      "first": "同一对象两次读数对齐，差值同行",
+      "alternative": "绝对水平与变化分开，保留可回查的配对键",
+      "limit": "第二种布局只有在读者无需逐个对应时适用。不要在一张图中默认逐行查数。",
+      "panels": [
+        "jid 2A–D",
+        "pbmc 6E–G"
+      ]
+    },
+    {
+      "design": "independent",
+      "goal": "spread",
+      "question": "独立样本组间分布差异",
+      "first": "按组排列观测值与位置统计量",
+      "alternative": "经验累积分布",
+      "limit": "嵌套测量需先确认独立单位。只有汇总时禁止生成个体点。",
+      "panels": [
+        "tumor 1"
+      ]
+    },
+    {
+      "design": "trace",
+      "goal": "course",
+      "question": "连续信号随时间的形态",
+      "first": "共享时间轴的分层轨迹",
+      "alternative": "按条件分面",
+      "limit": "真实时间不等距时禁用分类等距。标明断点，保留原始时间分辨率。",
+      "panels": [
+        "glucose 2d",
+        "brain 4e"
+      ]
+    },
+    {
+      "design": "sensor",
+      "goal": "response",
+      "question": "连续记录中的事件与响应",
+      "first": "真实时间轴与干预位置",
+      "alternative": "按器件分面并共用量程",
+      "limit": "连续记录无法替代独立校准实验。不得从轨迹形状猜测事件。",
+      "panels": [
+        "glucose 2d"
+      ]
+    },
+    {
+      "design": "embedding",
+      "goal": "identity",
+      "question": "比较细胞群的相对位置和身份",
+      "first": "已验证坐标的分群嵌入",
+      "alternative": "同一嵌入按条件分面",
+      "limit": "独立计算的嵌入不能按位置直接比较。不用细胞密度推断供者构成。",
+      "panels": [
+        "pbmc 3B–D",
+        "skin 1"
+      ]
+    },
+    {
+      "design": "markers",
+      "goal": "expression",
+      "question": "比较多个细胞群的多特征表达",
+      "first": "行列对齐的表达热图",
+      "alternative": "两种已验证统计量用大小与颜色区分",
+      "limit": "只给出一种量时不要虚构另一种量。气泡面积与颜色均需定义。",
+      "panels": [
+        "pbmc 4A",
+        "pbmc 6A"
+      ]
+    },
+    {
+      "design": "spatial",
+      "goal": "location",
+      "question": "组织区域内的表达定位",
+      "first": "组织图与空间表达按坐标配准",
+      "alternative": "同尺度并排显示标记和组织",
+      "limit": "缺失配准关系时禁止叠加。色标范围可比需有共同尺度。",
+      "panels": [
+        "skin 3A,C",
+        "crc 3B–C"
+      ]
+    },
+    {
+      "design": "field",
+      "goal": "localization",
+      "question": "处理条件与通道的信号位置",
+      "first": "条件和通道共享行列标题",
+      "alternative": "全景加配准局部放大",
+      "limit": "跨条件核对显示范围。位置关系需要通道和尺度，只有参与比较的剂量才标数值。",
+      "panels": [
+        "fluor 5b",
+        "dose 3G"
+      ]
+    },
+    {
+      "design": "histology",
+      "goal": "architecture",
+      "question": "组织层次与局部结构",
+      "first": "全景定位与配准细节",
+      "alternative": "匹配解剖部位的同尺度矩阵",
+      "limit": "不能以相同显示宽度推断相同尺度。定位框须能映射回原片。",
+      "panels": [
+        "brain 4a–c",
+        "skin 3A"
+      ]
+    },
+    {
+      "design": "field",
+      "goal": "tracking",
+      "question": "图像区域与对应信号",
+      "first": "标出区域及其对应轨迹",
+      "alternative": "配准时间帧与共享区域标记",
+      "limit": "区域身份是证据，保留最短可追踪标识。",
+      "panels": [
+        "brain 4d–e",
+        "skin 5"
+      ]
+    },
+    {
+      "design": "blot",
+      "goal": "abundance",
+      "question": "蛋白丰度变化及定量依据",
+      "first": "原始泳道与独立重复定量",
+      "alternative": "连续同组共享处理标记，交错条件逐道标记",
+      "limit": "不移动条带。代表图不能替代独立重复，缺定量时不编造。",
+      "panels": [
+        "blot 5A,B,D,E"
+      ]
+    },
+    {
+      "design": "survival",
+      "goal": "course",
+      "question": "随访事件和组间生存变化",
+      "first": "带删失标记的阶梯曲线",
+      "alternative": "同轴对齐在险表的阶梯曲线",
+      "limit": "根据尾部支持度和投稿要求决定是否配表。没有时间和事件数据时不重建曲线。",
+      "panels": [
+        "crc 1E",
+        "km 1"
+      ]
+    },
+    {
+      "design": "genome",
+      "goal": "alignment",
+      "question": "同一区间的多种测序证据",
+      "first": "共享基因组坐标的多条轨迹",
+      "alternative": "全局概览与局部窗口",
+      "limit": "核对版本、链方向和坐标原点，未对齐的证据不可叠加。",
+      "panels": [
+        "genome 3"
+      ]
+    }
+  ]
+}

@@ -12,6 +12,8 @@ Before freezing the task, [check the brief](../../biofigwink/scripts/brief.py) a
 
 When testing layout judgment, leave the number of panels, plot form and label placement open unless an actual submission or user constraint fixes them. A task prescribing those decisions measures compliance. Record that limitation and exclude it from claims about autonomous design. Record an all-rejected set without assigning a winner. A revision informed by the reader belongs to development.
 
+Give the same brief on data structure, measurement meaning and the reader question. Keep technical settings and verification records separate. Offer equal public search access or a shared offline collection for inspecting original panels. Record actual figure use. Label offline tests without access to comparable artwork separately from evaluations of the full literature workflow.
+
 ## Prepare a round
 
 1. Pick a small set of real tasks supported by both skills. For example, use paired measurements, a single-cell map with markers, a microscopy crop and a sensor trace. Prefer studies the reader has never seen. Mark familiar gallery examples as practice. Record the intended comparison, biological unit, expected values and final width before drawing.

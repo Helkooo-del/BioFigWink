@@ -104,7 +104,7 @@ def profile(path, y, group=None, unit=None, x=None, design="unknown"):
         warnings.append("Unit IDs recur across independent groups. Check ID scope.")
     if x and all(len(xs[g]) < 2 for g in counts):
         warnings.append("No within-group x variation. Do not infer a trend.")
-    routes = dict(paired="Matched points by verified ID; compare with paired differences.",
+    routes = dict(paired="Identify the reader goal first: absolute levels, signed changes, or links between endpoints. Keep the pair key in source records.",
                   longitudinal="Unit trajectories; compare facets with validated summaries.",
                   calibration="Observed responses plus validated fit; inspect residuals and range.",
                   independent="Show independent observations; consider ECDF for dense overlap.",

@@ -8,6 +8,8 @@
 
 **单细胞免疫学**　同一位供者的 2,638 个细胞。左图沿用 Scanpy 的八类注释，右图按细胞条形码匹配 16 个标志基因的计数。圆面积表示检出比例，颜色表示平均对数表达量。[10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[处理方法与图注](examples/atlas/图注.md)
 
+**从科学问题开始**　只需说明数据结构、变量含义和读者需要看懂什么。助手按[选图流程](biofigwink/references/decision-guide.md)查找[相近文献分图](biofigwink/references/decisions.json)，核实原图并比较方案。主分支配对渲染器可分别展示两次测量的水平分布、个体增减或配对原值。
+
 **源表复核**　主分支的渲染器会[对照 SVG 文字和 CSV 数据](biofigwink/references/brief.md)，提示复核单一剂量、成组列出的估计值与区间、样本编号。绘图助手还需判断哪些编号用于追踪同一样本。工具在本机运行，保留原图。
 
 **主分支开发版**　[任务书预检](biofigwink/references/brief.md)将核对清单和绘图任务分开，减少模型擅自添加的版式要求。[图上该留什么](biofigwink/references/information-placement.md)用九篇论文的实例区分图内标注、图注、方法和源记录。单一处理与对照优先标组名，浓度和时长随比较目的取舍。配对图默认隐藏内部编号，免疫印迹可合并连续同组的标签。生存图默认另存 risk.csv，临床图可将 risk_table 设为 inline。使用这些更新请取主分支源码。1.0.0 下载包保持原版。

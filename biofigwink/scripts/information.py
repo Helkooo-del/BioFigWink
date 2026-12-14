@@ -130,6 +130,20 @@ def plan(kind, job):
                     raise ValueError(f"Include deferred condition in caption: {value}")
         review["group_plan"] = result
     if kind == "paired":
+        focus = job.get("reader_goal", "levels_and_change")
+        if focus not in ("levels_and_change", "change", "levels"):
+            raise ValueError("Unknown paired reader_goal")
+        if focus in ("change", "levels"):
+            if job.get("show_ids"):
+                raise ValueError("Use a linked view if readers need sample IDs")
+        if focus == "levels":
+            review["canvas"] = "measurement units, condition names and distribution scale"
+            review["caption"] = "paired sampling, marginal distributions and denominator"
+        if focus == "change":
+            review["canvas"] = "signed change with units, zero and observational unit"
+            review["caption"] = "second condition minus first, one bar per pair, descending order"
+            review["records"] += ", both original values and pair key"
+        review["paired_focus"] = focus
         review["row_ids"] = "visible" if job.get("show_ids") else "records only"
     if kind == "blot":
         review["lane_labels"] = (

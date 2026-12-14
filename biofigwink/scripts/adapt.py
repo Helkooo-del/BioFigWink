@@ -63,10 +63,12 @@ def distinct_colors(labels, source):
 
 def adapt(job, groups=None):
     kind = choose_kind(job)
+    focus = job.get("reader_goal") if kind == "paired" else None
     ref = next(
         item
         for item in json.loads(REFS.read_text(encoding="utf8"))
         if item["kind"] == kind
+        and item.get("focus") == (focus if focus in ("change", "levels") else None)
     )
     colors = ref["colors"]
     additions = {}

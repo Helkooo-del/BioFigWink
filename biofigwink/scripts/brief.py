@@ -66,9 +66,23 @@ def _text(value, name):
 
 
 def validate(spec):
-    allowed = {"question", "evidence", "delivery", "fixed", "checks", "ideas", "watch"}
+    allowed = {
+        "question",
+        "structure",
+        "meaning",
+        "evidence",
+        "delivery",
+        "fixed",
+        "checks",
+        "ideas",
+        "watch",
+    }
     if not isinstance(spec, dict) or set(spec) - allowed:
         raise ValueError("Unknown brief fields or invalid format")
+    if ("structure" in spec or "meaning" in spec) and (
+        "evidence" in spec or "delivery" in spec
+    ):
+        raise ValueError("Keep delivery settings separate from the three-part brief")
     for key in ("fixed", "checks", "ideas", "watch"):
         if not isinstance(spec.get(key, []), list):
             raise TypeError(f"Expected a list in {key}")
@@ -80,7 +94,13 @@ def validate(spec):
 def build(spec):
     """Return the worker text only. Never concatenate the entire plan into a prompt."""
     validate(spec)
-    parts = [_text(spec.get(k), k) for k in ("question", "evidence", "delivery")]
+    simple = "structure" in spec or "meaning" in spec
+    fields = (
+        ("structure", "meaning", "question")
+        if simple
+        else ("question", "evidence", "delivery")
+    )
+    parts = [_text(spec.get(k), k) for k in fields]
     issues = scan("\n\n".join(parts))
     if issues:
         rules = ", ".join(sorted({i["rule"] for i in issues}))

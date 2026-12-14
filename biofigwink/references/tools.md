@@ -16,6 +16,10 @@
 
 paired 配置可用 group_details 数组替代 labels，顺序对应 conditions。可选 label_factors 对应 compare。result.json 中的 information_review.group_plan 记录结果。图注需逐字包含移出的参数值。脚本只能检查值是否出现，仍需对照图注核实归属及单位。
 
+## 按读图问题决定配对视图
+
+[内部决策](decision-guide.md)由助手完成。paired 的 reader_goal 可选 change、levels 和 levels_and_change。change 使用 change_label（带单位）和 unit_label（如 Participants），计算第二条件减第一条件，按差值降序显示。零差值用短横标记。只在原单位相减有意义且无需按个体查阅两次原值时使用。levels 使用 ylabel（含单位）和两个条件名，以经验累积分布保留水平和重合值。上述两种视图均与 show_ids=true 冲突。两次原始值需逐项对应时使用 levels_and_change，旧配置未给出目标时沿用这个视图。以下 paired 示例描述这个兼容视图。result.json 的 design.decision 记录候选来源、备选和风险，仍需实际查看原图。
+
 ## 按配置复现
 
     python scripts/render.py path/to/job.json new-output
@@ -31,7 +35,7 @@ paired 配置可用 group_details 数组替代 labels，顺序对应 conditions�
 
 ### 自动适配
 
-kind 可设为 auto。按明确的列角色选择以上四类之一，混合设计或缺少关键角色会停止。不能从列名猜测统计设计。已指定的颜色保持不变。省略 accent、完整的 palette 或两个通道的全部 color 时，程序从[分图记录](panels.json)中按类型取参考，保留改编说明。三通道必须明确指定映射。离线记录只有四项，使用前核对匹配程度，优先采用本项目同类论文的真实颜色。
+kind 可设为 auto。按明确的列角色选择以上四类之一，混合设计或缺少关键角色会停止。不能从列名猜测统计设计。已指定的颜色保持不变。省略 accent、完整的 palette 或两个通道的全部 color 时，程序从[分图记录](panels.json)中按类型取参考，保留改编说明。三通道必须明确指定映射。离线配色记录范围有限，使用前核对匹配程度，优先采用本项目同类论文的真实颜色。
 
 单细胞未锁定色板时支持最多十类，按标签稳定分配，采用原视图和两种色觉模拟下的颜色距离调整明度。跨图类别集合变化时传入项目内固定的对应色。design.color_checks 记录相似色与近似明度提示。十类以内出现提示时，另存 groups 文件，逐群黑色高亮，其余细胞浅灰，坐标不变。密集分面仅栅格化点层。
 
