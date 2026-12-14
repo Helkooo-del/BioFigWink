@@ -182,7 +182,7 @@ def paired(ax,values,ylabel,ticks):
         verify_points(ln,[[offsets[i,0],values[i,0]],[1+offsets[i,1],values[i,1]]])
     for j,color in enumerate([BLUE,PEARL]):
         ax.scatter(j+offsets[:,j],values[:,j],s=15,marker=["o","s"][j],
-            color=color,lw=.5,edgecolors="white",zorder=2)
+            color=color,lw=0,edgecolors="none",zorder=2)
     ax.set(xlim=(-.32,1.32),xticks=[0,1],ylabel=ylabel)
     ax.set_xticklabels(ticks)
 
