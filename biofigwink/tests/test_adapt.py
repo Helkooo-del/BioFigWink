@@ -98,7 +98,7 @@ class AdaptiveTests(unittest.TestCase):
                     min(x["dpi"] for x in check["raster_estimates"]), 300
                 )
                 np.testing.assert_allclose(
-                    fig.axes[1].images[0].get_array(), px[128:384, 128:384] / 255
+                    fig.axes[1].images[0].get_array()[..., 0], px[128:384, 128:384] / 255
                 )
                 plt.close(fig)
             fig, stats = render.draw_field(paths, dict(job, roi=[0, 0, 16, 16]), 174)

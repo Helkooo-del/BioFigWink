@@ -23,6 +23,8 @@ The gap peaks at **0.56 ppm** among the measured concentrations. The first panel
 
 ## Quick start
 
+**Revised 15 December 2026.** Download v1.1.0 again for matched fluorescence channels and shorter treatment labels.
+
 **[Download v1.1.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)**　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-skill.zip)　[Portable ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-portable.zip)　[Full source with examples](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.1.0.zip)
 
 | Environment | How to start |
@@ -89,9 +91,9 @@ The two panels use the same 2,638 cells from one donor. The UMAP preserves eight
 
 ### Fluorescence microscopy
 
-![MCF7 and A549 fields with matched DAPI, NF-κB and merged crops](examples/atlas/microscopy.png)
+![MCF7 and A549 fields with matched DAPI, NF-κB and merged crops](examples/atlas/microscopy-control-tnf.png)
 
-MCF7 and A549 cells at 0 and 100 ng/mL TNF-α. White boxes identify the regions shown below. In the composites, DAPI is green and NF-κB is magenta. Each condition shows one field. No physical calibration was provided. Images by Ilya Ravkin, [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Cropping, display ranges and pseudocolouring](examples/atlas/README.md#fluorescence-microscopy)
+Each cell line is shown without TNF-α (Control) and with 100 ng/mL TNF-α. White boxes identify the regions enlarged below. DAPI is blue and NF-κB is green throughout. Each condition shows one field. No physical calibration was provided. Images by Ilya Ravkin, [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Cropping, display ranges and pseudocolouring](examples/atlas/README.md#fluorescence-microscopy)
 
 ### Paired RNA sequencing in Prism and Python
 
@@ -111,7 +113,7 @@ One coronal mouse brain section and 2,702 spots. Cropped H&E and expression maps
 
 ## Checks and limits
 
-- **Development checks.** The current update passed 133 local Python tests and four offline instruction checks. [CI runs](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml) report platform-specific results. [Earlier real-data exercises](benchmarks/real/README.md) document export and revision checks.
+- **Development checks.** The current update passed 137 local Python tests and four offline instruction checks. [CI runs](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml) report platform-specific results. [Earlier real-data exercises](benchmarks/real/README.md) document export and revision checks.
 - **Literature review.** A second AI session rechecked each of 100 sampled papers. The library flags 42 readings from 39 papers for source discrepancies or unclear definitions. Check the original panel before borrowing its design.
 - **First drafts.** A three-task pilot with one reader identified redundant colour keys in fluorescence panels. Review channel labels at final size. The pilot provides no general ranking. [Reader protocol](benchmarks/reader/README.md)
 - **Privacy.** Python rendering runs locally after setup. Inspect reports for paths and identifiers before sharing. Scientific interpretation and final visual approval remain with the researcher.

@@ -15,6 +15,8 @@
 | structure | coordinates、overview、detail | PDB 文本及两张已核验的结构渲染图。该适配器检查 pdb、chain 和单个血红素铁。其他结构保留原生脚本，按配体及链验证。 |
 | sensor | 每个读出一个 CSV | 每表含 x、y。readouts 逐表提供 mode（points 或 trace）、xlabel、ylabel。轨迹另需 max_gap 和 color。技术重复、独立器件和独立实验分别说明。 |
 
+荧光 field 的 single_channel_mode 默认为 matched，单通道按合并图的颜色展示。明确要求灰度时设为 grayscale，合并图及定量不变。已知通道颜色在 channels 中逐项指定。自定义多组图用 conditions.condition_labels 决定组名，按比较目的传入 compare，再用 fluorescence.channel_views 生成同色单通道和合并图。
+
 荧光 field 可设 roi_profile 为 true，显示同一裁切区内每列像素的平均原始强度。不要将显示阈值或伪彩混入定量，不以像素数作为样本数。缺字时修复字体或采用合适的科学排版，再检查三种导出。
 
 ## 多图修订

@@ -10,6 +10,8 @@ from matplotlib.colors import LinearSegmentedColormap as Gradient
 from matplotlib.lines import Line2D
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'biofigwink'/'scripts'))
+from conditions import condition_labels
+from fluorescence import channel_views
 from publication import apply_style, export_figure, new_figure
 
 data=Path('data')
@@ -207,13 +209,17 @@ def protein():
 def microscopy():
     from matplotlib.patches import Rectangle
     page(174,132)
+    # Both cell lines have a verified control and a single active dose.
+    groups = condition_labels([{"name":"Control","dose":"0 ng/mL"},
+                               {"name":"TNF-α","dose":"100 ng/mL"}])
+    colors = ["#285aff", "#00ff00"]  # DAPI and FITC
     details=[]
     for i,r in enumerate(['A','E']):
         left=16+79.1*i
         text(left+38.3,128,['MCF7','A549'][i],fontweight='bold',fontsize=9)
         for j,c in enumerate(['12','01']):
             x=left+j*38.6
-            text(x+18.9,122.4,['0','100'][j],fontsize=8)
+            text(x+18.9,122.4,groups['labels'][j],fontsize=8)
             def channel(k):
                 return np.asarray(Image.open(data/(r+c+k+'.png')),dtype=float)
             n=channel('2')
@@ -228,19 +234,29 @@ def microscopy():
             details.append([r+c,x0,y0,452,340])
             n=np.clip((n-6)/209,0,1)
             f=np.clip((f-9)/168,0,1)
-            rgb=np.stack([f,n,f*.72+n*.28],axis=-1)
-            for k,im in enumerate([rgb,n,f,rgb]):
+            singles,rgb=channel_views([n,f],colors)
+            for k,im in enumerate([rgb,*singles,rgb]):
                 y=120-(k+1)*28.5-k*.88
                 a=box(x,y,37.8,28.5,True)
                 if k:
                     im=im[y0:y0+340,x0:x0+452]
-                a.imshow(im,cmap='gray',vmin=0,vmax=1,interpolation='none')
+                a.imshow(im,interpolation='none')
                 if not k:
                     a.add_patch(Rectangle((x0-.5,y0-.5),452,340,edgecolor='white',lw=.65,fill=False))
                 if not i and not j:
                     text(13.8,y+14.25,['Field','DAPI','NF-κB','Merge'][k],ha='right')
-    text(14.1,122.4,'TNF-α',ha='right',fontsize=7.1)
-    text(14.1,119.1,'(ng/mL)',ha='right',fontsize=6.8)
+    # Check actual rendered headers and planes, not just the job configuration.
+    headers=[t.get_text() for t in fig.texts if t.get_position()[1] == 122.4/H]
+    if headers != groups["labels"]*2 or any("ng/mL" in t.get_text() for t in fig.texts):
+        raise ValueError("Check treatment labels and move fixed doses to the caption")
+    for col in range(4):
+        planes=[np.asarray(ax.images[0].get_array()) for ax in fig.axes[4*col:4*col+4]]
+        field,dapi,fitc,merged=planes
+        _,x0,y0,dx,dy=details[col]
+        if any(p.ndim != 3 for p in planes):
+            raise ValueError("Unexpected grayscale fluorescence panel")
+        np.testing.assert_allclose(merged,np.clip(dapi+fitc,0,1))
+        np.testing.assert_array_equal(merged,field[y0:y0+dy,x0:x0+dx])
     with (out/'regions.csv').open('w',newline='') as f:
         w=csv.writer(f)
         w.writerow(['well','x','y','width','height'])

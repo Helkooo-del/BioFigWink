@@ -5,7 +5,7 @@ from pathlib import Path
 # These are candidate workflows, not dependencies or assertions of software use.
 METHODS = {
     "flow": ("FlowJo, FlowKit", "保留父群分母、通道变换和原门。门与事件同坐标。逐级核对存档与重算；仅有计数时只显示比例。"),
-    "field": ("Fiji/ImageJ, Bio-Formats", "保留同视野通道配准与空间方向，按通道跨条件共用显示范围。无标定不推算比例尺。"),
+    "field": ("Fiji/ImageJ, Bio-Formats", "单一处理与对照按名称标组，固定剂量放图注。剂量比较需保留数值。定位图默认单通道与合并图同色，按通道跨条件共用显示范围，核对配准和空间方向。无标定不推算比例尺。"),
     "histology": ("QuPath, Fiji/ImageJ", "切片全景定位局部，核对染色、方向和物理标定。分析面积来自有效组织区域。"),
     "blot": ("Image Lab, Fiji/ImageJ", "先匹配具体胶与泳道图，检查条带中心和对照。展示连续原始区域、目标及条件。没有独立重复不加推断统计。"),
     "embedding": ("Seurat, Scanpy", "复用已验证的嵌入、细胞 ID 与注释，保持坐标比例。不给投影追加实验因果。"),

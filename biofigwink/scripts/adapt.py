@@ -101,6 +101,14 @@ def adapt(job, groups=None):
             raise ValueError(
                 "Specify all channel colors for partial mappings or three channels"
             )
+        # Assign by verified stain identity, never by the position of DAPI.
+        names = [c.get("label", "").strip().casefold() for c in job["channels"]]
+        if "dapi" in names and set(names) & {"fitc", "nf-κb", "nf-kb", "nfκb", "nfkb", "gfp", "egfp"}:
+            colors = ["#285aff" if name == "dapi" else "#00ff00" for name in names]
+            ref = dict(ref, panel="NF-κB localization, Fig 5b",
+                       url="https://pmc.ncbi.nlm.nih.gov/articles/PMC4707368/#fig5",
+                       notes="Display adaptation only. DAPI blue, second signal green. Confirm stain identity.",
+                       colors=colors)
         additions["channels"] = [
             dict(c, color=color) for c, color in zip(job["channels"], colors)
         ]

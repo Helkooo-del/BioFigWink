@@ -26,7 +26,7 @@ CHECKS = {
         "embedding and filtering",
     ),
     "field": (
-        "condition, channels, ROI link and calibrated scale if available",
+        "verified treatment names, matched channel colors by default, ROI link and calibrated scale if available",
         "specimen, field selection and calibration status",
         "display limits and registration",
     ),

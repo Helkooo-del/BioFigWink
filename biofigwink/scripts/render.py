@@ -18,6 +18,7 @@ from matplotlib.patches import Rectangle
 from PIL import Image
 
 if __package__:
+    from .fluorescence import channel_views
     from .adapt import adapt, choose_kind, field_layout
     from .audit_labels import audit as audit_labels
     from .comparisons import VIEWS as comparison_views
@@ -28,6 +29,7 @@ if __package__:
     from .studies import VIEWS as base_views
     from .visual_qc import palette_check
 else:
+    from fluorescence import channel_views
     from adapt import adapt, choose_kind, field_layout
     from audit_labels import audit as audit_labels
     from comparisons import VIEWS as comparison_views
@@ -540,8 +542,8 @@ def draw_field(paths, job, w):
     height, width = shape
     if x + r > width or y + s > height:
         raise ValueError("Crop exceeds field")
-    rgb = sum(a[..., None] * to_rgb(c["color"]) for a, c in zip(planes, channels))
-    merged = np.clip(rgb, 0, 1)
+    display = job.get("single_channel_mode", "matched")
+    planes, merged = channel_views(planes, rgb_keys, display)
     cols = len(channels) + 1
     minimum = number(job.get("min_native_dpi", 300))
     mode, full, crop, initial = field_layout(w, cols, width, height, r, s, minimum)
@@ -625,6 +627,7 @@ def draw_field(paths, job, w):
         profile_ax.set(xlabel="Column in crop (px)", ylabel="Mean intensity (a.u.)")
         profile_ax.locator_params(nbins=4)
     return fig, {
+        "single_channel_mode": display,
         "raw_profiles": [v.tolist() for v in profiles],
         "layout": mode,
         "initial_dpi": round(initial, 1),
@@ -831,6 +834,10 @@ def run(config, destination):
                     reading = "Individual channels are followed by their merge. The final image enlarges the boxed region of the merge."
                 if job.get("roi_profile"):
                     reading += " Lines show mean raw intensity per column of the marked crop, before display scaling. Pixels are not biological replicates."
+                if stats["single_channel_mode"] == "grayscale":
+                    reading += " Individual channels are grayscale."
+                else:
+                    reading += " Single channels use the same colors as the merge."
                 design["reading_order"] = reading
             risk_note = ""
             change_note = ""

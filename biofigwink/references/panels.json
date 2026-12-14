@@ -57,7 +57,7 @@
     "kind": "field",
     "panel": "Jambor et al. Fig 7, row 4",
     "url": "https://doi.org/10.1371/journal.pbio.3001161.g007",
-    "notes": "Two-channel green and magenta composite in the normal vision column. Preserve grayscale single channels and native aspect. Never infer channel identities.",
+    "notes": "Two-channel green and magenta composite in the normal vision column. Preserve native aspect. Grayscale in a reference does not determine the display of a new assay. Never infer channel identities.",
     "colors": [
       "#00FF00",
       "#FF00FF"

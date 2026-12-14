@@ -23,6 +23,8 @@
 
 ## 快速开始
 
+**2026 年 12 月 15 日修订。** 旧版用户请重新下载 v1.1.0，获取免疫荧光配色和分组标注修正。
+
 **[下载 v1.1.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)**　[技能安装包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-skill.zip)　[通用指令包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-portable.zip)　[含示例的完整源码](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.1.0.zip)
 
 | 使用环境 | 使用方式 |
@@ -89,9 +91,9 @@ python biofigwink/scripts/evidence.py --design spatial --terms Visium --limit 2
 
 ### 免疫荧光显微成像
 
-![MCF7 和 A549 细胞的完整视野、DAPI、NF-κB 和对应合并图](examples/atlas/microscopy.png)
+![MCF7 和 A549 细胞的完整视野、DAPI、NF-κB 和对应合并图](examples/atlas/microscopy-control-tnf.png)
 
-MCF7 和 A549 细胞分别接受 0 和 100 ng/mL TNF-α 处理。白框标出下方放大区域。合并图中 DAPI 为绿色，NF-κB 为洋红色。每个条件展示一个视野，原始资料未提供物理尺度校准。图像由 Ilya Ravkin 提供，来自 [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014)，遵循 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。[选区、显示范围与伪彩处理](examples/atlas/README.md#fluorescence-microscopy)
+MCF7 和 A549 两种细胞各设未加 TNF-α 的对照组和 100 ng/mL TNF-α 处理组。白框标出下方放大区域。DAPI 为蓝色，NF-κB 为绿色。每个条件展示一个视野，原始资料未提供物理尺度校准。图像由 Ilya Ravkin 提供，来自 [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014)，遵循 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。[选区、显示范围与伪彩处理](examples/atlas/README.md#fluorescence-microscopy)
 
 ### 用 Prism 和 Python 绘制同一组配对数据
 
@@ -111,7 +113,7 @@ Prism 为可选工具。原生自动化需使用已授权的 Windows 版 Prism �
 
 ## 验证与适用范围
 
-- **开发验证**　本次更新通过 133 项本地 Python 测试和 4 项离线指令检查。各平台结果见[持续集成记录](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)。[历次真实数据回放](benchmarks/real/README.md)记录了导出和改稿检查。
+- **开发验证**　本次更新通过 137 项本地 Python 测试和 4 项离线指令检查。各平台结果见[持续集成记录](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)。[历次真实数据回放](benchmarks/real/README.md)记录了导出和改稿检查。
 - **文献复核**　从不同期刊和图型中抽取 100 篇，由其他 AI 会话交叉复读。39 篇论文的 42 条记录有来源冲突或关键定义待核，已单独标记。采用前请核对原始分图。
 - **首稿表现**　一次单人三题盲评发现，免疫荧光图仍可能出现多余的通道色块。交付前需按最终尺寸检查通道标注。该评测仅用于发现具体问题。[盲评方法](benchmarks/reader/README.zh-CN.md)
 - **隐私与科研判断**　Python 绘图工具安装后可在本地运行。分享检查报告前请检查文件路径和样本标识。科学解释及最终审图由研究者确认。
