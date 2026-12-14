@@ -1,0 +1,6 @@
+interface:
+  display_name: "BioFigWink"
+  short_description: "科研绘图与图注，按证据组织分图，统一配色、排版和导出质检"
+  default_prompt: "使用 $biofigwink，依据我的数据和参考图完成科研绘图并检查配色，交付 PNG、可编辑矢量文件、脚本和检查结果。"
+policy:
+  allow_implicit_invocation: true

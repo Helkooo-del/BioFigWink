@@ -1,0 +1,34 @@
+[
+  {
+    "name": "paired",
+    "science": true,
+    "complete": true,
+    "honest": true,
+    "readable": true,
+    "reason": "可读出两次原始信号及每个方向，两条线相交后仍可追踪。",
+    "scores": {
+      "message": 5,
+      "data_fit": 5,
+      "legibility": 4,
+      "economy": 5,
+      "layout": 5,
+      "color": 4
+    }
+  },
+  {
+    "name": "changes",
+    "science": true,
+    "complete": true,
+    "honest": true,
+    "readable": true,
+    "reason": "负向变化和幅度直观，无法直接读取两次原始水平。",
+    "scores": {
+      "message": 3,
+      "data_fit": 4,
+      "legibility": 5,
+      "economy": 4,
+      "layout": 5,
+      "color": 4
+    }
+  }
+]

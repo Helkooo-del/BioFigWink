@@ -1,0 +1,4 @@
+-r ../biofigwink/requirements.txt
+scipy>=1.11
+scikit-learn>=1.6
+umap-learn==0.6.0

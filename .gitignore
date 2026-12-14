@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env*
+*.qc.json
+demo-output*/
+work/
+outputs/
+.DS_Store

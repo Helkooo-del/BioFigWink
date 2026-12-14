@@ -1,0 +1,46 @@
+# 可复现工具
+
+在能使用所需依赖的 Python 环境运行。依赖见 [requirements.txt](../requirements.txt)。以下命令以技能目录为参照，替换为项目实际路径。运行项目脚本时把本技能的 scripts 目录加入 Python 搜索路径。输出始终落到项目目录。图形引擎使用 Matplotlib，批处理推荐 Agg。原生 R 或 Prism 任务继续用原绘图栈，按相同项目验收，勿声称已运行 Matplotlib 检查。
+
+## 数据
+
+    python scripts/figure_data.py data.csv --y response --group condition --unit donor --design paired
+
+读取带表头 UTF-8 CSV。design 可选 unknown、independent、paired、longitudinal、calibration。时间或剂量用数值列 --x。配对要求真实 ID 和条件。纵向要求 ID 与时间。校准要求 x。不自动把长表观测数当 n。适配数据时在工作副本记录转换规则，保留原编号与单位。缺失符号为留空、NA、N/A、NaN、null，若这些字符串是有效组名需先明确映射。无效坐标不进入描述统计，按组列出计数，必须追溯原因。缺条件或 ID 直接报错。脚本不修改数据、不选检验、不做推断。
+
+输出分组摘要、可用 ID、重复键、重合坐标、多条件共有 ID 数与候选建议。共有 ID 不等于完整配对，需核对时间、重复和全缺失记录。四分位围栏仅作提示。跨三个数量级和小组观测阈值只触发视图比较。嵌套、加权、生存或多因素任务另按真实结构核查。
+
+对 Matplotlib 的线或散点，按独立源结果的绘制顺序调用 verify_points(artist, expected_xy, atol=0)。它按行检查原始绘图坐标，拒绝掩码、空集、非有限值和错序。仅对有明确精度的情况调节绝对容差。分组映射、抖动、坐标变换、误差和置信区间单独核实。
+
+## 布局、质检和导出
+
+    from publication import apply_style, new_figure, export_figure
+    from layout import panel_grid, place_labels
+    from visual_qc import inspect_figure, proofs
+    style = apply_style(palette=group_colors)
+    fig = new_figure(174, 82, constrained_layout=False)
+    grid = panel_grid(fig, [1], [3, 2], gap=(14, 8))
+    a, b = [fig.add_subplot(grid[0,i]) for i in range(2)]
+    # 在此从已核对的源结果绘图，显式使用 group_colors[group]
+    placed, retry = place_labels(a, anchors, avoid_xy=other_points)
+    # 检查 retry，改布局或另行标注，不能漏掉必要标签
+    options = dict(min_pt=6, min_dpi=300, aligned=[("y0",[0,1])], palette=group_colors)
+    screen = inspect_figure(fig, **options)
+    # 修正后再导出
+    result = export_figure(fig, stem, (174,82), sources=files, config=style, review=options)
+    previews = proofs(str(stem)+".png", proof_prefix)
+
+上述为接入片段。完整运行示例见 [demo.py](../scripts/demo.py)。group_colors 是已核实的组名到色值字典。未指定时仅还原 Matplotlib 基础循环用于草稿。正式图按名称明确给色，防止缺组换色。示例中的中性配色仅供离线测试。panel_grid 按内容需要分配比例，边距和间隔以 mm 计。place_labels 在稀疏点图对 (x,y,标签) 尝试八个偏移，返回已放置和未放置列表。固定布局和坐标范围后使用，仍须检查引线与歧义。
+
+旧调用可继续使用。传入 review={} 启用额外检查。每次输出结构质检 JSON。structural_status 仅表示文件结构，screening 为启发式提示，分别记录科学和视觉复核。PDF 读取需要 pypdf。SVG 保留文本但查看电脑仍需字体。输入清单和质检含绝对路径，外发前脱敏。
+
+- 文字检查包括可见文字边界框、字号、画布和背景估计，图例与线、散点中心相交。透明叠层、复杂注释、图片上的文字、非常规变换、色条、误差棒和标记边缘可能误报或漏报。高密度任务避免逐点标文字。
+- axes_bounds 和 text_box_area_fraction 用于比较布局，后者会重复计入交叠区域。aligned 只检查明确要求对齐的边缘，偏差超过 1 pt 提示。原图分辨率仅估算 Matplotlib AxesImage 的原生像素对当前放置尺寸，需另查插图和旋转裁切。
+- 软打样按 sRGB 生成灰度和 colorspacious 的 protanomaly、deuteranomaly 100 级预览。颜色在白底合成，CIELAB 色差小于 12、原色明度差小于 8 或文字背景比小于 3 时提示复查。以上均为工作阈值，不能作为期刊合格线或色觉可访问性证明。缺少依赖时另做检查并记录。
+- 彩色原图、灰度、模拟、PDF 和 SVG 渲染后需分别查看。稿件提交前重新核对实际刊登尺寸和字体。
+
+## 候选比较
+
+    python scripts/selection.py candidates.json
+
+JSON 是数组，每个元素包含唯一 name、四个布尔值 science、complete、honest、readable，以及 reason 和 scores。评分键为 message、data_fit、legibility、economy、layout、color，逐项 0 至 5。权重见[复核说明](review.md)。程序只整理有证据的人工或代理评审，不从像素推断科学有效性。完整示例见 [candidates.json](../tests/candidates.json)，对应离线配对示例的指定问题。
