@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "sensor",
+  "width_mm": 85,
+  "source": "T. Rębiś et al. doi:10.5281/zenodo.22942809, CC BY 4.0.",
+  "caption": "Separate source measurements. Chronoamperometry (Fig. 6A), background-corrected anodic peak response from cyclic voltammetry (Fig. 5B), and interference trace (Fig. 7). Current converted from A to µA. Leading placeholders omitted. No calibration fit, replicate assignment or identification of individual interferents.",
+  "files": {
+    "chrono": "chrono.csv",
+    "calibration": "calibration.csv",
+    "interference": "interference.csv"
+  },
+  "readouts": {
+    "chrono": {
+      "mode": "trace",
+      "max_gap": 0.21,
+      "xlabel": "Time (s)",
+      "ylabel": "Current (µA)",
+      "color": "#385FA2"
+    },
+    "calibration": {
+      "mode": "points",
+      "xlabel": "Glucose (mM)",
+      "ylabel": "Peak ΔI (µA)"
+    },
+    "interference": {
+      "mode": "trace",
+      "max_gap": 0.51,
+      "xlabel": "Time (s)",
+      "ylabel": "Current (µA)",
+      "color": "#385FA2"
+    }
+  }
+}

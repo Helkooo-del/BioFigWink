@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "kind": "blot",
+  "width_mm": 85,
+  "source": "F. Licausi, Fig. 1f, doi:10.5281/zenodo.18074079, CC BY 4.0.",
+  "caption": "Anti-FLAG scan. The four lanes annotated in the source are labeled by condition and oxygen percentage. UT denotes untransformed. Other lanes retain their original positions. Three contiguous PDF image tiles were reassembled in source order. Marker labels follow the original scale. No densitometry supplied.",
+  "files": {
+    "image": "flag.png"
+  },
+  "lanes": [
+    {
+      "id": "1",
+      "x": 224,
+      "label": "UT 21%"
+    },
+    {
+      "id": "2",
+      "x": 371,
+      "label": "UT 1%"
+    },
+    {
+      "id": "3",
+      "x": 623,
+      "label": "HIF 21%"
+    },
+    {
+      "id": "4",
+      "x": 757,
+      "label": "HIF 1%"
+    }
+  ],
+  "orientation": "as supplied",
+  "image_size": [
+    2057,
+    1091
+  ],
+  "kda": [
+    [
+      250,
+      97
+    ],
+    [
+      130,
+      296
+    ],
+    [
+      100,
+      410
+    ],
+    [
+      70,
+      494
+    ],
+    [
+      55,
+      583
+    ],
+    [
+      35,
+      754
+    ],
+    [
+      25,
+      843
+    ],
+    [
+      15,
+      1016
+    ]
+  ]
+}

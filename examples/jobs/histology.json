@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "kind": "histology",
+  "width_mm": 85,
+  "source": "Mouse brain, 10x Genomics Visium V1_Adult_Mouse_Brain, CC BY 4.0. Space Ranger 1.1.0 files.",
+  "caption": "H&E overview and matching crop. No calibrated microscope pixel size available. No physical scale drawn.",
+  "files": {
+    "image": "tissue.png"
+  },
+  "roi": [
+    440,
+    380,
+    850,
+    850
+  ]
+}

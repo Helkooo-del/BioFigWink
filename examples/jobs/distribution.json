@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "kind": "distribution",
+  "width_mm": 85,
+  "source": "Palmer Penguins, Horst et al.",
+  "caption": "Marker area encodes the number of observations sharing both coordinates within species. Only rows with both measurements are plotted. Incomplete rows are counted in the report.",
+  "files": {
+    "data": "penguins.csv"
+  },
+  "group": "species",
+  "x": "bill_length_mm",
+  "y": "bill_depth_mm",
+  "xlabel": "Bill length (mm)",
+  "ylabel": "Bill depth (mm)",
+  "palette": {
+    "Adelie": "#5C5396",
+    "Chinstrap": "#B85D2F",
+    "Gentoo": "#3076A0"
+  }
+}

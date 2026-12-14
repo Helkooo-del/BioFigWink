@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "survival",
+  "width_mm": 85,
+  "source": "R survival::lung, NCCTG lung cancer study",
+  "caption": "Kaplan-Meier estimates of survival since study entry. Vertical ticks indicate censoring times. Tied events precede censoring. Risk counts are immediately before each indicated time. Descriptive curves only.",
+  "files": {
+    "data": "lung.csv"
+  },
+  "arms": [
+    "Male",
+    "Female"
+  ],
+  "time_origin": "recorded study follow-up, days",
+  "palette": {
+    "Male": "#333333",
+    "Female": "#995C32"
+  }
+}

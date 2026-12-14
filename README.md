@@ -4,6 +4,8 @@
 
 **Scientific figures from the data up.** Portable AI instructions, a Codex skill and standalone Python tools for choosing a plot, arranging panels and checking the exported files. Designed for researchers who want to keep control of the evidence and edit the result.
 
+[Download 1.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0)　[Quick start and revisions](CHANGELOG.md)　[14 plot configurations](examples/jobs/README.md)　[AI setup by environment](portable/README.md)
+
 [Seven figures from public data](examples/atlas/README.md) with sources, processing steps and full legends.
 
 ## Use BioFigWink in your environment
@@ -18,7 +20,11 @@ python biofigwink/scripts/render.py examples/geo/paired.json geo-output
 
 Set `kind` to `auto` after assigning column roles. The renderer can choose a layout, adapt colors from the [reference list](biofigwink/references/panels.json) and reflow microscopy panels to preserve native resolution.
 
-[Eight real-data development cases](benchmarks/pilot/README.md) cover pairs, traces, embeddings and fluorescence images. The report separates file checks from visual review and lists untested environments.
+## What has been tested
+
+[29 public-data cases in 12 areas](benchmarks/real/README.md) produced 58 figures at 85 and 174 mm. In three manuscript projects we changed only Fig2, checked untouched exports byte for byte and reflowed each set at 89 mm. [Earlier pilot](benchmarks/pilot/README.md) and [software checks](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml).
+
+The [project tool](biofigwink/references/advanced.md) locks input hashes, units encoded in the configuration, group colors and captions across revisions. [Journal checks](biofigwink/references/journal-specs.md) are partial. The portable prompts include Qwen and DeepSeek workflows. Model inference and independent blind evaluation remain untested.
 
 ### Fluorescence microscopy
 

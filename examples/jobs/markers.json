@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "kind": "markers",
+  "width_mm": 85,
+  "source": "PBMC3k processed with 10x raw counts, 10x Genomics, CC BY 4.0.",
+  "caption": "Dot area is the fraction of cells above zero in the specified matrix. Color is the group mean including zeros. Cell counts describe the displayed dataset. No donor comparison.",
+  "files": {
+    "data": "pbmc.csv"
+  },
+  "units": "Mean UMI",
+  "genes": [
+    "IL7R",
+    "LTB",
+    "CD8A",
+    "CD8B",
+    "NKG7",
+    "GNLY",
+    "MS4A1",
+    "CD79A",
+    "CD14",
+    "FCGR3A",
+    "FCER1A",
+    "CST3"
+  ],
+  "groups": [
+    "CD4 T cells",
+    "B cells",
+    "CD14+ Monocytes",
+    "NK cells",
+    "CD8 T cells",
+    "FCGR3A+ Monocytes",
+    "Dendritic cells",
+    "Megakaryocytes"
+  ],
+  "donors": 1,
+  "labels": {
+    "CD4+/CD45RA+/CD25- Naive T": "Naive CD4+ T",
+    "CD8+/CD45RA+ Naive Cytotoxic": "Naive CD8+ T",
+    "CD4+/CD45RO+ Memory": "Memory CD4+ T"
+  }
+}

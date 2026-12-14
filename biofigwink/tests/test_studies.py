@@ -172,6 +172,16 @@ class RealViewTests(unittest.TestCase):
             second = project.build(p, new, old, ["F1.width_mm"])
             self.assertEqual(initial["figures"]["F2"], second["figures"]["F2"])
             self.assertEqual(second["changes"], {"F1": ["width_mm"]})
+            relative = new / "F1" / ".."
+            self.assertEqual(project.validate_bundle(relative), second)
+            lockfile = new / "lock.json"
+            original = lockfile.read_bytes()
+            incomplete = json.loads(original)
+            del incomplete["figures"]["F2"]["exports"]["figure.png"]
+            lockfile.write_text(json.dumps(incomplete), encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "Incomplete exports"):
+                project.validate_bundle(new)
+            lockfile.write_bytes(original)
             self.write("id,g,v\n2,A,2\n2,B,6\n1,A,3\n1,B,6")
             with self.assertRaisesRegex(ValueError, "Input bytes"):
                 project.build(p, self.root / "third", new)

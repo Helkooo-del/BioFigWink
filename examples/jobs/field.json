@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "kind": "field",
+  "width_mm": 85,
+  "source": "Ilya Ravkin, BBBC014v1, CC BY 3.0. https://bbbc.broadinstitute.org/BBBC014",
+  "caption": "MCF7 well A01 at 100 ng/mL TNF-α. Field and matched crop. DAPI in green and NF-κB in magenta, with linear limits 6–215 and 9–177. No spatial calibration supplied.",
+  "roi": [
+    72,
+    628,
+    452,
+    340
+  ],
+  "channels": [
+    {
+      "file": "A012.png",
+      "label": "DAPI",
+      "range": [
+        6,
+        215
+      ],
+      "color": "#00ff47"
+    },
+    {
+      "file": "A011.png",
+      "label": "NF-κB",
+      "range": [
+        9,
+        177
+      ],
+      "color": "#ff00b8"
+    }
+  ],
+  "roi_profile": true
+}

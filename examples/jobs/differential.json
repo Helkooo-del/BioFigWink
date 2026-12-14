@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "kind": "differential",
+  "width_mm": 85,
+  "source": "GSE52778 via Bioconductor airway, DESeq2 with cell line blocking",
+  "caption": "trt versus untrt. Adjusted P below 0.05 highlighted by direction. Missing adjusted P or effects excluded from the volcano plot only. Top 16 genes by adjusted P. Within-gene sample z scores of log2(normalized count + 1). The target panel uses the same libraries, without independent validation.",
+  "files": {
+    "data": "dex.csv",
+    "heat": "heat.csv",
+    "samples": "libraries.csv"
+  },
+  "conditions": [
+    "untrt",
+    "trt"
+  ],
+  "labels": [
+    "Ctrl",
+    "DEX"
+  ],
+  "gene": "ENSG00000152583",
+  "alpha": 0.05
+}

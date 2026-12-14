@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "kind": "paired",
+  "width_mm": 85,
+  "source": "GSE52778, Bioconductor airway subset. Himes et al. 2014.",
+  "caption": "CRISPLD2 in four matched airway smooth muscle lines. The right panel shows DEX minus control in CPM.",
+  "file": "geo.csv",
+  "id": "cell",
+  "condition": "dex",
+  "value": "CPM",
+  "conditions": [
+    "untrt",
+    "trt"
+  ],
+  "labels": [
+    "Control",
+    "DEX"
+  ],
+  "ylabel": "CRISPLD2 (CPM)",
+  "change_label": "Change (CPM)"
+}

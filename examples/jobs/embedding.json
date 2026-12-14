@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "kind": "embedding",
+  "width_mm": 85,
+  "source": "Scanpy PBMC3k processed 10x Genomics, CC BY 4.0.",
+  "caption": "Published UMAP and provided labels. Each point is a cell. Bars count displayed cells, not biological replicates. Compare populations only within this dataset.",
+  "file": "pbmc.csv",
+  "id": "barcode",
+  "group": "group",
+  "x": "x",
+  "y": "y",
+  "xlabel": "UMAP 1",
+  "ylabel": "UMAP 2"
+}

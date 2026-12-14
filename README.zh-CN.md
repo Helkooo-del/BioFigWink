@@ -4,6 +4,8 @@
 
 面向生命科学研究者的通用 AI 绘图指令、Codex 技能和 Python 工具。从原始观测与实验设计出发，选择图型、排列证据、检查成图，导出可编辑的 PDF、SVG 和高清 PNG。
 
+[下载 1.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0)　[快速上手与改稿](CHANGELOG.md)　[14 种绘图配置](examples/jobs/README.md)　[不同 AI 的用法](portable/README.md)
+
 [七组真实数据的完整图注](examples/atlas/图注.md)　[数据来源与复现步骤](examples/atlas/README.md)
 
 ## 选择使用方式
@@ -18,7 +20,20 @@ python biofigwink/scripts/render.py examples/geo/paired.json geo-output
 
 确认各列含义后可将 `kind` 设为 `auto`。程序按实验结构选择图型，结合[分图记录](biofigwink/references/panels.json)调整配色，并根据显微图原始像素重新排版。
 
-[八组真实数据测试记录](benchmarks/pilot/README.md)涵盖配对实验、连续监测、单细胞分群和荧光显微图，分别记录了文件检查和目视复查结果。
+## 1.0 验证范围
+
+用 [12 个领域的 29 个真实数据案例](benchmarks/real/README.md)分别绘制 85 mm 和 174 mm 两版，共 58 张主图。另用三套稿件验证改稿流程。单改 Fig2 时，其他六张图的文件逐字节一致。整组改为 89 mm 后，再核对输入、关键指标和颜色映射。[早期试验记录](benchmarks/pilot/README.md)与[跨系统测试](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)可查。
+
+[专项绘图与整篇改稿](biofigwink/references/advanced.md)支持显微、组织、流式、单细胞、空间转录组、生存曲线等任务。可用下列命令体验局部换栏及[期刊检查](biofigwink/references/journal-specs.md)。Nature 部分尺寸可自动检查，Science 提供清单，Cell 具体要求需核对当前指南。
+
+```bash
+python biofigwink/scripts/doctor.py --chinese
+python biofigwink/scripts/project.py examples/geo/paper.json draft
+python biofigwink/scripts/project.py examples/geo/single.json revision --previous draft --allow Fig1.width_mm
+python biofigwink/scripts/journal.py revision
+```
+
+Qwen 和 DeepSeek 已有使用指引与离线核对题，本版未实测模型推理，未组织独立人工盲评。
 
 ### 细胞荧光显微成像
 

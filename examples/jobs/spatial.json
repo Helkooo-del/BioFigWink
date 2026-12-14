@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "kind": "spatial",
+  "width_mm": 85,
+  "source": "Mouse brain, 10x Genomics Visium V1_Adult_Mouse_Brain, CC BY 4.0. Space Ranger 1.1.0 files.",
+  "caption": "One section with a common spatial frame and expression scale. Counts divided by total spot counts, multiplied by 10,000 and transformed by log1p. Display only.",
+  "files": {
+    "image": "tissue.png",
+    "data": "spatial.csv"
+  },
+  "genes": [
+    "Mbp",
+    "Hpca"
+  ],
+  "stain": "H&E",
+  "image_size": [
+    1921,
+    2000
+  ],
+  "diameter_px": 15.215438455928165
+}

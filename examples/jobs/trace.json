@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "kind": "trace",
+  "width_mm": 85,
+  "source": "iglu example_data_5_subject",
+  "caption": "Three series, first three sorted IDs and first 24 h per subject. Elapsed time starts at each first observation. Gaps over 7.5 min break lines. IDs are local to this display.",
+  "file": "cgm5.csv",
+  "id": "subject",
+  "time": "hours",
+  "value": "glucose",
+  "max_gap": 0.125,
+  "xlabel": "Hours since first reading",
+  "ylabel": "Sensor glucose (mg/dL)"
+}

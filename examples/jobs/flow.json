@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "kind": "flow",
+  "width_mm": 85,
+  "source": "White et al., FlowKit 8_color_ICS.wsp with corresponding FCS files.",
+  "caption": "CD4-positive events as a percentage of the CD3-positive parent gate. Event density is log-scaled per bin. The representative polygon uses the stored workspace transformation and was checked against event membership. Files are not assumed to be independent donors.",
+  "files": {
+    "counts": "flow-b.csv",
+    "events": "flow-b.npz"
+  },
+  "sample": "E01",
+  "parent": "CD3+",
+  "population": "CD4+",
+  "transform": "FlowJo workspace",
+  "bounds": [
+    0,
+    1,
+    0,
+    1
+  ],
+  "xlabel": "CD4",
+  "ylabel": "CD8"
+}

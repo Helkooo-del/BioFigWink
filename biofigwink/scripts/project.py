@@ -23,8 +23,9 @@ def read(path):
 
 
 def safe(root, name):
+    root = Path(root).resolve(strict=True)
     value = Path(name)
-    if value.is_absolute() or ".." in value.parts:
+    if value.anchor or ".." in value.parts:
         raise ValueError("Expected a project-relative input")
     file = (root / value).resolve(strict=True)
     if not file.is_relative_to(root) or not file.is_file():
@@ -112,14 +113,29 @@ def revisions(old, new, allowed):
 
 
 def validate_bundle(path):
+    path = Path(path).resolve(strict=True)
     lock = read(path / "lock.json")
     validate(lock["spec"])
     if set(lock["spec"]["figures"]) != set(lock["figures"]):
         raise ValueError("Incomplete locked project")
     for name, entry in lock["figures"].items():
         check_name(name)
+        required = {
+            "caption.txt",
+            "result.json",
+            "figure.png",
+            "figure.pdf",
+            "figure.svg",
+        }
+        if not required.issubset(entry["exports"]):
+            raise ValueError(f"Incomplete exports for {name}")
+        folder = path / name
+        if folder.is_symlink() or not folder.resolve(strict=True).is_relative_to(path):
+            raise ValueError("Figure folder leaves the project")
         for fn, digest in entry["exports"].items():
-            f = safe(path, name + "/" + fn)
+            if not re.fullmatch(r"[a-zA-Z0-9_-]+[.][a-zA-Z0-9]+", fn):
+                raise ValueError("Unexpected export name")
+            f = safe(folder, fn)
             if sha(f) != digest:
                 raise ValueError(f"Changed output {name}/{fn}")
     return lock

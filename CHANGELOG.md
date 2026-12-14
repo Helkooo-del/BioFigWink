@@ -1,0 +1,30 @@
+# BioFigWink 1.0.0
+
+## Start with a real figure
+
+Download the [skill or portable instructions](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.0.0). The skill ZIP contains one folder to install under your skills directory. The portable ZIP contains English and Chinese prompts, a model routing guide and four offline exercises. For the following commands use the complete source checkout, Python 3.12 and Arial.
+
+```bash
+python -m pip install -r biofigwink/requirements.txt
+python biofigwink/scripts/doctor.py
+python biofigwink/scripts/render.py examples/geo/paired.json geo-output
+python biofigwink/scripts/project.py examples/geo/paper.json draft
+python biofigwink/scripts/project.py examples/geo/single.json revision --previous draft --allow Fig1.width_mm
+python biofigwink/scripts/journal.py revision
+```
+
+Open `revision/Fig1/figure.pdf` at final size and check the control points against the [GEO data](examples/geo/README.md). Compare both captions and inspect `lock.json` before handing the project to another researcher. Use a new output folder on repeat runs.
+
+## Changes
+
+- Four renderers can infer the display from assigned roles. Ten specialized renderers use explicit input contracts. See the [14 configurations](examples/jobs/README.md).
+- Layout checks report clipped labels, protect physical dimensions, check input raster resolution and record repair attempts. Literature references guide scale and color choices. The included panel index is a starting collection. Extend it with the closest relevant papers.
+- Project revisions track evidence and group colors, reject unapproved changes and copy unchanged exports byte for byte. The journal report distinguishes automated measurements from manual review. Nature has partial size checks, Science has a manuscript checklist and Cell requires current author guidance.
+- The optional Windows Prism bridge reopens a two-condition paired project. Prism 10.6 and Python were exercised on four matched airway cell lines. Other Prism designs require their own validated template and importer.
+- [Real-case results](benchmarks/real/README.md) cover 29 cases from 12 areas at two widths, including three separate manuscript reflow exercises. [CI](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml) runs offline software fixtures and examples on Windows, macOS and Linux. The public-data suite was run on Windows separately.
+- [Portable mode](portable/README.md) includes contract checks. No Qwen or DeepSeek inference, external user study, independent blind evaluation or competitive ranking is reported. Runtime and tool access depend on the host.
+- The code and original instructions use MIT. Data, images, fonts and optional applications retain their respective terms. [Dependencies and attribution](DEPENDENCIES.md).
+
+## Rebuild
+
+From a clean checkout of the tag, run `python tools/package.py dist`. It reads the committed Git objects and writes both archives and their SHA-256 checksums. Use `python tools/portable.py --check` to check prompt synchronization.

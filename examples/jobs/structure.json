@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "kind": "structure",
+  "width_mm": 85,
+  "source": "RCSB PDB 4HHB, https://www.rcsb.org/structure/4HHB",
+  "caption": "Human hemoglobin chain A and its heme environment. Deposited coordinates rendered with PyMOL, including His58 and His87 in the detail. No fitted interaction or mechanistic claim.",
+  "files": {
+    "coordinates": "4HHB.pdb",
+    "overview": "4HHB-chain.png",
+    "detail": "4HHB-heme.png"
+  },
+  "pdb": "4HHB",
+  "chain": "A"
+}
