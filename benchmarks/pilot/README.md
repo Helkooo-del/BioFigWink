@@ -60,4 +60,8 @@ python ../benchmarks/pilot/run.py adaptive double --width 174
 python ../benchmarks/pilot/audit.py adaptive single double
 ```
 
+### Caption retrieval check
+
+The separate [Europe PMC helper](../../biofigwink/scripts/find_panels.py) ranks figure captions within up to ten open articles. The [example query](../../biofigwink/references/scale-color.md) uses the DOI of [Hall et al.](https://doi.org/10.1371/journal.pbio.2005143) and three local terms. Four figures matched, with Figure 2 ranked first. One live XML request timed out. Replaying the previously fetched article from a local cache returned the same four candidates as directly parsing its XML. This is a known-article retrieval check. Panel d was identified by reading the image. The helper cannot measure colors or verify an experimental match from the caption. Cache responses outside the repository and use only public search terms.
+
 The [single](results/adaptive-85.jsonl) and [double](results/adaptive-174.jsonl) logs show rendering times and screen flags. See the separate audit for color warnings. Only reviewed public test inputs should be used with these development scripts.

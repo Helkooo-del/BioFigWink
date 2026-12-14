@@ -1,0 +1,65 @@
+{
+  "query": "DOI:10.1371/journal.pbio.2005143",
+  "terms": [
+    "cgm",
+    "classification",
+    "signatures"
+  ],
+  "articles_returned": 1,
+  "candidates": [
+    {
+      "pmcid": "PMC6057684",
+      "doi": "10.1371/journal.pbio.2005143",
+      "label": "Fig 2",
+      "figure_id": "pbio.2005143.g002",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057684/figure/pbio.2005143.g002/",
+      "matches": [
+        "cgm",
+        "classification",
+        "signatures"
+      ],
+      "article_sha256": "ed4e0c26994bcee4e2984ab23c6d6fa1fda6a6ac1d6ee80e4d64f6bdb7d81892",
+      "visual_review": "pending"
+    },
+    {
+      "pmcid": "PMC6057684",
+      "doi": "10.1371/journal.pbio.2005143",
+      "label": "Fig 1",
+      "figure_id": "pbio.2005143.g001",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057684/figure/pbio.2005143.g001/",
+      "matches": [
+        "cgm",
+        "classification"
+      ],
+      "article_sha256": "ed4e0c26994bcee4e2984ab23c6d6fa1fda6a6ac1d6ee80e4d64f6bdb7d81892",
+      "visual_review": "pending"
+    },
+    {
+      "pmcid": "PMC6057684",
+      "doi": "10.1371/journal.pbio.2005143",
+      "label": "Fig 4",
+      "figure_id": "pbio.2005143.g004",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057684/figure/pbio.2005143.g004/",
+      "matches": [
+        "cgm",
+        "classification"
+      ],
+      "article_sha256": "ed4e0c26994bcee4e2984ab23c6d6fa1fda6a6ac1d6ee80e4d64f6bdb7d81892",
+      "visual_review": "pending"
+    },
+    {
+      "pmcid": "PMC6057684",
+      "doi": "10.1371/journal.pbio.2005143",
+      "label": "Fig 5",
+      "figure_id": "pbio.2005143.g005",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6057684/figure/pbio.2005143.g005/",
+      "matches": [
+        "cgm",
+        "classification"
+      ],
+      "article_sha256": "ed4e0c26994bcee4e2984ab23c6d6fa1fda6a6ac1d6ee80e4d64f6bdb7d81892",
+      "visual_review": "pending"
+    }
+  ],
+  "errors": []
+}
