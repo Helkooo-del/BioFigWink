@@ -8,6 +8,14 @@
 
 **Single-cell RNA-seq.** A 3,600-cell simulation. A count matrix drives the embedding, dot plot and four expression maps. Labels come from the simulation. [Reproduce this figure](examples/README.md#single-cell-rna-seq)
 
+## Real data from GEO
+
+![Paired RNA-seq data in Prism and Matplotlib](examples/geo.png)
+
+**Four airway smooth muscle cell lines, eight libraries.** Native Prism export on the left, independent Matplotlib rendering on the right. Both use identical CPM values and axis limits. Three control values overlap. [Data, scripts and methods](examples/geo/README.md)
+
+Prism is optional and requires a licensed Windows installation. The [Prism bridge](biofigwink/references/prism.md) reopens a saved paired project and checks both condition labels and every value. Bring your own project template.
+
 ## What it checks
 
 - **Observations** — missing values, repeated IDs, incomplete pairing, overplotting and discrepancies between source coordinates and plotted points.

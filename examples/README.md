@@ -1,10 +1,10 @@
 # Reproducing the figures
 
-All datasets are synthetic. None describe a patient, a study, or a commercial device. Run the commands from the repository root with the dependencies installed.
+The [GEO reanalysis](geo/README.md) uses real measurements. The remaining examples below use simulated data. Run the commands from the repository root with the dependencies installed.
 
 ## Biology gallery
 
-All biological plots, fluorescent fields and event records are computer simulations. No observations come from human subjects or laboratory experiments. File names below refer to generated outputs. To regenerate these examples, install the optional dependencies and run the following commands from the repository root.
+The following three biological plots, fluorescent fields and event records are computer simulations. No observations come from human subjects or laboratory experiments. File names below refer to generated outputs. To regenerate these examples, install the optional dependencies and run the following commands from the repository root.
 
 ```bash
 python -m pip install -r examples/requirements.txt

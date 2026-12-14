@@ -1,0 +1,13 @@
+suppressPackageStartupMessages(library(SummarizedExperiment))
+if(!file.exists("airway.RData")) download.file("https://raw.githubusercontent.com/bioc/airway/devel/data/airway.RData","airway.RData",mode="wb")
+load("airway.RData")
+x=assay(airway)
+m=as.data.frame(colData(airway))
+stopifnot(all(colnames(x)==as.character(m$Run)),all(m$albut=="untrt"),all(table(m$cell,m$dex)==1))
+id="ENSG00000103196"
+stopifnot(rowData(airway)[id,"symbol"]=="CRISPLD2")
+tb=data.frame(cell=m$cell,GSM=m$SampleName,Run=m$Run,dex=m$dex,counts=x[id,],total=colSums(x),CPM=1e6*x[id,]/colSums(x))
+write.csv(tb,"GSE52778.csv",row.names=FALSE)
+z=reshape(tb[,c("cell","dex","CPM")],idvar="cell",timevar="dex",direction="wide")
+write.table(round(z[,c("CPM.untrt","CPM.trt")],4),"paired.tsv",col.names=FALSE,row.names=FALSE,sep="\t",quote=FALSE)
+write.table(setNames(round(z[,c("CPM.untrt","CPM.trt")],4),c("Control","DEX")),"prism.tsv",row.names=FALSE,sep="\t",quote=FALSE)

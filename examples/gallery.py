@@ -42,7 +42,7 @@ def main(folder):
         plt.rcParams.update({"font.family":"DejaVu Sans"})
     else:
         apply_style()
-    ink, blue, orange = "#243345", "#0072B2", "#D55E00"
+    ink, blue, orange = "#000000", "#0072B2", "#D55E00"
     plt.rcParams.update({"font.size":7.5,"axes.labelsize":8,"xtick.labelsize":7,
                          "ytick.labelsize":7,"axes.spines.top":False,"axes.spines.right":False,
                          "text.color":ink,"axes.edgecolor":ink,"axes.labelcolor":ink,
@@ -63,7 +63,6 @@ def main(folder):
         [.095,.143,.377,.293],[.603,.143,.36,.293])]
     for label,x,y in zip("ABCD",[.021,.525,.021,.525],[.962,.962,.491,.491]):
         fig.text(x,y,label,fontsize=10,weight="bold",va="center")
-    fig.text(.965,.96,"Synthetic data",color="#55667A",ha="right",va="center",fontsize=7)
     for i,row in reversed(list(enumerate(current))):
         line, = a.plot(t,row,color=blue if not i else "#ABCFE5",lw=1 if not i else .65)
         verify_points(line, raw[:,[0,i+2]],atol=1e-9)

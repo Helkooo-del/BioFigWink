@@ -15,10 +15,10 @@ from publication import apply_style, new_figure, export_figure
 from visual_qc import proofs
 from figure_data import verify_points
 
-INK = "#233446"
-BLUE = "#0072B2"
-RED = "#CC5173"
-COLORS = [BLUE, "#E69F00", "#009E73", "#CC79A7", "#7355A6", "#D55E00"]
+INK = "#000000"
+BLUE = "#454545"
+PEARL = "#BC7924"
+COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#7355A6", "#D55E00"]
 FONT = "Arial"
 try:
     font_manager.findfont(FONT, fallback_to_default=False)
@@ -37,8 +37,7 @@ plt.rcParams.update({"font.family":FONT,"font.size":7.5,"axes.labelsize":8,
 def canvas(height, labels):
     fig = new_figure(174,height,constrained_layout=False)
     for lab,x,y in labels:
-        fig.text(x,y,lab,weight="bold",fontsize=10,va="center")
-    fig.text(.972,.958,"Simulated data",ha="right",va="center",fontsize=7,color="#55667A")
+        fig.text(x,y,lab,weight="bold",fontsize=9,va="center")
     return fig
 
 
@@ -56,7 +55,7 @@ def singlecell(folder):
     from sklearn.decomposition import PCA
     from umap import UMAP
     rng=np.random.default_rng(78)
-    names=["CD4 T","CD8 T","NK","B","Monocytes","Platelets"]
+    names=["CD4 T","CD8 T","NK","B cells","Monocytes","Platelets"]
     genes="IL7R CCR7 CD8A CD8B NKG7 GNLY MS4A1 CD79A LYZ S100A8 PPBP PF4".split()
     ids=np.repeat(np.arange(6),[900,660,490,630,690,230])
     rng.shuffle(ids)
@@ -68,14 +67,26 @@ def singlecell(folder):
         mu[i,12+i*12:24+i*12]=rng.uniform(.24,1.05,12)
     mu[1,4]=1.2
     mu[2,2]=.55
-    mu[:2,12:18]=1.35
+    mu[:2,12:18]=.85
     mu[1:3,36:40]=.88
     mu[:,84:]=rng.uniform(.12,.75,36)
-    rate=mu[ids]*rng.lognormal(0,.39,(n,1))
+    # Continuous latent programs, with a shared T-cell and cytotoxic program.
+    mu[:2,12:20]=.85
+    mu[1:3,36:44]=.78
+    rates=mu[ids].copy()
+    state=rng.beta(1.6,1.6,n)
+    for i in range(6):
+        keep=ids==i
+        w=state[keep,None]
+        rates[keep,84:93]*=(.12+2*w)
+        rates[keep,93:102]*=(2.12-2*w)
+        block=slice(12+2*i,18+2*i)
+        rates[keep,block]+=w**2*1.45
+    rate=rates*rng.lognormal(0,.39,(n,1))
     counts=rng.poisson(rng.gamma(2.3,rate/2.3))
     x=np.log1p(1e4*counts/counts.sum(1,keepdims=True))
     pc=PCA(n_components=18,svd_solver="full").fit_transform(x)
-    xy=UMAP(n_neighbors=22,min_dist=.56,n_epochs=120,compatibility_layout=True,metric="cosine",random_state=78,
+    xy=UMAP(n_neighbors=22,min_dist=.42,n_epochs=155,compatibility_layout=True,metric="cosine",random_state=78,
             n_jobs=1,init="random").fit_transform(pc)
     assert np.isfinite(xy).all()
     np.savetxt(folder/"counts.csv",counts,fmt="%d",delimiter=",",comments="",
@@ -88,9 +99,6 @@ def singlecell(folder):
     np.savetxt(folder/"markers.csv",np.c_[freq,means],delimiter=",",comments="",
         header=",".join(k+g for k in ["fraction_","mean_"] for g in genes))
     fig=canvas(114,[("A",.02,.958),("B",.50,.958),("C",.02,.36)])
-    fig.text(.053,.958,"Cell populations",va="center",weight="bold",fontsize=8.5)
-    fig.text(.533,.958,"Marker expression",va="center",weight="bold",fontsize=8.5)
-    fig.text(.053,.36,"Gene expression",va="center",weight="bold",fontsize=8.5)
     ax=fig.add_axes([.035,.437,.427,.448])
     def mapview(a):
         a.set_aspect("equal")
@@ -98,18 +106,17 @@ def singlecell(folder):
         a.set_xlim(xy[:,0].min()-1,xy[:,0].max()+1)
         a.set_ylim(xy[:,1].min()-1,xy[:,1].max()+1)
     mapview(ax)
-    cloud=ax.scatter(*xy.T,s=1.65,c=np.array(COLORS)[ids],lw=0,rasterized=True)
+    cloud=ax.scatter(*xy.T,s=1.15,c=np.array(COLORS)[ids],lw=0,rasterized=True)
     verify_points(cloud,xy)
     for i,name in enumerate(names):
         xx,yy=np.median(xy[ids==i],axis=0)
-        ax.annotate(name,(xx,yy),xytext=((-23 if xx<xy[:,0].mean() else 23),0),textcoords="offset points",ha="right" if xx<xy[:,0].mean() else "left",va="center",fontsize=7,weight="bold",
+        ax.annotate(name,(xx,yy),xytext=((0,-23) if i==3 else ((-23 if xx<xy[:,0].mean() else 23),0)),textcoords="offset points",ha="center" if i==3 else ("right" if xx<xy[:,0].mean() else "left"),va="center",fontsize=7.4,weight="normal",
             bbox=dict(boxstyle="round,pad=.18",fc="white",alpha=.9,ec="none"))
-    for x1,y1,title in [(-.10,.02,"UMAP 1"),(-.25,.20,"UMAP 2")]:
-        ax.annotate("",xy=(x1,y1),xytext=(-.25,.02),xycoords="axes fraction",
-            annotation_clip=False,arrowprops=dict(arrowstyle="->",lw=.7,color=INK))
-        ax.text((x1-.25)/2 if y1==.02 else -.285,
-                -.028 if y1==.02 else .115,title,transform=ax.transAxes,
-                ha="center",va="center",rotation=0 if y1==.02 else 90,fontsize=5.8)
+    for end in [(.108,.416),(.054,.499)]:
+        ax.annotate("",xy=end,xytext=(.054,.416),xycoords=fig.transFigure,
+                    arrowprops=dict(arrowstyle="->",lw=.7,color="black"))
+    fig.text(.081,.397,"UMAP 1",ha="center",va="center",fontsize=6.2)
+    fig.text(.04,.457,"UMAP 2",ha="center",va="center",rotation=90,fontsize=6.2)
     dot=fig.add_axes([.602,.604,.36,.283])
     yy,xx=np.indices(freq.shape)
     cm=LinearSegmentedColormap.from_list("gene",["#E3E8F0","#87BADC","#225D9C","#35245F"])
@@ -165,14 +172,18 @@ def main():
 
 
 def paired(ax,values,ylabel,ticks):
-    offsets=np.linspace(-.064,.064,len(values))
+    offsets=np.zeros_like(values)
+    for j in range(2):
+        for i,v in enumerate(values[:,j]):
+            occupied = offsets[:i,j][np.abs(values[:i,j]-v)<.055*np.ptp(values)]
+            offsets[i,j]=next(x for x in [0,.105,-.105,.21,-.21,.315,-.315,.42] if np.all(np.abs(occupied-x)>.09))
     for i,v in enumerate(values):
-        ln,=ax.plot([offsets[i],1+offsets[i]],v,color="#A0AFC0",lw=.8,zorder=1)
-        verify_points(ln,[[offsets[i],values[i,0]],[1+offsets[i],values[i,1]]])
-    for j,color in enumerate([BLUE,RED]):
-        ax.scatter(j+offsets,values[:,j],s=15,marker=["o","s"][j],
+        ln,=ax.plot([offsets[i,0],1+offsets[i,1]],v,color="#898989",lw=.8,zorder=1)
+        verify_points(ln,[[offsets[i,0],values[i,0]],[1+offsets[i,1],values[i,1]]])
+    for j,color in enumerate([BLUE,PEARL]):
+        ax.scatter(j+offsets[:,j],values[:,j],s=15,marker=["o","s"][j],
             color=color,lw=.5,edgecolors="white",zorder=2)
-    ax.set(xlim=(-.25,1.25),xticks=[0,1],ylabel=ylabel)
+    ax.set(xlim=(-.32,1.32),xticks=[0,1],ylabel=ylabel)
     ax.set_xticklabels(ticks)
 
 
@@ -199,7 +210,6 @@ def flow(folder):
     pairs=np.array(pairs)
     np.savetxt(folder/"pairs.csv",pairs,comments="",header="A_percent,B_percent",delimiter=",")
     fig=canvas(73,[("A",.018,.946),("B",.691,.946)])
-    fig.text(.052,.946,"CD3+ T cells",weight="bold",fontsize=8.5,va="center")
     cm=LinearSegmentedColormap.from_list("flow",["#BBDAF0","#508BC2","#30447F","#962755","#EB7141","#FFD95F"])
     for j in [0,1]:
         a=fig.add_axes([.082+.303*j,.197,.266,.635])
@@ -222,12 +232,11 @@ def flow(folder):
             a.set_ylabel("CD8 (log$_{10}$ a.u.)")
         else:
             a.tick_params(labelleft=False)
-        a.set_title(["Condition A","Condition B"][j],fontsize=8,weight="bold",pad=5)
+        a.set_title(["Condition A","Condition B"][j],fontsize=8,pad=5)
         assert abs(pairs[0,j]-100*np.mean(obs[:,4]==2))<1e-8
     ax=fig.add_axes([.771,.197,.198,.635])
     paired(ax,pairs,"CD8+ CD4− (% of CD3+)",["A","B"])
     ax.set_xlabel("Condition")
-    ax.set_title("Matched samples",fontsize=8,weight="bold",pad=5)
     finish(fig,folder,"flow",44)
 
 
@@ -239,23 +248,31 @@ def field(rng,ratio):
     reporter=nuclear.copy()
     labels=np.zeros((h,w),dtype=int)
     texture=gaussian_filter(rng.normal(size=(h,w)),4.5)
-    for k in range(12):
-        cy=52+98*(k//4)+rng.uniform(-15,15)
-        cx=42+84*(k%4)+rng.uniform(-10,10)
+    centers=[]
+    for attempt in range(8000):
+        cx,cy=rng.uniform([33,31],[303,260])
+        if all((cx-ox)**2+(cy-oy)**2>60**2 for ox,oy in centers):
+            centers.append((cx,cy))
+        if len(centers)==12:
+            break
+    assert len(centers)==12
+    for k,(cx,cy) in enumerate(centers):
         a=rng.uniform(0,np.pi)
         u=(x-cx)*np.cos(a)+(y-cy)*np.sin(a)
         v=(y-cy)*np.cos(a)-(x-cx)*np.sin(a)
         angle=np.arctan2(v,u)
-        r=np.hypot(u/35,v/29)*(1+.07*np.sin(3*angle+a)+.08*np.sin(5*angle))
-        nucleus=np.hypot((u+4)/17,(v-3)/13)<1+.03*np.sin(4*angle)
+        r=np.hypot(u/rng.uniform(32,41),v/rng.uniform(20,29))
+        r=r*(1+.14*np.sin(3*angle+a)+.08*np.sin(5*angle)+.045*np.sin(8*angle))
+        r+=.26*texture
+        nucleus=np.hypot((u+3)/rng.uniform(13,17),(v-2)/rng.uniform(9,12))<1+.03*np.sin(4*angle)
         cyt=(r<1)&~nucleus&(labels==0)
         if (labels[nucleus]!=0).any():
             raise ValueError("Overlapping nuclei")
         labels[nucleus]=2*k+1
         labels[cyt]=2*k+2
-        nuclear[nucleus]=rng.uniform(95,140)
+        nuclear[nucleus]=rng.uniform(100,133)
         level=rng.uniform(69,92)
-        reporter[cyt]=level*(1-r[cyt]*.55)
+        reporter[cyt]=level*(1-r[cyt]*.65)*(1+.14*np.sin(u[cyt]*.8+np.sin(v[cyt]*.4)))
         reporter[nucleus]=level*.62*ratio*rng.uniform(.88,1.12)
     def measure(a):
         return rng.poisson(gaussian_filter(a*np.clip(1+texture*3.6,.4,2),2.5)+3).astype(float)
@@ -290,7 +307,7 @@ def imaging(folder):
                 for spine in a.spines.values():
                     spine.set_visible(False)
                 if j==0:
-                    a.set_title(["DNA","Reporter","Merge"][k],fontsize=8,pad=5,weight="bold")
+                    a.set_title(["DNA","Reporter","Merge"][k],fontsize=8,pad=5)
                 if not k:
                     a.set_ylabel(["Control","Stimulus"][j],fontsize=8)
                 if k==2:

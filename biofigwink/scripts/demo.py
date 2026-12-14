@@ -62,7 +62,6 @@ def main(folder):
             ax.set_ylim(.4,6.6)
             ax.set_ylabel("Unit ID")
             ax.set_xlabel("After − before (a.u.)")
-        fig.text(.95,.982,"Synthetic data",fontsize=6.5,ha="right",va="top")
         stem = folder/variant
         exported = export_figure(fig,stem,(85,65),sources=[data],
                             config={"synthetic":True,"colors":palette},

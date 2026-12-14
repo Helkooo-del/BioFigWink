@@ -26,6 +26,10 @@ def apply_style(journal='cell', chinese=False, palette=None):
     else:
         mpl.rcParams['axes.prop_cycle'] = mpl.rcParamsDefault['axes.prop_cycle']
     mpl.rcParams.update({
+        'text.color': '#000000', 'axes.labelcolor': '#000000',
+        'xtick.color': '#000000', 'ytick.color': '#000000',
+        'legend.labelcolor': '#000000', 'axes.titlecolor': '#000000',
+        'axes.edgecolor': '#000000',
         'font.family': fonts, 'font.size': 7, 'axes.labelsize': 7,
         'axes.titlesize': 7, 'xtick.labelsize': 6.5, 'ytick.labelsize': 6.5,
         'legend.fontsize': 6.5, 'legend.frameon': False,
@@ -116,6 +120,7 @@ def export_figure(fig: Figure, stem, expected_mm, dpi=600,
     paths = {ext: Path(str(stem) + '.' + ext) for ext in ('png', 'pdf', 'svg')}
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
+    visible_labels = []
     outside = []
     text_fonts = []
     hidden_tick_ids = set()
@@ -133,6 +138,7 @@ def export_figure(fig: Figure, stem, expected_mm, dpi=600,
     for artist in fig.findobj(match=Text):
         if not artist.get_visible() or artist.get_alpha() == 0 or not artist.get_text() or id(artist) in hidden_tick_ids:
             continue
+        visible_labels.append(artist)
         bounds = artist.get_window_extent(renderer)
         canvas = fig.bbox
         if (bounds.x0 < canvas.x0 - 1 or bounds.y0 < canvas.y0 - 1 or
@@ -201,6 +207,14 @@ def export_figure(fig: Figure, stem, expected_mm, dpi=600,
         report['visual_review'] = 'automated_screen_only'
         if review.get('palette') and isinstance(report['screening']['palettes'],list):
             report['accessibility_review'] = 'palette_screen_only'
+    if __package__:
+        from .design_review import artwork_checks, dimensions
+    else:
+        from design_review import artwork_checks, dimensions
+    report["panels_mm"] = dimensions(fig)
+    report["artwork_review"] = artwork_checks(visible_labels)
+    report["review_required"] = bool(any(report["artwork_review"].values())
+                                     or report.get("screening",{}).get("flags"))
     report_path = Path(str(stem) + '.qc.json')
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     if report['structural_status'] != 'pass':
