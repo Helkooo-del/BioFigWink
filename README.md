@@ -1,10 +1,24 @@
-# BioFigWink
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lockup-dark.svg">
+    <img src="assets/brand/lockup.svg" width="360" alt="BioFigWink">
+  </picture>
+</h1>
 
-[简体中文](README.zh-CN.md)　[Quick start](#quick-start)　[Figure gallery](examples/atlas/README.md)　[Design guide](biofigwink/references/art-direction.md)　[MIT license](LICENSE)
+<p align="center"><strong>An AI skill for scientific figures in biology</strong></p>
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a>&nbsp;&nbsp;
+  <a href="#quick-start">Quick start</a>&nbsp;&nbsp;
+  <a href="examples/atlas/README.md">Figure gallery</a>&nbsp;&nbsp;
+  <a href="biofigwink/references/art-direction.md">Design guide</a>&nbsp;&nbsp;
+  <a href="assets/brand/README.md">Brand</a>&nbsp;&nbsp;
+  <a href="LICENSE">MIT license</a>
+</p>
+<p align="center">
+  <a href="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml"><img src="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main" alt="Figure checks"></a>
+</p>
 
-[![Figure checks](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)
-
-**Scientific figures from biological data.** Give your AI assistant the data, the experimental design and the comparison that matters. BioFigWink helps it choose a visual approach, check the evidence and export figures at manuscript size. Use the installed skill, portable instructions or local Python tools.
+Give your assistant the data, the experimental design and the comparison that matters. BioFigWink guides it through choosing a plot, consulting published figures, checking the data and exporting editable SVG and PDF files at manuscript size.
 
 > At which substrate concentration do the treated and untreated reaction rates differ most?
 

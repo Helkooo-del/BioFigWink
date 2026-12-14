@@ -1,10 +1,24 @@
-# BioFigWink
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lockup-dark.svg">
+    <img src="assets/brand/lockup.svg" width="360" alt="BioFigWink">
+  </picture>
+</h1>
 
-[English](README.md)　[快速开始](#快速开始)　[真实数据图例](examples/atlas/图注.md)　[视觉设计指南](biofigwink/references/art-direction.md)　[MIT 许可](LICENSE)
+<p align="center"><strong>面向生物科学的 AI 绘图技能</strong></p>
+<p align="center">
+  <a href="README.md">English</a>&nbsp;&nbsp;
+  <a href="#快速开始">快速开始</a>&nbsp;&nbsp;
+  <a href="examples/atlas/图注.md">真实数据图例</a>&nbsp;&nbsp;
+  <a href="biofigwink/references/art-direction.md">绘图指南</a>&nbsp;&nbsp;
+  <a href="assets/brand/README.zh-CN.md">品牌规范</a>&nbsp;&nbsp;
+  <a href="LICENSE">MIT 许可</a>
+</p>
+<p align="center">
+  <a href="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml"><img src="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main" alt="绘图检查"></a>
+</p>
 
-[![绘图检查](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)
-
-**面向生物科学的 AI 绘图技能。** 提供数据、实验设计和读者需要看懂的科学问题，BioFigWink 会引导助手选择画法、参考同类论文、核对数据，并按论文栏宽导出成图。支持 Codex、通用中英文指令和本地 Python 工具。
+告诉 AI 数据结构、实验设计和想让读者看懂的科学问题。BioFigWink 会引导它参考同类论文，选择合适的图型，核对数据，并按论文栏宽导出可编辑的 SVG 和 PDF。
 
 > 在哪些底物浓度下，处理组和未处理组的反应初速差距最大？
 
