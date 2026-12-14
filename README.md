@@ -1,11 +1,6 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lockup-dark.svg">
-    <img src="assets/brand/lockup.svg" width="360" alt="BioFigWink">
-  </picture>
-</h1>
-
-<p align="center"><strong>An AI skill for scientific figures in biology</strong></p>
+<p align="center">
+  <img src="assets/brand/header.svg" width="392" alt="BioFigWink">
+</p>
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a>&nbsp;&nbsp;
   <a href="#quick-start">Quick start</a>&nbsp;&nbsp;

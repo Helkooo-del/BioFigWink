@@ -2,10 +2,7 @@
 
 [中文规范](README.zh-CN.md)　[Project home](../../README.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="lockup-dark.svg">
-  <img src="lockup.svg" alt="BioFigWink" width="400">
-</picture>
+<img src="header.svg" alt="BioFigWink" width="392">
 
 The cell has one black eye with a white highlight and a green wink. The letters C, N and S rise like bars in a plot. They nod to Cell, Nature and Science as a wish for researchers. The colours belong to BioFigWink. The journals have no affiliation with the project.
 
@@ -19,6 +16,8 @@ The cell has one black eye with a white highlight and a green wink. The letters 
 | One ink, dark surface | [White](mark-white.svg) | [White](mark-white.png) |
 
 Use the horizontal version for page headers. Use the square mark where the project name is already visible. The [social preview](social-preview.png) is a 1280 × 640 image with an opaque mint background. PNG icons measure 1024 × 1024 and the horizontal PNGs measure 1600 × 400.
+
+The [GitHub header](header.svg) pairs black lettering with its own white background. The three rising CNS shapes are part of the original symbol.
 
 ## Layout and type
 
@@ -38,6 +37,6 @@ Use the horizontal version for page headers. Use the square mark where the proje
 | C | `#198AC8` | `#50B6EC` |
 | N | `#883972` | `#D98BCC` |
 | S | `#E53A43` | `#FF6068` |
-| Wordmark | `#121419` | `#F5F7FA` |
+| Wordmark | `#000000` | `#F5F7FA` |
 
 The dark mark adds a mint edge outside the black membrane. The single-ink marks use transparency for the cell interior and eye highlight. The [master SVG](mark.svg) defines the original geometry.

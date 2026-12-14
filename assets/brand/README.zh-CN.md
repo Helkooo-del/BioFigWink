@@ -2,10 +2,7 @@
 
 [English](README.md)　[项目中文首页](../../README.zh-CN.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="lockup-dark.svg">
-  <img src="lockup.svg" alt="BioFigWink" width="400">
-</picture>
+<img src="header.svg" alt="BioFigWink" width="392">
 
 带有白色高光的黑眼珠代表细胞核，极光绿的眨眼呼应 Wink。右上角的 C、N、S 组成递增的三根柱子，借 Cell、Nature 和 Science 三本期刊寄托对研究者的祝愿。配色由 BioFigWink 自行设计，项目与三家期刊无隶属或合作关系。
 
@@ -19,6 +16,8 @@
 | 深底单色印刷 | [纯白](mark-white.svg) | [纯白](mark-white.png) |
 
 页面顶部优先使用横版。项目名称已在旁边出现时，单独使用图标。PNG 图标为 1024 × 1024 像素，横版为 1600 × 400 像素。[社交分享封面](social-preview.png) 为 1280 × 640 像素，使用不透明的浅薄荷色背景。
+
+GitHub 首页使用[白底黑字横版](header.svg)，文字和衬底固定在同一张图内。右上角的 CNS 是原标志中的柱形图案。
 
 ## 排版与使用
 
@@ -38,6 +37,6 @@
 | C | `#198AC8` | `#50B6EC` |
 | N | `#883972` | `#D98BCC` |
 | S | `#E53A43` | `#FF6068` |
-| 英文名称 | `#121419` | `#F5F7FA` |
+| 英文名称 | `#000000` | `#F5F7FA` |
 
 深色版在黑色细胞膜外加浅薄荷色细描边。单色版将细胞内部和高光镂空。原始几何造型见[标准图标 SVG](mark.svg)。
