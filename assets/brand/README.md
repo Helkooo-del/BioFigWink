@@ -2,7 +2,7 @@
 
 [中文规范](README.zh-CN.md)　[Project home](../../README.md)
 
-<img src="header.svg" alt="BioFigWink" width="392">
+<img src="header-green-wink.png" alt="BioFigWink" width="392">
 
 The cell has one black eye with a white highlight and a green wink. The letters C, N and S rise like bars in a plot. They nod to Cell, Nature and Science as a wish for researchers. The colours belong to BioFigWink. The journals have no affiliation with the project.
 

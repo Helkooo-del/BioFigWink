@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/header.svg" width="392" alt="BioFigWink">
+  <img src="assets/brand/header-green-wink.png" width="392" alt="BioFigWink">
 </p>
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a>&nbsp;&nbsp;

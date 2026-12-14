@@ -2,7 +2,7 @@
 
 [English](README.md)　[项目中文首页](../../README.zh-CN.md)
 
-<img src="header.svg" alt="BioFigWink" width="392">
+<img src="header-green-wink.png" alt="BioFigWink" width="392">
 
 带有白色高光的黑眼珠代表细胞核，极光绿的眨眼呼应 Wink。右上角的 C、N、S 组成递增的三根柱子，借 Cell、Nature 和 Science 三本期刊寄托对研究者的祝愿。配色由 BioFigWink 自行设计，项目与三家期刊无隶属或合作关系。
 
