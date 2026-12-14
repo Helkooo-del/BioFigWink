@@ -346,13 +346,12 @@ def draw_traces(paths, job, w):
     axes = fig.subplots(len(groups), 1, sharex=True, sharey=True, squeeze=False)[:, 0]
     stats = {}
     for ax, (uid, parts) in zip(axes, groups):
-        density = sum(map(len, parts)) / max(1, w - 20)
         for xy in parts:
             (line,) = ax.plot(
                 *xy.T,
                 color=job["accent"],
                 lw=0.8,
-                marker="o" if len(xy) == 1 or density < 1.5 else None,
+                marker="o" if len(xy) == 1 else None,
                 ms=1.45,
                 mew=0,
             )

@@ -175,8 +175,8 @@ def distribution(files, j, w):
             s=radius,
             marker=["o", "^", "s", "D"][i % 4],
             facecolors=c,
-            edgecolors="white",
-            lw=0.35,
+            edgecolors="none",
+            lw=0,
             label=key,
         )
         verify_points(p, data)

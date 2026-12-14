@@ -120,18 +120,29 @@ def survival(files, j, w):
         )
     ax.set(
         xlabel="Days",
-        ylabel="Survival probability",
+        ylabel=j.get("endpoint_label", "Survival probability"),
         ylim=(-0.04, 1.04),
         xlim=(-0.035 * end, 1.04 * end),
     )
     ax.set_xticks(ticks)
     ax.tick_params(labelbottom=True)
+    from matplotlib.lines import Line2D
+    handles, labels = ax.get_legend_handles_labels()
+    if any(v["censored"] for v in stats.values()):
+        handles.append(Line2D([], [], ls="none", marker="|", color="black", ms=4))
+        labels.append("Censored")
     ax.legend(
+        handles, labels,
         bbox_to_anchor=(0.5, 1.02),
         loc="lower center",
-        ncol=min(2, len(groups)),
+        ncol=len(labels) if w >= 110 and len(labels) <= 3 else min(2, len(groups)),
         borderaxespad=0,
     )
+    if __package__:
+        from .readout import check
+    else:
+        from readout import check
+    check(fig, groups=labels, required=[ax.get_ylabel(), "Days"], allow_table=inline)
     if inline:
         tab.set_yticks(range(len(groups)), groups)
         tab.set_ylim(len(groups) - 0.5, -0.5)
@@ -245,8 +256,8 @@ def markers(files, j, w):
     need(len(set(shown)) == len(keys), "Conflicting display labels")
     a = np.array([raw[g == k].mean(0) for k in keys])
     pct = np.array([(raw[g == k] > 0).mean(0) for k in keys])
-    fig = new_figure(w, max(66, len(keys) * 5.5 + 27), layout="constrained")
-    ax, guide = fig.subplots(2, 1, height_ratios=[len(keys) * 5.4, 7])
+    fig = new_figure(w, max(66, len(keys) * 5.5 + 35), layout="constrained")
+    ax, guide = fig.subplots(2, 1, height_ratios=[len(keys) * 5.4, 15])
     iy, ix = np.indices(a.shape)
     p = ax.scatter(
         ix.ravel(),
@@ -271,9 +282,10 @@ def markers(files, j, w):
     guide.set_axis_off()
     guide.set_xlim(0, 1)
     guide.set_ylim(0, 1)
+    guide.text(0.265, 0.96, "Cells expressing (%)", ha="center", va="top", fontsize=6.5)
     for k, f in enumerate([0.1, 0.5, 1]):
         x = 0.12 + 0.145 * k
-        guide.scatter(x, 0.61, s=f * 75, c="k", lw=0)
+        guide.scatter(x, 0.49, s=f * 75, c="k", lw=0)
         guide.text(x, 0.05, f"{f:.0%}", ha="center", va="center", fontsize=6)
     scale = guide.inset_axes([0.55, 0.45, 0.41, 0.32])
     fig.colorbar(

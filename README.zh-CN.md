@@ -10,7 +10,7 @@
 
 **从科学问题开始**　只需说明数据结构、变量含义和读者需要看懂什么。助手按[选图流程](biofigwink/references/decision-guide.md)查找[相近文献分图](biofigwink/references/decisions.json)，核实原图并比较方案。主分支配对渲染器可分别展示两次测量的水平分布、个体增减或配对原值。
 
-**主分支已收录 200 篇原始研究**　[文献索引](biofigwink/references/atlas.md)覆盖 26 本期刊的 300 张图。[选图表](biofigwink/references/decisions.json)按 23 个读图问题给出候选和限制。配对变化、显微定位和生存分析可[内部比较两版](biofigwink/scripts/drafts.py)，复核数据和图注后交付一版。
+**主分支已收录 500 篇原始研究**　[文献索引](biofigwink/references/atlas.md)覆盖 26 本期刊的 600 张图。[选图表](biofigwink/references/decisions.json)按 23 个读图问题给出候选和限制。配对变化、显微定位和生存分析可[内部比较两版](biofigwink/scripts/drafts.py)，复核数据和图注后交付一版。
 
 **源表复核**　主分支的渲染器会[对照 SVG 文字和 CSV 数据](biofigwink/references/brief.md)，提示复核单一剂量、成组列出的估计值与区间、样本编号。绘图助手还需判断哪些编号用于追踪同一样本。工具在本机运行，保留原图。
 

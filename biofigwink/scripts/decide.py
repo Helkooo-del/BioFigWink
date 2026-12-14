@@ -28,6 +28,7 @@ def decide(design, goal=None):
             refs.append({"url": index["sources"][code], "figure": figure})
         candidates.append({**entry, "references": refs})
     return {
+        "readout": [r["readout"] for r in candidates],
         "status": "inspect_panels" if candidates else "search_required",
         "candidates": candidates,
         "related_figures": lookup(design) if candidates else [],

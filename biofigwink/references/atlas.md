@@ -1,6 +1,6 @@
 # BioFigWink 公开文献索引
 
-[数据文件](atlas.json)包含 200 篇原始研究的 300 张整图。2026 年 12 月整理，覆盖 2020 至 2026 年的 26 本期刊。Nature 11 篇，Science 10 篇，Cell 15 篇。按论文 DOI 去重，按来源图文件校验和去重。独立论文可能复用同一队列，不将其视为独立科学验证。原有[任务索引](decisions.json)还保留了早期案例，不将两个来源数直接相加。
+[数据文件](atlas.json)包含 500 篇原始研究的 600 张整图。2026 年 12 月整理，覆盖 2020 至 2026 年的 26 本期刊。Nature 12 篇，Science 16 篇，Cell 26 篇。按论文 DOI 去重，按来源图文件校验和去重。独立论文可能复用同一队列，不将其视为独立科学验证。原有[任务索引](decisions.json)还保留了早期案例，不将两个来源数直接相加。
 
 ## 如何查
 
@@ -14,8 +14,9 @@
 
 ## 证据边界
 
-- 从 [PMC 开放文献服务](https://pmc.ncbi.nlm.nih.gov/tools/cloud/) 获取可读取的 PMC 第一版 XML 和图像。交叉检查 [PubMed](https://pubmed.ncbi.nlm.nih.gov/) 的 PMID、DOI、文章类型与关联通知。411 篇全文初筛记录中保留有摘要、研究正文、参考文献及多张有实质图注的研究论文。排除综述、病例报告、勘误或更新关联、撤稿与关注声明标记。另检查图号、正文锚点、文件完整性、分辨率和任务覆盖。入选代表可追溯的绘图案例，研究结论仍须依据实验设计独立判断。后续发表的更正需要用当前文章页复核。
-- 10 批，每批 20 篇。先查 20 篇的 60 张图，再查 180 篇的 240 张图。整图以缩略图查看，另查看局部。每批另选 6 篇核对指定分图，涵盖指定任务与反例。留存 60 条 detail 观察与 240 条 region 记录。region 的位置用图注和局部图定位，少数以左上区域记录。不能保证字母均可在缩略图辨认。图源通过 pmc 和 anchor 定位。未分发原图、原文或图注。
+- 从 [PMC](https://pmc.ncbi.nlm.nih.gov/tools/cloud/) 获取第一版全文 XML 与图像，核对 [PubMed](https://pubmed.ncbi.nlm.nih.gov/) 记录、DOI、文章类型和关联通知。要求研究正文、摘要、参考文献及多张有实质图注的图。筛掉综述、病例报告、撤稿、关注声明、勘误和更新关联。入选依据是可追溯性与绘图价值，未评价每项临床或实验结论。使用时复查当前更正。
+- 首轮保留 196 篇，移出 4 篇偏离生物应用的论文。新增 304 篇、305 张整图。600 张中指定分图核对 73 张、局部观察 235 张、整图缩略图观察 292 张。overview 只记录可见形式，新增记录通常仅标一种。缩略图不支持推断字号或组名。仅索引元数据和观察，不分发原图、图注。
+- 新记录的 cues 为整段图注的正则线索，scale 为比例尺，unit 为重复或个体，uncertainty 为误差或区间，key 为色标或点大小等，paired 含基线等宽松匹配。缺少命中不等于图中缺失。purpose 来自指定分图核对，可独立于自动标签。sha256 指 PMC 源图字节。
 - overview 记录整张图中可见的粗略形式。caption 为图注关键词分类，可能命中其他分图。crosscheck 表示图注类别与整图中至少一种形式相容。二者未必位于同一分图。只有明确映射到所查任务的 detail 才按 panel_observation 返回，其余 figure_lead 供定位。未匹配时不会以关键词单独推荐。pixels 为源文件宽高，不可用作轴内长宽比或物理尺寸。
 - 每次使用前，对照原图、图注和方法记录实验单位、统计量、分母、变换、独立重复、点线密度、颜色语义和轴内尺寸。原文未给出的信息留空。先在实际数据上试排，记录改编理由和一条不能照搬的条件。没有实测时不要补写字号、色号或精确比值。
 
@@ -29,4 +30,4 @@
 
 ## English summary
 
-The atlas indexes 300 figures from 200 original research papers in 26 journals. Use the commands above for offline discovery. Sixty targeted panel notes and 240 regional observations are distinct from automatically matched caption terms. A figure-level match may span different panels. Inspect the linked image, caption and methods before transferring a visual choice. Pixel dimensions describe the file. Measure the actual plotting area separately. No article images or full captions are distributed. The 20 design families cover 23 reader questions. The 14 built-in Python entry points support a subset of data structures. Technical replays do not measure reader preference.
+The atlas indexes 600 figures from 500 original research papers in 26 journals. Use the commands above for offline discovery. 73 targeted panel notes, 235 regional observations and 292 overview readings are distinct from automatically matched caption terms. A figure-level match may span different panels. Inspect the linked image, caption and methods before transferring a visual choice. Pixel dimensions describe the file. Measure the actual plotting area separately. No article images or full captions are distributed. The 20 design families cover 23 reader questions. The 14 built-in Python entry points support a subset of data structures. Technical replays do not measure reader preference.

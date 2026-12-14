@@ -10,7 +10,7 @@ Create publication figures from biological data. BioFigWink uses the experimenta
 
 **Start with the scientific question** — Describe the structure of the data, the measurements and what the reader needs to learn. The [decision guide](biofigwink/references/decision-guide.md) matches these to [published panels](biofigwink/references/decisions.json) and compares alternatives. On main, the paired renderer supports absolute distributions, signed changes and linked observations. The assistant interprets the question and checks the references.
 
-**On main, 200 research papers**　[Search the evidence index](biofigwink/references/atlas.md) covering 300 figures in 26 journals. The [decision table](biofigwink/references/decisions.json) covers 23 reader questions. [Compare internal drafts](biofigwink/scripts/drafts.py) for paired changes, microscopy and survival. Inspect each figure and caption before borrowing a design.
+**On main, 500 research papers**　[Search the evidence index](biofigwink/references/atlas.md) covering 600 figures in 26 journals. The [decision table](biofigwink/references/decisions.json) covers 23 reader questions. [Compare internal drafts](biofigwink/scripts/drafts.py) for paired changes, microscopy and survival. Inspect each figure and caption before borrowing a design.
 
 **Source-aware review on main** — [Compare editable SVG labels with CSV columns](biofigwink/references/brief.md). The renderer flags fixed doses, repeated interval summaries and sample identifiers for review. Check which identifiers readers need to follow a sample. The audit runs locally and leaves the artwork intact.
 

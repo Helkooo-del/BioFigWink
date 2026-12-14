@@ -25,8 +25,8 @@
 
 - [同一蛋白的条带与汇总](https://pmc.ncbi.nlm.nih.gov/articles/PMC9912939/#F1) 适合比照免疫印迹与定量的位置。只有原扫描时只展示原始证据。先尝试横排处理名，按实际字宽换行。窄泳道仍有碰撞时才旋转。保持原图和泳道次序。
 - [多通道与合并图](https://pmc.ncbi.nlm.nih.gov/articles/PMC8260207/#fig6) 适于逐通道定位。[局部放大](https://pmc.ncbi.nlm.nih.gov/articles/PMC12165846/#Fig3) 适于检查局部细节。只需辨认合并图内位置时，保留独立通道和合并图，试排一次局部放大。共定位证据依赖单通道细节时保留各通道局部图。无法标定时不画比例尺。
-- [两组生存轨迹](https://pmc.ncbi.nlm.nih.gov/articles/PMC7008247/#fig2) 和[随访末端的支持度](https://pmc.ncbi.nlm.nih.gov/articles/PMC9455620/#F2) 回答的问题不同。只有在险人数有助于判断时才将人数对齐到相应横坐标。已显示曲线时不重复列各时间点的估计值和区间。
-- [同一对象前后配对](https://pmc.ncbi.nlm.nih.gov/articles/PMC10501318/#F4) 保留身份对应。[比较变化幅度](https://pmc.ncbi.nlm.nih.gov/articles/PMC10629703/figure/jiad251-F2/) 先判断排序是否影响解读。大样本时核对差值分布，点线只用于表达实测对应或顺序。对完整配对，内置 change 按估算柱距初选。宽度减去 17 mm 后除以配对数，小于 0.6 mm 时试经验累积分布。阈值供试排，最终按实际轴宽复核。change_view 可指定 ranked 或 ecdf。
+- [两组生存轨迹](https://pmc.ncbi.nlm.nih.gov/articles/PMC7008247/#fig2) 和[随访末端的支持度](https://pmc.ncbi.nlm.nih.gov/articles/PMC9455620/#F2) 回答的问题不同。只有明确要求图内查数或投稿规定时才将人数对齐到相应横坐标。已显示曲线时不重复列各时间点的估计值和区间。
+- [同一对象前后配对](https://pmc.ncbi.nlm.nih.gov/articles/PMC10501318/#F4) 保留身份对应。[比较变化幅度](https://pmc.ncbi.nlm.nih.gov/articles/PMC10629703/figure/jiad251-F2/) 先判断排序是否影响解读。大样本时核对差值分布，对应关系用共享顺序或无标记轨迹表达。对完整配对，内置 change 按估算柱距初选。宽度减去 17 mm 后除以配对数，小于 0.6 mm 时试经验累积分布。阈值供试排，最终按实际轴宽复核。change_view 可指定 ranked 或 ecdf。
 - [流式门图和相应比例](https://pmc.ncbi.nlm.nih.gov/articles/PMC11147770/#Fig3) 共同解释选择与频率。分母随母门变化。仅有样本汇总时不要画虚构门图。表达嵌入默认不在柱旁重复数字，show_counts 只用于逐项查数。空间图对齐切片坐标、点直径和共用色标，检查最低表达与无测量区域的可辨性。
 - [受控浓度变化](https://pmc.ncbi.nlm.nih.gov/articles/PMC11779641/#Fig4) 和[连续评分与结局](https://pmc.ncbi.nlm.nih.gov/articles/PMC12092251/#Fig4) 的图注都可能出现 dose response。先核对横轴的物理量和干预设计，避免将观察性梯度解释为药物响应。
 

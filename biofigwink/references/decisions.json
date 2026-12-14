@@ -26,7 +26,17 @@
     "pmc7927916f2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7927916/#fig2",
     "pmc7772752f4": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7772752/#fig4",
     "pmc9912939f1": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9912939/#F1",
-    "pmc7612807f2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612807/#F2"
+    "pmc7612807f2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612807/#F2",
+    "ref151": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/#fig4",
+    "ref95": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10009780/#F6",
+    "ref191": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443608/#Fig4",
+    "ref123": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729843/#fig4",
+    "ref247": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6",
+    "ref265": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170345/#Fig5",
+    "ref20": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801813/#F5",
+    "ref38": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824188/#Fig6",
+    "ref218": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7116838/#F4",
+    "ref177": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614473/#F4"
   },
   "routes": [
     {
@@ -39,7 +49,16 @@
       "panels": [
         "jid 2K–L",
         "cir 1A"
-      ]
+      ],
+      "readout": {
+        "visible": "差值方向、量纲、零线、组名、每柱一个对象、零值标识",
+        "decision": "分组内排序。组大小不同按人数分配宽度。跨零增加和减少用键说明，零值单独标记。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/#fig4",
+          "panel": "A",
+          "observation": "Sorted signed bars share zero and two independent keys explain prior therapy and variant"
+        }
+      }
     },
     {
       "design": "paired",
@@ -51,7 +70,11 @@
       "panels": [
         "jid 2A–B",
         "jid 2I–J"
-      ]
+      ],
+      "readout": {
+        "visible": "组名、原始单位、共同尺度",
+        "decision": "关心两次水平保留两组观测。组间分布不能代替个体变化。"
+      }
     },
     {
       "design": "paired",
@@ -63,7 +86,11 @@
       "panels": [
         "jid 2A–D",
         "pbmc 6E–G"
-      ]
+      ],
+      "readout": {
+        "visible": "配对键、两个端点的单位及方向、差值零位",
+        "decision": "两列并排编码，身份按行对齐。缺对留空，不重配。"
+      }
     },
     {
       "design": "independent",
@@ -74,7 +101,16 @@
       "limit": "嵌套测量需先确认独立单位。只有汇总时禁止生成个体点。",
       "panels": [
         "tumor 1"
-      ]
+      ],
+      "readout": {
+        "visible": "独立单位、组名、测量单位和中心量",
+        "decision": "小样本保留读数，重复值检查遮挡。均值为目标可比较柱加独立点与分布。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10009780/#F6",
+          "panel": "A",
+          "observation": "Tissue headers span genotype columns while channel names label rows including the merge"
+        }
+      }
     },
     {
       "design": "trace",
@@ -86,7 +122,16 @@
       "panels": [
         "glucose 2d",
         "brain 4e"
-      ]
+      ],
+      "readout": {
+        "visible": "时间原点与单位、纵轴单位、组键、缺访空档",
+        "decision": "比较组间趋势与个体差异时试分组共享轴轨迹，保留真实间隔。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443608/#Fig4",
+          "panel": "a",
+          "observation": "Three series identified by one symbol and colour key, with time relative to transplantation"
+        }
+      }
     },
     {
       "design": "sensor",
@@ -97,7 +142,11 @@
       "limit": "连续记录无法替代独立校准实验。不得从轨迹形状猜测事件。",
       "panels": [
         "glucose 2d"
-      ]
+      ],
+      "readout": {
+        "visible": "自变量与信号单位、干预时刻、基准",
+        "decision": "先区分标定与连续记录。多次扫描不可当独立传感器。"
+      }
     },
     {
       "design": "embedding",
@@ -109,7 +158,16 @@
       "panels": [
         "pbmc 3B–D",
         "skin 1"
-      ]
+      ],
+      "readout": {
+        "visible": "投影坐标、完整细胞群键",
+        "decision": "拥挤时共享图例分面突出群体。禁止由距离推断转化次序。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729843/#fig4",
+          "panel": "A",
+          "observation": "Cell identities on a projection with directional axes, separate from the pseudotime scale in B"
+        }
+      }
     },
     {
       "design": "markers",
@@ -121,7 +179,16 @@
       "panels": [
         "pbmc 4A",
         "pbmc 6A"
-      ]
+      ],
+      "readout": {
+        "visible": "基因、细胞群、表达标度、检出率分母",
+        "decision": "只比丰度用热图。同时比较表达与检出率用面积和颜色双键，均值含零，零检出和缺失分开。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6",
+          "panel": "b",
+          "observation": "Two modules share cell class rows with separate colour and size keys"
+        }
+      }
     },
     {
       "design": "spatial",
@@ -133,7 +200,11 @@
       "panels": [
         "skin 3A,C",
         "crc 3B–C"
-      ]
+      ],
+      "readout": {
+        "visible": "样本与基因、组织方向、标度与组织背景",
+        "decision": "先检验坐标变换，跨图比较固定色域。缺测点不得编码为零。"
+      }
     },
     {
       "design": "field",
@@ -145,7 +216,16 @@
       "panels": [
         "fluor 5b",
         "dose 3G"
-      ]
+      ],
+      "readout": {
+        "visible": "条件、通道、合并顺序、已标定比例尺",
+        "decision": "比较定位保留单通道及合并。多条件共享同一通道的显示范围。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10009780/#F6",
+          "panel": "A",
+          "observation": "Tissue headers span genotype columns while channel names label rows including the merge"
+        }
+      }
     },
     {
       "design": "histology",
@@ -157,7 +237,11 @@
       "panels": [
         "brain 4a–c",
         "skin 3A"
-      ]
+      ],
+      "readout": {
+        "visible": "组织部位、条件、视野和放大区对应",
+        "decision": "全景与局部共享方向，放大倍率不代替像素标定。"
+      }
     },
     {
       "design": "field",
@@ -169,7 +253,16 @@
       "panels": [
         "brain 4d–e",
         "skin 5"
-      ]
+      ],
+      "readout": {
+        "visible": "选区、方向、通道、轨迹坐标与单位",
+        "decision": "视野和读出按采样位置对应，避免把像素当独立样本。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170345/#Fig5",
+          "panel": "a",
+          "observation": "Matched field and channel-specific kymographs with scale marks"
+        }
+      }
     },
     {
       "design": "blot",
@@ -180,7 +273,16 @@
       "limit": "不移动条带。代表图不能替代独立重复，缺定量时不编造。",
       "panels": [
         "blot 5A,B,D,E"
-      ]
+      ],
+      "readout": {
+        "visible": "蛋白、条件和泳道对应、真实分子量参照及拼接",
+        "decision": "按连续条件合并短标。只对独立重复的既有定量配图，单次扫描不编造统计。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801813/#F5",
+          "panel": "A",
+          "observation": "Shared treatment spans above aligned lanes with row targets and size references"
+        }
+      }
     },
     {
       "design": "survival",
@@ -192,7 +294,16 @@
       "panels": [
         "crc 1E",
         "km 1"
-      ]
+      ],
+      "readout": {
+        "visible": "事件终点、时间单位、组键、删失键及所画区间",
+        "decision": "风险表另附，图注交代时间起点及尾部支持。明确查数或投稿规定才对齐列数。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824188/#Fig6",
+          "panel": "A",
+          "observation": "Inset expression key, time in months and aligned risk rows below the axis"
+        }
+      }
     },
     {
       "design": "genome",
@@ -203,7 +314,11 @@
       "limit": "核对版本、链方向和坐标原点，未对齐的证据不可叠加。",
       "panels": [
         "genome 3"
-      ]
+      ],
+      "readout": {
+        "visible": "染色体和范围、方向、轨道名、尺度",
+        "decision": "统一坐标和可比较信号范围，尺度不同时明确标识。"
+      }
     },
     {
       "design": "flow",
@@ -215,7 +330,16 @@
       "panels": [
         "pmc7267778f2 2H–I",
         "pmc11147770f3 3b–c"
-      ]
+      ],
+      "readout": {
+        "visible": "父群、门和轴、频率分母、组别",
+        "decision": "有原始事件和可信门才画门图。只有计数就比较比例，独立重复按样本。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7116838/#F4",
+          "panel": "b",
+          "observation": "Arrows connect selected parent gates to downstream views with both marker axes retained"
+        }
+      }
     },
     {
       "design": "differential",
@@ -227,7 +351,11 @@
       "panels": [
         "pmc10518256f2 2d",
         "pmc12847955f4 4b"
-      ]
+      ],
+      "readout": {
+        "visible": "比较方向、效应尺度、校正口径、阈值键",
+        "decision": "显著性和表达模式是不同问题。无校正结果不自行替代。"
+      }
     },
     {
       "design": "dose",
@@ -238,7 +366,11 @@
       "limit": "区分浓度梯度与固定处理。零剂量不能取对数，未证明平台时不估半效浓度。",
       "panels": [
         "pmc11779641f4 4h"
-      ]
+      ],
+      "readout": {
+        "visible": "剂量与单位、响应标度、组键及对照",
+        "decision": "用实测剂量。零剂量对照不取对数。拟合要有参数依据。"
+      }
     },
     {
       "design": "mechanism",
@@ -250,7 +382,11 @@
       "panels": [
         "pmc13097791f1 1A",
         "pmc7617692f7 7C"
-      ]
+      ],
+      "readout": {
+        "visible": "实体、区室、作用方向、证据等级",
+        "decision": "观察与推断用明确键区分，不给关联补因果。"
+      }
     },
     {
       "design": "structure",
@@ -262,7 +398,11 @@
       "panels": [
         "pmc12727532f5 5a–c",
         "pmc7617805f2 2A"
-      ]
+      ],
+      "readout": {
+        "visible": "链或结构域、参照与视角、颜色含义",
+        "decision": "同一方向展示局部，未配准不推断位移。"
+      }
     },
     {
       "design": "forest",
@@ -273,7 +413,11 @@
       "limit": "确认区间水平、参照组和调整变量。比值以一为无效值，差值以零为无效值。",
       "panels": [
         "pmc12092251f4 4d"
-      ]
+      ],
+      "readout": {
+        "visible": "比较组、参照、效应尺度、区间定义",
+        "decision": "比值以一为无效线，差值以零为无效线。保留不可估计项。"
+      }
     },
     {
       "design": "correlation",
@@ -285,7 +429,11 @@
       "panels": [
         "pmc7927916f2 2B",
         "pmc7772752f4 4D"
-      ]
+      ],
+      "readout": {
+        "visible": "横纵变量和单位、组键、拟合含义",
+        "decision": "显示观测密度，重复测量先辨认独立单位，不按行连线。"
+      }
     },
     {
       "design": "composite",
@@ -297,7 +445,16 @@
       "panels": [
         "pmc9912939f1 1B–C",
         "pmc7612807f2 2A–B"
-      ]
+      ],
+      "readout": {
+        "visible": "面板顺序、条件、跨图共用键与例外",
+        "decision": "先排实验条件与主要对照，再按证据关系配图。",
+        "example": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614473/#F4",
+          "panel": "A",
+          "observation": "Injection timing and day origin above two treatment comparisons"
+        }
+      }
     }
   ]
 }

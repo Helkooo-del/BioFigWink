@@ -105,6 +105,11 @@ def export_figure(fig: Figure, stem, expected_mm, dpi=600,
     """
     from PIL import Image
     import pypdf
+    if __package__:
+        from .readout import check
+    else:
+        from readout import check
+    check(fig, strict=False)
     if not math.isfinite(dpi) or dpi <= 0:
         raise ValueError('DPI must be finite and positive.')
     width, height = map(float, expected_mm)

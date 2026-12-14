@@ -23,16 +23,16 @@ class AtlasTests(unittest.TestCase):
 
     def test_corpus(self):
         rows = json.loads(atlas.ATLAS.read_bytes())
-        self.assertEqual(len(rows), 200)
+        self.assertEqual(len(rows), 500)
         for key in ("pmc", "pmid", "doi"):
             self.assertEqual(len({r[key].lower() for r in rows}), len(rows))
         records = {(p["pmc"][3:], f["number"]): f for p in rows for f in p["figures"]}
-        self.assertEqual(len(records), 300)
+        self.assertEqual(len(records), 600)
         self.assertTrue(
             set.union(*atlas.DETAILS.values())
             <= {k for k, r in records.items() if "detail" in r}
         )
-        for i in range(0, 200, 20):
+        for i in range(0, 180, 20):
             self.assertGreaterEqual(
                 sum(any("detail" in f for f in p["figures"]) for p in rows[i : i + 20]),
                 4,

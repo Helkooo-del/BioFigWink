@@ -28,8 +28,8 @@ DETAILS = {
 
 
 def lookup(design, limit=3, *, journal=None, year=None):
-    if not isinstance(limit, int) or not 1 <= limit <= 200:
-        raise ValueError("Use a limit between 1 and 200")
+    if not isinstance(limit, int) or not 1 <= limit <= 500:
+        raise ValueError("Use a limit between 1 and 500")
     key = ALIASES.get(design, design)
     matches = []
     for paper in json.loads(ATLAS.read_bytes()):
@@ -39,7 +39,7 @@ def lookup(design, limit=3, *, journal=None, year=None):
             continue
         for figure in paper["figures"]:
             pair = (paper["pmc"][3:], figure["number"])
-            panel = pair in DETAILS.get(key, set())
+            panel = pair in DETAILS.get(key, set()) or key == figure.get("purpose", "") and bool(key)
             if not panel and key not in figure["crosscheck"]:
                 continue
             link = f"https://pmc.ncbi.nlm.nih.gov/articles/{paper['pmc']}/#{figure['anchor']}"
@@ -51,6 +51,8 @@ def lookup(design, limit=3, *, journal=None, year=None):
                 "figure": figure["number"],
                 "evidence": "figure_lead",
             }
+            if "cues" in figure:
+                rec["caption_cues"] = figure["cues"]
             if panel:
                 rec.update(figure["detail"], evidence="panel_observation")
             matches.append(rec)
