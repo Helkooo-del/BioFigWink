@@ -66,7 +66,7 @@ def validate(spec):
             if job.get("version") == 2:
                 key = (job.get("key", job.get("design")), key)
             if style.setdefault(key, value) != value:
-                raise ValueError("Conflicting group color for " + key)
+                raise ValueError(f"Conflicting group color for {key}")
     for rule in spec.get("shared", []):
         vals = [spec["figures"][k][rule["attribute"]] for k in rule["figures"]]
         if not vals or not all(x == vals[0] for x in vals):
@@ -122,6 +122,21 @@ def revisions(old, new, allowed):
         allowed_fields = permitted | (
             {"labels", "palette"} if before.get("version") == 2 else set()
         )
+        if before.get("version") == 2 and "panels" in modified:
+            old_panels, new_panels = before.get("panels"), job.get("panels")
+            if not (isinstance(old_panels, list) and isinstance(new_panels, list)
+                    and len(old_panels) == len(new_panels)):
+                raise ValueError("Panel additions or removals need a fresh figure")
+            modified.remove("panels")
+            for index, (left, right) in enumerate(zip(old_panels, new_panels)):
+                for field in set(left) | set(right):
+                    if field in left and field in right and fingerprint(left[field]) == fingerprint(right[field]):
+                        continue
+                    if field not in {"xlabel", "ylabel", "height_mm", "weight", "new_row"}:
+                        raise ValueError("Panel science or source changed. Start a new figure.")
+                    subkey = f"panels.{index}.{field}"
+                    allowed_fields.add(subkey)
+                    modified.append(subkey)
         if not set(modified) <= allowed_fields or not all(
             (name, k) in allowed for k in modified
         ):

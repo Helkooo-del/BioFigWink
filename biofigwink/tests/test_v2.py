@@ -206,6 +206,23 @@ class V2(unittest.TestCase):
                 self.dir,
             )
 
+    def test_project_conflict(self):
+        j = dict(version=2, design="paired", caption="Pair", source="CSV")
+        with self.assertRaisesRegex(ValueError, "Conflicting group color"):
+            project.validate(dict(version=1, figures={
+                "A": dict(j, palette={"a": "red"}), "B": dict(j, palette={"a": "blue"})}))
+
+    def test_authorize_panel(self):
+        def spec(**panel):
+            return dict(version=1, figures={"A": dict(version=2, panels=[panel])})
+        allowed = {("A", "panels.0.ylabel")}
+        self.assertEqual(project.revisions(spec(), spec(ylabel="Time"), allowed),
+                         {"A": ["panels.0.ylabel"]})
+        with self.assertRaises(ValueError):
+            project.revisions(spec(), spec(ylabel="Time"), set())
+        with self.assertRaises(ValueError):
+            project.revisions(spec(), spec(at=5), {("A", "panels.0.at")})
+
     def test_conflicting_keys(self):
         with self.assertRaises(ValueError):
             assembly.palette(

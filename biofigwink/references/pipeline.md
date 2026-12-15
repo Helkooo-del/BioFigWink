@@ -55,7 +55,7 @@ v2 定量用 UTF-8 CSV，坐标和单位由助手核实。组 ID 按字符串处
 - 多面板按现有数据和读图顺序用 weight、new_row、height_mm 调整，先试自动换行。图例或最长标签过长时先收紧词语、重排或换栏。不要放大低像素来源。固定画布默认白底、英文 Arial，chinese 为 true 时同时使用宋体。
 - 在成图的 design.panels 中记录参考分图、转用条件、色彩角色、实际引擎和区域尺寸。terms 提供领域关键词。review_flags 记录不直接作为自动推荐的依据。大类群必须保留有依据的项目色键，颜色不能满足全部区分需求时结合分面。先试图解决重叠，仍有关键冲突则中止。
 - 图注由助手据原始材料写明对象、分组、时间、真实 n、分母、估计量和不确定性、选择规则、软件与来源。程序只检查部分必填字段，不能推断标题或单位是否真实。检查单独的图与最终组图，分别核查行列对应和结论。
-- 修改前保存原始项目锁。使用 `{"version":1,"figures":{"Fig1":单图配置}}` 的项目外壳，单图内部支持 version 1 或 2。执行 `python scripts/project.py paper.json initial`，再执行 `python scripts/project.py changed.json revised --previous initial --allow Fig1.width_mm`。每项修改独立授权。v2 支持顶层 labels、palette 以及常规文字和宽度。未改图原样复制，受影响的整张图重新渲染，核对输入与结果指标。更换源文件、面板或分析属于新稿，保留原版本并建立新锁。
+- 修改前保存原始项目锁。使用 `{"version":1,"figures":{"Fig1":单图配置}}` 的项目外壳，单图内部支持 version 1 或 2。执行 `python scripts/project.py paper.json initial`，再执行 `python scripts/project.py changed.json revised --previous initial --allow Fig1.width_mm`。每项修改独立授权。只改第二个分图的纵轴名可用 --allow Fig1.panels.1.ylabel。分图序号从零开始，允许单独修改 xlabel、ylabel、weight、height_mm、new_row。v2 支持顶层 labels、palette 以及常规文字和宽度。未改图原样复制，受影响的整张图重新渲染，核对输入与结果指标。更换源文件、面板或分析属于新稿，保留原版本并建立新锁。
 - v1 的 [14 类配置](tools.md) 仍可运行。对已明确文件角色和关键字段的配置可用 kind=auto。按设计选择 flow、sensor、survival、markers、spatial、histology、structure、differential 等方法。专有工程、预处理和分析不由扩展名自动执行。
 
 ## 专业软件
