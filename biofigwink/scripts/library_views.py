@@ -1935,6 +1935,17 @@ def draw(files, j, w):
                 a.set_ylabel("Rolling SD of " + yl)
     else:
         raise ValueError("Unknown family")
+    # LogFormatterMathtext reduces exponents below the working point-size floor.
+    # Use true numeric tick labels at the same locations, including colorbars.
+    from matplotlib.ticker import FuncFormatter, NullFormatter
+
+    for axis in f.axes:
+        for scale_axis in (axis.xaxis, axis.yaxis):
+            if scale_axis.get_scale() == "log":
+                scale_axis.set_major_formatter(
+                    FuncFormatter(lambda value, _: f"{value:g}")
+                )
+                scale_axis.set_minor_formatter(NullFormatter())
     if __package__:
         from .library_policy import trace
     else:

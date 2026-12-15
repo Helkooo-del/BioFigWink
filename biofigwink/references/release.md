@@ -37,4 +37,3 @@ A minimal assistant-generated job for matched measurements follows. The input ha
 ## Limits of the examples
 
 The example library covers visual tasks and alternative ways to read the same evidence. It does not implement upstream inference for cell communication, enrichment, segmentation, tracking or clinical decision making. Import validated outputs under a matching scientific contract. Record whether a reference supports the layout, encoding or only the boundary of applicability. Color samples alone never establish biological roles. Keep source scans and private review notes local.
-
