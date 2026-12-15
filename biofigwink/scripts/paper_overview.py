@@ -197,6 +197,18 @@ def plan(j, root):
 
 
 def render(root, spec, width, items, space):
+    if __package__:
+        from . import overview_scene as scene
+    else:
+        import overview_scene as scene
+    j, d, order, ref = items[0]
+    if not j.get("legacy_parallel", False):
+        return scene.render(width, j, d, ref)
+    # Retain legacy manifests for reproducibility. New studies select one finding.
+    return parallel(root, spec, width, items, space)
+
+
+def parallel(root, spec, width, items, space):
     j, d, _, ref = items[0]
     square = j.get("format", "square") == "square"
     height = width if square else width * 0.50

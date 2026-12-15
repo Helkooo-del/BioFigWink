@@ -11,7 +11,7 @@ description: Plan figure briefs and blind comparisons. Design, audit and export 
 
 - 常规实验与单细胞。使用[实验与工具指南](references/alpha2.md)和[单细胞图谱](references/atlas-alpha.md)。按问题生成 version 3 任务。核对主图左下角方向轴，标准 UMAP 横轴为 UMAP 1、纵轴为 UMAP 2。独立输出的投影必须保留轴名。相同投影分面共用方向轴。
 - Origin 或 OriginPro。需要原生工程时按[接入说明](references/alpha2.md#origin)检查环境和工作表，单独调用官方接口。Prism、R 等路径继续按任务选用。明确区分原生实测、仅准备交接文件和其他后端出图。
-- Graphical Abstract 或 graphic abstract。按[论文总览](references/alpha2.md#paper-overview)从整篇论文提炼主发现，画一幅有生物学语境的总览。独立结果图仍按数据问题绘制。
+- Graphical Abstract 或 graphic abstract。按[论文总览](references/alpha2.md#paper-overview)先从全文选出一项值得展示的发现或方法。以生物对象为视觉中心，先看可比的原图构图，再决定对照、局部放大或单场景。只显示理解主旨所需的文字，检查 360 px 预览。独立结果图仍按数据问题绘制。
 
 入口统一为 python scripts/render.py job.json result。多图可用 scripts/project.py。先看最终成图，再交付 PNG、可编辑文件、图注和复现资料。已锁定的 v1、v2 项目复现和未覆盖任务继续使用原入口。
 

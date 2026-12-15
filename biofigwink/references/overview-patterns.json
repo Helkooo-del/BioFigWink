@@ -1,0 +1,194 @@
+{
+  "groups": {
+    "matched views": {
+      "n": 77,
+      "aspect": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ink": [
+        0.227,
+        0.379,
+        0.565
+      ],
+      "saturated": [
+        0.033,
+        0.06,
+        0.107
+      ],
+      "extent": [
+        0.92,
+        0.973,
+        1.0
+      ]
+    },
+    "multiple modules": {
+      "n": 75,
+      "aspect": [
+        1.0,
+        1.0,
+        1.002
+      ],
+      "ink": [
+        0.244,
+        0.313,
+        0.504
+      ],
+      "saturated": [
+        0.03,
+        0.053,
+        0.093
+      ],
+      "extent": [
+        0.922,
+        0.977,
+        1.0
+      ]
+    },
+    "single scene": {
+      "n": 40,
+      "aspect": [
+        1.0,
+        1.0,
+        1.004
+      ],
+      "ink": [
+        0.212,
+        0.342,
+        0.621
+      ],
+      "saturated": [
+        0.037,
+        0.063,
+        0.122
+      ],
+      "extent": [
+        0.922,
+        0.971,
+        1.0
+      ]
+    },
+    "ordered path": {
+      "n": 43,
+      "aspect": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ink": [
+        0.216,
+        0.293,
+        0.372
+      ],
+      "saturated": [
+        0.024,
+        0.05,
+        0.074
+      ],
+      "extent": [
+        0.863,
+        0.965,
+        0.992
+      ]
+    },
+    "context and detail": {
+      "n": 34,
+      "aspect": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ink": [
+        0.275,
+        0.347,
+        0.607
+      ],
+      "saturated": [
+        0.044,
+        0.101,
+        0.16
+      ],
+      "extent": [
+        0.865,
+        0.958,
+        1.0
+      ]
+    }
+  },
+  "usage": "Thumbnail grouping by dominant arrangement. Only the named exemplars below inform automatic choices. Quartiles describe this set, not journal specifications.",
+  "examples": {
+    "107": {
+      "doi": "10.1016/j.xcrm.2025.102322",
+      "layout": "matched views",
+      "sha": "f4b752915497512d0269dff83c6172650a7dd89191a1ce6ae70dd7868db1c86f",
+      "review": "Repeat tissue geometry across states, omit caption blocks."
+    },
+    "211": {
+      "doi": "10.1016/j.molcel.2021.06.017",
+      "layout": "matched views",
+      "sha": "fa3c8a848958cab420d9763ed761ef067e1952b5dcf9ce9e7674d7366cf782cc",
+      "review": "Hold the cell boundary and background constant."
+    },
+    "259": {
+      "doi": "10.1016/j.cell.2022.08.018",
+      "layout": "matched views",
+      "sha": "0f40f781ed0cfe9d357273ad06010498d33c97e326ea248a0d422c054ae449b7",
+      "review": "Use a shared silhouette as an alignment anchor."
+    },
+    "264": {
+      "doi": "10.1016/j.immuni.2022.12.014",
+      "layout": "matched views",
+      "sha": "3d020b2f2e10add6a3c3a6adc4f15a0dfd8f7ffbfa13e5599fa57fd3373f7b11",
+      "review": "Keep the system and the endpoint aligned."
+    },
+    "1": {
+      "doi": "10.1016/j.cmet.2023.02.005",
+      "layout": "single scene",
+      "sha": "2e03f025188100f0c36111872368a1c28bfc09e5ec4c7a926c993333cf40e3dc",
+      "review": "Use the biological object as the frame."
+    },
+    "4": {
+      "doi": "10.1016/j.cmet.2022.07.012",
+      "layout": "single scene",
+      "sha": "dad83fcc8534178889bc6fd808512755dbbe8d6ee34d0e9c341c89f2b27374f3",
+      "review": "Use contrast to single out the main entity."
+    },
+    "23": {
+      "doi": "10.1016/j.cmet.2023.10.017",
+      "layout": "context and detail",
+      "sha": "e98e1184b911a3ed3d43fac634bc51b566b0eebcd4c651c7f023bcf630cab36e",
+      "review": "Show the site of a detail before enlarging it."
+    },
+    "231": {
+      "doi": "10.1016/j.immuni.2021.11.008",
+      "layout": "context and detail",
+      "sha": "5df03b5f543161eca83aa55e802adb773c1d466dbf81004c013b40c06485ab41",
+      "review": "One focal accent on a neutral anatomical scene."
+    },
+    "54": {
+      "doi": "10.1016/j.neuron.2024.08.015",
+      "layout": "single scene",
+      "sha": "dce96d06e85cd4cf498f4c8c5321d6e55f508fb29df653ede63c1b6a48abcd82",
+      "review": "Reserve arrows for supported relationships."
+    },
+    "83": {
+      "doi": "10.1016/j.ccell.2025.04.007",
+      "layout": "matched views",
+      "sha": "b76c0a5f7ae82b9a20a3dbd0901fe9cad0f0d2ebf45390a1bf281b855bbb475a",
+      "review": "Match context, separate divergent outcomes."
+    },
+    "167": {
+      "doi": "10.1016/j.immuni.2021.08.017",
+      "layout": "single scene",
+      "sha": "69fb16fae2eacb4efedb82a70d0ea1397dde2a4f8867867b7568a4ee25d4b9d7",
+      "review": "Read from a common origin to separated outcomes."
+    },
+    "170": {
+      "doi": "10.1016/j.molcel.2024.05.016",
+      "layout": "matched views",
+      "sha": "deb510a9659bd02a1c2e30bb4a76c75565a5160a7a38ee8298326cbe1a94f77d",
+      "review": "Repeat a spatial baseline across states."
+    }
+  }
+}

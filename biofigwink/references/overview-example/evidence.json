@@ -5,7 +5,7 @@
     "airway",
     "smooth_muscle"
   ],
-  "takeaway": "CRISPLD2 modulates the response to IL-1β",
+  "takeaway": "CRISPLD2 knockdown enhances IL-1β-induced IL6 and IL8 expression.",
   "support": [
     "induction",
     "response"
@@ -25,15 +25,18 @@
     },
     {
       "id": "response",
-      "condition": "CRISPLD2 knockdown\nwith IL-1β",
-      "comparator": "Non-targeting control with IL-1β",
+      "condition": "CRISPLD2 knockdown",
+      "comparator": "Non-targeting control",
       "outcome": "IL6 and IL8",
       "readout": "mRNA",
       "direction": "higher",
       "symbol": "rna",
       "evidence": "measured",
       "locator": "Fig. 4B and Fig. S6",
-      "observation": "Induction of both transcripts by IL-1β was greater after CRISPLD2 knockdown."
+      "observation": "Induction of both transcripts by IL-1β was greater after CRISPLD2 knockdown.",
+      "shared": "IL-1β",
+      "relation": "contrast"
     }
-  ]
+  ],
+  "focus": "response"
 }

@@ -439,6 +439,10 @@ def build(config, dest):
                 report["origin"] = origin_bridge.from_series(
                     stage, items, meta, design, spec["origin"], report["inputs"]
                 )
+            if spec.get("design") == "graphical_abstract":
+                proof = stage / "thumbnail.png"
+                fig.savefig(proof, dpi=360 / fig.get_figwidth(), facecolor="white")
+                report["thumbnail"] = {"file": proof.name, "sha256": digest(proof)}
             dump(stage / "result.json", report)
             (stage / "caption.txt").write_text(
                 spec["caption"] + "\n\n" + spec["source"] + "\n", "utf8"

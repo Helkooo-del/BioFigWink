@@ -22,12 +22,6 @@ Python 主环境不强制安装商业软件。只在具备有效 Origin 桌面�
 
 ## Paper overview
 
-图形摘要用于论文开头。先看题目、摘要、主要结果和对应分图。用一句话提炼全文贡献，画面保留研究对象与理解机制所需的空间关系。实验流程只保留解释结论所需的部分。通读一遍确认图像独立可读，不堆图表和数字。参考 [Cell Press 总览指引](https://crosstalk.cell.com/hubfs/Files/GA_guide.pdf)，以目标期刊当次要求为准。
-
-任务使用 design 为 graphical_abstract、question 为 paper_overview、format 为 square 或 wide，files.evidence 指向同目录证据 JSON。context_confirmed 仅在确认插图与研究对象对应后置为 true。caption、source 含来源和比较基准。参考 [任务](overview-example/job.json) 和 [证据](overview-example/evidence.json)。
-
-证据对象包含 study、context、illustrations、takeaway、support 和 claims。每项独立比较记录 id、condition、comparator、outcome、readout、direction、evidence、locator、observation、symbol。方向为 higher、lower 或 unchanged。已观察的比较用 measured，明确提出的模型用 proposed，后者给虚线和文字。不要把方向性观察解释为直接结合。图中的比较、预测和标题逐一核查原文，软件只验证结构与文件一致性。
-
-当前自动布局支持同一语境下 1–3 个并列比较。预置 airway、smooth_muscle、kidney、nuclei、cell，结果符号有 rna、protein 和 rna_protein。自绘插图可在 vectors 下按名称给出路径数组，每条用 points 指定 0–100 局部坐标的起点及三次贝塞尔控制点、终点三元组，配 fill 与 stroke。保留原始标本边界与真实比例。复杂空间机制或多层反馈需单独构图并逐条核实。缩到目标宽度复看焦点、留白、文字、箭头方向与比较基准，黑白条件下也要读得懂。
+按[图形摘要设计与证据规则](overview-design.md)做论文开篇图。研究者只提供文章或主要发现即可，内部任务见 [job.json](overview-example/job.json) 和 [evidence.json](overview-example/evidence.json)。入口仍为 scripts/render.py。用 scripts/overview_examples.py 检索同类构图。图内只保留一个主发现，其他实验留在依据文件和必要的图注里。
 
 对照单个结果时另用 visual_summary 的 paired_readout 或 class_markers。前者检查指定方向与每一对实际数值，后者按全部类别计算含零均值，核实每个标记的最高均值类别。此路径只供局部结果解读。
