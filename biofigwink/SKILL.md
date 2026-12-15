@@ -5,6 +5,10 @@ description: Plan figure briefs and blind comparisons. Design, audit and export 
 
 # BioFigWink
 
+## 3.0.0-alpha.1 单细胞组图
+
+在此开发副本中，若有已注释的单细胞或单核坐标表，且用户需要识别类群、定位稀有群、展示基因表达或核对标志物，优先按[单细胞图谱](references/atlas-alpha.md)生成内部 version 3 任务。由助手判断用户要比较什么，选用最少必要证据。禁止要求用户先指定分图、配色或布局。已锁定的旧项目复现和其他实验继续使用原入口。
+
 ## 2.0 执行入口
 
 新图先读[组图与改稿指南](references/pipeline.md)。用户只需提供材料、设计和科研问题。助手负责识别实验单位、核实变量、理解读图目标、选择同类分图、生成配置并执行。只追问会改变解释且无法查证的事实。CSV 用 `python scripts/assembly.py input.csv` 查结构。把确认后的设计和问题写入内部 version 2 配置，用 `python scripts/render.py job.json result`。结合参考分图和实际绘制结果复核。使用 `scripts/project.py` 管理多图和受限改稿，保留输入摘要与原分析。旧任务和领域专用路径按下文运行。

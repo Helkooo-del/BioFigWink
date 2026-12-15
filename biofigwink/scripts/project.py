@@ -34,7 +34,7 @@ def safe(root, name):
 
 
 def inputs(job):
-    if job.get("version") == 2:
+    if job.get("version") in (2, 3):
         return list(dict.fromkeys(job["files"].values()))
     if "channels" in job:
         return [c["file"] for c in job["channels"]]
@@ -63,7 +63,7 @@ def validate(spec):
         if not job.get("caption", "").strip() or not job.get("source", "").strip():
             raise ValueError("Missing caption or source for " + name)
         for key, value in job.get("palette", {}).items():
-            if job.get("version") == 2:
+            if job.get("version") in (2, 3):
                 key = (job.get("key", job.get("design")), key)
             if style.setdefault(key, value) != value:
                 raise ValueError(f"Conflicting group color for {key}")
@@ -81,7 +81,7 @@ def fingerprint(data):
 
 def core(report):
     # Orientation and printed tick positions vary with available space.
-    if report.get("version") == 2:
+    if report.get("version") in (2, 3):
         return fingerprint([report["inputs"], report["metrics"]])
     m = json.loads(json.dumps(report["metrics"]))
     for k in ("layout", "initial_dpi", "days"):
@@ -120,8 +120,17 @@ def revisions(old, new, allowed):
             or fingerprint(job[k]) != fingerprint(before[k])
         ]
         allowed_fields = permitted | (
-            {"labels", "palette"} if before.get("version") == 2 else set()
+            {"labels", "palette"} if before.get("version") in (2, 3) else set()
         )
+        if before.get("version") == 3:
+            allowed_fields = {"width_mm", "labels", "palette", "scales"}
+            if "labels" in modified:
+                # Never allow a renamed group to take another group's known identity.
+                labels = job.get("labels", {})
+                for original in before.get("order", []):
+                    assigned = labels.get(original, original)
+                    if assigned != original and assigned in before["order"]:
+                        raise ValueError("Label revision changes biological class identity")
         if before.get("version") == 2 and "panels" in modified:
             old_panels, new_panels = before.get("panels"), job.get("panels")
             if not (isinstance(old_panels, list) and isinstance(new_panels, list)

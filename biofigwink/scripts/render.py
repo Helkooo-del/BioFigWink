@@ -652,7 +652,7 @@ def run(config, destination):
     config = Path(config).resolve()
     dest = Path(destination)
     job = json.loads(config.read_text(encoding="utf-8-sig"))
-    if job.get("version")==2:
+    if job.get("version") in (2,3):
         if __package__:
             from .assembly import build
         else:

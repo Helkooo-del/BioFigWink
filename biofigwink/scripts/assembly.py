@@ -284,7 +284,16 @@ def build(config, dest):
     need(files and not dest.exists(), "Use a fresh output folder and nonempty sources")
     paths = [local(root, f) for f in files.values()]
     hashes = {p: digest(p) for p in paths}
-    w, items = intent.plan(spec, root)
+    if spec.get("version")==3:
+        if __package__:
+            from . import atlas_views, visual_plan
+        else:
+            import atlas_views, visual_plan
+        w, items = visual_plan.plan(spec, root)
+        draw = atlas_views.render
+    else:
+        w, items = intent.plan(spec, root)
+        draw = render_once
     dest.parent.mkdir(exist_ok=True, parents=True)
     initial = set(plt.get_fignums())
     with TemporaryDirectory(dir=dest.parent) as tmp, mpl.rc_context():
@@ -304,7 +313,7 @@ def build(config, dest):
         try:
             for extra in [0, 9]:
                 try:
-                    fig, height, meta, design = render_once(root, spec, w, items, extra)
+                    fig, height, meta, design = draw(root, spec, w, items, extra)
                     qc = publication.export_figure(
                         fig,
                         stage / "figure",
@@ -346,13 +355,19 @@ def build(config, dest):
             )
             for r in qc["sources"]:
                 r["path"] = str(Path(r["path"]).relative_to(root))
+            if spec["version"] == 3:
+                for t in qc.get("text_fonts", []):
+                    if "font_path" in t:
+                        t["font_path"] = Path(t["font_path"]).name
+                for export in qc["files"].values():
+                    export["path"] = Path(export["path"]).name
             dump(stage / "figure.qc.json", qc)
             for rec in design:
                 if rec["colors"]:
                     rec["color_advisories"] = visual_qc.palette_check(rec["colors"])
             proof_key(stage, items, design)
             report = dict(
-                version=2,
+                version=spec["version"],
                 kind="composite",
                 inputs={k: digest(p) for k, p in zip(files.values(), paths)},
                 metrics=dict(panels=meta),

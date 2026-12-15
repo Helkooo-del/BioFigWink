@@ -1,0 +1,101 @@
+[
+  {
+    "record": 702,
+    "letter": "a",
+    "target": "focus",
+    "encoding": "subset",
+    "applied": "Draw all other observations in grey behind each highlighted class on common axes.",
+    "doi": "10.1038/s41593-023-01479-1",
+    "figure": 6,
+    "sha256": "5f565fd5c97ceee4c686062973f5dcdad19e628fcdbd33e9d510fa283851b376"
+  },
+  {
+    "record": 759,
+    "letter": "A",
+    "target": "identity",
+    "encoding": "class",
+    "applied": "Prefer direct class labels adjacent to the point cloud.",
+    "doi": "10.1038/s42255-021-00380-0",
+    "figure": 6,
+    "sha256": "9407bbc4fcdea22b50ecd3a9259d7eab757791cb5f47f3b961d6e3f3efb31416"
+  },
+  {
+    "record": 915,
+    "letter": "a",
+    "target": "identity",
+    "encoding": "class",
+    "applied": "Retain a common annotated reference map.",
+    "doi": "10.1038/s41556-024-01487-8",
+    "figure": 3,
+    "sha256": "58098936c11b0492d8c99531f35dafcc739219c003b05ac5364ba4361e001585"
+  },
+  {
+    "record": 74,
+    "letter": "B",
+    "target": "expression",
+    "encoding": "continuous",
+    "applied": "Use red signal over a grey field in small multiples.",
+    "condition": "sparse",
+    "ramp": [
+      "#DEDFE2",
+      "#F58467",
+      "#D5243A",
+      "#7F082B"
+    ],
+    "doi": "10.1038/s41590-020-0768-4",
+    "figure": 1,
+    "sha256": "9ace2f86338ce8097c9435dfd8cb09f66acf739aa320ac1c4048faf4780088ea"
+  },
+  {
+    "record": 759,
+    "letter": "B",
+    "target": "expression",
+    "encoding": "continuous",
+    "applied": "Use a grey background with violet intensity on repeated maps.",
+    "condition": "dense",
+    "ramp": [
+      "#E6E6EB",
+      "#B8A4DD",
+      "#8157BD",
+      "#4F209A",
+      "#200548"
+    ],
+    "doi": "10.1038/s42255-021-00380-0",
+    "figure": 6,
+    "sha256": "9407bbc4fcdea22b50ecd3a9259d7eab757791cb5f47f3b961d6e3f3efb31416"
+  },
+  {
+    "record": 915,
+    "letter": "a",
+    "target": "markers",
+    "encoding": "mean_and_area",
+    "applied": "Use a red sequential mean scale and a separate detection size key.",
+    "condition": "short",
+    "ramp": [
+      "#FAD5C6",
+      "#F57659",
+      "#D92F32",
+      "#8D0716"
+    ],
+    "doi": "10.1038/s41556-024-01487-8",
+    "figure": 3,
+    "sha256": "58098936c11b0492d8c99531f35dafcc739219c003b05ac5364ba4361e001585"
+  },
+  {
+    "record": 702,
+    "letter": "b",
+    "target": "markers",
+    "encoding": "mean_and_area",
+    "applied": "Use blue intensity for the mean and an independent area key.",
+    "condition": "long",
+    "ramp": [
+      "#E7F3F7",
+      "#84BFD6",
+      "#237AA9",
+      "#082F64"
+    ],
+    "doi": "10.1038/s41593-023-01479-1",
+    "figure": 6,
+    "sha256": "5f565fd5c97ceee4c686062973f5dcdad19e628fcdbd33e9d510fa283851b376"
+  }
+]
