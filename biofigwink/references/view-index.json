@@ -464,11 +464,11 @@
         "data": {
           "x": "conc",
           "y": "density",
-          "xlabel": "Concentration (ng/mL)",
+          "xlabel": "Concentration (source scale)",
           "ylabel": "Optical density",
           "id": "Run"
         },
-        "source": "R DNase, duplicates averaged per run"
+        "source": "R DNase, duplicates averaged per run. Source concentration unit unspecified"
       }
     ],
     "basis": {
@@ -599,7 +599,7 @@
             1
           ]
         },
-        "source": "White et al., FlowKit 8_color_ICS.wsp with corresponding FCS files. FlowJo workspace. E01. No gate inferred. Histogram bins are limited to the acquisition domain."
+        "source": "White et al., FlowKit 8_color_ICS.wsp with corresponding FCS files. FlowJo workspace. E01. No gate inferred. Acquisition limits apply to the display. The empirical cumulative fraction retains all events in its denominator."
       },
       {
         "files": {
@@ -615,7 +615,7 @@
             262144
           ]
         },
-        "source": "RGLab flowWorkspaceData, A2004Analysis.xml and original FCS files. raw linear. A01. No gate inferred. Histogram bins are limited to the acquisition domain."
+        "source": "RGLab flowWorkspaceData, A2004Analysis.xml and original FCS files. raw linear. A01. No gate inferred. Acquisition limits apply to the display. The empirical cumulative fraction retains all events in its denominator."
       }
     ],
     "basis": {
@@ -652,7 +652,7 @@
             1
           ]
         },
-        "source": "White et al., FlowKit 8_color_ICS.wsp with corresponding FCS files. FlowJo workspace. E01. No gate inferred. Histogram bins are limited to the acquisition domain."
+        "source": "White et al., FlowKit 8_color_ICS.wsp with corresponding FCS files. FlowJo workspace. E01. No gate inferred. Acquisition limits apply to the display. The empirical cumulative fraction retains all events in its denominator."
       },
       {
         "files": {
@@ -668,7 +668,7 @@
             262144
           ]
         },
-        "source": "RGLab flowWorkspaceData, A2004Analysis.xml and original FCS files. raw linear. A01. No gate inferred. Histogram bins are limited to the acquisition domain."
+        "source": "RGLab flowWorkspaceData, A2004Analysis.xml and original FCS files. raw linear. A01. No gate inferred. Acquisition limits apply to the display. The empirical cumulative fraction retains all events in its denominator."
       }
     ],
     "basis": {
@@ -1999,7 +1999,7 @@
             255
           ]
         },
-        "source": "scikit-image data.cell, phase contrast."
+        "source": "scikit-image data.cell, quantitative phase image from a digital hologram."
       }
     ],
     "basis": {
@@ -2056,7 +2056,7 @@
             255
           ]
         },
-        "source": "scikit-image data.cell, phase contrast."
+        "source": "scikit-image data.cell, quantitative phase image from a digital hologram."
       }
     ],
     "basis": {
@@ -2113,7 +2113,7 @@
             255
           ]
         },
-        "source": "scikit-image data.cell, phase contrast."
+        "source": "scikit-image data.cell, quantitative phase image from a digital hologram."
       }
     ],
     "basis": {
@@ -2543,11 +2543,11 @@
         "data": {
           "x": "conc",
           "y": "density",
-          "xlabel": "Concentration (ng/mL)",
+          "xlabel": "Concentration (source scale)",
           "ylabel": "Optical density",
-          "ratio": "Local slope (mL/ng)"
+          "ratio": "Slope per concentration unit"
         },
-        "source": "R DNase, grand means by concentration. Descriptive only."
+        "source": "R DNase, grand means by concentration. Source unit unspecified. Descriptive only."
       }
     ],
     "basis": {

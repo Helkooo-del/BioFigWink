@@ -836,7 +836,11 @@ def draw(files, j, w):
         if k == "channel":
             h, e = np.histogram(x, 80, range=(l, r))
             if v == "cumulative":
+                need(l < r and ((x >= l) & (x <= r)).any(), "No visible events")
                 cdf(a, x, blue)
+                a.set_xlim(l, r)
+                meta["outside_channel"] = int(((x < l) | (x > r)).sum())
+                meta["denominator"] = len(x)
                 label(xl, "Cumulative fraction")
             else:
                 if v == "frequency":
