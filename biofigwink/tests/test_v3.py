@@ -188,3 +188,23 @@ class V3(unittest.TestCase):
         pal = {"A": "#112233", "B": "#ba4321"}
         _, _, _, d = self.render(question="populations", palette=pal)
         self.assertEqual(d[0]["observed"]["colors"], list(pal.values()))
+
+    def test_dense_class_palette(self):
+        groups = [str(i) for i in range(16)]
+        data = dict(x=np.arange(16), y=np.arange(16), group=np.array(groups))
+        c = plan.categorical(data, groups)
+        self.assertEqual(16, len(set(c.values())))
+        warnings = plan.visual_qc.palette_check(c)
+        self.assertLessEqual(len(warnings), 20)
+        self.assertFalse(any(w["mode"] != "original" for w in warnings))
+
+    def test_segments_avoid_label_boxes(self):
+        fig, _, _, _ = self.render(question="populations")
+        ax = fig.axes[0]
+        self.assertTrue(ax.texts)
+        for line in ax.patches:
+            path = line.get_transform().transform_path(line.get_path())
+            for txt in ax.texts:
+                self.assertFalse(
+                    path.intersects_bbox(txt.get_window_extent(), filled=False)
+                )

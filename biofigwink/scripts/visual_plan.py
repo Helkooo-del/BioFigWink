@@ -69,23 +69,30 @@ def candidates():
     from colorspacious import cspace_convert
 
     # Spread multiple brightness tiers around a hue circle. Use actual peak separation.
-    l, c, h = np.meshgrid([42, 52, 63, 70], [45, 58, 71], np.arange(0, 360, 7))
+    l, c, h = np.meshgrid([30, 39, 48, 57, 66, 75], [39, 54, 70], np.arange(0, 360, 7))
     a = np.deg2rad(h)
     lab = np.c_[l.ravel(), (c * np.cos(a)).ravel(), (c * np.sin(a)).ravel()]
     rgb = cspace_convert(lab, "CIELab", "sRGB1")
     rgb = rgb[np.all((rgb > 0.018) & (rgb < 0.97), axis=1)]
+    rgb = np.round(rgb * 255) / 255
+    light = cspace_convert(rgb, "sRGB1", "CIELab")[:, 0]
     distances = []
     for x in [rgb] + [t for _, t in visual_qc.simulations(rgb)]:
         lab = cspace_convert(x, "sRGB1", "CIELab")
         distances.append(np.linalg.norm(lab[:, None, :] - lab[None, :, :], axis=-1))
-    return rgb, 0.46 * np.minimum(distances[0], 85) + 0.54 * np.minimum.reduce(
-        distances
+    contrast = np.abs(light[:, None] - light[None, :])
+    worst = np.minimum.reduce(distances)
+    benefit = 0.52 * np.minimum(distances[0], 80) + 0.48 * worst
+    # Minimize ambiguous pairs across every simulated view and greyscale.
+    cost = 14 * (contrast < 8).astype(float) + sum(
+        19 * (d < 12).astype(float) for d in distances
     )
+    return rgb, benefit, cost
 
 
 def categorical(d, order):
     """Prioritize separation of groups co-located on the actual projection."""
-    rgb, dist = candidates()
+    rgb, dist, cost = candidates()
     need(len(order) <= len(rgb), "Facet very large class sets")
     h = np.array(
         [
@@ -108,7 +115,11 @@ def categorical(d, order):
             ix = np.argmin(np.linalg.norm(rgb - to_rgb("#B32155"), axis=1))
         else:
             priority = 1 + 2 * overlap[g, slots[:k]]
-            ix = np.argmax((dist[:, chosen] / priority).min(1))
+            fitness = (dist[:, chosen] / priority).min(1) - (
+                cost[:, chosen] * priority
+            ).sum(1)
+            fitness[chosen] = -np.inf
+            ix = np.argmax(fitness)
         chosen.append(int(ix))
     return {order[g]: to_hex(rgb[v]) for g, v in zip(slots, chosen)}
 
