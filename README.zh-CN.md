@@ -18,7 +18,7 @@
 
 告诉 AI 数据结构、实验设计和想让读者看懂的科学问题。BioFigWink 会引导它参考同类论文，选择合适的图型，核对数据，并按论文栏宽导出可编辑的 SVG 和 PDF。
 
-**[BioFigWink v2.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v2.0.0)**　[下载三套可编辑组图](https://github.com/Helkooo-del/BioFigWink/releases/download/v2.0.0/BioFigWink-2.0.0-Figures.zip)　[查看图注和配置](examples/v2/README.md)
+**BioFigWink v3.0.0**　[绘图与验收指南](biofigwink/references/release.md)　[v2 示例](examples/v2/README.md)
 
 **成人肾脏中，四个标志基因分别在哪些细胞群表达？**
 
@@ -42,9 +42,9 @@ MCF7 与 A549 的 DAPI 和 NF-κB 通道沿用各自统一的显示范围。右�
 
 ## 快速开始
 
-v2.0.0 支持[九种实验设计和十三种视图](biofigwink/references/pipeline.md)。改稿时可单独指定分图轴名和尺寸，程序会核对源文件与计算结果。
+覆盖 50 类读图任务和 153 套方案，支持跨工具组图、最终字号回读和整篇论文局部改稿。[既有项目入口](biofigwink/references/pipeline.md)继续可用。
 
-**[下载 v2.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v2.0.0)**　[技能安装包](https://github.com/Helkooo-del/BioFigWink/releases/download/v2.0.0/BioFigWink-2.0.0-skill.zip)　[通用指令包](https://github.com/Helkooo-del/BioFigWink/releases/download/v2.0.0/BioFigWink-2.0.0-portable.zip)　[含示例的完整源码](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v2.0.0.zip)
+[技能入口](biofigwink/SKILL.md)　[通用指令](portable/README.md)　[运行依赖](DEPENDENCIES.md)
 
 | 使用环境 | 使用方式 |
 | --- | --- |

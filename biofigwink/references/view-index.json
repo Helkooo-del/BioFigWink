@@ -1,0 +1,2710 @@
+{
+  "column": {
+    "requires": "Independent units only, at least two per group",
+    "views": {
+      "mean_sd": "individuals and mean with sample SD",
+      "median_range": "median with full observed extent"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "size.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "weight",
+          "xlabel": "",
+          "ylabel": "Weight (g)",
+          "group": "Diet"
+        },
+        "source": "R ChickWeight, observed day 21 only"
+      },
+      {
+        "files": {
+          "table": "growth.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "distance",
+          "xlabel": "",
+          "ylabel": "Distance (mm)",
+          "group": "Sex"
+        },
+        "source": "nlme Orthodont, age 14"
+      }
+    ],
+    "basis": {
+      "mean_sd": {
+        "scope": "engineering default"
+      },
+      "median_range": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "grouped": {
+    "requires": "Factorial design with all cells represented",
+    "views": {
+      "bars": "compare means and SD",
+      "interaction": "factor profiles across ordered levels",
+      "contrast": "within-level mean difference between two groups"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "teeth.csv"
+        },
+        "data": {
+          "x": "dose",
+          "y": "len",
+          "xlabel": "Dose (mg/day)",
+          "ylabel": "Tooth length",
+          "group": "supp"
+        },
+        "source": "R ToothGrowth"
+      },
+      {
+        "files": {
+          "table": "plants.csv"
+        },
+        "data": {
+          "x": "conc",
+          "y": "uptake",
+          "xlabel": "CO2 (µL/L)",
+          "ylabel": "Uptake (µmol/m²/s)",
+          "group": "Treatment"
+        },
+        "source": "R CO2, Quebec plants"
+      }
+    ],
+    "basis": {
+      "bars": {
+        "scope": "engineering default"
+      },
+      "interaction": {
+        "scope": "engineering default"
+      },
+      "contrast": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "box": {
+    "requires": "Independent groups, at least five observations per group",
+    "views": {
+      "quartiles": "median, hinges and Tukey outliers",
+      "letter": "outer quantiles through the 10th and 90th percentiles"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "birds.csv"
+        },
+        "data": {
+          "x": "flipper_length_mm",
+          "y": "body_mass_g",
+          "xlabel": "Flipper length (mm)",
+          "ylabel": "Body mass (g)",
+          "group": "species"
+        },
+        "source": "Palmer Penguins, complete mass and flipper measurements"
+      },
+      {
+        "files": {
+          "table": "iris.csv"
+        },
+        "data": {
+          "x": "Sepal.Length",
+          "y": "Petal.Length",
+          "xlabel": "Sepal length (cm)",
+          "ylabel": "Petal length (cm)",
+          "group": "Species"
+        },
+        "source": "R iris"
+      }
+    ],
+    "basis": {
+      "quartiles": {
+        "scope": "engineering default"
+      },
+      "letter": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "violin": {
+    "requires": "Continuous variable with variation, at least ten per group",
+    "views": {
+      "density": "within-group shape with median",
+      "rain": "half density and raw observations",
+      "ridge": "shared-scale density across groups"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "birds.csv"
+        },
+        "data": {
+          "x": "flipper_length_mm",
+          "y": "body_mass_g",
+          "xlabel": "Flipper length (mm)",
+          "ylabel": "Body mass (g)",
+          "group": "species"
+        },
+        "source": "Palmer Penguins, complete mass and flipper measurements"
+      },
+      {
+        "files": {
+          "table": "iris.csv"
+        },
+        "data": {
+          "x": "Sepal.Length",
+          "y": "Petal.Length",
+          "xlabel": "Sepal length (cm)",
+          "ylabel": "Petal length (cm)",
+          "group": "Species"
+        },
+        "source": "R iris"
+      }
+    ],
+    "basis": {
+      "density": {
+        "scope": "engineering default"
+      },
+      "rain": {
+        "scope": "engineering default"
+      },
+      "ridge": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "association": {
+    "requires": "Matched measurements of two different quantities",
+    "views": {
+      "scatter": "individual covariation",
+      "hex": "local joint density for large tables",
+      "rank": "monotonic association in ranks",
+      "conditional": "median and IQR across equal-count strata"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "birds.csv"
+        },
+        "data": {
+          "x": "flipper_length_mm",
+          "y": "body_mass_g",
+          "xlabel": "Flipper length (mm)",
+          "ylabel": "Body mass (g)",
+          "group": "species"
+        },
+        "source": "Palmer Penguins, complete mass and flipper measurements"
+      },
+      {
+        "files": {
+          "table": "iris.csv"
+        },
+        "data": {
+          "x": "Sepal.Length",
+          "y": "Petal.Length",
+          "xlabel": "Sepal length (cm)",
+          "ylabel": "Petal length (cm)",
+          "group": "Species"
+        },
+        "source": "R iris"
+      }
+    ],
+    "basis": {
+      "scatter": {
+        "scope": "engineering default"
+      },
+      "hex": {
+        "scope": "engineering default"
+      },
+      "rank": {
+        "scope": "engineering default"
+      },
+      "conditional": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "paired": {
+    "requires": "Unique matched units, complete pairs",
+    "views": {
+      "slope": "matched values",
+      "difference": "ranked individual differences",
+      "change_cdf": "fraction below each change",
+      "change_hist": "distribution of changes"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "geo.csv"
+        },
+        "data": {
+          "x": "untrt",
+          "y": "trt",
+          "xlabel": "Control",
+          "ylabel": "DEX",
+          "unit": "CPM",
+          "id": "cell"
+        },
+        "source": "GSE52778, paired cells, CRISPLD2"
+      },
+      {
+        "files": {
+          "table": "anorexia.csv"
+        },
+        "data": {
+          "x": "Prewt",
+          "y": "Postwt",
+          "xlabel": "Before",
+          "ylabel": "After",
+          "unit": "lb",
+          "id": "pair"
+        },
+        "source": "MASS anorexia, descriptive pooled pre and post measurements"
+      }
+    ],
+    "basis": {
+      "slope": {
+        "scope": "design only",
+        "record": 248,
+        "doi": "10.1016/j.cmet.2023.02.008",
+        "figure": 6,
+        "panel": "A",
+        "action": "Connect only genuinely matched units.",
+        "boundary": "对应身份未知禁连，均值非检验统计量"
+      },
+      "difference": {
+        "scope": "engineering default"
+      },
+      "change_cdf": {
+        "scope": "engineering default"
+      },
+      "change_hist": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "change": {
+    "requires": "Same measure twice with a meaningful baseline",
+    "views": {
+      "baseline": "change versus baseline",
+      "mean_delta": "change versus pair mean",
+      "percent": "relative change for strictly positive baselines"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "geo.csv"
+        },
+        "data": {
+          "x": "untrt",
+          "y": "trt",
+          "xlabel": "Control",
+          "ylabel": "DEX",
+          "unit": "CPM",
+          "id": "cell"
+        },
+        "source": "GSE52778, paired cells, CRISPLD2"
+      },
+      {
+        "files": {
+          "table": "anorexia.csv"
+        },
+        "data": {
+          "x": "Prewt",
+          "y": "Postwt",
+          "xlabel": "Before",
+          "ylabel": "After",
+          "unit": "lb",
+          "id": "pair"
+        },
+        "source": "MASS anorexia, descriptive pooled pre and post measurements"
+      }
+    ],
+    "basis": {
+      "baseline": {
+        "scope": "engineering default"
+      },
+      "mean_delta": {
+        "scope": "engineering default"
+      },
+      "percent": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "trajectory": {
+    "requires": "Identified subjects on a shared time scale",
+    "views": {
+      "individual": "per-subject paths with gaps",
+      "mean": "available-case means and SD",
+      "delta": "change from common first observation",
+      "matrix": "individual response heatmap"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "chicks.csv"
+        },
+        "data": {
+          "x": "Time",
+          "y": "weight",
+          "xlabel": "Time (days)",
+          "ylabel": "Weight (g)",
+          "id": "Chick"
+        },
+        "source": "R ChickWeight, all diets pooled. Available cases only"
+      },
+      {
+        "files": {
+          "table": "height.csv"
+        },
+        "data": {
+          "x": "age",
+          "y": "height",
+          "xlabel": "Age (years)",
+          "ylabel": "Height (ft)",
+          "id": "Seed"
+        },
+        "source": "R Loblolly"
+      }
+    ],
+    "basis": {
+      "individual": {
+        "scope": "engineering default"
+      },
+      "mean": {
+        "scope": "engineering default"
+      },
+      "delta": {
+        "scope": "engineering default"
+      },
+      "matrix": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "availability": {
+    "requires": "Known scheduled time grid, absent rows are missing",
+    "views": {
+      "observed": "individual availability mask",
+      "coverage": "observed number by time",
+      "retention": "complete-through-time percentage"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "chicks.csv"
+        },
+        "data": {
+          "x": "Time",
+          "y": "weight",
+          "xlabel": "Time (days)",
+          "ylabel": "Weight (g)",
+          "id": "Chick"
+        },
+        "source": "R ChickWeight, all diets pooled. Available cases only"
+      },
+      {
+        "files": {
+          "table": "height.csv"
+        },
+        "data": {
+          "x": "age",
+          "y": "height",
+          "xlabel": "Age (years)",
+          "ylabel": "Height (ft)",
+          "id": "Seed"
+        },
+        "source": "R Loblolly"
+      }
+    ],
+    "basis": {
+      "observed": {
+        "scope": "engineering default"
+      },
+      "coverage": {
+        "scope": "engineering default"
+      },
+      "retention": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "dose": {
+    "requires": "Ordered concentrations with identified experimental units",
+    "views": {
+      "curves": "unit curves",
+      "response": "observed means and SD by concentration",
+      "increment": "successive observed differences"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "plants.csv"
+        },
+        "data": {
+          "x": "conc",
+          "y": "uptake",
+          "xlabel": "CO2 concentration (µL/L)",
+          "ylabel": "Uptake (µmol/m²/s)",
+          "id": "Plant"
+        },
+        "source": "R CO2, Quebec plants. Descriptive across plant treatments"
+      },
+      {
+        "files": {
+          "table": "enzyme.csv"
+        },
+        "data": {
+          "x": "conc",
+          "y": "density",
+          "xlabel": "Concentration (ng/mL)",
+          "ylabel": "Optical density",
+          "id": "Run"
+        },
+        "source": "R DNase, duplicates averaged per run"
+      }
+    ],
+    "basis": {
+      "curves": {
+        "scope": "engineering default"
+      },
+      "response": {
+        "scope": "engineering default"
+      },
+      "increment": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "histogram": {
+    "requires": "Continuous observations with a common unit",
+    "views": {
+      "count": "common bins in counts",
+      "probability": "within-group percent per bin",
+      "pooled": "total distribution and group contributions"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "birds.csv"
+        },
+        "data": {
+          "x": "flipper_length_mm",
+          "y": "body_mass_g",
+          "xlabel": "Flipper length (mm)",
+          "ylabel": "Body mass (g)",
+          "group": "species"
+        },
+        "source": "Palmer Penguins, complete mass and flipper measurements"
+      },
+      {
+        "files": {
+          "table": "iris.csv"
+        },
+        "data": {
+          "x": "Sepal.Length",
+          "y": "Petal.Length",
+          "xlabel": "Sepal length (cm)",
+          "ylabel": "Petal length (cm)",
+          "group": "Species"
+        },
+        "source": "R iris"
+      }
+    ],
+    "basis": {
+      "count": {
+        "scope": "engineering default"
+      },
+      "probability": {
+        "scope": "engineering default"
+      },
+      "pooled": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "ecdf": {
+    "requires": "Comparable raw outcomes",
+    "views": {
+      "below": "empirical cumulative probability",
+      "above": "upper-tail frequency on logarithmic survival scale",
+      "quantile": "observed quantile curves"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "birds.csv"
+        },
+        "data": {
+          "x": "flipper_length_mm",
+          "y": "body_mass_g",
+          "xlabel": "Flipper length (mm)",
+          "ylabel": "Body mass (g)",
+          "group": "species"
+        },
+        "source": "Palmer Penguins, complete mass and flipper measurements"
+      },
+      {
+        "files": {
+          "table": "iris.csv"
+        },
+        "data": {
+          "x": "Sepal.Length",
+          "y": "Petal.Length",
+          "xlabel": "Sepal length (cm)",
+          "ylabel": "Petal length (cm)",
+          "group": "Species"
+        },
+        "source": "R iris"
+      }
+    ],
+    "basis": {
+      "below": {
+        "scope": "engineering default"
+      },
+      "above": {
+        "scope": "engineering default"
+      },
+      "quantile": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "cytometry": {
+    "requires": "Transformed event pairs and verified axis domains, no inferred gate",
+    "views": {
+      "bins": "joint event density",
+      "contours": "smoothed density contours",
+      "margins": "joint events with marginal distributions"
+    },
+    "examples": [
+      {
+        "files": {
+          "events": "flow-b.npz"
+        },
+        "data": {
+          "xlabel": "CD4",
+          "ylabel": "CD8",
+          "bounds": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "source": "White et al., FlowKit 8_color_ICS.wsp with corresponding FCS files. FlowJo workspace. E01. No gate inferred. Histogram bins are limited to the acquisition domain."
+      },
+      {
+        "files": {
+          "events": "flow-a.npz"
+        },
+        "data": {
+          "xlabel": "FSC-A",
+          "ylabel": "SSC-A",
+          "bounds": [
+            0,
+            262144,
+            0,
+            262144
+          ]
+        },
+        "source": "RGLab flowWorkspaceData, A2004Analysis.xml and original FCS files. raw linear. A01. No gate inferred. Histogram bins are limited to the acquisition domain."
+      }
+    ],
+    "basis": {
+      "bins": {
+        "scope": "engineering default"
+      },
+      "contours": {
+        "scope": "engineering default"
+      },
+      "margins": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "channel": {
+    "requires": "Single transformed flow channel",
+    "views": {
+      "frequency": "event frequency bins",
+      "cumulative": "cumulative event share",
+      "peak": "relative smoothed density with modal position"
+    },
+    "examples": [
+      {
+        "files": {
+          "events": "flow-b.npz"
+        },
+        "data": {
+          "xlabel": "CD4",
+          "ylabel": "CD8",
+          "bounds": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "source": "White et al., FlowKit 8_color_ICS.wsp with corresponding FCS files. FlowJo workspace. E01. No gate inferred. Histogram bins are limited to the acquisition domain."
+      },
+      {
+        "files": {
+          "events": "flow-a.npz"
+        },
+        "data": {
+          "xlabel": "FSC-A",
+          "ylabel": "SSC-A",
+          "bounds": [
+            0,
+            262144,
+            0,
+            262144
+          ]
+        },
+        "source": "RGLab flowWorkspaceData, A2004Analysis.xml and original FCS files. raw linear. A01. No gate inferred. Histogram bins are limited to the acquisition domain."
+      }
+    ],
+    "basis": {
+      "frequency": {
+        "scope": "engineering default"
+      },
+      "cumulative": {
+        "scope": "engineering default"
+      },
+      "peak": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "parent": {
+    "requires": "Actual parent and child counts per file, no donor inference",
+    "views": {
+      "fraction": "percent of parent",
+      "nested": "child and remaining parent counts",
+      "load": "population fraction against acquired parent count"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "flow-b.csv"
+        },
+        "data": {
+          "x": "parent",
+          "y": "count",
+          "xlabel": "CD3+ events",
+          "ylabel": "CD4+ (% of parent)",
+          "child": "CD4+"
+        },
+        "source": "White et al., FlowKit 8_color_ICS.wsp with corresponding FCS files."
+      },
+      {
+        "files": {
+          "table": "flow-a.csv"
+        },
+        "data": {
+          "x": "parent",
+          "y": "count",
+          "xlabel": "All events events",
+          "ylabel": "Live (% of parent)",
+          "child": "Live"
+        },
+        "source": "RGLab flowWorkspaceData, A2004Analysis.xml and original FCS files."
+      }
+    ],
+    "basis": {
+      "fraction": {
+        "scope": "design only",
+        "record": 6,
+        "doi": "10.1038/s41477-024-01641-y",
+        "figure": 2,
+        "panel": "a",
+        "action": "Keep the recorded parent denominator for every file.",
+        "boundary": "不等距组柱不能读作连续斜率"
+      },
+      "nested": {
+        "scope": "design only",
+        "record": 6,
+        "doi": "10.1038/s41477-024-01641-y",
+        "figure": 2,
+        "panel": "a",
+        "action": "Keep the recorded parent denominator for every file.",
+        "boundary": "不等距组柱不能读作连续斜率"
+      },
+      "load": {
+        "scope": "design only",
+        "record": 6,
+        "doi": "10.1038/s41477-024-01641-y",
+        "figure": 2,
+        "panel": "a",
+        "action": "Keep the recorded parent denominator for every file.",
+        "boundary": "不等距组柱不能读作连续斜率"
+      }
+    }
+  },
+  "identity": {
+    "requires": "Supplied two-dimensional embedding with unique cells",
+    "views": {
+      "classes": "all annotated populations",
+      "facets": "each population against the reference cloud",
+      "focus": "one population highlighted in context"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "pbmc.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "",
+          "ylabel": "UMI count",
+          "id": "barcode",
+          "group": "group",
+          "focus": "B cells",
+          "features": [
+            "MS4A1",
+            "IL7R",
+            "GNLY",
+            "LTB",
+            "CD14",
+            "CST3",
+            "CD8A",
+            "PPBP"
+          ]
+        },
+        "source": "PBMC3k processed with 10x raw counts, 10x Genomics, CC BY 4.0."
+      },
+      {
+        "files": {
+          "table": "renal.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "",
+          "ylabel": "ln(1 + CP10k)",
+          "id": "row",
+          "group": "type",
+          "focus": "POD",
+          "features": [
+            "NPHS1",
+            "CUBN",
+            "UMOD",
+            "AQP2",
+            "EMCN",
+            "DCN",
+            "PTPRC",
+            "SOX10"
+          ]
+        },
+        "source": "Lake et al., Nature (2023), doi:10.1038/s41586-023-05769-3. Single-nucleus RNA-seq of the Adult Human Kidney v1.0. CZ CELLxGENE Discover. https://datasets.cellxgene.cziscience.com/5dc03d39-ac5f-49e1-8630-a64d2e6e293b.h5ad"
+      }
+    ],
+    "basis": {
+      "classes": {
+        "scope": "design only",
+        "record": 105,
+        "doi": "10.1038/s41587-023-01940-3",
+        "figure": 6,
+        "panel": "a",
+        "action": "Lock projected coordinates. Split long legends.",
+        "boundary": "坐标不同或颜色复用无独立键会误判批次"
+      },
+      "facets": {
+        "scope": "design only",
+        "record": 105,
+        "doi": "10.1038/s41587-023-01940-3",
+        "figure": 6,
+        "panel": "a",
+        "action": "Lock projected coordinates. Split long legends.",
+        "boundary": "坐标不同或颜色复用无独立键会误判批次"
+      },
+      "focus": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "feature": {
+    "requires": "Measured feature on supplied common embedding",
+    "views": {
+      "signal": "continuous nonnegative expression",
+      "positive": "detected cells versus background",
+      "paired_maps": "two markers in the same frame",
+      "coincident": "four detection states"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "pbmc.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "",
+          "ylabel": "UMI count",
+          "id": "barcode",
+          "group": "group",
+          "focus": "B cells",
+          "features": [
+            "MS4A1",
+            "IL7R",
+            "GNLY",
+            "LTB",
+            "CD14",
+            "CST3",
+            "CD8A",
+            "PPBP"
+          ],
+          "saturation": 10
+        },
+        "source": "PBMC3k processed with 10x raw counts, 10x Genomics, CC BY 4.0."
+      },
+      {
+        "files": {
+          "table": "renal.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "",
+          "ylabel": "ln(1 + CP10k)",
+          "id": "row",
+          "group": "type",
+          "focus": "POD",
+          "features": [
+            "NPHS1",
+            "CUBN",
+            "UMOD",
+            "AQP2",
+            "EMCN",
+            "DCN",
+            "PTPRC",
+            "SOX10"
+          ],
+          "saturation": 5
+        },
+        "source": "Lake et al., Nature (2023), doi:10.1038/s41586-023-05769-3. Single-nucleus RNA-seq of the Adult Human Kidney v1.0. CZ CELLxGENE Discover. https://datasets.cellxgene.cziscience.com/5dc03d39-ac5f-49e1-8630-a64d2e6e293b.h5ad"
+      }
+    ],
+    "basis": {
+      "signal": {
+        "scope": "design only",
+        "record": 145,
+        "doi": "10.1038/s41586-025-09619-2",
+        "figure": 4,
+        "panel": "a",
+        "action": "Use a continuous expression key independent of identity colors.",
+        "boundary": "簇号不能当四个行为组"
+      },
+      "positive": {
+        "scope": "engineering default"
+      },
+      "paired_maps": {
+        "scope": "design only",
+        "record": 145,
+        "doi": "10.1038/s41586-025-09619-2",
+        "figure": 4,
+        "panel": "a",
+        "action": "Use a continuous expression key independent of identity colors.",
+        "boundary": "簇号不能当四个行为组"
+      },
+      "coincident": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "markers": {
+    "requires": "Expression matrix with measured zeros and identities",
+    "views": {
+      "dots": "average and detection fraction",
+      "specificity": "within-marker relative expression",
+      "detection": "fraction detected alone"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "pbmc.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "",
+          "ylabel": "UMI count",
+          "id": "barcode",
+          "group": "group",
+          "focus": "B cells",
+          "features": [
+            "MS4A1",
+            "IL7R",
+            "GNLY",
+            "LTB",
+            "CD14",
+            "CST3",
+            "CD8A",
+            "PPBP"
+          ]
+        },
+        "source": "PBMC3k processed with 10x raw counts, 10x Genomics, CC BY 4.0."
+      },
+      {
+        "files": {
+          "table": "renal.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "",
+          "ylabel": "ln(1 + CP10k)",
+          "id": "row",
+          "group": "type",
+          "focus": "POD",
+          "features": [
+            "NPHS1",
+            "CUBN",
+            "UMOD",
+            "AQP2",
+            "EMCN",
+            "DCN",
+            "PTPRC",
+            "SOX10"
+          ]
+        },
+        "source": "Lake et al., Nature (2023), doi:10.1038/s41586-023-05769-3. Single-nucleus RNA-seq of the Adult Human Kidney v1.0. CZ CELLxGENE Discover. https://datasets.cellxgene.cziscience.com/5dc03d39-ac5f-49e1-8630-a64d2e6e293b.h5ad"
+      }
+    ],
+    "basis": {
+      "dots": {
+        "scope": "engineering default"
+      },
+      "specificity": {
+        "scope": "engineering default"
+      },
+      "detection": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "composition": {
+    "requires": "Disjoint annotated identities from one dataset",
+    "views": {
+      "share": "part-to-whole segment composition",
+      "counts": "sampled cell counts",
+      "dominance": "cumulative contribution ordered by abundance"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "pbmc.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "",
+          "ylabel": "UMI count",
+          "id": "barcode",
+          "group": "group",
+          "focus": "B cells",
+          "features": [
+            "MS4A1",
+            "IL7R",
+            "GNLY",
+            "LTB",
+            "CD14",
+            "CST3",
+            "CD8A",
+            "PPBP"
+          ]
+        },
+        "source": "PBMC3k processed with 10x raw counts, 10x Genomics, CC BY 4.0."
+      },
+      {
+        "files": {
+          "table": "renal.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "",
+          "ylabel": "ln(1 + CP10k)",
+          "id": "row",
+          "group": "type",
+          "focus": "POD",
+          "features": [
+            "NPHS1",
+            "CUBN",
+            "UMOD",
+            "AQP2",
+            "EMCN",
+            "DCN",
+            "PTPRC",
+            "SOX10"
+          ]
+        },
+        "source": "Lake et al., Nature (2023), doi:10.1038/s41586-023-05769-3. Single-nucleus RNA-seq of the Adult Human Kidney v1.0. CZ CELLxGENE Discover. https://datasets.cellxgene.cziscience.com/5dc03d39-ac5f-49e1-8630-a64d2e6e293b.h5ad"
+      }
+    ],
+    "basis": {
+      "share": {
+        "scope": "design only",
+        "record": 132,
+        "doi": "10.1038/s41590-025-02259-8",
+        "figure": 7,
+        "panel": "a",
+        "action": "Same category order and color as the identity layer.",
+        "boundary": "池化比例不可代表独立样本差异"
+      },
+      "counts": {
+        "scope": "design only",
+        "record": 132,
+        "doi": "10.1038/s41590-025-02259-8",
+        "figure": 7,
+        "panel": "a",
+        "action": "Same category order and color as the identity layer.",
+        "boundary": "池化比例不可代表独立样本差异"
+      },
+      "dominance": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "spatial": {
+    "requires": "Registered tissue pixels and measured spots only",
+    "views": {
+      "registered": "gene overlay on registered tissue",
+      "locations": "expression on measured coordinates",
+      "split": "tissue and matched spot map"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "spatial.csv",
+          "image": "tissue.png"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "total": "total",
+          "features": [
+            "Mbp",
+            "Hpca"
+          ],
+          "shape": [
+            1921,
+            2000
+          ]
+        },
+        "source": "Mouse brain, 10x Genomics Visium V1_Adult_Mouse_Brain, CC BY 4.0. Space Ranger 1.1.0 files. Expression in ln(1 + CP10k)."
+      },
+      {
+        "files": {
+          "table": "node.csv",
+          "image": "node.png"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "total": "total",
+          "features": [
+            "CD3D",
+            "MS4A1"
+          ],
+          "shape": [
+            1921,
+            2000
+          ]
+        },
+        "source": "Human lymph node, 10x Genomics Visium V1_Human_Lymph_Node, CC BY 4.0. Space Ranger 1.1.0 files. Expression in ln(1 + CP10k)."
+      }
+    ],
+    "basis": {
+      "registered": {
+        "scope": "design only",
+        "record": 259,
+        "doi": "10.1038/s41593-025-02054-6",
+        "figure": 4,
+        "panel": "a",
+        "action": "Lock extent and direction in the tissue coordinate system.",
+        "boundary": "无共同量程时不可从峰色比较绝对率"
+      },
+      "locations": {
+        "scope": "engineering default"
+      },
+      "split": {
+        "scope": "design only",
+        "record": 259,
+        "doi": "10.1038/s41593-025-02054-6",
+        "figure": 4,
+        "panel": "a",
+        "action": "Lock extent and direction in the tissue coordinate system.",
+        "boundary": "无共同量程时不可从峰色比较绝对率"
+      }
+    }
+  },
+  "coexpression": {
+    "requires": "Two features measured at each spot",
+    "views": {
+      "joint": "four-state detection map",
+      "balance": "log-normalized expression difference",
+      "relationship": "paired spot values"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "spatial.csv",
+          "image": "tissue.png"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "total": "total",
+          "features": [
+            "Mbp",
+            "Hpca"
+          ],
+          "shape": [
+            1921,
+            2000
+          ]
+        },
+        "source": "Mouse brain, 10x Genomics Visium V1_Adult_Mouse_Brain, CC BY 4.0. Space Ranger 1.1.0 files. Expression in ln(1 + CP10k)."
+      },
+      {
+        "files": {
+          "table": "node.csv",
+          "image": "node.png"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "total": "total",
+          "features": [
+            "CD3D",
+            "MS4A1"
+          ],
+          "shape": [
+            1921,
+            2000
+          ]
+        },
+        "source": "Human lymph node, 10x Genomics Visium V1_Human_Lymph_Node, CC BY 4.0. Space Ranger 1.1.0 files. Expression in ln(1 + CP10k)."
+      }
+    ],
+    "basis": {
+      "joint": {
+        "scope": "engineering default"
+      },
+      "balance": {
+        "scope": "engineering default"
+      },
+      "relationship": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "volcano": {
+    "requires": "Finite adjusted probabilities and signed effects",
+    "views": {
+      "direction": "significant directions",
+      "effect": "effect threshold plus adjusted probability",
+      "density": "joint density of evidence and effect"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "dex.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "alpha": 0.05,
+          "effect": 1
+        },
+        "source": "GSE52778 via Bioconductor airway, DESeq2 with cell line blocking. Complete cases only. Adjusted P < 0.05, optional absolute effect threshold 1."
+      },
+      {
+        "files": {
+          "table": "pasilla.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "alpha": 0.05,
+          "effect": 1
+        },
+        "source": "DESeq2 pasilla example, DESeq2 with sequencing layout adjustment. Complete cases only. Adjusted P < 0.05, optional absolute effect threshold 1."
+      }
+    ],
+    "basis": {
+      "direction": {
+        "scope": "engineering default"
+      },
+      "effect": {
+        "scope": "engineering default"
+      },
+      "density": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "ma": {
+    "requires": "Positive base mean, finite log2 fold changes",
+    "views": {
+      "abundance": "effect against abundance",
+      "bands": "central 80 percent within abundance bins",
+      "dispersion": "median absolute effect against abundance"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "dex.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "alpha": 0.05,
+          "effect": 1
+        },
+        "source": "GSE52778 via Bioconductor airway, DESeq2 with cell line blocking. Complete cases only. Adjusted P < 0.05, optional absolute effect threshold 1."
+      },
+      {
+        "files": {
+          "table": "pasilla.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "alpha": 0.05,
+          "effect": 1
+        },
+        "source": "DESeq2 pasilla example, DESeq2 with sequencing layout adjustment. Complete cases only. Adjusted P < 0.05, optional absolute effect threshold 1."
+      }
+    ],
+    "basis": {
+      "abundance": {
+        "scope": "engineering default"
+      },
+      "bands": {
+        "scope": "engineering default"
+      },
+      "dispersion": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "multiplicity": {
+    "requires": "Original and adjusted probabilities from the same analysis",
+    "views": {
+      "qq": "raw probability quantile plot",
+      "adjustment": "raw and adjusted evidence",
+      "discoveries": "discovery count over adjusted thresholds"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "dex.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "alpha": 0.05,
+          "effect": 1
+        },
+        "source": "GSE52778 via Bioconductor airway, DESeq2 with cell line blocking. Complete cases only. Adjusted P < 0.05, optional absolute effect threshold 1."
+      },
+      {
+        "files": {
+          "table": "pasilla.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "alpha": 0.05,
+          "effect": 1
+        },
+        "source": "DESeq2 pasilla example, DESeq2 with sequencing layout adjustment. Complete cases only. Adjusted P < 0.05, optional absolute effect threshold 1."
+      }
+    ],
+    "basis": {
+      "qq": {
+        "scope": "engineering default"
+      },
+      "adjustment": {
+        "scope": "engineering default"
+      },
+      "discoveries": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "ranking": {
+    "requires": "Unique tested features with signed effects",
+    "views": {
+      "strongest": "top adjusted hits by signed effect",
+      "waterfall": "ordered effects",
+      "tails": "opposing tails with feature identities"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "dex.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "alpha": 0.05,
+          "effect": 1
+        },
+        "source": "GSE52778 via Bioconductor airway, DESeq2 with cell line blocking. Complete cases only. Adjusted P < 0.05, optional absolute effect threshold 1."
+      },
+      {
+        "files": {
+          "table": "pasilla.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "alpha": 0.05,
+          "effect": 1
+        },
+        "source": "DESeq2 pasilla example, DESeq2 with sequencing layout adjustment. Complete cases only. Adjusted P < 0.05, optional absolute effect threshold 1."
+      }
+    ],
+    "basis": {
+      "strongest": {
+        "scope": "engineering default"
+      },
+      "waterfall": {
+        "scope": "engineering default"
+      },
+      "tails": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "pca": {
+    "requires": "Variable feature by sample matrix, descriptive PCA only",
+    "views": {
+      "scores": "sample projections",
+      "variance": "variance per component",
+      "loadings": "leading feature loadings"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "heat.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "threshold": 500
+        },
+        "source": "GSE52778 via Bioconductor airway, DESeq2 with cell line blocking. Selected 16 genes only. S1 onwards follow original library order. Overlap uses the first three libraries at normalized count ≥ 500."
+      },
+      {
+        "files": {
+          "table": "pasilla-heat.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "threshold": 500
+        },
+        "source": "DESeq2 pasilla example, DESeq2 with sequencing layout adjustment. Selected 16 genes only. S1 onwards follow original library order. Overlap uses the first three libraries at normalized count ≥ 500."
+      }
+    ],
+    "basis": {
+      "scores": {
+        "scope": "engineering default"
+      },
+      "variance": {
+        "scope": "engineering default"
+      },
+      "loadings": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "cluster": {
+    "requires": "At least three variable genes and samples",
+    "views": {
+      "rows": "hierarchical row ordering on standardized values",
+      "columns": "sample dendrogram over the matrix",
+      "raw": "log expression with hierarchical row order"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "heat.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "threshold": 500
+        },
+        "source": "GSE52778 via Bioconductor airway, DESeq2 with cell line blocking. Selected 16 genes only. S1 onwards follow original library order. Overlap uses the first three libraries at normalized count ≥ 500."
+      },
+      {
+        "files": {
+          "table": "pasilla-heat.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "threshold": 500
+        },
+        "source": "DESeq2 pasilla example, DESeq2 with sequencing layout adjustment. Selected 16 genes only. S1 onwards follow original library order. Overlap uses the first three libraries at normalized count ≥ 500."
+      }
+    ],
+    "basis": {
+      "rows": {
+        "scope": "design only",
+        "record": 124,
+        "doi": "10.1038/s43018-024-00736-x",
+        "figure": 1,
+        "panel": "a",
+        "action": "Within-feature standardization for cross-column pattern comparison.",
+        "boundary": "不能据颜色跨基因读绝对量"
+      },
+      "columns": {
+        "scope": "design only",
+        "record": 124,
+        "doi": "10.1038/s43018-024-00736-x",
+        "figure": 1,
+        "panel": "a",
+        "action": "Within-feature standardization for cross-column pattern comparison.",
+        "boundary": "不能据颜色跨基因读绝对量"
+      },
+      "raw": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "similarity": {
+    "requires": "Shared variable features across samples",
+    "views": {
+      "correlation": "sample correlation matrix",
+      "distance": "Euclidean sample distances",
+      "tree": "average-linkage sample tree"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "heat.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "threshold": 500
+        },
+        "source": "GSE52778 via Bioconductor airway, DESeq2 with cell line blocking. Selected 16 genes only. S1 onwards follow original library order. Overlap uses the first three libraries at normalized count ≥ 500."
+      },
+      {
+        "files": {
+          "table": "pasilla-heat.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "threshold": 500
+        },
+        "source": "DESeq2 pasilla example, DESeq2 with sequencing layout adjustment. Selected 16 genes only. S1 onwards follow original library order. Overlap uses the first three libraries at normalized count ≥ 500."
+      }
+    ],
+    "basis": {
+      "correlation": {
+        "scope": "design only",
+        "record": 65,
+        "doi": "10.1038/s41587-022-01624-4",
+        "figure": 2,
+        "panel": "a上",
+        "action": "Use half a symmetric correlation matrix and fix limits at minus one and one.",
+        "boundary": "非对称距离不能删半边，空白须区别零"
+      },
+      "distance": {
+        "scope": "engineering default"
+      },
+      "tree": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "intersection": {
+    "requires": "Sets of measured identifiers at prespecified thresholds",
+    "views": {
+      "exclusive": "exclusive set memberships",
+      "inclusive": "pairs compared by shared gene counts",
+      "jaccard": "normalized pairwise overlap"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "heat.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "threshold": 500
+        },
+        "source": "GSE52778 via Bioconductor airway, DESeq2 with cell line blocking. Selected 16 genes only. S1 onwards follow original library order. Overlap uses the first three libraries at normalized count ≥ 500."
+      },
+      {
+        "files": {
+          "table": "pasilla-heat.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "threshold": 500
+        },
+        "source": "DESeq2 pasilla example, DESeq2 with sequencing layout adjustment. Selected 16 genes only. S1 onwards follow original library order. Overlap uses the first three libraries at normalized count ≥ 500."
+      }
+    ],
+    "basis": {
+      "exclusive": {
+        "scope": "engineering default"
+      },
+      "inclusive": {
+        "scope": "engineering default"
+      },
+      "jaccard": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "survival": {
+    "requires": "Time and right censoring with no competing events",
+    "views": {
+      "km": "product-limit curves with censor marks",
+      "risk": "survival with aligned numbers at risk",
+      "loss": "one minus survival",
+      "hazard": "Nelson-Aalen cumulative hazard"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "lung.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": ""
+        },
+        "source": "R survival lung. Right censoring, time in days."
+      },
+      {
+        "files": {
+          "table": "veteran.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": ""
+        },
+        "source": "R survival veteran. Right censoring, time in days."
+      }
+    ],
+    "basis": {
+      "km": {
+        "scope": "design only",
+        "record": 187,
+        "doi": "10.1038/s41592-025-02795-z",
+        "figure": 5,
+        "panel": "a",
+        "action": "Retain group order and common time domain.",
+        "boundary": "各模型各自分组不能视为完全相同患者集合"
+      },
+      "risk": {
+        "scope": "design only",
+        "record": 187,
+        "doi": "10.1038/s41592-025-02795-z",
+        "figure": 5,
+        "panel": "a",
+        "action": "Retain group order and common time domain.",
+        "boundary": "各模型各自分组不能视为完全相同患者集合"
+      },
+      "loss": {
+        "scope": "engineering default"
+      },
+      "hazard": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "followup": {
+    "requires": "Observed durations and right-censor indicators",
+    "views": {
+      "reverse": "reverse Kaplan-Meier",
+      "rug": "follow-up by individual and endpoint",
+      "exit": "event and censor counts over time"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "lung.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": ""
+        },
+        "source": "R survival lung. Right censoring, time in days."
+      },
+      {
+        "files": {
+          "table": "veteran.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": ""
+        },
+        "source": "R survival veteran. Right censoring, time in days."
+      }
+    ],
+    "basis": {
+      "reverse": {
+        "scope": "engineering default"
+      },
+      "rug": {
+        "scope": "engineering default"
+      },
+      "exit": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "roc": {
+    "requires": "Independent binary outcomes and held-out scores, both classes",
+    "views": {
+      "curve": "sensitivity against false positive rate",
+      "threshold": "sensitivity and specificity by cutoff",
+      "youden": "Youden index by threshold"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "pima.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS Pima.te held out from Pima.tr, diabetes. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      },
+      {
+        "files": {
+          "table": "birth.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS birthwt, low birth weight, held-out cases. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      }
+    ],
+    "basis": {
+      "curve": {
+        "scope": "design only",
+        "record": 190,
+        "doi": "10.1016/j.cell.2024.08.049",
+        "figure": 5,
+        "panel": "A",
+        "action": "Keep the diagonal reference and separate the evaluation sample.",
+        "boundary": "不能把训练性能当验证或靠颜色断言显著"
+      },
+      "threshold": {
+        "scope": "engineering default"
+      },
+      "youden": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "calibration": {
+    "requires": "Held-out probabilities on the unit interval",
+    "views": {
+      "reliability": "equal-count bins, observed against predicted",
+      "error": "observed minus expected by bin",
+      "cumulative": "cumulative observed minus expected"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "pima.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS Pima.te held out from Pima.tr, diabetes. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      },
+      {
+        "files": {
+          "table": "birth.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS birthwt, low birth weight, held-out cases. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      }
+    ],
+    "basis": {
+      "reliability": {
+        "scope": "engineering default"
+      },
+      "error": {
+        "scope": "engineering default"
+      },
+      "cumulative": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "classification": {
+    "requires": "Binary outcomes with prespecified cutoff",
+    "views": {
+      "confusion": "counts by truth and prediction",
+      "rates": "conditional classification proportions",
+      "scores": "predicted score distributions by truth"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "pima.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS Pima.te held out from Pima.tr, diabetes. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      },
+      {
+        "files": {
+          "table": "birth.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS birthwt, low birth weight, held-out cases. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      }
+    ],
+    "basis": {
+      "confusion": {
+        "scope": "engineering default"
+      },
+      "rates": {
+        "scope": "engineering default"
+      },
+      "scores": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "forest": {
+    "requires": "Nonempty independent strata with binary events",
+    "views": {
+      "wilson": "proportion with Wilson intervals",
+      "observed": "observed versus mean predicted risk by stratum",
+      "residual": "observed minus mean predicted risk with conditional interval"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "pima.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS Pima.te held out from Pima.tr, diabetes. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      },
+      {
+        "files": {
+          "table": "birth.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS birthwt, low birth weight, held-out cases. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      }
+    ],
+    "basis": {
+      "wilson": {
+        "scope": "engineering default"
+      },
+      "observed": {
+        "scope": "engineering default"
+      },
+      "residual": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "precision": {
+    "requires": "Both classes and held-out positive scores",
+    "views": {
+      "pr": "precision recall curve",
+      "lift": "precision over prevalence by fraction selected",
+      "gain": "cumulative positive capture by fraction selected"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "pima.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS Pima.te held out from Pima.tr, diabetes. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      },
+      {
+        "files": {
+          "table": "birth.csv"
+        },
+        "data": {
+          "x": "",
+          "y": "",
+          "xlabel": "",
+          "ylabel": "",
+          "cutoff": 0.5
+        },
+        "source": "MASS birthwt, low birth weight, held-out cases. Exploratory logistic predictions. Threshold 0.5. See sources.R for split and predictors."
+      }
+    ],
+    "basis": {
+      "pr": {
+        "scope": "engineering default"
+      },
+      "lift": {
+        "scope": "engineering default"
+      },
+      "gain": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "field": {
+    "requires": "Original single-plane images with fixed display range",
+    "views": {
+      "full": "entire field",
+      "detail": "contiguous identified region",
+      "context": "overview and linked region"
+    },
+    "examples": [
+      {
+        "files": {
+          "image": "A121.png"
+        },
+        "data": {
+          "box": [
+            290,
+            185,
+            1080,
+            855
+          ],
+          "range": [
+            9,
+            177
+          ]
+        },
+        "source": "BBBC014v1 NF-κB, well A12, Ilya Ravkin, CC BY 3.0"
+      },
+      {
+        "files": {
+          "image": "cell.png"
+        },
+        "data": {
+          "box": [
+            32,
+            82,
+            511,
+            570
+          ],
+          "range": [
+            0,
+            255
+          ]
+        },
+        "source": "scikit-image data.cell, phase contrast."
+      }
+    ],
+    "basis": {
+      "full": {
+        "scope": "engineering default"
+      },
+      "detail": {
+        "scope": "engineering default"
+      },
+      "context": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "profile": {
+    "requires": "Unscaled native intensities with known orientation",
+    "views": {
+      "mean": "column means",
+      "vertical": "row medians",
+      "envelope": "column median and interquartile envelope"
+    },
+    "examples": [
+      {
+        "files": {
+          "image": "A121.png"
+        },
+        "data": {
+          "box": [
+            290,
+            185,
+            1080,
+            855
+          ],
+          "range": [
+            9,
+            177
+          ]
+        },
+        "source": "BBBC014v1 NF-κB, well A12, Ilya Ravkin, CC BY 3.0"
+      },
+      {
+        "files": {
+          "image": "cell.png"
+        },
+        "data": {
+          "box": [
+            32,
+            82,
+            511,
+            570
+          ],
+          "range": [
+            0,
+            255
+          ]
+        },
+        "source": "scikit-image data.cell, phase contrast."
+      }
+    ],
+    "basis": {
+      "mean": {
+        "scope": "engineering default"
+      },
+      "vertical": {
+        "scope": "engineering default"
+      },
+      "envelope": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "pixels": {
+    "requires": "One intensity plane, no object inference",
+    "views": {
+      "bins": "intensity histogram",
+      "spatial": "row intensity distributions",
+      "tails": "pixel exceedance by intensity"
+    },
+    "examples": [
+      {
+        "files": {
+          "image": "A121.png"
+        },
+        "data": {
+          "box": [
+            290,
+            185,
+            1080,
+            855
+          ],
+          "range": [
+            9,
+            177
+          ]
+        },
+        "source": "BBBC014v1 NF-κB, well A12, Ilya Ravkin, CC BY 3.0"
+      },
+      {
+        "files": {
+          "image": "cell.png"
+        },
+        "data": {
+          "box": [
+            32,
+            82,
+            511,
+            570
+          ],
+          "range": [
+            0,
+            255
+          ]
+        },
+        "source": "scikit-image data.cell, phase contrast."
+      }
+    ],
+    "basis": {
+      "bins": {
+        "scope": "engineering default"
+      },
+      "spatial": {
+        "scope": "engineering default"
+      },
+      "tails": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "blot": {
+    "requires": "Contiguous recorded strip with checked ROI and display limits",
+    "views": {
+      "framed": "bounded strip",
+      "linked": "source with crop location and framed strip",
+      "projection": "strip and column intensity trace"
+    },
+    "examples": [
+      {
+        "files": {
+          "image": "Brainstem.png"
+        },
+        "data": {
+          "box": [
+            332,
+            574,
+            1173,
+            743
+          ],
+          "range": [
+            0,
+            255
+          ]
+        },
+        "source": "Barnes, doi:10.5281/zenodo.15748124. Native GFAP image, oriented as displayed. No lane assignment."
+      },
+      {
+        "files": {
+          "image": "flag.png"
+        },
+        "data": {
+          "box": [
+            38,
+            618,
+            2020,
+            945
+          ],
+          "range": [
+            0,
+            255
+          ]
+        },
+        "source": "F. Licausi, Fig. 1f, doi:10.5281/zenodo.18074079, CC BY 4.0. Luminance. No quantity inferred."
+      }
+    ],
+    "basis": {
+      "framed": {
+        "scope": "engineering default"
+      },
+      "linked": {
+        "scope": "engineering default"
+      },
+      "projection": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "registration": {
+    "requires": "Pixel-aligned planes or channels from the same original field",
+    "views": {
+      "separate": "matched windows",
+      "merge": "additive channel composite",
+      "joint": "pixel-pair intensity density"
+    },
+    "examples": [
+      {
+        "files": {
+          "image": "A122.png",
+          "other": "A121.png"
+        },
+        "data": {
+          "box": [
+            100,
+            140,
+            1120,
+            970
+          ],
+          "range": [
+            6,
+            215
+          ],
+          "second_range": [
+            9,
+            177
+          ],
+          "registered": true,
+          "rgb": [
+            [
+              0,
+              0.26,
+              1
+            ],
+            [
+              0,
+              1,
+              0.27
+            ]
+          ],
+          "xlabel": "DAPI",
+          "ylabel": "NF-κB"
+        },
+        "source": "BBBC014v1 well A12, Ilya Ravkin. CC BY 3.0."
+      },
+      {
+        "files": {
+          "image": "ihc.png",
+          "other": "ihc.png"
+        },
+        "data": {
+          "box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "range": [
+            0,
+            255
+          ],
+          "second_range": [
+            0,
+            255
+          ],
+          "registered": true,
+          "rgb": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "plane": 0,
+          "other_plane": 1,
+          "xlabel": "Red",
+          "ylabel": "Green"
+        },
+        "source": "scikit-image data.immunohistochemistry. RGB components only, no stain separation."
+      }
+    ],
+    "basis": {
+      "separate": {
+        "scope": "engineering default"
+      },
+      "merge": {
+        "scope": "engineering default"
+      },
+      "joint": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "backbone": {
+    "requires": "PDB chain with resolved alpha carbons",
+    "views": {
+      "trace": "orthographic chain trace",
+      "views": "orthogonal projections",
+      "ends": "sequence direction with terminal labels"
+    },
+    "examples": [
+      {
+        "files": {
+          "pdb": "4HHB.pdb"
+        },
+        "data": {
+          "chain": "A",
+          "site": 87,
+          "residue": "HIS",
+          "radius": 8
+        },
+        "source": "RCSB PDB 4HHB, https://www.rcsb.org/structure/4HHB. Chain A, resolved Cα positions. Site His87. Radius 8 Å. Nonlocal excludes self and adjacent residues."
+      },
+      {
+        "files": {
+          "pdb": "1HHO.pdb"
+        },
+        "data": {
+          "chain": "A",
+          "site": 87,
+          "residue": "HIS",
+          "radius": 8
+        },
+        "source": "RCSB PDB 1HHO, https://www.rcsb.org/structure/1HHO. Chain A, resolved Cα positions. Site His87. Radius 8 Å. Nonlocal excludes self and adjacent residues."
+      }
+    ],
+    "basis": {
+      "trace": {
+        "scope": "engineering default"
+      },
+      "views": {
+        "scope": "engineering default"
+      },
+      "ends": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "residue": {
+    "requires": "Verified residue in resolved chain",
+    "views": {
+      "neighborhood": "local residue positions within radius",
+      "distances": "distance from site by sequence",
+      "nearest": "closest nonadjacent residues"
+    },
+    "examples": [
+      {
+        "files": {
+          "pdb": "4HHB.pdb"
+        },
+        "data": {
+          "chain": "A",
+          "site": 87,
+          "residue": "HIS",
+          "radius": 8
+        },
+        "source": "RCSB PDB 4HHB, https://www.rcsb.org/structure/4HHB. Chain A, resolved Cα positions. Site His87. Radius 8 Å. Nonlocal excludes self and adjacent residues."
+      },
+      {
+        "files": {
+          "pdb": "1HHO.pdb"
+        },
+        "data": {
+          "chain": "A",
+          "site": 87,
+          "residue": "HIS",
+          "radius": 8
+        },
+        "source": "RCSB PDB 1HHO, https://www.rcsb.org/structure/1HHO. Chain A, resolved Cα positions. Site His87. Radius 8 Å. Nonlocal excludes self and adjacent residues."
+      }
+    ],
+    "basis": {
+      "neighborhood": {
+        "scope": "engineering default"
+      },
+      "distances": {
+        "scope": "engineering default"
+      },
+      "nearest": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "contact": {
+    "requires": "Resolved residues in a single chain",
+    "views": {
+      "matrix": "pairwise distance matrix",
+      "binary": "nonlocal contacts within radius",
+      "degree": "nonlocal contact count per residue"
+    },
+    "examples": [
+      {
+        "files": {
+          "pdb": "4HHB.pdb"
+        },
+        "data": {
+          "chain": "A",
+          "site": 87,
+          "residue": "HIS",
+          "radius": 8
+        },
+        "source": "RCSB PDB 4HHB, https://www.rcsb.org/structure/4HHB. Chain A, resolved Cα positions. Site His87. Radius 8 Å. Nonlocal excludes self and adjacent residues."
+      },
+      {
+        "files": {
+          "pdb": "1HHO.pdb"
+        },
+        "data": {
+          "chain": "A",
+          "site": 87,
+          "residue": "HIS",
+          "radius": 8
+        },
+        "source": "RCSB PDB 1HHO, https://www.rcsb.org/structure/1HHO. Chain A, resolved Cα positions. Site His87. Radius 8 Å. Nonlocal excludes self and adjacent residues."
+      }
+    ],
+    "basis": {
+      "matrix": {
+        "scope": "engineering default"
+      },
+      "binary": {
+        "scope": "engineering default"
+      },
+      "degree": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "geometry": {
+    "requires": "Sequential C-alpha positions, gaps excluded",
+    "views": {
+      "step": "successive C-alpha separation",
+      "bend": "virtual bond angle",
+      "torsion": "virtual dihedral distribution"
+    },
+    "examples": [
+      {
+        "files": {
+          "pdb": "4HHB.pdb"
+        },
+        "data": {
+          "chain": "A",
+          "site": 87,
+          "residue": "HIS",
+          "radius": 8
+        },
+        "source": "RCSB PDB 4HHB, https://www.rcsb.org/structure/4HHB. Chain A, resolved Cα positions. Site His87. Radius 8 Å. Nonlocal excludes self and adjacent residues."
+      },
+      {
+        "files": {
+          "pdb": "1HHO.pdb"
+        },
+        "data": {
+          "chain": "A",
+          "site": 87,
+          "residue": "HIS",
+          "radius": 8
+        },
+        "source": "RCSB PDB 1HHO, https://www.rcsb.org/structure/1HHO. Chain A, resolved Cα positions. Site His87. Radius 8 Å. Nonlocal excludes self and adjacent residues."
+      }
+    ],
+    "basis": {
+      "step": {
+        "scope": "engineering default"
+      },
+      "bend": {
+        "scope": "engineering default"
+      },
+      "torsion": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "response": {
+    "requires": "Chronological signal with declared maximal sampling gap",
+    "views": {
+      "trace": "observed time course",
+      "change": "offset from first reading",
+      "slope": "finite differences at time midpoints"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "chrono.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "Time (s)",
+          "ylabel": "Current (µA)",
+          "maxgap": 0.21,
+          "ratio": "Current change (µA/s)",
+          "window": 10
+        },
+        "source": "T. Rębiś et al. doi:10.5281/zenodo.22942809, CC BY 4.0. Fig. 6A"
+      },
+      {
+        "files": {
+          "table": "cgm.csv"
+        },
+        "data": {
+          "x": "hours",
+          "y": "glucose",
+          "xlabel": "Time (h)",
+          "ylabel": "Glucose (mg/dL)",
+          "maxgap": 0.11,
+          "ratio": "Glucose change (mg/dL/h)",
+          "window": 10
+        },
+        "source": "Hall et al. 2018, iglu example_data_hall S1"
+      }
+    ],
+    "basis": {
+      "trace": {
+        "scope": "engineering default"
+      },
+      "change": {
+        "scope": "engineering default"
+      },
+      "slope": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "standard": {
+    "requires": "Ordered reference levels and matched instrument readings",
+    "views": {
+      "levels": "observed calibration points",
+      "sensitivity": "local change per unit reference",
+      "residual": "descriptive deviations from a straight line"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "calibration.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "Glucose (mM)",
+          "ylabel": "Peak ΔI (µA)",
+          "ratio": "Local slope (µA/mM)"
+        },
+        "source": "T. Rębiś et al. doi:10.5281/zenodo.22942809, CC BY 4.0. Fig. 5B. Descriptive only."
+      },
+      {
+        "files": {
+          "table": "standards.csv"
+        },
+        "data": {
+          "x": "conc",
+          "y": "density",
+          "xlabel": "Concentration (ng/mL)",
+          "ylabel": "Optical density",
+          "ratio": "Local slope (mL/ng)"
+        },
+        "source": "R DNase, grand means by concentration. Descriptive only."
+      }
+    ],
+    "basis": {
+      "levels": {
+        "scope": "engineering default"
+      },
+      "sensitivity": {
+        "scope": "engineering default"
+      },
+      "residual": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "cycle": {
+    "requires": "Measured potential and current in acquisition order",
+    "views": {
+      "loop": "cyclic voltammogram",
+      "branch": "ascending and descending sweeps",
+      "history": "potential and current versus acquisition index"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "cv0.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "Potential (V)",
+          "ylabel": "Current (µA)"
+        },
+        "source": "T. Rębiś et al. doi:10.5281/zenodo.22942809, CC BY 4.0. Fig. 1 first sweep pair"
+      },
+      {
+        "files": {
+          "table": "cv1.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "Potential (V)",
+          "ylabel": "Current (µA)"
+        },
+        "source": "T. Rębiś et al. doi:10.5281/zenodo.22942809, CC BY 4.0. Fig. 5A first sweep pair"
+      }
+    ],
+    "basis": {
+      "loop": {
+        "scope": "engineering default"
+      },
+      "branch": {
+        "scope": "engineering default"
+      },
+      "history": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "variability": {
+    "requires": "Ordered sensor measurements with recorded units",
+    "views": {
+      "moving": "rolling sample SD",
+      "lag": "lag-one return plot",
+      "increments": "successive difference distribution"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "chrono.csv"
+        },
+        "data": {
+          "x": "x",
+          "y": "y",
+          "xlabel": "Time (s)",
+          "ylabel": "Current (µA)",
+          "maxgap": 0.21,
+          "ratio": "Current change (µA/s)",
+          "window": 10
+        },
+        "source": "T. Rębiś et al. doi:10.5281/zenodo.22942809, CC BY 4.0. Fig. 6A"
+      },
+      {
+        "files": {
+          "table": "cgm.csv"
+        },
+        "data": {
+          "x": "hours",
+          "y": "glucose",
+          "xlabel": "Time (h)",
+          "ylabel": "Glucose (mg/dL)",
+          "maxgap": 0.11,
+          "ratio": "Glucose change (mg/dL/h)",
+          "window": 10
+        },
+        "source": "Hall et al. 2018, iglu example_data_hall S1"
+      }
+    ],
+    "basis": {
+      "moving": {
+        "scope": "engineering default"
+      },
+      "lag": {
+        "scope": "engineering default"
+      },
+      "increments": {
+        "scope": "engineering default"
+      }
+    }
+  },
+  "kinetics": {
+    "requires": "Multiple subjects with measured post-dose observations",
+    "views": {
+      "peak": "individual observed peak concentrations",
+      "peak_time": "time to measured maximum",
+      "exposure": "trapezoidal area over each observed interval"
+    },
+    "examples": [
+      {
+        "files": {
+          "table": "theoph.csv"
+        },
+        "data": {
+          "x": "Time",
+          "y": "conc",
+          "xlabel": "Time (h)",
+          "ylabel": "Concentration (mg/L)",
+          "id": "Subject",
+          "area": "Observed AUC (mg h/L)"
+        },
+        "source": "R Theoph"
+      },
+      {
+        "files": {
+          "table": "indometh.csv"
+        },
+        "data": {
+          "x": "time",
+          "y": "conc",
+          "xlabel": "Time (h)",
+          "ylabel": "Concentration (µg/mL)",
+          "id": "Subject",
+          "area": "Observed AUC (µg h/mL)"
+        },
+        "source": "R Indometh"
+      }
+    ],
+    "basis": {
+      "peak": {
+        "scope": "engineering default"
+      },
+      "peak_time": {
+        "scope": "engineering default"
+      },
+      "exposure": {
+        "scope": "engineering default"
+      }
+    }
+  }
+}

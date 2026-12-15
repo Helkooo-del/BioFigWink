@@ -5,6 +5,7 @@ import csv
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -59,9 +60,48 @@ def scheme_command(scheme):
     return f'ApplyColorScheme "{scheme}"'
 
 
+def verify_page(svg, labels, pairs, contract):
+    """Check exported axis text, numeric tick coverage and unapproved static labels."""
+    texts = ["".join(t.itertext()).strip() for t in svg.findall(".//{*}text")]
+    if not contract:
+        return ["Supply a graph contract for axes, units and ranges"]
+    axis = contract["value_axis"]
+    ticks = contract["ticks"]
+    if not axis.strip() or len(set(ticks)) < 2:
+        raise ValueError("Expected a labelled value axis and printed tick range")
+    extra = set(contract.get("context", []))
+    wanted = set(labels) | {axis} | set(ticks) | extra
+    alerts = []
+    if wanted - set(texts):
+        alerts.append("Missing graph text: " + ", ".join(sorted(wanted - set(texts))))
+    values = [float(x) for row in pairs for x in row]
+    tick_values = [float(x.replace("−", "-")) for x in ticks]
+    if not all(map(math.isfinite, tick_values)):
+        raise ValueError("Nonfinite tick labels")
+    if not values or min(values) < min(tick_values) or max(values) > max(tick_values):
+        alerts.append("Data extend beyond verified value-axis ticks")
+    if any(t and t not in wanted for t in texts):
+        alerts.append("Unapproved template labels, numbers or statistics")
+    if texts.count(axis) != 1:
+        alerts.append("Value axis needs a unique title including units")
+    return alerts
+
+
 def run(
-    exe, project, dest, source=None, graph=1, sheet=1, scheme=None, independent=False
+    exe,
+    project,
+    dest,
+    source=None,
+    graph=1,
+    sheet=1,
+    scheme=None,
+    independent=False,
+    contract=None,
 ):
+    if contract is not None:
+        if not source:
+            raise ValueError("Graph contract requires source data")
+        contract = json.loads(Path(contract).read_text(encoding="utf-8-sig"))
     if os.name != "nt":
         raise OSError("Prism automation requires Windows")
     exe, project = [Path(x).resolve(strict=True) for x in (exe, project)]
@@ -136,7 +176,10 @@ def run(
             raise ValueError(f"Check exported {suffix}")
     texts = ["".join(t.itertext()).strip() for t in svg.findall(".//{*}text")]
     alerts = []
-    if source:
+    if contract is not None:
+        alerts.extend(verify_page(svg, labels, pairs, contract))
+    elif source:
+        alerts.append("Graph units and range not certified without a contract")
         if not set(labels) <= set(texts):
             alerts.append("Check condition headers on the graph")
         if any(x and x not in labels and re.search("[A-Za-z]", x) for x in texts):
@@ -167,6 +210,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("exe", "project", "dest"):
         p.add_argument("--" + name, required=True)
+    p.add_argument(
+        "--contract", help="JSON value_axis, ticks and optional approved context"
+    )
     p.add_argument("--scheme", help="Optional installed Prism color scheme")
     p.add_argument(
         "--independent",

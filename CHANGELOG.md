@@ -1,5 +1,12 @@
 # BioFigWink changes
 
+## 3.0.0
+
+- Added task-driven single-cell and experimental panels, validated panel composition and frozen manuscript revisions.
+- Added 50 reader tasks, 153 executable views, matched blot quantification, and aligned structure and function panels.
+- Added Origin handoff, Prism page contracts and a paper-opening graphical abstract workflow. Native software remains optional.
+- Preserved version 1 and 2 input readers.
+
 ## BioFigWink 2.0.0
 
 - Map experimental units and reader goals to 13 views across nine designs. Check pairing, missing visits, fluorescence channels, gate counts and aligned feature data. Keep the v1 job format and expand role-based selection.

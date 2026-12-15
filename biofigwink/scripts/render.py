@@ -652,6 +652,12 @@ def run(config, destination):
     config = Path(config).resolve()
     dest = Path(destination)
     job = json.loads(config.read_text(encoding="utf-8-sig"))
+    if job.get("version") == 3 and job.get("design") in ("composite", "matched_blot", "structure_function", "library"):
+        if __package__:
+            from .plates import build
+        else:
+            from plates import build
+        return build(config, destination)
     if job.get("version") in (2,3):
         if __package__:
             from .assembly import build

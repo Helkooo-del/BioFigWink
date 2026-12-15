@@ -5,10 +5,12 @@ description: Plan figure briefs and blind comparisons. Design, audit and export 
 
 # BioFigWink
 
-## 3.0.0-alpha.2
+## 3.0.0
 
 以当前科研问题决定路径。研究者提供数据、实验设计、问题和图要表达的意义即可。先查原始材料与目标期刊，助手在内部完成任务配置。无需研究者选择模板、配色或填写字段。
 
+- 先确定读者需要比较什么。常规问题先用实验与单细胞入口。其他单图按[科研问题与组图](references/release.md)从 50 类读图任务中筛选。先排除不合适的条件，核对数据列、独立单位、量纲和缺测，再选择最简充分的表达。每次只交付一种首选方案。
+- 同源印迹与定量、结构与功能、跨软件拼版和论文项目按[科研问题与组图](references/release.md)执行。原始图的方向以显示变换为准。实测、重绘和既有成图分别标记。
 - 常规实验与单细胞。使用[实验与工具指南](references/alpha2.md)和[单细胞图谱](references/atlas-alpha.md)。按问题生成 version 3 任务。核对主图左下角方向轴，标准 UMAP 横轴为 UMAP 1、纵轴为 UMAP 2。独立输出的投影必须保留轴名。相同投影分面共用方向轴。
 - Origin 或 OriginPro。需要原生工程时按[接入说明](references/alpha2.md#origin)检查环境和工作表，单独调用官方接口。Prism、R 等路径继续按任务选用。明确区分原生实测、仅准备交接文件和其他后端出图。
 - Graphical Abstract 或 graphic abstract。按[论文总览](references/alpha2.md#paper-overview)先从全文选出一项值得展示的发现或方法。以生物对象为视觉中心，先看可比的原图构图，再决定对照、局部放大或单场景。只显示理解主旨所需的文字，检查 360 px 预览。独立结果图仍按数据问题绘制。

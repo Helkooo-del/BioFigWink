@@ -1,4 +1,4 @@
-# BioFigWink 3.0.0-alpha.2
+# BioFigWink 3.0.0
 
 ## 实验选择
 

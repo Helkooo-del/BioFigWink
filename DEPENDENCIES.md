@@ -21,3 +21,7 @@ The [public-data gallery](examples/atlas/README.md) additionally uses h5py, SciP
 The optional development audit in benchmarks/pilot/audit.py uses [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) in a separate environment to inspect exported PDFs. Review the upstream terms before use. Neither the renderer nor the installed skill requires it.
 
 The optional [real-data suite](benchmarks/real/README.md) additionally uses R survival and Bioconductor DESeq2, FlowKit and FlowUtils to compare archived cytometry workspaces, and PyMuPDF for extracting image streams from source PDFs. Structure examples use PyMOL with PDB entries 4HHB and 1HHO. See the case table for upstream attributions, image changes and reuse conditions. These programs and the downloaded source archives are excluded from the skill ZIP.
+
+## Version 3
+
+Pandas and SciPy support the task library. For imported plate assembly install PyMuPDF separately. No MuPDF binaries, application licenses, source scans or fonts are distributed. Check the [upstream terms](https://pymupdf.readthedocs.io/en/latest/about.html) for your use. R, Prism and Origin are optional, independent installations.

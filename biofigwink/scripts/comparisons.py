@@ -112,9 +112,19 @@ def differential(files, j, w):
             rec = pairs.setdefault(meta["cell"], {})
             need(meta["dex"] not in rec, "Duplicate matched library")
             rec[meta["dex"]] = v
-        for rec in pairs.values():
+        offsets = dict(
+            zip(
+                pairs, np.linspace(-0.17, 0.17, len(pairs)) if len(pairs) > 1 else [0.0]
+            )
+        )
+        for cell, rec in pairs.items():
             need(set(rec) == set(arms), "Incomplete pair")
-            spot.plot([0, 1], [rec[k] for k in arms], lw=0.6, color=".6")
+            spot.plot(
+                np.array([0, 1]) + offsets[cell],
+                [rec[k] for k in arms],
+                lw=0.6,
+                color=".6",
+            )
     for k in range(2):
         part = vals[:n] if k == 0 else vals[n:]
         x = (
@@ -122,13 +132,17 @@ def differential(files, j, w):
             if "cell" not in metadata[0] and len(part) > 1
             else np.full(len(part), k)
         )
+        if matched:
+            x = np.array(
+                [k + offsets[r["cell"]] for r in metadata if r["dex"] == arms[k]]
+            )
         pt = spot.scatter(
             x,
             part,
             s=18,
-            facecolors="white" if k == 0 else "black",
-            edgecolors="black",
-            lw=0.7,
+            facecolors="#3F4953" if k == 0 else "#AB3C56",
+            edgecolors="none",
+            lw=0,
             zorder=3,
         )
         verify_points(pt, np.column_stack([x, part]))

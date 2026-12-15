@@ -48,6 +48,58 @@ def check_name(name):
         raise ValueError("Use simple, unique figure keys")
 
 
+def check_entities(spec):
+    """Each identifier is scoped by experiment and role. No string-based merging."""
+    identifiers = set()
+    for entity in spec.get("entities", []):
+        ident = tuple(entity[k] for k in ("study", "role", "id"))
+        if (
+            not all(isinstance(x, str) and x.strip() for x in ident)
+            or ident in identifiers
+        ):
+            raise ValueError("Duplicate or missing entity identity")
+        identifiers.add(ident)
+        if entity["role"] not in (
+            "condition",
+            "channel",
+            "population",
+            "outcome",
+            "statistic",
+        ):
+            raise ValueError("Unknown scientific role")
+        if not entity.get("uses") or not entity["display"].strip():
+            raise ValueError("A shared identity must have a label and uses")
+        if entity["role"] in ("outcome", "statistic") and not all(
+            str(entity.get(k, "")).strip()
+            for k in ("unit", "denominator", "normalization")
+        ):
+            raise ValueError("Declare the outcome, denominator and scale")
+        for use in entity["uses"]:
+            job = spec["figures"][use["figure"]]
+            if use.get("panel"):
+                plate = job["panels"][use["panel"]]
+                if entity["display"] not in plate.get("check", []):
+                    raise ValueError("Missing source label for " + ident[-1])
+            else:
+                key = use.get("key", ident[-1])
+                if job.get("labels", {}).get(key, key) != entity["display"]:
+                    raise ValueError("Conflicting entity label")
+                if (
+                    "color" in entity
+                    and job.get("palette", {}).get(key) != entity["color"]
+                ):
+                    raise ValueError("Conflicting entity color")
+            if use.get("caption") and entity["display"] not in job["caption"]:
+                raise ValueError("Shared label missing from caption")
+            for field in ("unit", "denominator", "normalization"):
+                if (
+                    field in entity
+                    and job.get("measures", {}).get(ident[-1], {}).get(field)
+                    != entity[field]
+                ):
+                    raise ValueError("Incompatible shared " + field)
+
+
 def validate(spec):
     if (
         spec.get("version") != 1
@@ -57,6 +109,7 @@ def validate(spec):
         raise ValueError("Expected version 1 and named figures")
     if len(set(k.casefold() for k in spec["figures"])) != len(spec["figures"]):
         raise ValueError("Figure keys collide")
+    check_entities(spec)
     style = {}
     for name, job in spec["figures"].items():
         check_name(name)
@@ -124,25 +177,46 @@ def revisions(old, new, allowed):
         )
         if before.get("version") == 3:
             allowed_fields = {"width_mm", "labels", "palette", "scales"}
+            if before.get("design") in ("composite", "library", "structure_function"):
+                allowed_fields = {"width_mm"}
+            if before.get("design") == "matched_blot":
+                allowed_fields = {"width_mm", "labels"}
             if "labels" in modified:
                 # Never allow a renamed group to take another group's known identity.
                 labels = job.get("labels", {})
                 for original in before.get("order", []):
                     assigned = labels.get(original, original)
                     if assigned != original and assigned in before["order"]:
-                        raise ValueError("Label revision changes biological class identity")
+                        raise ValueError(
+                            "Label revision changes biological class identity"
+                        )
         if before.get("version") == 2 and "panels" in modified:
             old_panels, new_panels = before.get("panels"), job.get("panels")
-            if not (isinstance(old_panels, list) and isinstance(new_panels, list)
-                    and len(old_panels) == len(new_panels)):
+            if not (
+                isinstance(old_panels, list)
+                and isinstance(new_panels, list)
+                and len(old_panels) == len(new_panels)
+            ):
                 raise ValueError("Panel additions or removals need a fresh figure")
             modified.remove("panels")
             for index, (left, right) in enumerate(zip(old_panels, new_panels)):
                 for field in set(left) | set(right):
-                    if field in left and field in right and fingerprint(left[field]) == fingerprint(right[field]):
+                    if (
+                        field in left
+                        and field in right
+                        and fingerprint(left[field]) == fingerprint(right[field])
+                    ):
                         continue
-                    if field not in {"xlabel", "ylabel", "height_mm", "weight", "new_row"}:
-                        raise ValueError("Panel science or source changed. Start a new figure.")
+                    if field not in {
+                        "xlabel",
+                        "ylabel",
+                        "height_mm",
+                        "weight",
+                        "new_row",
+                    }:
+                        raise ValueError(
+                            "Panel science or source changed. Start a new figure."
+                        )
                     subkey = f"panels.{index}.{field}"
                     allowed_fields.add(subkey)
                     modified.append(subkey)
@@ -150,6 +224,8 @@ def revisions(old, new, allowed):
             (name, k) in allowed for k in modified
         ):
             raise ValueError(f"Unapproved changes in {name}: {modified}")
+        if modified and name in old.get("frozen", []):
+            raise ValueError("Frozen figure requires a fresh approval: " + name)
         if modified:
             changes[name] = sorted(modified)
     return changes
@@ -191,6 +267,8 @@ def build(config, target, previous=None, allow=()):
         raise FileExistsError("Use a fresh project destination")
     spec = read(config)
     validate(spec)
+    if set(spec.get("frozen", [])) - set(spec["figures"]):
+        raise ValueError("Unknown frozen figure")
     old = None
     changes = {}
     if previous is not None:
@@ -244,6 +322,16 @@ def build(config, target, previous=None, allow=()):
             exports = {f.name: sha(f) for f in sorted(dst.iterdir())}
             lock["figures"][name] = dict(
                 inputs=files[name], exports=exports, evidence=core(result)
+            )
+        if spec.get("entities"):
+            lock["review_after_revision"] = sorted(
+                {
+                    use["figure"]
+                    for e in spec["entities"]
+                    if any(u["figure"] in changes for u in e["uses"])
+                    for use in e["uses"]
+                }
+                - set(changes)
             )
         (done / "lock.json").write_text(
             json.dumps(lock, ensure_ascii=False, indent=2), encoding="utf8"

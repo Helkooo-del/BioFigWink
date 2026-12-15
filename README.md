@@ -18,7 +18,7 @@
 
 Give your assistant the data, the experimental design and the comparison that matters. BioFigWink guides it through choosing a plot, consulting published figures, checking the data and exporting editable SVG and PDF files at manuscript size.
 
-**[BioFigWink v2.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v2.0.0)**　[Download three editable figures](https://github.com/Helkooo-del/BioFigWink/releases/download/v2.0.0/BioFigWink-2.0.0-Figures.zip)　[Captions and configurations](examples/v2/README.md)
+**BioFigWink v3.0.0**　[Choose a scientific view](biofigwink/references/release.md)　[Examples from v2](examples/v2/README.md)
 
 **Where do four markers appear in the adult human kidney?**
 
@@ -42,9 +42,9 @@ The gap peaks at **0.56 ppm** among the measured concentrations. The first panel
 
 ## Quick start
 
-v2.0.0 supports [nine experimental designs and 13 views](biofigwink/references/pipeline.md). Revise a panel label or layout while checking the source files and numerical results.
+Choose from 50 reading tasks and 153 views. Assemble imported panels, verify labels at print size and freeze completed figures. The [original workflow](biofigwink/references/pipeline.md) remains available for archived projects.
 
-**[Download v2.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v2.0.0)**　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v2.0.0/BioFigWink-2.0.0-skill.zip)　[Portable ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v2.0.0/BioFigWink-2.0.0-portable.zip)　[Full source with examples](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v2.0.0.zip)
+[Skill folder](biofigwink/SKILL.md)　[Portable prompts](portable/README.md)　[Dependencies](DEPENDENCIES.md)
 
 | Environment | How to start |
 | --- | --- |
