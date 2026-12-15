@@ -2,6 +2,7 @@
 
 import sys
 import unittest
+from unittest.mock import patch
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -22,6 +23,20 @@ import publication
 
 class TestOverview(unittest.TestCase):
     def setUp(self):
+        # CI images without Arial still exercise every rendering and geometry check.
+        # Keep the production font requirement and use real Arial when available.
+        if "Arial" not in matplotlib.font_manager.get_font_names():
+            self.enterContext(
+                matplotlib.rc_context(
+                    {
+                        "font.family": "DejaVu Sans",
+                        "font.size": 7,
+                        "pdf.fonttype": 42,
+                        "svg.fonttype": "none",
+                    }
+                )
+            )
+            self.enterContext(patch.object(publication, "apply_style"))
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.addCleanup(plt.close, "all")

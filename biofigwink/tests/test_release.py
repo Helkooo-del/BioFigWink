@@ -1,5 +1,6 @@
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from tempfile import TemporaryDirectory
@@ -109,7 +110,10 @@ class Release(unittest.TestCase):
                 width_mm=85,
             )
             (path / "j.json").write_text(json.dumps(job))
-            with self.assertRaises(ValueError):
+            with (
+                patch("plates.publication.apply_style"),
+                self.assertRaisesRegex(ValueError, "Pair identity"),
+            ):
                 render.run(path / "j.json", path / "out")
             self.assertFalse((path / "out").exists())
 
