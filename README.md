@@ -15,11 +15,21 @@
 
 Give your assistant the data, the experimental design and the comparison that matters. BioFigWink guides it through choosing a plot, consulting published figures, checking the data and exporting editable SVG and PDF files at manuscript size.
 
-**Where do the six markers appear in the adult human kidney?**
+**[BioFigWink v2.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v2.0.0)**　[Download three editable figures](https://github.com/Helkooo-del/BioFigWink/releases/download/v2.0.0/BioFigWink-2.0.0-Figures.zip)　[Captions and configurations](examples/v2/README.md)
 
-![Cell identities and six gene expression maps on one kidney UMAP](examples/kidney/kidney.png)
+**Where do four markers appear in the adult human kidney?**
 
-The same 172,847 nuclei appear in every panel. Follow *LRP2* to the proximal tubule and *NPHS1* to podocytes. [Data, scale and reproducible example](examples/kidney/README.md) from [Lake et al., Nature (2023)](https://doi.org/10.1038/s41586-023-05769-3).
+![Kidney UMAP, four aligned expression maps and an 18-gene marker matrix](examples/v2/Kidney.png)
+
+The same 172,847 nuclei appear across 16 classes. Dot area shows detection frequency and color shows mean expression. [Lake et al., Nature (2023)](https://doi.org/10.1038/s41586-023-05769-3). [Monochrome class key](examples/v2/locator.png)　[Separate six-gene example and data source](examples/kidney/README.md)
+
+![Growth trajectories, individual endpoints and missing measurements](examples/v2/Growth.png)
+
+The [ChickWeight study](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/ChickWeight.html) records 578 weights from 50 chicks on four diets. Compare the daily means with individual masses at day 21. Grey cells indicate missing measurements.
+
+![Fluorescence microscopy with raw intensity profiles](examples/v2/Imaging.png)
+
+Each channel uses the same display limits across MCF7 and A549 conditions. Profiles show mean raw intensity per pixel column. Cropped, pseudocolored and merged from [BBBC014, Ilya Ravkin](https://bbbc.broadinstitute.org/BBBC014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 > At which substrate concentration do the treated and untreated reaction rates differ most?
 
@@ -29,9 +39,9 @@ The gap peaks at **0.56 ppm** among the measured concentrations. The first panel
 
 ## Quick start
 
-Local edition 2.0.0 accepts a scientific question and files through a host assistant. It includes [nine designs and 13 views](biofigwink/references/pipeline.md), multi-panel export and source-locked revisions. The public links below point to v1.2.0.
+v2.0.0 supports [nine experimental designs and 13 views](biofigwink/references/pipeline.md). Revise a panel label or layout while checking the source files and numerical results.
 
-**[Download v1.2.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.2.0)**　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.2.0/BioFigWink-1.2.0-skill.zip)　[Portable ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.2.0/BioFigWink-1.2.0-portable.zip)　[Full source with examples](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.2.0.zip)
+**[Download v2.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v2.0.0)**　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v2.0.0/BioFigWink-2.0.0-skill.zip)　[Portable ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v2.0.0/BioFigWink-2.0.0-portable.zip)　[Full source with examples](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v2.0.0.zip)
 
 | Environment | How to start |
 | --- | --- |
