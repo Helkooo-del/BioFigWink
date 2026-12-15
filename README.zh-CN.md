@@ -10,7 +10,10 @@
   <a href="LICENSE">MIT 许可</a>
 </p>
 <p align="center">
-  <a href="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml"><img src="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main" alt="绘图检查"></a>
+  <a href="https://github.com/Helkooo-del/BioFigWink/stargazers"><img src="https://img.shields.io/github/stars/Helkooo-del/BioFigWink?style=flat&amp;color=efba39&amp;label=stars" alt="GitHub 星标数"></a>&nbsp;
+  <a href="https://github.com/Helkooo-del/BioFigWink/releases"><img src="https://img.shields.io/github/downloads/Helkooo-del/BioFigWink/total?style=flat&amp;color=56c68e&amp;label=downloads" alt="所有版本发布附件累计下载量"></a>&nbsp;
+  <a href="https://github.com/Helkooo-del/BioFigWink/releases/latest"><img src="https://img.shields.io/github/v/release/Helkooo-del/BioFigWink?style=flat&amp;color=5d62ef&amp;label=release" alt="最新正式版本"></a>&nbsp;
+  <a href="https://github.com/Helkooo-del/BioFigWink/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Helkooo-del/BioFigWink?style=flat&amp;color=78ad32&amp;label=license" alt="开源许可证"></a>
 </p>
 
 告诉 AI 数据结构、实验设计和想让读者看懂的科学问题。BioFigWink 会引导它参考同类论文，选择合适的图型，核对数据，并按论文栏宽导出可编辑的 SVG 和 PDF。
@@ -128,6 +131,8 @@ Prism 为可选工具。原生自动化需使用已授权的 Windows 版 Prism �
 [结构生物学](examples/atlas/hemoglobin.png)　[生态学](examples/atlas/penguins.png)　[植物生理学](examples/atlas/grass.png)　[完整图注与复现代码](examples/atlas/README.md)
 
 ## 验证与适用范围
+
+<a href="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml"><img src="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main" alt="绘图检查"></a>
 
 - **开发验证**　本次更新通过 163 项本地 Python 测试和 4 项离线指令检查。各平台结果见[持续集成记录](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)。[历次真实数据回放](benchmarks/real/README.md)记录了导出和改稿检查。
 - **文献复核**　从不同期刊和图型中抽取 100 篇，由其他 AI 会话交叉复读。39 篇论文的 42 条记录有来源冲突或关键定义待核，已单独标记。采用前请核对原始分图。

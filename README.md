@@ -10,7 +10,10 @@
   <a href="LICENSE">MIT license</a>
 </p>
 <p align="center">
-  <a href="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml"><img src="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main" alt="Figure checks"></a>
+  <a href="https://github.com/Helkooo-del/BioFigWink/stargazers"><img src="https://img.shields.io/github/stars/Helkooo-del/BioFigWink?style=flat&amp;color=efba39&amp;label=stars" alt="GitHub stars"></a>&nbsp;
+  <a href="https://github.com/Helkooo-del/BioFigWink/releases"><img src="https://img.shields.io/github/downloads/Helkooo-del/BioFigWink/total?style=flat&amp;color=56c68e&amp;label=downloads" alt="Release asset downloads across all versions"></a>&nbsp;
+  <a href="https://github.com/Helkooo-del/BioFigWink/releases/latest"><img src="https://img.shields.io/github/v/release/Helkooo-del/BioFigWink?style=flat&amp;color=5d62ef&amp;label=release" alt="Latest release"></a>&nbsp;
+  <a href="https://github.com/Helkooo-del/BioFigWink/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Helkooo-del/BioFigWink?style=flat&amp;color=78ad32&amp;label=license" alt="License"></a>
 </p>
 
 Give your assistant the data, the experimental design and the comparison that matters. BioFigWink guides it through choosing a plot, consulting published figures, checking the data and exporting editable SVG and PDF files at manuscript size.
@@ -128,6 +131,8 @@ One coronal mouse brain section and 2,702 spots. Cropped H&E and expression maps
 [Structural biology](examples/atlas/hemoglobin.png)　[Ecology](examples/atlas/penguins.png)　[Plant physiology](examples/atlas/grass.png)　[Full legends and code](examples/atlas/README.md)
 
 ## Checks and limits
+
+<a href="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml"><img src="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main" alt="Figure checks"></a>
 
 - **Development checks.** The current update passed 163 local Python tests and four offline instruction checks. [CI runs](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml) report platform-specific results. [Earlier real-data exercises](benchmarks/real/README.md) document export and revision checks.
 - **Literature review.** A second AI session rechecked each of 100 sampled papers. The library flags 42 readings from 39 papers for source discrepancies or unclear definitions. Check the original panel before borrowing its design.
