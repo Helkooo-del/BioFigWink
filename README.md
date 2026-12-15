@@ -4,7 +4,7 @@
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a>&nbsp;&nbsp;
   <a href="#quick-start">Quick start</a>&nbsp;&nbsp;
-  <a href="examples/atlas/README.md">Figure gallery</a>&nbsp;&nbsp;
+  <a href="examples/v3/README.md">Figure gallery</a>&nbsp;&nbsp;
   <a href="biofigwink/references/art-direction.md">Design guide</a>&nbsp;&nbsp;
   <a href="assets/brand/README.md">Brand</a>&nbsp;&nbsp;
   <a href="LICENSE">MIT license</a>
@@ -16,29 +16,23 @@
   <a href="https://github.com/Helkooo-del/BioFigWink/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Helkooo-del/BioFigWink?style=flat&amp;color=78ad32&amp;label=license" alt="License"></a>
 </p>
 
-Give your assistant the data, the experimental design and the comparison that matters. BioFigWink guides it through choosing a plot, consulting published figures, checking the data and exporting editable SVG and PDF files at manuscript size.
+Give your AI assistant the data, the experimental design and the question your figure should answer. BioFigWink helps it choose a view, check the units of observation and export PNG, SVG and PDF files with a caption at manuscript size.
 
-**BioFigWink v3.0.0**　[Choose a scientific view](biofigwink/references/release.md)　[Examples from v2](examples/v2/README.md)
+[**v3.0.0**](https://github.com/Helkooo-del/BioFigWink/releases/tag/v3.0.0)　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-skill.zip)　[Portable prompts](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-portable.zip)　[Editable figures](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-Figures.zip)　[Checksums](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/SHA256SUMS.txt)
 
-**Where do four markers appear in the adult human kidney?**
+**Which kidney cell types express these four genes?**
 
-![Kidney UMAP, four aligned expression maps and an 18-gene marker matrix](examples/v2/Kidney.png)
+[![Kidney cell identities, matched expression maps and marker matrix](examples/v3/KidneyAtlas.png)](examples/v3/README.md#kidney-cell-atlas)
 
-The same 172,847 nuclei appear across 16 classes. Dot area shows detection frequency and color shows mean expression. [Lake et al., Nature (2023)](https://doi.org/10.1038/s41586-023-05769-3). [Monochrome class key](examples/v2/locator.png)　[Separate six-gene example and data source](examples/kidney/README.md)
+The same 172,847 nuclei from [Lake et al., Nature (2023)](https://doi.org/10.1038/s41586-023-05769-3) appear across 16 classes. The four expression maps share UMAP coordinates. Dot area shows the fraction detected. Color shows mean expression including zeros.
 
-![Growth trajectories, individual endpoints and missing measurements](examples/v2/Growth.png)
+**One finding in a graphical abstract**
 
-The [ChickWeight study](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/ChickWeight.html) records 578 weights from 50 chicks on four diets. Compare the daily means with individual masses at day 21. Grey cells indicate missing measurements.
+<img src="examples/v3/Overview.png" width="615" alt="CRISPLD2 knockdown and IL6 and IL8 induction in airway smooth muscle cells">
 
-![Fluorescence microscopy with raw intensity profiles](examples/v2/Imaging.png)
+In IL-1β-stimulated airway smooth muscle cells, CRISPLD2 knockdown increased IL6 and IL8 mRNA induction relative to the non-targeting control. [Himes et al.](https://doi.org/10.1371/journal.pone.0099625)　[Evidence and runnable job](biofigwink/references/overview-example)
 
-Each channel uses the same display limits across MCF7 and A549 conditions. Profiles show mean raw intensity per pixel column. Cropped, pseudocolored and merged from [BBBC014, Ilya Ravkin](https://bbbc.broadinstitute.org/BBBC014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-
-> At which substrate concentration do the treated and untreated reaction rates differ most?
-
-![Two panels show reaction rates and the difference between condition means at six substrate concentrations](examples/kinetics/kinetics-180.png)
-
-The gap peaks at **0.56 ppm** among the measured concentrations. The first panel keeps all 23 readings and the true concentration spacing. The second shows the difference directly. [Reproduce both widths](examples/kinetics/README.md) or [view the single-column figure](examples/kinetics/kinetics-89.png).
+[Browse all 15 figures](examples/v3/README.md)　[Choose a view](biofigwink/references/release.md)　[Explore the view index](biofigwink/references/view-index.json)
 
 ## Quick start
 
@@ -57,7 +51,8 @@ git clone https://github.com/Helkooo-del/BioFigWink.git
 cd BioFigWink
 python -m pip install -r biofigwink/requirements.txt
 python biofigwink/scripts/doctor.py
-python biofigwink/scripts/render.py examples/geo/paired.json geo-output
+python biofigwink/scripts/render.py examples/geo/paired-v3.json geo-output
+python biofigwink/scripts/render.py biofigwink/references/overview-example/job.json abstract-output
 ```
 
 Open `geo-output/figure.pdf` to check the four matched cell lines. The folder also contains a PNG, an editable SVG, a caption and check reports. Use a fresh output folder for a second run.
@@ -89,52 +84,25 @@ Restart Codex if needed. Try this with the [included table](examples/geo/GSE5277
 
 ## How the assistant chooses a figure
 
-The current [decision guide](biofigwink/references/routing.md) covers **23 reader questions across 20 experimental designs**. For example, paired measurements can show absolute levels, within-subject changes or both. A time course needs meaningful connections and visible gaps. A microscopy panel needs aligned fields and consistent channel ranges.
+Paired measurements can show the original levels or the change for each unit. For longitudinal data, check the observation times, experimental units and missing visits before choosing individual paths, group means or an availability matrix. The [view index](biofigwink/references/view-index.json) lists each question and the data it requires. All 153 views ran locally with two different inputs each, for 306 renders.
 
-The [literature index](biofigwink/references/atlas.md) covers **1,000 papers in 26 journals**. Each of the 1,100 indexed figures has a [focused reading](biofigwink/references/readings.json) of a panel or panel group. Notes cover colour roles, layout, experimental units and limits on reuse. The reference library contains no journal images or full captions.
+The [literature index](biofigwink/references/atlas.md) spans 1,000 papers in 26 journals. Of the [1,100 figure readings](biofigwink/references/readings.json), 14 have explicit links to rendering rules, 1,044 serve as design comparisons and 42 await clarification. The public index includes observations and source identifiers only.
 
-```bash
-python biofigwink/scripts/decide.py dose response --width-mm 89
-python biofigwink/scripts/evidence.py --design spatial --terms Visium --limit 2
-```
+## From one figure to a manuscript
 
-The first command returns a design recommendation, examples and checks. The second retrieves observations for related panels. The assistant still needs to check the source and choose a suitable analysis. [See the design rules and their sources](biofigwink/references/art-direction.md).
+![A developmental timeline with immunoblots, R-generated expression curves and phenotype measurements](examples/v3/Development.png)
 
-## Figures from public data
+The blot strips, R plots and phenotype measurements come from one study. Resizing the companion figure left the main figure and the frozen supplement unchanged. [Brunner et al.](https://doi.org/10.5281/zenodo.20787133) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Companion and supplement](examples/v3/README.md#companion-figure)
 
-### Single-cell immunology
-
-![UMAP of peripheral blood immune cells and expression of 16 markers in eight cell populations](examples/atlas/pbmc.png)
-
-The two panels use the same 2,638 cells from one donor. The UMAP preserves eight Scanpy annotations. Dot area encodes the fraction of cells expressing a gene. Colour encodes mean log-normalized expression, including zeros. [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Methods](examples/atlas/README.md)
-
-### Fluorescence microscopy
-
-![MCF7 and A549 fields with matched DAPI, NF-κB and merged crops](examples/atlas/microscopy-control-tnf.png)
-
-Each cell line is shown without TNF-α (Control) and with 100 ng/mL TNF-α. White boxes identify the regions enlarged below. DAPI is blue and NF-κB is green throughout. Each condition shows one field. No physical calibration was provided. Images by Ilya Ravkin, [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Cropping, display ranges and pseudocolouring](examples/atlas/README.md#fluorescence-microscopy)
-
-### Paired RNA sequencing in Prism and Python
-
-![Native Prism and Matplotlib renderings of the same four paired airway cell lines](examples/geo.png)
-
-Eight libraries from four matched cell lines in GSE52778. Native Prism and Matplotlib use the same CPM values and axis limits. Three controls nearly overlap. [Data and scripts](examples/geo/README.md)　[Prism bridge](biofigwink/references/prism.md)
-
-Prism is optional. Native automation requires a licensed Windows installation and a compatible project template.
-
-### Spatial transcriptomics
-
-![Mouse brain histology and three expression maps sharing the same tissue orientation](examples/atlas/spatial.png)
-
-One coronal mouse brain section and 2,702 spots. Cropped H&E and expression maps from [10x Genomics](https://www.10xgenomics.com/datasets/mouse-brain-section-coronal-1-standard-1-1-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-[Structural biology](examples/atlas/hemoglobin.png)　[Ecology](examples/atlas/penguins.png)　[Plant physiology](examples/atlas/grass.png)　[Full legends and code](examples/atlas/README.md)
+- [Panel assembly and revision](biofigwink/references/release.md) supports PDFs with embedded fonts, standalone static SVGs and raster images. Imported plate assembly requires a separate PyMuPDF installation.
+- [Prism](biofigwink/references/prism.md) checks table values, axis labels and template leftovers. In the v3 test, four pairs matched but stale graph labels triggered a hold.
+- [Origin](biofigwink/references/alpha2.md#origin) handoff checks covered 62 means in two worksheets. Native project execution requires a licensed installation and was not tested for this release.
 
 ## Checks and limits
 
 <a href="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml"><img src="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main" alt="Figure checks"></a>
 
-- **Development checks.** The current update passed 163 local Python tests and four offline instruction checks. [CI runs](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml) report platform-specific results. [Earlier real-data exercises](benchmarks/real/README.md) document export and revision checks.
+- **Development checks.** The current update passed 205 local Python tests and four offline instruction checks. [CI runs](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml) report platform-specific results. [Earlier real-data exercises](benchmarks/real/README.md) document export and revision checks.
 - **Literature review.** A second AI session rechecked each of 100 sampled papers. The library flags 42 readings from 39 papers for source discrepancies or unclear definitions. Check the original panel before borrowing its design.
 - **First drafts.** A three-task pilot with one reader identified redundant colour keys in fluorescence panels. Review channel labels at final size. The pilot provides no general ranking. [Reader protocol](benchmarks/reader/README.md)
 - **Privacy.** Python rendering runs locally after setup. Inspect reports for paths and identifiers before sharing. Scientific interpretation and final visual approval remain with the researcher.

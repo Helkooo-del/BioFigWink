@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "design": "paired",
+  "files": {
+    "x": "GSE52778.csv"
+  },
+  "table": "x",
+  "roles": {
+    "id": "cell",
+    "condition": "dex",
+    "value": "CPM"
+  },
+  "order": [
+    "untrt",
+    "trt"
+  ],
+  "labels": {
+    "untrt": "Control",
+    "trt": "DEX"
+  },
+  "unit": "CPM",
+  "ylabel": "CRISPLD2 (CPM)",
+  "caption": "CRISPLD2 expression in four paired human airway smooth muscle cell lines. Control and dexamethasone (DEX) readings from the same line are connected. Counts per million (CPM) use each library total.",
+  "source": "GEO GSE52778.",
+  "question": "change"
+}

@@ -4,7 +4,7 @@
 <p align="center">
   <a href="README.md">English</a>&nbsp;&nbsp;
   <a href="#快速开始">快速开始</a>&nbsp;&nbsp;
-  <a href="examples/atlas/图注.md">真实数据图例</a>&nbsp;&nbsp;
+  <a href="examples/v3/README.md">真实数据图例</a>&nbsp;&nbsp;
   <a href="biofigwink/references/art-direction.md">绘图指南</a>&nbsp;&nbsp;
   <a href="assets/brand/README.zh-CN.md">品牌规范</a>&nbsp;&nbsp;
   <a href="LICENSE">MIT 许可</a>
@@ -16,29 +16,23 @@
   <a href="https://github.com/Helkooo-del/BioFigWink/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Helkooo-del/BioFigWink?style=flat&amp;color=78ad32&amp;label=license" alt="开源许可证"></a>
 </p>
 
-告诉 AI 数据结构、实验设计和想让读者看懂的科学问题。BioFigWink 会引导它参考同类论文，选择合适的图型，核对数据，并按论文栏宽导出可编辑的 SVG 和 PDF。
+把数据、实验设计和你想回答的问题交给 AI。BioFigWink 帮助它选择图型、核对实验单位，并按论文栏宽交付 PNG、SVG、PDF 和图注。
 
-**BioFigWink v3.0.0**　[绘图与验收指南](biofigwink/references/release.md)　[v2 示例](examples/v2/README.md)
+[**v3.0.0**](https://github.com/Helkooo-del/BioFigWink/releases/tag/v3.0.0)　[技能包](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-skill.zip)　[中英文通用包](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-portable.zip)　[可编辑图集](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-Figures.zip)　[校验值](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/SHA256SUMS.txt)
 
-**成人肾脏中，四个标志基因分别在哪些细胞群表达？**
+**同一批肾脏细胞核，怎样同时看清细胞类型、基因定位和标志物特异性？**
 
-![肾脏单核转录组分群、四张同坐标表达图和十八个基因的标志物矩阵](examples/v2/Kidney.png)
+[![肾脏单核图谱、四个基因的表达定位与标志物矩阵](examples/v3/KidneyAtlas.png)](examples/v3/README.md#kidney-cell-atlas)
 
-同一批 172,847 个细胞核按 16 个类群展示。气泡面积表示检出比例，颜色表示平均表达。数据来自 [Lake 等，Nature，2023](https://doi.org/10.1038/s41586-023-05769-3)。[黑白分群对照](examples/v2/locator.png)　[另一个六基因示例及数据来源](examples/kidney/README.md)
+[Lake 等，Nature，2023](https://doi.org/10.1038/s41586-023-05769-3) 的 172,847 个细胞核分为 16 类。四张表达图保留同一套 UMAP 坐标。气泡面积表示检出比例，颜色表示包含零值的平均表达。
 
-[![动物生长轨迹、终点及个体差异](examples/v2/Growth.png)](examples/v2/README.md)
+**从一个研究发现到图文摘要**
 
-四种日粮下的 50 只鸡共有 578 次称重。曲线展示各日均值，散点保留第 21 天的个体差异，热图中灰色为缺测。[ChickWeight 数据](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/ChickWeight.html)
+<img src="examples/v3/Overview.png" width="615" alt="人气道平滑肌细胞中 CRISPLD2 敲低与 IL6、IL8 表达">
 
-![两种细胞系的免疫荧光及强度剖面](examples/v2/Imaging.png)
+图中只保留 [Himes 等](https://doi.org/10.1371/journal.pone.0099625) 的一项发现。在 IL-1β 刺激下，敲低 CRISPLD2 后，IL6 和 IL8 的 mRNA 诱导幅度高于非靶向对照。[查看证据和配置](biofigwink/references/overview-example)
 
-MCF7 与 A549 的 DAPI 和 NF-κB 通道沿用各自统一的显示范围。右侧为每列原始像素的均值。图像来自 [Ilya Ravkin，BBBC014](https://bbbc.broadinstitute.org/BBBC014)，经裁切、伪彩和合并，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
-
-> 在哪些底物浓度下，处理组和未处理组的反应初速差距最大？
-
-![六个实测浓度的反应初速，以及处理组与未处理组的均值差](examples/kinetics/kinetics-180.png)
-
-在已测浓度中，**0.56 ppm** 处的差距最大。左图保留 23 个原始读数和实际浓度间距，右图直接展示两组均值差。[复现两种版式](examples/kinetics/README.md#中文说明)　[查看单栏图](examples/kinetics/kinetics-89.png)
+[浏览 15 张示例图](examples/v3/README.md)　[按科研问题选图](biofigwink/references/release.md)　[查看图型索引](biofigwink/references/view-index.json)
 
 ## 快速开始
 
@@ -57,7 +51,8 @@ git clone https://github.com/Helkooo-del/BioFigWink.git
 cd BioFigWink
 python -m pip install -r biofigwink/requirements.txt
 python biofigwink/scripts/doctor.py
-python biofigwink/scripts/render.py examples/geo/paired.json geo-output
+python biofigwink/scripts/render.py examples/geo/paired-v3.json geo-output
+python biofigwink/scripts/render.py biofigwink/references/overview-example/job.json abstract-output
 ```
 
 打开 `geo-output/figure.pdf`，核对四组配对数据。输出目录还包含 PNG、可编辑 SVG、图注和检查报告。再次运行时请使用新的输出目录。
@@ -89,52 +84,25 @@ Copy-Item -Recurse biofigwink "$HOME/.codex/skills/"
 
 ## 如何选择画法
 
-[绘图决策指南](biofigwink/references/routing.md)覆盖 **20 类实验设计和 23 个读图问题**。例如，同一批配对数据可以关注两次测量的绝对水平、每个对象的变化量，或两者之间的对应关系。时间序列需要保留真实间距与缺测位置，显微图则需要核对视野配准和通道显示范围。
+同一批配对样本可以看原始水平，也可以看每个对象的变化量。对纵向数据，先确认时间间隔、实验单位与缺测，再决定展示个体轨迹、组均值或观测矩阵。[图型库](biofigwink/references/view-index.json)记录每个方案的输入条件和适用问题。153 个方案各用两份不同输入在本机运行，共 306 例。
 
-[文献索引](biofigwink/references/atlas.md)覆盖 **26 本期刊的 1,000 篇论文**。入库的 1,100 张整图各有一条[分图阅读记录](biofigwink/references/readings.json)，说明颜色含义、布局、实验单位、值得借鉴的设计和适用边界。仓库不附期刊原图和完整图注。
+[文献索引](biofigwink/references/atlas.md)收录 26 种期刊的 1,000 篇论文和 1,100 张整图的[分图阅读记录](biofigwink/references/readings.json)。其中 14 条已关联到具体绘图规则，1,044 条用于设计对照，42 条保留待核。公开库仅提供归纳和索引。
 
-```bash
-python biofigwink/scripts/decide.py dose response --width-mm 89
-python biofigwink/scripts/evidence.py --design spatial --terms Visium --limit 2
-```
+## 从一张图到整篇论文
 
-第一条命令给出浓度响应图的选择依据、参考分图和检查项。第二条检索相关的空间转录组分图记录。使用时仍需核对原文与实际实验设计。[查看各类画法与出处](biofigwink/references/art-direction.md)
+![同一研究的发育时间、免疫印迹、表达和表型](examples/v3/Development.png)
 
-## 真实数据实例
+这组图把同一项研究的原始条带、R 绘制的表达曲线和表型统计放到一起。调整配套图的宽度后，主图和冻结的补充图保持不变。[Brunner 等的原始数据](https://doi.org/10.5281/zenodo.20787133)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[配套图与补充图](examples/v3/README.md#companion-figure)
 
-### 单细胞免疫学
-
-![外周血免疫细胞 UMAP 分群和 16 个标志基因的表达点图](examples/atlas/pbmc.png)
-
-两幅图对应同一名供者的 2,638 个细胞。左图沿用 Scanpy 的八类注释。右图以点面积表示基因检出率，以颜色表示包含零值的平均对数归一化表达量。数据来自 [10x Genomics PBMC3k](https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-0-0)，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[完整图注](examples/atlas/图注.md)
-
-### 免疫荧光显微成像
-
-![MCF7 和 A549 细胞的完整视野、DAPI、NF-κB 和对应合并图](examples/atlas/microscopy-control-tnf.png)
-
-MCF7 和 A549 两种细胞各设未加 TNF-α 的对照组和 100 ng/mL TNF-α 处理组。白框标出下方放大区域。DAPI 为蓝色，NF-κB 为绿色。每个条件展示一个视野，原始资料未提供物理尺度校准。图像由 Ilya Ravkin 提供，来自 [BBBC014v1](https://bbbc.broadinstitute.org/BBBC014)，遵循 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。[选区、显示范围与伪彩处理](examples/atlas/README.md#fluorescence-microscopy)
-
-### 用 Prism 和 Python 绘制同一组配对数据
-
-![Prism 与 Matplotlib 分别绘制四个细胞系的配对表达数据](examples/geo.png)
-
-GSE52778 的四个气道平滑肌细胞系共八个文库。两幅图使用相同的 CPM 数值和坐标范围，其中三个对照值非常接近。[数据和脚本](examples/geo/README.md)　[Prism 接口](biofigwink/references/prism.md)
-
-Prism 为可选工具。原生自动化需使用已授权的 Windows 版 Prism 和兼容的项目模板。
-
-### 空间转录组
-
-![小鼠脑切片 H&E 图像和同方向的三个基因表达图](examples/atlas/spatial.png)
-
-同一张小鼠脑冠状切片的 2,702 个捕获点。组织染色图和空间表达数据来自 [10x Genomics](https://www.10xgenomics.com/datasets/mouse-brain-section-coronal-1-standard-1-1-0)，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-
-[结构生物学](examples/atlas/hemoglobin.png)　[生态学](examples/atlas/penguins.png)　[植物生理学](examples/atlas/grass.png)　[完整图注与复现代码](examples/atlas/README.md)
+- [跨工具组图与改稿](biofigwink/references/release.md)支持带嵌入字体的 PDF、静态 SVG 及原始图像。跨工具拼版需另装 PyMuPDF。
+- [Prism](biofigwink/references/prism.md) 可复核导回数值、轴名和模板残留。v3 实测中四对数据回读正确，图页因残留旧标签被拦截。
+- [Origin](biofigwink/references/alpha2.md#origin) 已核对两份交接表的 62 个均值。原生执行需要有授权的 Origin 安装，本次未实测原生工程。
 
 ## 验证与适用范围
 
 <a href="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml"><img src="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main" alt="绘图检查"></a>
 
-- **开发验证**　本次更新通过 163 项本地 Python 测试和 4 项离线指令检查。各平台结果见[持续集成记录](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)。[历次真实数据回放](benchmarks/real/README.md)记录了导出和改稿检查。
+- **开发验证**　本次更新通过 205 项本地 Python 测试和 4 项离线指令检查。各平台结果见[持续集成记录](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)。[历次真实数据回放](benchmarks/real/README.md)记录了导出和改稿检查。
 - **文献复核**　从不同期刊和图型中抽取 100 篇，由其他 AI 会话交叉复读。39 篇论文的 42 条记录有来源冲突或关键定义待核，已单独标记。采用前请核对原始分图。
 - **首稿表现**　一次单人三题盲评发现，免疫荧光图仍可能出现多余的通道色块。交付前需按最终尺寸检查通道标注。该评测仅用于发现具体问题。[盲评方法](benchmarks/reader/README.zh-CN.md)
 - **隐私与科研判断**　Python 绘图工具安装后可在本地运行。分享检查报告前请检查文件路径和样本标识。科学解释及最终审图由研究者确认。
