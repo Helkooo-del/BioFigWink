@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "design": "graphical_abstract",
+  "question": "paper_overview",
+  "format": "square",
+  "context_confirmed": true,
+  "files": {
+    "evidence": "evidence.json"
+  },
+  "caption": "Human airway smooth muscle. Dexamethasone increased CRISPLD2 mRNA and protein in the validation experiment. In a separate comparison with a non-targeting control, CRISPLD2 knockdown enhanced IL-1β-induced IL6 and IL8 expression. Arrows indicate responses in separate experiments. The drawings are schematic and show no fold changes or direct binding.",
+  "source": "Himes et al. PLOS ONE (2014). https://doi.org/10.1371/journal.pone.0099625. Figs 3A–B, 4B and S6."
+}

@@ -191,7 +191,17 @@ def render_once(root, spec, w, items, space):
             )
         if space and goal in ("spread", "endpoint"):
             j = dict(j, diameter=min(3, j.get("diameter", 3.6)))
+        start_axis = len(fig.axes)
         stats = drawer(b, j, d, order, colors, root)
+        if spec.get("version") == 3:
+            if __package__:
+                from . import experiments
+            else:
+                import experiments
+            observed = experiments.audit(
+                root, j, d, order, fig.axes[start_axis:], colors
+            )
+
         if goal in ("endpoint", "spread"):
             need(
                 "SD" in j["caption"] or "标准差" in j["caption"],
@@ -215,6 +225,8 @@ def render_once(root, spec, w, items, space):
                 engine="Matplotlib",
             )
         )
+        if spec.get("version") == 3:
+            design[-1]["observed"] = observed
     for stats, features, j, d in pending:
         tag = j["table"]
         need(tag in identity, "Include identity from same table as expression maps")
@@ -265,6 +277,23 @@ def proof_key(stage, items, design):
                 lw=0,
                 rasterized=True,
             )
+        if j.get("version") == 3:
+            if __package__:
+                from .atlas_views import direction
+            else:
+                from atlas_views import direction
+            # Extend lower margin and keep all panels intact.
+            fig.get_layout_engine().set(
+                rect=(
+                    0,
+                    16 / (fig.get_figheight() * 25.4),
+                    1,
+                    1 - 16 / (fig.get_figheight() * 25.4),
+                )
+            )
+            direction(
+                panels.Box(fig, 0, 0, 16, fig.get_figheight() * 25.4), j["projection"]
+            )
         name = f"locator-{i + 1}.png"
         fig.savefig(stage / name, dpi=360)
         plt.close(fig)
@@ -284,13 +313,35 @@ def build(config, dest):
     need(files and not dest.exists(), "Use a fresh output folder and nonempty sources")
     paths = [local(root, f) for f in files.values()]
     hashes = {p: digest(p) for p in paths}
-    if spec.get("version")==3:
+    if spec.get("version") == 3:
         if __package__:
             from . import atlas_views, visual_plan
         else:
             import atlas_views, visual_plan
-        w, items = visual_plan.plan(spec, root)
-        draw = atlas_views.render
+        if spec.get("design") == "embedding":
+            w, items = visual_plan.plan(spec, root)
+            draw = atlas_views.render
+        elif spec.get("design") == "graphical_abstract":
+            if __package__:
+                from . import paper_overview as overview
+            else:
+                import paper_overview as overview
+            w, items = overview.plan(spec, root)
+            draw = overview.render
+        elif spec.get("design") == "visual_summary":
+            if __package__:
+                from . import abstract_view as ga
+            else:
+                import abstract_view as ga
+            w, items = ga.plan(spec, root)
+            draw = ga.render
+        else:
+            if __package__:
+                from . import experiments
+            else:
+                import experiments
+            w, items = experiments.plan(spec, root)
+            draw = render_once
     else:
         w, items = intent.plan(spec, root)
         draw = render_once
@@ -380,6 +431,14 @@ def build(config, dest):
                 visual_review="pending",
                 scientific_review="pending",
             )
+            if spec["version"] == 3 and "origin" in spec:
+                if __package__:
+                    from . import origin_bridge
+                else:
+                    import origin_bridge
+                report["origin"] = origin_bridge.from_series(
+                    stage, items, meta, design, spec["origin"], report["inputs"]
+                )
             dump(stage / "result.json", report)
             (stage / "caption.txt").write_text(
                 spec["caption"] + "\n\n" + spec["source"] + "\n", "utf8"

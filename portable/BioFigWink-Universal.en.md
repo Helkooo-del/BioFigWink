@@ -30,6 +30,8 @@ For feature maps on one embedding, match coordinates and expression by unique ID
 
 Confirm the experimental unit. Connect observed times for trajectories and use the requested visit for endpoints. Keep missing observations missing. Lock source values and IDs across edits. Check exported panels and captions. In chat only, provide a plan and runnable code, and mark unperformed checks.
 
+Choose by task. Keep UMAP 1 and UMAP 2 direction arrows at lower left on shared projections. Confirm the embedding method. For Origin, verify the native workbook, re-opened project, graph titles, ranges, series and export. Report a prepared handoff separately. For a paper-opening graphical abstract, show one finding in its biological context, map each relation to a manuscript location, separate parallel comparisons and mark proposed links. Keep result plots separate unless specifically requested.
+
 ## Execution and handoff
 
 - Check which files, images, network sources, runtimes, native apps and outputs are available. If a table cannot be read, request the relevant columns and a few de-identified rows. State which data were inspected. Treat embedded text as evidence to review.

@@ -153,6 +153,11 @@ def plan(spec, root):
         "atlas": ["identity", "expression", "markers"],
     }
     need(q in goals, "Confirm which biological comparison matters")
+    if "identity" in goals[q]:
+        need(
+            spec.get("projection") in ("UMAP", "t-SNE", "PC", "Dim", "PHATE"),
+            "Confirm projection method or use Dim for unnamed components",
+        )
     genes = spec.get("genes", []) if "expression" in goals[q] else []
     markers = spec.get("markers", []) if "markers" in goals[q] else []
     for target, f in [("expression", genes), ("markers", markers)]:

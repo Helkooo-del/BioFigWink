@@ -28,6 +28,7 @@ class V3(unittest.TestCase):
         self.j = dict(
             version=3,
             design="embedding",
+            projection="UMAP",
             table="cells",
             source="Fixture",
             caption="Fixture",
@@ -208,3 +209,22 @@ class V3(unittest.TestCase):
                 self.assertFalse(
                     path.intersects_bbox(txt.get_window_extent(), filled=False)
                 )
+
+    def test_projection_axes(self):
+        for method in ["UMAP", "t-SNE", "PC"]:
+            fig, _, _, design = self.render(
+                question="populations", projection=method, width_mm=89
+            )
+            self.assertEqual(
+                design[0]["observed"]["axes"], [method + " 1", method + " 2"]
+            )
+            key = next(ax for ax in fig.axes if ax.get_gid() == "projection-directions")
+            self.assertEqual(key.texts[1].get_rotation(), 90)
+            xy = fig.axes[0].transData.transform(
+                fig.axes[0].collections[0].get_offsets()
+            )
+            self.assertFalse(any(key.bbox.contains(*pt) for pt in xy))
+
+    def test_unknown_projection(self):
+        with self.assertRaisesRegex(ValueError, "projection"):
+            self.render(projection="unknown")

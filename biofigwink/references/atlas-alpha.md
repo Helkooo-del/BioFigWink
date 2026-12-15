@@ -1,4 +1,4 @@
-# BioFigWink 3.0.0-alpha.1　已注释嵌入图
+# BioFigWink 3.0.0-alpha.2　已注释嵌入图
 
 助手负责把自然语言转换为下面的内部配置。先核实原始表、已有坐标、类型注释和表达层。保留原来的细胞或细胞核 ID、科学单位和分析，不重新聚类。仅有清晰定量依据才讨论富集或差异。图示的核或细胞数量不能替代供者样本量。
 
@@ -18,6 +18,7 @@
 {
   "version": 3,
   "design": "embedding",
+  "projection": "UMAP",
   "files": {"obs": "observations.csv"},
   "table": "obs",
   "roles": {"id":"barcode","group":"type","x":"x","y":"y"},
@@ -33,4 +34,4 @@
 
 自动色阶使用库内已查验的文献设计经验。颜色的具体 RGB、按点密度和类群数选择候选的条件均为本地设计决策。它们不能作为期刊规则或复制原论文调色板的证据。见 atlas-choices.json 中的分图、样式与来源图指纹。可在本地运行 python scripts/source_inventory.py 原图目录 清单目录，核对文件哈希、像素尺寸、关联和待核状态。清单中的 linked 仅代表 v3 单细胞路径已关联，index 是候选，hold 暂不直接采用。脚本不上传任何数据。
 
-仅本地开发版使用本入口。其余任务继续使用现有的 v2 和 v1 路径。
+从原始分析记录确定 projection。支持 UMAP、t-SNE、PC、PHATE 和未命名轴 Dim。只画标志物矩阵时可省略。左下方向箭头随主图和定位附图保留，检查文字、方向和细胞遮挡。复跑 Alpha 1 投影任务时先在副本中补齐此字段。

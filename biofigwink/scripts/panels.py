@@ -103,6 +103,30 @@ def bar_scale(ax, image, label):
     cb.set_label(label, fontsize=6.5, labelpad=0.7)
 
 
+def paired_positions(a, pair, diameter):
+    """Resolve local ties horizontally. Keep both measured heights and IDs fixed."""
+    a.set_xlim(-0.35, 1.35)
+    a.update_datalim(np.c_[np.tile([0, 1], pair.shape[1]), pair.T.ravel()])
+    a.autoscale_view(scalex=False)
+    a.apply_aspect()
+    result = np.zeros(pair.shape)
+    dx, dy = np.abs(a.transData.transform((1, 1)) - a.transData.transform((0, 0)))
+    gap = (diameter + 0.8) * a.figure.dpi / 72
+    for k, arr in enumerate(pair):
+        order = np.argsort(arr, kind="stable")
+        for ix in np.split(order, np.flatnonzero(np.diff(arr[order]) * dy >= gap) + 1):
+            ix = ix[np.argsort(pair[1 - k, ix], kind="stable")]
+            step = gap / dx
+            need(
+                (len(ix) - 1) * step < 0.48,
+                "Dense matched points. Use more width or a paired difference view",
+            )
+            result[k, ix] = k + (np.arange(len(ix)) - (len(ix) - 1) / 2) * step * (
+                1 if k == 0 else -1
+            )
+    return result
+
+
 def quantitative(box, j, d, order, colors, root):
     goal = j["goal"]
     labels = names(j, order)
@@ -125,9 +149,13 @@ def quantitative(box, j, d, order, colors, root):
             z[row[t], col[i]] = v
         a = box.axis(15, 10, 32, 5)
         cmap = mc.LinearSegmentedColormap.from_list(
-            "amount", ["#FCF4DE", "#FAC568", "#F17C50", "#BE2C5A", "#601A54", "#26173D"]
+            "amount",
+            j.get(
+                "_ramp",
+                ["#FCF4DE", "#FAC568", "#F17C50", "#BE2C5A", "#601A54", "#26173D"],
+            ),
         )
-        cmap.set_bad("#D6D9DF")
+        cmap = cmap.with_extremes(bad="#D6D9DF")
         im = a.pcolormesh(
             np.arange(len(ids) + 1) - 0.5,
             np.arange(len(ticks) + 1) - 0.5,
@@ -230,9 +258,14 @@ def quantitative(box, j, d, order, colors, root):
         pair = np.array(
             [[y[(d["id"] == k) & (d["condition"] == q)][0] for k in ids] for q in order]
         )
-        a.plot([0, 1], pair, lw=0.72, color="#818690", zorder=1)
+        xx = (
+            paired_positions(a, pair, 4)
+            if j.get("version") == 3
+            else np.broadcast_to([[0], [1]], pair.shape)
+        )
+        a.plot(xx, pair, lw=0.72, color="#818690", zorder=1)
         for i, c in enumerate(colors):
-            a.scatter(np.full(len(ids), i), pair[i], s=16, c=c, lw=0, zorder=2)
+            a.scatter(xx[i], pair[i], s=16, c=c, lw=0, zorder=2)
         a.set_xlim(-0.35, 1.35)
         out = {"pairs": len(ids), "mean_difference": float(np.mean(pair[1] - pair[0]))}
     elif goal == "summary":

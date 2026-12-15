@@ -1,17 +1,23 @@
 ---
 name: biofigwink
-description: Plan figure briefs and blind comparisons. Design, audit and export scientific figures, plots, multi-panel layouts and legends. 用于拟定科研绘图任务、绘图提示词、匿名读图评测、科研绘图、改图、配色、组图、审图和图注，覆盖论文、补充材料、汇报和课题申请。依据数据和实验设计选择图型，核对同类文献原图，内部比较布局并复查最终尺寸的可读性，交付 PNG、可编辑文件和可复现代码。
+description: Plan figure briefs and blind comparisons. Design, audit and export scientific figures, plots, multi-panel layouts, legends, Origin graphs and paper-opening graphical abstracts. 支持论文图形摘要和 Origin 接入。 用于拟定科研绘图任务、绘图提示词、匿名读图评测、科研绘图、改图、配色、组图、审图和图注，覆盖论文、补充材料、汇报和课题申请。依据数据和实验设计选择图型，核对同类文献原图，内部比较布局并复查最终尺寸的可读性，交付 PNG、可编辑文件和可复现代码。
 ---
 
 # BioFigWink
 
-## 3.0.0-alpha.1 单细胞组图
+## 3.0.0-alpha.2
 
-在此开发副本中，若有已注释的单细胞或单核坐标表，且用户需要识别类群、定位稀有群、展示基因表达或核对标志物，优先按[单细胞图谱](references/atlas-alpha.md)生成内部 version 3 任务。由助手判断用户要比较什么，选用最少必要证据。禁止要求用户先指定分图、配色或布局。已锁定的旧项目复现和其他实验继续使用原入口。
+以当前科研问题决定路径。研究者提供数据、实验设计、问题和图要表达的意义即可。先查原始材料与目标期刊，助手在内部完成任务配置。无需研究者选择模板、配色或填写字段。
 
-## 2.0 执行入口
+- 常规实验与单细胞。使用[实验与工具指南](references/alpha2.md)和[单细胞图谱](references/atlas-alpha.md)。按问题生成 version 3 任务。核对主图左下角方向轴，标准 UMAP 横轴为 UMAP 1、纵轴为 UMAP 2。独立输出的投影必须保留轴名。相同投影分面共用方向轴。
+- Origin 或 OriginPro。需要原生工程时按[接入说明](references/alpha2.md#origin)检查环境和工作表，单独调用官方接口。Prism、R 等路径继续按任务选用。明确区分原生实测、仅准备交接文件和其他后端出图。
+- Graphical Abstract 或 graphic abstract。按[论文总览](references/alpha2.md#paper-overview)从整篇论文提炼主发现，画一幅有生物学语境的总览。独立结果图仍按数据问题绘制。
 
-新图先读[组图与改稿指南](references/pipeline.md)。用户只需提供材料、设计和科研问题。助手负责识别实验单位、核实变量、理解读图目标、选择同类分图、生成配置并执行。只追问会改变解释且无法查证的事实。CSV 用 `python scripts/assembly.py input.csv` 查结构。把确认后的设计和问题写入内部 version 2 配置，用 `python scripts/render.py job.json result`。结合参考分图和实际绘制结果复核。使用 `scripts/project.py` 管理多图和受限改稿，保留输入摘要与原分析。旧任务和领域专用路径按下文运行。
+入口统一为 python scripts/render.py job.json result。多图可用 scripts/project.py。先看最终成图，再交付 PNG、可编辑文件、图注和复现资料。已锁定的 v1、v2 项目复现和未覆盖任务继续使用原入口。
+
+## 2.0 兼容入口
+
+兼容任务先读[组图与改稿指南](references/pipeline.md)。用户只需提供材料、设计和科研问题。助手负责识别实验单位、核实变量、理解读图目标、选择同类分图、生成配置并执行。只追问会改变解释且无法查证的事实。CSV 用 `python scripts/assembly.py input.csv` 查结构。把确认后的设计和问题写入内部 version 2 配置，用 `python scripts/render.py job.json result`。结合参考分图和实际绘制结果复核。使用 `scripts/project.py` 管理多图和受限改稿，保留输入摘要与原分析。旧任务和领域专用路径按下文运行。
 
 检查导出 PNG、SVG、PDF、图注和 result.json。颜色警告须配合位置、直接标记或分面对照解决。实测软件、从已核实数据重绘和仅提供代码分开说明。自然语言由宿主理解，用户无需填写配置。
 

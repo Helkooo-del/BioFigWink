@@ -1,0 +1,39 @@
+{
+  "study": "10.1371/journal.pone.0099625",
+  "context": "Human airway smooth muscle",
+  "illustrations": [
+    "airway",
+    "smooth_muscle"
+  ],
+  "takeaway": "CRISPLD2 modulates the response to IL-1β",
+  "support": [
+    "induction",
+    "response"
+  ],
+  "claims": [
+    {
+      "id": "induction",
+      "condition": "Dexamethasone",
+      "comparator": "Vehicle",
+      "outcome": "CRISPLD2",
+      "readout": "mRNA and protein",
+      "direction": "higher",
+      "symbol": "rna_protein",
+      "evidence": "measured",
+      "locator": "Fig. 3A and 3B",
+      "observation": "The primary airway smooth muscle validation experiment showed higher CRISPLD2 mRNA and protein with dexamethasone."
+    },
+    {
+      "id": "response",
+      "condition": "CRISPLD2 knockdown\nwith IL-1β",
+      "comparator": "Non-targeting control with IL-1β",
+      "outcome": "IL6 and IL8",
+      "readout": "mRNA",
+      "direction": "higher",
+      "symbol": "rna",
+      "evidence": "measured",
+      "locator": "Fig. 4B and Fig. S6",
+      "observation": "Induction of both transcripts by IL-1β was greater after CRISPLD2 knockdown."
+    }
+  ]
+}

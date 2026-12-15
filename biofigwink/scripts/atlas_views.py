@@ -85,7 +85,79 @@ def layout(w, items, extra):
     return float(y - 4), rects
 
 
-def attach_labels(ax, xy, codes, labels, points):
+def direction(box, method, bottom=0):
+    """An orientation key in physical units. No numerical distance scale is implied."""
+    from matplotlib.patches import FancyArrowPatch
+
+    b = box.child(1.25, box.h - bottom - 15.5, 14, 14)
+    key = b.axis(off=True)
+    key.set(xlim=(0, 14), ylim=(0, 14))
+    key.set_gid("projection-directions")
+    arrows = []
+    for end in ((13.5, 3.65), (3.65, 13.5)):
+        mark = FancyArrowPatch(
+            (3.65, 3.65),
+            end,
+            arrowstyle="-|>",
+            mutation_scale=6,
+            lw=0.72,
+            color="black",
+            shrinkA=0,
+            shrinkB=0,
+        )
+        key.add_patch(mark)
+        arrows.append(mark)
+    labels = [
+        key.text(
+            x,
+            y,
+            f"{method} {i}",
+            ha="center",
+            va="center",
+            rotation=r,
+            fontsize=6.5,
+            color="black",
+        )
+        for i, (x, y, r) in enumerate(((8.5, 1.48, 0), (1.48, 8.5, 90)), 1)
+    ]
+
+    def check():
+        names = [t.get_text() for t in labels]
+        need(
+            names == [method + " 1", method + " 2"]
+            and all(t.get_visible() and t in key.texts for t in labels),
+            "Projection labels changed",
+        )
+        for n, mark in enumerate(arrows):
+            path = mark.get_transform().transform_path(mark.get_path()).vertices
+            delta = path[2] - path[0]
+            need(
+                mark in key.patches
+                and mark.get_visible()
+                and delta[n] > 0
+                and abs(delta[1 - n]) < 0.01,
+                "Projection direction changed",
+            )
+        return names
+
+    return check
+
+
+def projection_axis(box, xy, factory, bottom=0):
+    # Reserve a small corner only if observations would fall under the arrows.
+    h = box.h - bottom - 7
+    ax = factory(box.child(2, 5, box.w - 4, h))
+    ax.apply_aspect()
+    f = box.fig.dpi / 25.4
+    x, y = ax.transData.transform(xy).T / f
+    boundary = box.fig.get_size_inches()[1] * 25.4 - box.y - box.h + bottom + 17
+    if np.any((x < box.x + 17) & (y < boundary)):
+        ax.remove()
+        ax = factory(box.child(17, 5, box.w - 19, h))
+    return ax, np.array([(box.x + 17) * f, boundary * f])
+
+
+def attach_labels(ax, xy, codes, labels, points, corner=None):
     """Place text outside dense regions, with a short connection to a real observation."""
     ax.apply_aspect()
     pixels = ax.transData.transform(xy)
@@ -132,6 +204,8 @@ def attach_labels(ax, xy, codes, labels, points):
                 low, high = p - half, p + half
                 if np.any(low < rect.p0) or np.any(high > rect.p1):
                     continue
+                if corner is not None and np.all(low < corner):
+                    continue
                 i, j = (low - rect.p0).astype(int)
                 u, v = np.ceil(high - rect.p0).astype(int)
                 if sat[u, v] + sat[i, j] - sat[i, v] - sat[u, j] > 0:
@@ -139,6 +213,8 @@ def attach_labels(ax, xy, codes, labels, points):
                 if any(np.all(low < b) and np.all(high > a) for a, b in existing):
                     continue
                 line = Path([anchor, p])
+                if corner is not None and line.intersects_bbox(Bbox([[0, 0], corner])):
+                    continue
                 if any(
                     line.intersects_bbox(Bbox([a, b]), filled=False)
                     for a, b in existing
@@ -308,15 +384,20 @@ def render(root, spec, width, items, space):
             colors = [j["palette"][g] for g in order]
             info["colors"] = dict(zip(order, colors))
             rgb = np.array([mc.to_rgba(c) for c in colors])[codes]
-            ax = axes(box.child(2, 5, box.w - 4, box.h - 7))
+            bottom = 0
+            ax, corner = projection_axis(box, xy, axes)
             dots = ax.scatter(*xy[idx].T, c=rgb[idx], s=size, lw=0, rasterized=True)
-            keys = attach_labels(ax, xy, codes, labels, size) if not space else None
+            keys = (
+                attach_labels(ax, xy, codes, labels, size, corner)
+                if not space
+                else None
+            )
             if not keys:
                 cols = max(1, int((box.w - 5) // (max(map(len, labels)) * 1.45 + 6)))
                 bottom = math.ceil(len(order) / cols) * 4.7 + 3
                 need(box.h > bottom + 30, "More height needed for identity legend")
                 ax.remove()
-                ax = axes(box.child(1, 5, box.w - 2, box.h - bottom - 5))
+                ax, corner = projection_axis(box, xy, axes, bottom)
                 dots = ax.scatter(*xy[idx].T, c=rgb[idx], s=size, lw=0, rasterized=True)
                 panels.key(
                     ax, labels, colors, cols, loc=(0.5, -bottom / (box.h - bottom - 5))
@@ -326,6 +407,7 @@ def render(root, spec, width, items, space):
             else:
                 info["labelling"] = "direct"
             identity = (dots, ids[idx])
+            check_axes = direction(box, j["projection"], bottom)
 
             def check_classes():
                 out = audit.classes(dots, xy, idx, codes, colors, keys, labels)
@@ -335,6 +417,7 @@ def render(root, spec, width, items, space):
                         for v in dots.axes.get_legend().get_lines()
                     ]
                     audit.same(actual, mc.to_rgba_array(colors), "Color key changed")
+                out["axes"] = check_axes()
                 return out
 
             checks.append(check_classes)
