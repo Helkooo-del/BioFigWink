@@ -5,8 +5,8 @@ Windows 环境先核对本机授权安装、版本和项目类型。用户要求
 ## 准备与运行
 
 - [prism.py](../scripts/prism.py) 使用 Windows 外部脚本接口，依赖 Python 标准库和另行安装的 GraphPad Prism。用 --exe 传入本机 Prism 程序，--project 为可信的项目或模板，--dest 传入新的 ASCII 临时目录。先确认数据表和图页、图与数据的关联、样本层级、单位及轴范围。软件、许可证和模板均由使用者另行提供。
-- 省略 --source 时可直接导出现有项目图页。导入模式仅接受带两个不同英文表头、每行一个完整配对的数值 TSV。按真实 ID 配对并另存映射。拒绝空值、NaN、缺对和重复 ID。其他表型需另写对应验证，禁止强行改成两列。模板分析和固定注释可能随数据变化而失效。
-- 指定新数据或换色时只处理副本，保存 figure.prism 后重新打开。导入模式逐行核对读回的两列数据与表头。可选 --scheme 指定本机已有的颜色方案，不指定则保留模板配色。只接受简短 ASCII 方案名。对照原生 SVG、图例与实际颜色，不根据参数推断渲染成功。
+- 省略 --source 时可直接导出现有项目图页。默认导入带两个英文表头、每行一个完整配对的 TSV。先按真实 ID 配对并保存映射。独立样本使用 --independent 和等长数值列，勿补齐不等长的组。必须选择匹配项目。出现 hold_for_template_review 时暂停交付，检查旧统计表、量纲、坐标和图注。
+- 指定新数据或换色时只处理副本，保存 figure.prism 后重新打开。导入模式逐行核对读回的各列数据与表头。可选 --scheme 指定本机已有的颜色方案，不指定则保留模板配色。只接受简短 ASCII 方案名。对照原生 SVG、图例与实际颜色，不根据参数推断渲染成功。
 
 ```powershell
 python scripts/prism.py --exe "$PrismExe" --project "$Template" --source "$Pairs" --dest "$RunDir" --sheet 1 --graph 1

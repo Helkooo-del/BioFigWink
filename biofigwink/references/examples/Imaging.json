@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "width_mm": 178,
+  "files": {
+    "A122": "A122.png",
+    "A121": "A121.png",
+    "A012": "A012.png",
+    "A011": "A011.png",
+    "E122": "E122.png",
+    "E121": "E121.png",
+    "E012": "E012.png",
+    "E011": "E011.png"
+  },
+  "design": "microscopy",
+  "fields": [
+    {
+      "sample": "MCF7",
+      "condition": "Control",
+      "planes": [
+        "A122",
+        "A121"
+      ]
+    },
+    {
+      "sample": "MCF7",
+      "condition": "TNF-α",
+      "planes": [
+        "A012",
+        "A011"
+      ]
+    },
+    {
+      "sample": "A549",
+      "condition": "Control",
+      "planes": [
+        "E122",
+        "E121"
+      ]
+    },
+    {
+      "sample": "A549",
+      "condition": "TNF-α",
+      "planes": [
+        "E012",
+        "E011"
+      ]
+    }
+  ],
+  "registered": true,
+  "roi": [
+    440,
+    272,
+    480,
+    480
+  ],
+  "channels": [
+    {
+      "label": "DAPI",
+      "color": "#366DFF",
+      "line": "#215BEC",
+      "range": [
+        6,
+        215
+      ]
+    },
+    {
+      "label": "NF-κB",
+      "color": "#00F278",
+      "line": "#008B50",
+      "range": [
+        9,
+        177
+      ]
+    }
+  ],
+  "profile": true,
+  "caption": "NF-κB immunofluorescence in MCF7 and A549 cells under control and TNF-α (100 ng/mL) conditions. DAPI, blue. NF-κB, green. Rows show wells A12, A01, E12 and E01, respectively. Matched 480 × 480 px windows at x = 440, y = 272. Display ranges are 6–215 and 9–177 for DAPI and NF-κB. Traces show the vertical mean of unscaled pixel intensities at each horizontal position for each channel. These profiles describe the fields, not nuclear localization scores or biological replicates. No physical calibration was assumed.",
+  "source": "BBBC014v1, Ilya Ravkin, Broad Bioimage Benchmark Collection, https://bbbc.broadinstitute.org/BBBC014. Cropped, pseudocolored, merged and profiled under CC BY 3.0 https://creativecommons.org/licenses/by/3.0/",
+  "height_mm": 158
+}

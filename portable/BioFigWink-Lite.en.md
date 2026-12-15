@@ -27,3 +27,5 @@ Choose the visual comparison first. Use a single ink where position already sepa
 
 
 For feature maps on one embedding, match coordinates and expression by unique ID even after reordering points. Lock limits and aspect. Share a color scale for magnitude comparisons only with matching units and transforms. Disclose clipping. Label independent scales and compare spatial patterns only. Move software credits and accessions to captions unless they define the comparison. Group panels by question, enlarge primary evidence, remove redundant views and inspect legends, labels and scales at reading size.
+
+Confirm the experimental unit. Connect observed times for trajectories and use the requested visit for endpoints. Keep missing observations missing. Lock source values and IDs across edits. Check exported panels and captions. In chat only, provide a plan and runnable code, and mark unperformed checks.

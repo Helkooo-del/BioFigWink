@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "width_mm": 89,
+  "design": "dose",
+  "files": {
+    "x": "grass.csv"
+  },
+  "table": "x",
+  "roles": {
+    "id": "Plant",
+    "group": "Type",
+    "dose": "conc",
+    "value": "uptake"
+  },
+  "sampling": "repeated",
+  "unit": "µmol",
+  "ylabel": "Uptake (µmol m$^{-2}$ s$^{-1}$)",
+  "xlabel": "CO$_2$ concentration (µL/L)",
+  "caption": "Mean CO₂ uptake by origin, pooling chilling treatments. Repeated readings within plants.",
+  "source": "R datasets CO2."
+}

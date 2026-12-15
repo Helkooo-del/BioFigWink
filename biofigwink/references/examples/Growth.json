@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "width_mm": 178,
+  "files": {
+    "long": "mass.csv"
+  },
+  "table": "long",
+  "design": "longitudinal",
+  "roles": {
+    "id": "Chick",
+    "time": "Time",
+    "group": "Diet",
+    "value": "weight"
+  },
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "labels": {
+    "1": "Diet 1",
+    "2": "Diet 2",
+    "3": "Diet 3",
+    "4": "Diet 4"
+  },
+  "ylabel": "Body mass (g)",
+  "unit": "g",
+  "xlabel": "Age (days)",
+  "max_gap": 2,
+  "panels": [
+    {
+      "goal": "course",
+      "xticks": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "height_mm": 72
+    },
+    {
+      "goal": "endpoint",
+      "at": 21,
+      "xlabel": "",
+      "height_mm": 72,
+      "ylabel": "Body mass at day 21 (g)"
+    },
+    {
+      "goal": "grid",
+      "new_row": true,
+      "height_mm": 64
+    }
+  ],
+  "caption": "Growth under four diets. a, Mean mass of the chicks observed at each age. b, Individual chicks measured at day 21 with mean and sample SD (16, 10, 10 and 9 chicks, respectively). c, Each column represents a chick, grouped by diet. Rows show sampled ages at equal display intervals. Grey indicates no recorded weight. Means use available observations only. Repeated measurements do not increase the number of chicks.",
+  "source": "R datasets, ChickWeight, 578 observations on 50 chicks. https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/ChickWeight.html"
+}

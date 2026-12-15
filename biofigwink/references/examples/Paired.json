@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "width_mm": 89,
+  "design": "paired",
+  "files": {
+    "x": "geo.csv"
+  },
+  "table": "x",
+  "roles": {
+    "id": "cell",
+    "condition": "dex",
+    "value": "CPM"
+  },
+  "order": [
+    "untrt",
+    "trt"
+  ],
+  "labels": {
+    "untrt": "Control",
+    "trt": "DEX"
+  },
+  "unit": "CPM",
+  "ylabel": "CRISPLD2 (CPM)",
+  "caption": "Four matched human airway cell lines. Each line joins the same cell line.",
+  "source": "GEO GSE52778."
+}

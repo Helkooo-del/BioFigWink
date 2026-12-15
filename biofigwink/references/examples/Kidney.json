@@ -1,0 +1,101 @@
+{
+  "version": 2,
+  "width_mm": 178,
+  "design": "embedding",
+  "table": "renal",
+  "files": {
+    "renal": "renal.csv"
+  },
+  "roles": {
+    "id": "row",
+    "x": "x",
+    "y": "y",
+    "group": "type"
+  },
+  "order": [
+    "POD",
+    "PEC",
+    "PT",
+    "DTL",
+    "ATL",
+    "TAL",
+    "DCT",
+    "CNT",
+    "PC",
+    "IC",
+    "PapE",
+    "EC",
+    "FIB",
+    "VSM/P",
+    "IMM",
+    "NEU"
+  ],
+  "palette": {
+    "POD": "#A21A59",
+    "PEC": "#E68FC1",
+    "PT": "#EB5D43",
+    "DTL": "#3978D2",
+    "ATL": "#72BCE0",
+    "TAL": "#029878",
+    "DCT": "#7245CA",
+    "CNT": "#C943BA",
+    "PC": "#F4A11A",
+    "IC": "#414EAB",
+    "PapE": "#924228",
+    "EC": "#097F9D",
+    "FIB": "#DE316F",
+    "VSM/P": "#799C40",
+    "IMM": "#4A3570",
+    "NEU": "#312936"
+  },
+  "unit": "ln(1 + counts per 10,000)",
+  "panels": [
+    {
+      "goal": "identity",
+      "height_mm": 90
+    },
+    {
+      "goal": "expression",
+      "features": [
+        "LRP2",
+        "UMOD",
+        "AQP2",
+        "EMCN"
+      ],
+      "limits": [
+        0,
+        5
+      ],
+      "height_mm": 90
+    },
+    {
+      "goal": "markers",
+      "features": [
+        "NPHS1",
+        "NPHS2",
+        "CUBN",
+        "LRP2",
+        "AQP1",
+        "CLCNKA",
+        "UMOD",
+        "SLC12A1",
+        "SLC12A3",
+        "CALB1",
+        "AQP2",
+        "SLC4A1",
+        "KRT19",
+        "EMCN",
+        "DCN",
+        "PDGFRB",
+        "PTPRC",
+        "SOX10"
+      ],
+      "new_row": true,
+      "detected_above": 0,
+      "scale_label": "Log expression",
+      "height_mm": 85
+    }
+  ],
+  "caption": "Adult human kidney, single-nucleus RNA sequencing. a, Published UMAP and subclass.l1 annotations of 172,847 nuclei. b, The same projection colored by expression. Higher values are drawn last. The shared scale saturates at 5. c, Per-class mean of log-normalized nuclear expression (color) and percentage of nuclei with positive counts (area). All views use ln(1 + 10,000 × counts / total nuclear counts). Descriptive summaries, without donor-level inference. Anonymous row indices preserve the source order.",
+  "source": "Lake et al., Nature (2023), doi:10.1038/s41586-023-05769-3. Single-nucleus RNA-seq of the Adult Human Kidney v1.0. CZ CELLxGENE Discover. https://datasets.cellxgene.cziscience.com/5dc03d39-ac5f-49e1-8630-a64d2e6e293b.h5ad"
+}

@@ -5,6 +5,12 @@ description: Plan figure briefs and blind comparisons. Design, audit and export 
 
 # BioFigWink
 
+## 2.0 执行入口
+
+新图先读[组图与改稿指南](references/pipeline.md)。用户只需提供材料、设计和科研问题。助手负责识别实验单位、核实变量、理解读图目标、选择同类分图、生成配置并执行。只追问会改变解释且无法查证的事实。CSV 用 `python scripts/assembly.py input.csv` 查结构。把确认后的设计和问题写入内部 version 2 配置，用 `python scripts/render.py job.json result`。结合参考分图和实际绘制结果复核。使用 `scripts/project.py` 管理多图和受限改稿，保留输入摘要与原分析。旧任务和领域专用路径按下文运行。
+
+检查导出 PNG、SVG、PDF、图注和 result.json。颜色警告须配合位置、直接标记或分面对照解决。实测软件、从已核实数据重绘和仅提供代码分开说明。自然语言由宿主理解，用户无需填写配置。
+
 目标是让读者第一眼找到比较对象，再看清证据与不确定性。优先遵守用户当次要求和已确认的项目规范。沿用冻结的分析、事实、条件顺序、色义和已有绘图栈。使用用户的语言简短汇报实质进展。
 
 ## 先定视觉设计

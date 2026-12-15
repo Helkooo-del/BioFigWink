@@ -1,5 +1,12 @@
 # BioFigWink changes
 
+## BioFigWink 2.0.0
+
+- Map experimental units and reader goals to 13 views across nine designs. Check pairing, missing visits, fluorescence channels, gate counts and aligned feature data. Keep the v1 job format and expand role-based selection.
+- Compose panels in millimetres. Export SVG, PDF, PNG, metadata, captions and a monochrome class key when needed. Preserve evidence across authorized style revisions.
+- Support balanced independent columns in Windows Prism and flag suspect template remnants for review. Native rendering stays optional.
+- Include job examples and updated Chinese and English portable instructions.
+
 ## BioFigWink 1.2.0
 
 - Compare identity and feature panels by observation ID, coordinates and plotted expression. The Matplotlib helper checks shared bounds, aspect, linear color limits and palette, and reports saturation counts.

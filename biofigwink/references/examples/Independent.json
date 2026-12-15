@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "design": "independent",
+  "width_mm": 89,
+  "table": "x",
+  "files": {
+    "x": "vc.csv"
+  },
+  "roles": {
+    "id": "rownames",
+    "group": "dose",
+    "value": "len"
+  },
+  "order": [
+    "0.5",
+    "1.0",
+    "2.0"
+  ],
+  "xlabel": "Vitamin C (mg/day)",
+  "ylabel": "Odontoblast length (original units)",
+  "unit": "original units",
+  "source": "R datasets ToothGrowth, ascorbic acid only.",
+  "caption": "Independent animals, one point per animal, n = 10 per dose, mean and sample SD."
+}

@@ -29,6 +29,8 @@
 
 ## 快速开始
 
+本地版 2.0.0 由助手根据问题与文件选择[九种实验设计下的十三种视图](biofigwink/references/pipeline.md)，支持组图导出和保留源数据的改稿。下列公开下载链接仍指向 v1.2.0。
+
 **[下载 v1.2.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.2.0)**　[技能安装包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.2.0/BioFigWink-1.2.0-skill.zip)　[通用指令包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.2.0/BioFigWink-1.2.0-portable.zip)　[含示例的完整源码](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.2.0.zip)
 
 | 使用环境 | 使用方式 |
@@ -117,7 +119,7 @@ Prism 为可选工具。原生自动化需使用已授权的 Windows 版 Prism �
 
 ## 验证与适用范围
 
-- **开发验证**　本次更新通过 137 项本地 Python 测试和 4 项离线指令检查。各平台结果见[持续集成记录](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)。[历次真实数据回放](benchmarks/real/README.md)记录了导出和改稿检查。
+- **开发验证**　本次更新通过 161 项本地 Python 测试和 4 项离线指令检查。各平台结果见[持续集成记录](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)。[历次真实数据回放](benchmarks/real/README.md)记录了导出和改稿检查。
 - **文献复核**　从不同期刊和图型中抽取 100 篇，由其他 AI 会话交叉复读。39 篇论文的 42 条记录有来源冲突或关键定义待核，已单独标记。采用前请核对原始分图。
 - **首稿表现**　一次单人三题盲评发现，免疫荧光图仍可能出现多余的通道色块。交付前需按最终尺寸检查通道标注。该评测仅用于发现具体问题。[盲评方法](benchmarks/reader/README.zh-CN.md)
 - **隐私与科研判断**　Python 绘图工具安装后可在本地运行。分享检查报告前请检查文件路径和样本标识。科学解释及最终审图由研究者确认。

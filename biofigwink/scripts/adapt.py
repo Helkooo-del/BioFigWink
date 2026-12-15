@@ -24,6 +24,25 @@ def choose_kind(job):
     if job.get("kind") != "auto":
         return job["kind"]
     options = [key for key, names in ROLES.items() if names <= job.keys()]
+    # Resolve existing v1 multi-file jobs by file roles and metadata together.
+    # Never assume an unlabelled table is survival or an image is a blot.
+    signatures = {
+        'blot': ({'image'}, {'lanes','orientation','image_size'}),
+        'differential': ({'data','heat','samples'}, {'conditions','gene','alpha'}),
+        'distribution': ({'data'}, {'x','y','group','palette'}),
+        'flow': ({'counts','events'}, {'sample','parent','population','transform','bounds'}),
+        'histology': ({'image'}, {'roi'}),
+        'markers': ({'data'}, {'genes','groups','units','donors'}),
+        'sensor': ({'chrono','calibration','interference'}, {'readouts'}),
+        'spatial': ({'image','data'}, {'genes','stain','image_size','diameter_px'}),
+        'structure': ({'coordinates','overview','detail'}, {'pdb','chain'}),
+        'survival': ({'data'}, {'arms','time_origin','palette'}),
+    }
+    if 'files' in job:
+        if options or 'file' in job or not isinstance(job['files'],dict):
+            raise ValueError("Mixed file and explicit roles. Resolve the design first.")
+        options = [name for name,(files,roles) in signatures.items()
+                   if files == set(job['files']) and roles <= job.keys()]
     if len(options) != 1:
         raise ValueError("Supply one unambiguous set of data roles or specify kind")
     return options[0]

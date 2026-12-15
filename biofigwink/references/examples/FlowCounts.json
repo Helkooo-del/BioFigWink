@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "width_mm": 89,
+  "design": "cytometry",
+  "files": {
+    "x": "flow-b.csv"
+  },
+  "table": "x",
+  "roles": {
+    "sample": "sample",
+    "parent": "parent",
+    "count": "count"
+  },
+  "ylabel": "CD4+ (% of CD3+)",
+  "caption": "CD4+ as a percentage of parent CD3+ events per file.",
+  "source": "White et al. FlowKit, 8_color_ICS.wsp."
+}

@@ -34,6 +34,8 @@ def safe(root, name):
 
 
 def inputs(job):
+    if job.get("version") == 2:
+        return list(dict.fromkeys(job["files"].values()))
     if "channels" in job:
         return [c["file"] for c in job["channels"]]
     if "files" in job:
@@ -61,6 +63,8 @@ def validate(spec):
         if not job.get("caption", "").strip() or not job.get("source", "").strip():
             raise ValueError("Missing caption or source for " + name)
         for key, value in job.get("palette", {}).items():
+            if job.get("version") == 2:
+                key = (job.get("key", job.get("design")), key)
             if style.setdefault(key, value) != value:
                 raise ValueError("Conflicting group color for " + key)
     for rule in spec.get("shared", []):
@@ -77,6 +81,8 @@ def fingerprint(data):
 
 def core(report):
     # Orientation and printed tick positions vary with available space.
+    if report.get("version") == 2:
+        return fingerprint([report["inputs"], report["metrics"]])
     m = json.loads(json.dumps(report["metrics"]))
     for k in ("layout", "initial_dpi", "days"):
         m.pop(k, None)
@@ -91,7 +97,14 @@ def core(report):
 
 
 def revisions(old, new, allowed):
-    permitted = {"width_mm", "caption", "xlabel", "ylabel", "change_label", "risk_table"}
+    permitted = {
+        "width_mm",
+        "caption",
+        "xlabel",
+        "ylabel",
+        "change_label",
+        "risk_table",
+    }
     changes = {}
     if old.keys() != new.keys() or any(old[k] != new[k] for k in old if k != "figures"):
         raise ValueError("Keep the project contract fixed during a revision")
@@ -106,7 +119,10 @@ def revisions(old, new, allowed):
             or k not in job
             or fingerprint(job[k]) != fingerprint(before[k])
         ]
-        if not set(modified) <= permitted or not all(
+        allowed_fields = permitted | (
+            {"labels", "palette"} if before.get("version") == 2 else set()
+        )
+        if not set(modified) <= allowed_fields or not all(
             (name, k) in allowed for k in modified
         ):
             raise ValueError(f"Unapproved changes in {name}: {modified}")

@@ -1,5 +1,7 @@
 # 可复现工具
 
+2.0 新任务优先查[组图与改稿指南](pipeline.md)。下文的 v1 任务保持兼容。
+
 在能使用所需依赖的 Python 环境运行。依赖见 [requirements.txt](../requirements.txt)。以下命令以技能目录为参照，替换为项目实际路径。运行项目脚本时把本技能的 scripts 目录加入 Python 搜索路径。输出始终落到项目目录。图形引擎使用 Matplotlib，批处理推荐 Agg。原生 R 或 Prism 任务继续用原绘图栈，按相同项目验收，勿声称已运行 Matplotlib 检查。
 
 ## 处理条件的短标签

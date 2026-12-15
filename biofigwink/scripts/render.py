@@ -652,9 +652,16 @@ def run(config, destination):
     config = Path(config).resolve()
     dest = Path(destination)
     job = json.loads(config.read_text(encoding="utf-8-sig"))
+    if job.get("version")==2:
+        if __package__:
+            from .assembly import build
+        else:
+            from assembly import build
+        return build(config, destination)
     kind = choose_kind(job)
     if job.get("version") != 1 or kind not in DRAW and kind not in VIEWS:
         raise ValueError("Unknown job type or version")
+    job["kind"] = kind
     information = plan(kind, job)
     if not all(
         isinstance(job.get(k), str) and job[k].strip() for k in ("source", "caption")
