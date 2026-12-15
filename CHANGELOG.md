@@ -1,5 +1,11 @@
 # BioFigWink changes
 
+## BioFigWink 1.2.0
+
+- Compare identity and feature panels by observation ID, coordinates and plotted expression. The Matplotlib helper checks shared bounds, aspect, linear color limits and palette, and reports saturation counts.
+- Reproduce [six kidney marker maps](examples/kidney/README.md) from the published H5AD. Keep the original embedding and cell classes.
+- Guide both portable editions through panel selection, scale disclosure and final-size review.
+
 ## BioFigWink 1.1.0
 
 [Release packages](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)　[Compare with 1.0.0](https://github.com/Helkooo-del/BioFigWink/compare/v1.0.0...v1.1.0)

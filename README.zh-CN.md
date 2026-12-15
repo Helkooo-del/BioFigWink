@@ -15,6 +15,12 @@
 
 告诉 AI 数据结构、实验设计和想让读者看懂的科学问题。BioFigWink 会引导它参考同类论文，选择合适的图型，核对数据，并按论文栏宽导出可编辑的 SVG 和 PDF。
 
+**成人肾脏中，六个标志基因分别在哪些细胞群表达？**
+
+![成人肾脏单核转录组分群与六张同坐标基因表达图](examples/kidney/kidney.png)
+
+七幅图展示同一批 172,847 个细胞核。对照左侧分群，可以看到 *LRP2* 在近端小管细胞中富集，*NPHS1* 在足细胞中富集。数据来自 [Lake 等，Nature，2023](https://doi.org/10.1038/s41586-023-05769-3)。[数据来源、色标说明和复现代码](examples/kidney/README.md)
+
 > 在哪些底物浓度下，处理组和未处理组的反应初速差距最大？
 
 ![六个实测浓度的反应初速，以及处理组与未处理组的均值差](examples/kinetics/kinetics-180.png)
@@ -23,7 +29,7 @@
 
 ## 快速开始
 
-**[下载 v1.1.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)**　[技能安装包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-skill.zip)　[通用指令包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-portable.zip)　[含示例的完整源码](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.1.0.zip)
+**[下载 v1.2.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.2.0)**　[技能安装包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.2.0/BioFigWink-1.2.0-skill.zip)　[通用指令包](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.2.0/BioFigWink-1.2.0-portable.zip)　[含示例的完整源码](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.2.0.zip)
 
 | 使用环境 | 使用方式 |
 | --- | --- |

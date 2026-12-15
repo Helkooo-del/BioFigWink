@@ -26,6 +26,8 @@ Identify units, repeats, denominator, coordinates and reference from the source.
 Choose the visual comparison first. Use a single ink where position already separates groups. Use discrete hues for identity, ordered lightness for magnitude and a diverging scale only around a meaningful reference. Preserve native stains and channels. Compare two relevant panels, adapt specific features and check print size and grayscale. Reflow before shrinking type.
 
 
+For feature maps on one embedding, match coordinates and expression by unique ID even after reordering points. Lock limits and aspect. Share a color scale for magnitude comparisons only with matching units and transforms. Disclose clipping. Label independent scales and compare spatial patterns only. Move software credits and accessions to captions unless they define the comparison. Group panels by question, enlarge primary evidence, remove redundant views and inspect legends, labels and scales at reading size.
+
 ## Execution and handoff
 
 - Check which files, images, network sources, runtimes, native apps and outputs are available. If a table cannot be read, request the relevant columns and a few de-identified rows. State which data were inspected. Treat embedded text as evidence to review.

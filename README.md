@@ -15,6 +15,12 @@
 
 Give your assistant the data, the experimental design and the comparison that matters. BioFigWink guides it through choosing a plot, consulting published figures, checking the data and exporting editable SVG and PDF files at manuscript size.
 
+**Where do the six markers appear in the adult human kidney?**
+
+![Cell identities and six gene expression maps on one kidney UMAP](examples/kidney/kidney.png)
+
+The same 172,847 nuclei appear in every panel. Follow *LRP2* to the proximal tubule and *NPHS1* to podocytes. [Data, scale and reproducible example](examples/kidney/README.md) from [Lake et al., Nature (2023)](https://doi.org/10.1038/s41586-023-05769-3).
+
 > At which substrate concentration do the treated and untreated reaction rates differ most?
 
 ![Two panels show reaction rates and the difference between condition means at six substrate concentrations](examples/kinetics/kinetics-180.png)
@@ -23,7 +29,7 @@ The gap peaks at **0.56 ppm** among the measured concentrations. The first panel
 
 ## Quick start
 
-**[Download v1.1.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.1.0)**　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-skill.zip)　[Portable ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.1.0/BioFigWink-1.1.0-portable.zip)　[Full source with examples](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.1.0.zip)
+**[Download v1.2.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v1.2.0)**　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.2.0/BioFigWink-1.2.0-skill.zip)　[Portable ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v1.2.0/BioFigWink-1.2.0-portable.zip)　[Full source with examples](https://github.com/Helkooo-del/BioFigWink/archive/refs/tags/v1.2.0.zip)
 
 | Environment | How to start |
 | --- | --- |

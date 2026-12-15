@@ -26,6 +26,12 @@ def decide(design, goal=None, files=(), *, verified=False, export_only=False, wi
         if item["design"] != design or (goal and item["goal"] != goal):
             continue
         entry = dict(item)
+        if design == "embedding":
+            entry["feature_review"] = {
+                "when": "Multiple features on one embedding",
+                "check": "For feature maps on one embedding, match coordinates and expression by unique ID even after reordering points. Lock limits and aspect. Share a color scale for magnitude comparisons only with matching units and transforms. Disclose clipping. Label independent scales and compare spatial patterns only.",
+                "helper": "scripts/feature_check.py::audit_features",
+            }
         entry["decision_rule"] = contract(design, item["goal"])
         facts = {k:v for k,v in {"width_mm":width_mm,"groups":groups,"terms":terms}.items() if v is not None}
         entry["art"] = art_direction(design, item["goal"], facts)
