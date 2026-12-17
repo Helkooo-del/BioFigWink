@@ -1,0 +1,8 @@
+{
+  "version": 4,
+  "prompt": "How does CRISPLD2 expression change between control and dexamethasone in each of four matched airway smooth muscle cell lines?",
+  "comparison": "Compare paired control and DEX expression in CPM within each cell line.",
+  "files": {"table": "expression.csv"},
+  "data": {"id": "cell", "x": "Control", "y": "DEX", "xlabel": "Control", "ylabel": "DEX", "unit": "CRISPLD2 (CPM)"},
+  "source": "GEO GSE52778, Himes et al. (2014), doi:10.1371/journal.pone.0099625. DEX, dexamethasone."
+}

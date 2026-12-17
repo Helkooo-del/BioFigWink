@@ -4,7 +4,7 @@
 <p align="center">
   <a href="README.md">English</a>&nbsp;&nbsp;
   <a href="#快速开始">快速开始</a>&nbsp;&nbsp;
-  <a href="examples/v3/README.md">真实数据图例</a>&nbsp;&nbsp;
+  <a href="examples/v4/README.md">真实数据图例</a>&nbsp;&nbsp;
   <a href="biofigwink/references/art-direction.md">绘图指南</a>&nbsp;&nbsp;
   <a href="assets/brand/README.zh-CN.md">品牌规范</a>&nbsp;&nbsp;
   <a href="LICENSE">MIT 许可</a>
@@ -20,7 +20,16 @@
 
 [实测范围、评测结果和可复用命令](biofigwink/references/verification.md)
 
-**4.0.0**　[选图、原生工具与项目返修](biofigwink/references/studio.md)　[全文到图文摘要](biofigwink/references/ga-review.md)　[MATLAB 示例](examples/native/README.md)
+**[下载 v4.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v4.0.0)**　[新版图例和可编辑源图](examples/v4/README.md)
+
+**四株细胞的表达变化方向一致吗？** 给出实验设计和数据，BioFigWink 依据细胞系编号匹配对照与处理读数。导出后，它从 SVG 读回每对端点，与原表逐一核对。右图展示分类标签如何根据实际字宽自动排版。
+
+<p align="center">
+  <a href="examples/v4/Airway.svg"><img src="examples/v4/Airway.png" width="41%" alt="Paired CRISPLD2 expression from GSE52778"></a>
+  <a href="examples/v4/PBMC.svg"><img src="examples/v4/PBMC.png" width="51%" alt="PBMC3k cell counts with adaptive labels"></a>
+</p>
+
+[选图、原生工具与项目返修](biofigwink/references/studio.md)　[全文到图文摘要](biofigwink/references/ga-review.md)　[MATLAB 示例](examples/native/README.md)
 
 **同一批肾脏细胞核，怎样同时看清细胞类型、基因定位和标志物特异性？**
 
@@ -53,7 +62,7 @@ git clone https://github.com/Helkooo-del/BioFigWink.git
 cd BioFigWink
 python -m pip install -r biofigwink/requirements.txt
 python biofigwink/scripts/doctor.py
-python biofigwink/scripts/render.py examples/geo/paired-v3.json geo-output
+python biofigwink/scripts/studio.py render examples/v4/request.json geo-output
 python biofigwink/scripts/render.py biofigwink/references/overview-example/job.json abstract-output
 ```
 

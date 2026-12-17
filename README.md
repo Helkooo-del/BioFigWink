@@ -4,7 +4,7 @@
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a>&nbsp;&nbsp;
   <a href="#quick-start">Quick start</a>&nbsp;&nbsp;
-  <a href="examples/v3/README.md">Figure gallery</a>&nbsp;&nbsp;
+  <a href="examples/v4/README.md">Figure gallery</a>&nbsp;&nbsp;
   <a href="biofigwink/references/art-direction.md">Design guide</a>&nbsp;&nbsp;
   <a href="assets/brand/README.md">Brand</a>&nbsp;&nbsp;
   <a href="LICENSE">MIT license</a>
@@ -20,7 +20,16 @@ Give your AI assistant the data, the experimental design and the question your f
 
 [Verified workflows, measurement limits and evaluation](biofigwink/references/verification.md)
 
-**4.0.0**　[Studio and revision guide](biofigwink/references/studio.md)　[Adapters](biofigwink/references/adapter.md)　[Graphical abstracts](biofigwink/references/ga-review.md)　[MATLAB example](examples/native/README.md)
+**[Download v4.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v4.0.0)**　[New gallery and editable figures](examples/v4/README.md)
+
+**Does expression change in the same direction in all four cell lines?** BioFigWink matches control and treated measurements by cell line, then checks the exported SVG endpoints against the input table. The second example fits cell-type labels to the available space at print size.
+
+<p align="center">
+  <a href="examples/v4/Airway.svg"><img src="examples/v4/Airway.png" width="41%" alt="Paired CRISPLD2 expression from GSE52778"></a>
+  <a href="examples/v4/PBMC.svg"><img src="examples/v4/PBMC.png" width="51%" alt="PBMC3k cell counts with adaptive labels"></a>
+</p>
+
+[Studio and revision guide](biofigwink/references/studio.md)　[Adapters](biofigwink/references/adapter.md)　[Graphical abstracts](biofigwink/references/ga-review.md)　[MATLAB example](examples/native/README.md)
 
 **Which kidney cell types express these four genes?**
 
@@ -53,7 +62,7 @@ git clone https://github.com/Helkooo-del/BioFigWink.git
 cd BioFigWink
 python -m pip install -r biofigwink/requirements.txt
 python biofigwink/scripts/doctor.py
-python biofigwink/scripts/render.py examples/geo/paired-v3.json geo-output
+python biofigwink/scripts/studio.py render examples/v4/request.json geo-output
 python biofigwink/scripts/render.py biofigwink/references/overview-example/job.json abstract-output
 ```
 
