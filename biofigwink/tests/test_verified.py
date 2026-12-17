@@ -1,6 +1,9 @@
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+import matplotlib as mpl
+from matplotlib import font_manager
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -15,6 +18,15 @@ import pandas as pd
 
 class Verified(unittest.TestCase):
     def setUp(self):
+        # Exercise geometry and data checks on runners without proprietary fonts.
+        try:
+            font_manager.findfont("Arial", fallback_to_default=False)
+        except ValueError:
+            self.enterContext(mpl.rc_context({
+                "font.family": "DejaVu Sans", "font.size": 7,
+                "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
+            }))
+            self.enterContext(patch("plates.publication.apply_style"))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.p = Path(self.tmp.name)

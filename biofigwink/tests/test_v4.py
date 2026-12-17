@@ -1,4 +1,7 @@
 import unittest
+from unittest.mock import patch
+import matplotlib as mpl
+from matplotlib import font_manager
 import sys
 import json
 from pathlib import Path
@@ -12,6 +15,15 @@ import studio, manuscript, source_bridge, matlab_bridge, figure_check
 
 class Studio(unittest.TestCase):
     def setUp(self):
+        # Exercise geometry and data checks on runners without proprietary fonts.
+        try:
+            font_manager.findfont("Arial", fallback_to_default=False)
+        except ValueError:
+            self.enterContext(mpl.rc_context({
+                "font.family": "DejaVu Sans", "font.size": 7,
+                "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
+            }))
+            self.enterContext(patch("plates.publication.apply_style"))
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.p = Path(tmp.name)
