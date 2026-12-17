@@ -1,0 +1,111 @@
+"""Measure labels at print scale and fingerprint exported plotting primitives."""
+import numpy as np
+from matplotlib.collections import PathCollection,LineCollection
+from matplotlib.text import Text
+from hashlib import sha256
+from itertools import combinations
+
+def swarm(ax,artist,center):
+    xy=artist.get_offsets().copy()
+    scale=artist.get_sizes()[0]**.5*ax.figure.dpi/72
+    xp,yp=ax.transData.transform(xy).T
+    unit=abs(ax.transData.transform((1,0))[0]-ax.transData.transform((0,0))[0])
+    if not unit:return 0
+    radius=scale*1.07
+    last={}
+    overlaps=0
+    for i,y in enumerate(yp):
+        preferred=(1 if i%2 else -1)
+        candidates=[side*(radius*.64+step*radius) for step in range(max(1,int(unit*.42/radius+.36))) for side in (preferred,-preferred)]
+        x=min(candidates,key=lambda a:last.get(a,-1e20))
+        if y-last.get(x,-1e20)<radius:overlaps+=1
+        last[x]=y
+        xy[i,0]=center+x/unit
+    artist.set_offsets(xy)
+    return overlaps
+
+def measure(fig):
+    fig.canvas.draw()
+    renderer=fig.canvas.get_renderer()
+    hidden=set()
+    # Locators include guard ticks outside the plotted range. Only score drawn labels.
+    for ax in fig.axes:
+        for axis in (ax.xaxis, ax.yaxis):
+            live=set(axis._update_ticks()) if ax.get_visible() and ax.axison and axis.get_visible() else set()
+            for tick in axis.get_major_ticks()+axis.get_minor_ticks():
+                if tick not in live or not tick.get_visible():
+                    hidden.update([tick.label1,tick.label2])
+            if not ax.axison or not axis.get_visible():
+                hidden.update([axis.label,axis.offsetText])
+    labels=[]
+    outside=[]
+    for text in fig.findobj(Text):
+        if text in hidden or not text.get_visible() or not text.get_text().strip() or (text.axes and not text.axes.get_visible()):continue
+        box=text.get_window_extent(renderer)
+        if box.width<1 or box.height<1:continue
+        if min(box.x0,box.y0,fig.bbox.width-box.x1,fig.bbox.height-box.y1)<-1:outside.append(text.get_text())
+        labels.append((text,box))
+    hits=[]
+    for (a,b),(c,d) in combinations(labels,2):
+        w=min(b.x1,d.x1)-max(b.x0,d.x0)
+        h=min(b.y1,d.y1)-max(b.y0,d.y0)
+        if w>1 and h>1 and w*h>.12*min(b.width*b.height,d.width*d.height):
+            hits.append([a.get_text(),c.get_text()])
+    return dict(collision_candidates=hits,overflow=outside,labels=len(labels),height_mm=round(fig.get_figheight()*25.4,2))
+
+def proof(fig,j):
+    trials=[measure(fig)]
+    def count(t):return len(t['collision_candidates'])+2*len(t['overflow'])
+    h=fig.get_figheight()
+    initial=[(ax,ax.get_position().frozen()) for ax in fig.axes]
+    labels=[t for ax in fig.axes for t in ax.get_xticklabels() if len(t.get_text())>2 and t.get_rotation()==0]
+    if count(trials[0]) and fig.get_layout_engine() and not set(j['files'])&{'image','pdb','other'}:
+        for step in (1,2):
+            fig.set_figheight(h*(1+.13*step))
+            if step==2:
+                for label in labels:label.set_rotation(50)
+            trials.append(measure(fig))
+            if not count(trials[-1]):break
+        best=min(range(len(trials)),key=lambda i:count(trials[i]))
+        if best!=len(trials)-1:
+            for label in labels:label.set_rotation(0)
+            fig.set_figheight(h*(1+.13*best))
+            for ax,pos in initial:ax._set_position(pos)
+            fig.canvas.draw()
+    marks={}
+    crowding=0
+    for ai,ax in enumerate(fig.axes):
+        artists=[*ax.lines,*ax.collections,*ax.images,*ax.patches]
+        for n,a in enumerate(artists):
+            if not a.get_visible():continue
+            ident=f'bfw-{ai}-{n}'
+            if a.get_gid() is None:a.set_gid(ident)
+            row=dict(kind=type(a).__name__,raster=bool(a.get_rasterized()))
+            arr=None
+            if isinstance(a,PathCollection):
+                if j['family']=='column' and len(a.get_offsets()):
+                    crowding+=swarm(ax,a,round(float(np.median(np.asarray(a.get_offsets())[:,0]))))
+                arr=a.get_offsets()
+            elif isinstance(a,LineCollection):arr=np.vstack(a.get_segments()) if len(a.get_segments()) else None
+            elif hasattr(a,'get_xydata'):arr=a.get_xydata()
+            elif hasattr(a,'get_array'):arr=a.get_array()
+            if arr is not None:
+                row.update(shape=list(arr.shape),digest=sha256(np.ascontiguousarray(arr).tobytes()).hexdigest())
+            marks[a.get_gid()]=row
+    return dict(trials=trials,final=measure(fig),marks=marks,crowded_points=crowding)
+
+def crosscheck(svg,folder,m):
+    from pypdf import PdfReader
+    from PIL import Image
+    ids={node.get('id') for node in svg.iter()}
+    marks=m.get('print',{}).get('marks',{})
+    unmatched=[k for k,v in marks.items() if k not in ids and not v['raster']]
+    page=PdfReader(folder/'figure.pdf').pages[0]
+    page_text=page.extract_text() or ''
+    labels=[''.join(t.itertext()) for t in svg.findall('.//{*}text')]
+    norm=lambda x:''.join(x.split()).replace('−','-')
+    with Image.open(folder/'figure.png') as im:
+        dpi=[round(px*72/float(pt),1) for px,pt in zip(im.size,[page.mediabox.width,page.mediabox.height])]
+    if min(dpi)<299 or abs(dpi[0]-dpi[1])>3:raise ValueError("Export geometry or resolution mismatch")
+    return dict(pdf_live_text=bool(page_text.strip()),png_effective_dpi=dpi,unmatched_text=[t for t in labels if norm(t) not in norm(page_text)],svg_groups_matched=len(set(marks)&ids),unresolved_groups=unmatched)
+

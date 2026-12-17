@@ -111,7 +111,16 @@ def _source_list(rule, facts):
     rows = list(rule["sources"])
     if words:
         rows.sort(key=lambda row: -len(_keywords()[row["id"]] & words))
-    return [dict(r, property=rule["property"], avoid=rule["avoid"]) for r in rows]
+    return [
+        dict(
+            r,
+            property=rule["property"],
+            avoid=rule["avoid"],
+            basis=rule["basis"],
+            requires=list(rule["requires"]),
+        )
+        for r in rows
+    ]
 
 
 def _conflicts(family, view, facts):
@@ -197,6 +206,23 @@ def select(family, view, facts=None):
     problems = _conflicts(family, view, facts)
     reasons = []
     refs = []
+    if rule:
+        for key in rule["requires"]:
+            if facts.get(key) is False and f"{key}=False" not in problems:
+                problems.append(f"{key}=False")
+        if rule["basis"] == "analogy" and facts.get("allow_analogy") is False:
+            reasons.append("Cross-view styling disabled by the project.")
+            rule = None
+    locks = facts.get("style_locks", ())
+    if not isinstance(locks, (list, tuple, set)) or not set(locks) <= {
+        "aspect",
+        "tick_angle",
+        "point_area_pt2",
+        "line_width_pt",
+        "scheme",
+        "cmap",
+    }:
+        raise ValueError("style_locks must list supported style attributes")
     categorical = view in _CATEGORICAL.get(family, "").split()
     s = {
         "point_area_pt2": 8.0,
@@ -224,13 +250,17 @@ def select(family, view, facts=None):
         )
     elif rule:
         refs = _source_list(rule, facts)
-        s.update(rule["changes"])
+        s.update({k: v for k, v in rule["changes"].items() if k not in locks})
+        if rule["basis"] == "analogy":
+            reasons.append(
+                "Visual analogy only. Preserve the reader’s measurements and analysis."
+            )
         reasons.append(rule["property"])
         if len(refs) == 1:
             reasons.append(
                 "Single-paper precedent. Limit reuse to the stated visual property."
             )
-    else:
+    elif not reasons:
         reasons.append(
             "No approved analogy for this exact view. Use reader conventions."
         )
@@ -239,7 +269,7 @@ def select(family, view, facts=None):
         fitted["scheme"] = None
         default["scheme"] = None
         reasons.append("Preserve the project color constraint.")
-    if facts.get("cmap_locked"):
+    if facts.get("cmap_locked") or facts.get("monochrome"):
         fitted["cmap"] = None
         reasons.append("Preserve the measured scale.")
     if categorical and n > 16:
@@ -271,5 +301,6 @@ def select(family, view, facts=None):
         "reasons": reasons,
         "changes": changes,
         "conflicts": problems,
-        "basis": "blocked" if problems else "panel" if refs else "engineering",
+        "basis": "blocked" if problems else rule["basis"] if refs else "engineering",
+        "requires": list(rule["requires"]) if rule else [],
     }

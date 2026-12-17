@@ -123,7 +123,7 @@ def intent(q, files, o, d):
 
     cols = set(d) if d is not None else set()
     if "pdb" in files:
-        if has("残基对|两两|每个残基.*(多少|个数)|contact map"):
+        if has("残基对|两两|每个残基.*(多少|个数)|contact map|任意两个残基|非相邻接触"):
             return "contact"
         if has("夹角|虚拟角|bond angle"):
             return "geometry"
@@ -142,7 +142,7 @@ def intent(q, files, o, d):
         return pick(
             "cytometry",
             (
-                "信号区间|通道.*频数|单个|单一|单通道|一个通道|哪个强度|峰|累积|累计|边际分布|只看|一维|第一通道|single.channel|univariat|first channel",
+                "各强度区间|信号区间|通道.*频数|单个|单一|单通道|一个通道|哪个强度|峰|累积|累计|边际分布|只看|一维|第一通道|single.channel|univariat|first channel",
                 "channel",
             ),
         )
@@ -188,7 +188,7 @@ def intent(q, files, o, d):
         return pick(
             "volcano",
             (
-                "最小的|排序|排名|排在|最强|最大|极端|前[几十百0-9]|两端|名次|top |rank|strongest",
+                "各排前|最小的|排序|排名|排在|最强|最大|极端|前[几十百0-9]|两端|名次|top |rank|strongest",
                 "ranking",
             ),
             (
@@ -219,7 +219,7 @@ def intent(q, files, o, d):
                 "forest",
             ),
             (
-                "找全|被选为|覆盖人群|真实阳性|精确率|查准|查全|阳性预测|召回|命中|富集|前.*%|precision|recall|lift|gain",
+                "真正患病|覆盖全部|找全|被选为|覆盖人群|真实阳性|精确率|查准|查全|阳性预测|召回|命中|富集|前.*%|precision|recall|lift|gain",
                 "precision",
             ),
             (
@@ -232,7 +232,7 @@ def intent(q, files, o, d):
             ),
         )
     if "id" in cols and not o.get("y") and len(cols) >= 4:
-        if has("相对表达模式|聚类|归类|同步升高"):
+        if has("相对表达模式|聚类|归类|同步升高|各自相对自身|按变化模式"):
             return "cluster"
         return pick(
             "cluster",
@@ -261,7 +261,7 @@ def intent(q, files, o, d):
     ):
         return "standard"
     if o.get("id") and o.get("x"):
-        if has("变化.*平均|平均.*变化量|增减量.*关系|相对.*起始值"):
+        if d[o["id"]].is_unique and has("变化.*平均|平均.*变化量|增减量.*关系|相对.*起始值|基线.*(增加量|减少量|增量)"):
             return "change"
         if (
             not o.get("unit")
@@ -269,7 +269,7 @@ def intent(q, files, o, d):
             and not has("峰|药代|血药|最高.*浓度|暴露|auc")
         ):
             return "dose"
-        if has("缺测.*(留|断)|随.*龄.*变"):
+        if has("缺测.*(留|断)|随.*龄.*变|日龄变化|纵向轨迹|逐时点|随时间变化"):
             return "trajectory"
         if has("药代|暴露|达峰|峰值|峰浓度|最大浓度|血药|峰时间|auc|peak|exposure"):
             return "kinetics"
@@ -371,7 +371,7 @@ def choose(k, q, o, n):
         "dose": ["", "平均|总体|均值|mean", "增量|相邻|increment"],
         "histogram": ["", "比例|频率|占比|百分比|fraction", "合并|pooled"],
         "ecdf": ["", "超过|高于|above", "分位|quantile"],
-        "cytometry": ["", "等高|轮廓|contour", "边缘|边际|margin"],
+        "cytometry": ["", "平滑|等高|轮廓|contour", "边缘|边际|margin"],
         "channel": ["", "累计|累积|cumul", "峰|peak"],
         "parent": ["", "嵌套|层级|nested", "绝对|事件数|计数|负荷|load"],
         "identity": ["", "分开|分面|分别|facet|separate", "聚焦|突出|高亮|focus"],
@@ -381,13 +381,13 @@ def choose(k, q, o, n):
             "两个|两种|两基因|并排|two|both",
             "共现|同时阳性|coincident",
         ],
-        "markers": ["", "特异|specific", "只.*检出|仅.*阳性|detection only"],
+        "markers": ["", "特异|specific", "只.*检出|仅.*阳性|能检测到.*占多少|detection only"],
         "composition": ["", "绝对|多少|数量|计数|counts", "优势|dominance"],
         "spatial": ["", "坐标|位置分布|location", "分别|并列|两种|split"],
         "coexpression": ["", "比值|平衡|差值|偏向|balance", "关系|相关|relationship"],
         "volcano": [
             "",
-            "双阈值|倍数阈值|效应阈值|同时.*阈值|effect cutoff",
+            "双阈值|至少.*倍|倍数阈值|效应阈值|同时.*阈值|effect cutoff",
             "密度|拥挤|density",
         ],
         "ma": ["", "分层|区间|分箱|bands", "离散|波动|dispersion"],
@@ -398,7 +398,7 @@ def choose(k, q, o, n):
         ],
         "ranking": ["", "全部|整体|全体|waterfall", "两端|双尾|tails"],
         "pca": ["", "方差|贡献率|解释|variance", "载荷|驱动|loading"],
-        "cluster": ["", "列聚|样本聚|column", "原始读数|原始表达|raw"],
+        "cluster": ["", "列聚|样本聚|column", "量级差异|原始读数|原始表达|raw"],
         "similarity": ["", "距离|distance", "树|tree"],
         "intersection": ["", "共有|包含|inclusive", "相似|jaccard"],
         "survival": [
@@ -408,7 +408,7 @@ def choose(k, q, o, n):
             "累积风险|hazard",
         ],
         "followup": ["", "逐个|个体|rug", "退出|exit"],
-        "roc": ["", "随阈值|阈值变化|threshold", "约登|youden"],
+        "roc": ["", "随阈值|阈值变化|调高.*阈值|threshold", "约登|youden"],
         "calibration": ["", "偏差|误差|error", "累计|累积|cumulative"],
         "classification": ["", "比率|百分|比例|rates", "分数分布|scores"],
         "forest": ["", "预测.*实际|预测.*观察|observed", "残差|residual"],
@@ -419,8 +419,8 @@ def choose(k, q, o, n):
             "原图.*局部|定位|上下文|全景.*放大|context",
         ],
         "profile": ["", "纵|上下|垂直|vertical", "范围|包络|envelope"],
-        "pixels": ["", "空间|位置|spatial", "尾部|饱和|tails"],
-        "blot": ["", "原图|定位|全图|完整.*膜|linked", "投影|projection"],
+        "pixels": ["", "空间|位置|spatial", "尾部|饱和|超过阈值|tails"],
+        "blot": ["", "原膜|原图|定位|全图|完整.*膜|linked", "投影|projection"],
         "registration": ["", "叠加|合并|重叠|融合|merge|overlay", "相关|联合|joint"],
         "backbone": ["", "视角|多面|views", "端点|两端|ends"],
         "residue": ["", "距离|distances", "最近|nearest"],
@@ -428,7 +428,7 @@ def choose(k, q, o, n):
         "geometry": ["", "角度|弯|夹角|bend", "扭|二面角|torsion"],
         "response": ["", "相对起点|基线|change", "速率|导数|斜率|slope"],
         "standard": ["", "灵敏|斜率|sensitivity", "残差|偏离|residual"],
-        "cycle": ["", "分支|分开|branch", "顺序.*变化|采集序号|history"],
+        "cycle": ["", "分支|分开|branch", "顺序.*变化|采集序号|采样顺序|history"],
         "variability": ["", "自相关|滞后|lag", "相邻|增量|increment"],
         "kinetics": ["", "时间|何时|time of peak", "暴露|面积|auc|exposure"],
     }
@@ -834,6 +834,8 @@ def readback(folder, j, r):
     import xml.etree.ElementTree as ET
 
     svg = ET.parse(folder / "figure.svg").getroot()
+    if __package__:from .printproof import crosscheck
+    else:from printproof import crosscheck
     tags = ["".join(x.itertext()) for x in svg.findall(".//{*}text")]
     palette = j["_v4"]["palette"]
     raw = (folder / "figure.svg").read_text(encoding="utf8").lower()
@@ -851,6 +853,7 @@ def readback(folder, j, r):
         )
     return dict(
         svg_labels=tags,
+        crosscheck=crosscheck(svg,folder,r["metrics"]),
         vector_colors=[c for c in palette if c.lower() in raw],
         raster_layers=len(svg.findall(".//{*}image")),
         width_mm=j["width_mm"],

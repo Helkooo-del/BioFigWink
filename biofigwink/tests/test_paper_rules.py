@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import library_views
-import paper_rules
+import library_views  # noqa: E402
+import paper_rules  # noqa: E402
 
 
 class PaperRules(unittest.TestCase):
@@ -29,7 +29,7 @@ class PaperRules(unittest.TestCase):
                     self.assertTrue(decision["reasons"])
                     self.assertFalse(decision["conflicts"])
                     self.assertGreater(decision["style"]["aspect"], 0)
-                    if decision["basis"] == "panel":
+                    if decision["basis"] in ("panel", "analogy"):
                         uses_panels.add((family, view))
                         self.assertTrue(decision["changes"])
                         self.assertTrue(decision["references"])
@@ -87,9 +87,9 @@ class PaperRules(unittest.TestCase):
             self.assertTrue(d["conflicts"])
             self.assertFalse(d["references"] or d["palette"])
         for family, view in (
-            ("volcano", "density"),
-            ("feature", "coincident"),
-            ("cluster", "raw"),
+            ("cycle", "loop"),
+            ("registration", "merge"),
+            ("contact", "binary"),
         ):
             d = paper_rules.select(family, view, {"terms": ["UMAP", "expression"]})
             self.assertEqual(d["basis"], "engineering")
@@ -100,8 +100,68 @@ class PaperRules(unittest.TestCase):
             ("field", "full", {"roi": False}),
         ):
             self.assertEqual(
-                paper_rules.select(family, view, facts)["basis"], "engineering"
+                paper_rules.select(family, view, facts)["basis"],
+                "analogy" if family == "cluster" else "engineering",
             )
+
+    def test_all_transfers_have_a_veto_and_traceable_sources(self):
+        records = {
+            r["id"]: r
+            for r in json.loads((ROOT / "references/regions.json").read_bytes())[
+                "records"
+            ]
+        }
+        for (family, view), rule in paper_rules._rules().items():
+            with self.subTest(family=family, view=view):
+                self.assertIn(f"{family}.{view}", rule["scope"])
+                self.assertTrue(rule["requires"])
+                for condition in rule["requires"]:
+                    bad = paper_rules.select(family, view, {condition: False})
+                    self.assertEqual(bad["basis"], "blocked")
+                    self.assertFalse(bad["references"] or bad["changes"])
+                for source in rule["sources"]:
+                    self.assertEqual(
+                        records[source["id"]]["figure_sha256"], source["image_sha256"]
+                    )
+                    self.assertRegex(source["caption_sha256"], r"^[a-f0-9]{64}$")
+                    self.assertTrue(
+                        source["url"].endswith(source["locator"].replace("#", "/#"))
+                    )
+                pure = paper_rules.select(
+                    family, view, {"allow_analogy": False, "groups": 3}
+                )
+                self.assertEqual(
+                    pure["basis"],
+                    "panel" if rule["basis"] == "panel" else "engineering",
+                )
+                if rule["basis"] == "analogy":
+                    self.assertFalse(pure["references"] or pure["changes"])
+                locked = paper_rules.select(
+                    family, view, {"groups": 3, "style_locks": list(rule["changes"])}
+                )
+                self.assertEqual(locked["basis"], "engineering")
+                self.assertFalse(locked["references"] or locked["changes"])
+
+    def test_partial_color_lock_and_isolation(self):
+        held = paper_rules.select("cluster", "raw", {"monochrome": True})
+        self.assertIsNone(held["style"]["cmap"])
+        self.assertIn("aspect", held["changes"])
+        held["references"][0]["requires"].clear()
+        self.assertTrue(
+            paper_rules.select("cluster", "raw")["references"][0]["requires"]
+        )
+        self.assertFalse(
+            paper_rules.select("change", "baseline", {"nonzero_baseline": False})[
+                "conflicts"
+            ]
+        )
+        self.assertTrue(
+            paper_rules.select("change", "percent", {"nonzero_baseline": False})[
+                "conflicts"
+            ]
+        )
+        with self.assertRaises(ValueError):
+            paper_rules.select("identity", "focus", {"style_locks": ["values"]})
 
     def test_appearance_is_contextual(self):
         dense = paper_rules.select(

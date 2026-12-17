@@ -10,14 +10,20 @@
         "doi": "10.1016/j.ccell.2020.06.005",
         "figure": 5,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7472556/#F5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7472556/#F5",
+        "locator": "PMC7472556#F5",
+        "image_sha256": "8e09e6aa6fca3e9acc6e18c89c803837405f051b4ac1cd6d9b90725b0387ab28",
+        "caption_sha256": "edd9bbd9837f14f70ab2dae8433212160d0a5b32af9fdd571cd72f0fb062dc54"
       },
       {
         "id": 602,
         "doi": "10.1038/s41590-022-01208-z",
         "figure": 4,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9174055/#Fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9174055/#Fig4",
+        "locator": "PMC9174055#Fig4",
+        "image_sha256": "422ce78a405ed8ccb93137a8d89f836da1a6562627f359f1da728ac8c344260a",
+        "caption_sha256": "3a833fb78d94e9febc965ff7142dd7693f3f6cb9404d9305eebb9777cc7e1d06"
       }
     ],
     "property": "Keep individual points legible on either side of the centered summary.",
@@ -26,7 +32,14 @@
       "point_area_pt2": 10.0,
       "line_width_pt": 0.8,
       "aspect": 0.88
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "column.mean_sd"
+    ],
+    "requires": [
+      "independent"
+    ]
   },
   {
     "family": "column",
@@ -39,7 +52,10 @@
         "doi": "10.1038/s41590-022-01208-z",
         "figure": 4,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9174055/#Fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9174055/#Fig4",
+        "locator": "PMC9174055#Fig4",
+        "image_sha256": "422ce78a405ed8ccb93137a8d89f836da1a6562627f359f1da728ac8c344260a",
+        "caption_sha256": "3a833fb78d94e9febc965ff7142dd7693f3f6cb9404d9305eebb9777cc7e1d06"
       }
     ],
     "property": "Use horizontal separation for measurements with similar values.",
@@ -47,7 +63,14 @@
     "changes": {
       "point_area_pt2": 9.5,
       "aspect": 0.85
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "column.median_range"
+    ],
+    "requires": [
+      "independent"
+    ]
   },
   {
     "family": "grouped",
@@ -60,14 +83,20 @@
         "doi": "10.1016/j.cmet.2020.05.004",
         "figure": 2,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7267778/#fig2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7267778/#fig2",
+        "locator": "PMC7267778#fig2",
+        "image_sha256": "b4802cfe8b054e8f404c4d4fb53581b494b099e4001cf32c0b1b4bb231c5c05d",
+        "caption_sha256": "f036107b1a26f554d11a874f74982c20cee76d80dd30af925b688c8828bed809"
       },
       {
         "id": 963,
         "doi": "10.1016/j.immuni.2021.04.007",
         "figure": 4,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8116309/#fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8116309/#fig4",
+        "locator": "PMC8116309#fig4",
+        "image_sha256": "f0ca475a57b22af1c68b427243b899592b8b4e5b637f1c6d830f20781134d83d",
+        "caption_sha256": "457f02a9ef5867a08ced2404d85dca071397cee9d51d969b0f133a6b26b306b0"
       }
     ],
     "property": "Repeat the two group colors and their order across each block.",
@@ -75,7 +104,14 @@
     "changes": {
       "scheme": "block",
       "aspect": 0.75
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "grouped.bars"
+    ],
+    "requires": [
+      "independent"
+    ]
   },
   {
     "family": "box",
@@ -88,14 +124,20 @@
         "doi": "10.1038/s41593-024-01634-2",
         "figure": 5,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11156583/#Fig5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11156583/#Fig5",
+        "locator": "PMC11156583#Fig5",
+        "image_sha256": "4631952b3c58fa1ab6e18e1a0758c2b36f7e6c2a8126da03f7c75c86b742a8fc",
+        "caption_sha256": "9be42b59fd0e682500a95fc95d3ec69b877d137a9aebc10a410a41df43f89009"
       },
       {
         "id": 862,
         "doi": "10.1038/s41588-025-02168-4",
         "figure": 2,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12081298/#Fig2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12081298/#Fig2",
+        "locator": "PMC12081298#Fig2",
+        "image_sha256": "323e960c6466c77afd78b19a218ab3e91bd914677f95c546a20091afabcb75fc",
+        "caption_sha256": "45444009adfd7eaed6a781abaf29631b105d9087b767f544de1da7358e82decd"
       }
     ],
     "property": "Use fine outlines so the median and distribution remain distinguishable.",
@@ -103,7 +145,14 @@
     "changes": {
       "line_width_pt": 0.68,
       "aspect": 0.85
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "box.quartiles"
+    ],
+    "requires": [
+      "independent"
+    ]
   },
   {
     "family": "violin",
@@ -116,14 +165,20 @@
         "doi": "10.1016/j.molcel.2025.02.012",
         "figure": 4,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12052203/#F4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12052203/#F4",
+        "locator": "PMC12052203#F4",
+        "image_sha256": "6d484d92468fd4f1114af8220da5812967428e3c773bc5a9d5e92951849f1adc",
+        "caption_sha256": "6719a9caa7f7dac46718bce9ae5726518a7eea49c0a34e4fa3188beb7bf493fc"
       },
       {
         "id": 639,
         "doi": "10.1126/scitranslmed.ade9078",
         "figure": 2,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10243212/#F2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10243212/#F2",
+        "locator": "PMC10243212#F2",
+        "image_sha256": "00505ee238d943d11af2ba8d22e796aa538bb5ccefbc64539d60761b9c0b763d",
+        "caption_sha256": "84e030f214fd2334ed6be54dfe63640cb493d30d00a912153bfb728b31fd02b3"
       }
     ],
     "property": "Leave vertical space for distribution tails and separate group silhouettes.",
@@ -131,7 +186,14 @@
     "changes": {
       "aspect": 0.84,
       "scheme": "distribution"
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "violin.density"
+    ],
+    "requires": [
+      "independent"
+    ]
   },
   {
     "family": "violin",
@@ -144,7 +206,10 @@
         "doi": "10.1016/j.molcel.2023.02.011",
         "figure": 3,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10114495/#fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10114495/#fig3",
+        "locator": "PMC10114495#fig3",
+        "image_sha256": "3ac9bdcdeabe9c9cd48ac3988dffee94677ee4d1b70d09bf3129df8268853b85",
+        "caption_sha256": "8cbfebe2ffab3c3ec24756ae54fa44d883a7016d180c874dda8ef71eac39f30d"
       }
     ],
     "property": "Reserve one side of each density for small individual marks.",
@@ -153,7 +218,14 @@
       "aspect": 0.88,
       "point_area_pt2": 5.5,
       "scheme": "distribution"
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "violin.rain"
+    ],
+    "requires": [
+      "independent"
+    ]
   },
   {
     "family": "association",
@@ -166,14 +238,20 @@
         "doi": "10.1038/s41551-024-01201-x",
         "figure": 5,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11310081/#Fig5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11310081/#Fig5",
+        "locator": "PMC11310081#Fig5",
+        "image_sha256": "ed82eda32bf851513782560a384b6de24e692e7865be3be13a310422c4ca4d20",
+        "caption_sha256": "9959531096f231c958fa8a38063b17c8cabee4b87d1d26f0fc32dba5ea28a3d0"
       },
       {
         "id": 1015,
         "doi": "10.1038/s43018-024-00787-0",
         "figure": 5,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11424488/#Fig5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11424488/#Fig5",
+        "locator": "PMC11424488#Fig5",
+        "image_sha256": "7f0a3dc0b8da163ca9e6905003bd1764e9637349032469f6652a2d2145e193fd",
+        "caption_sha256": "e1f378f7b2926bdef34a2578d8aca6b6934b40a6591ca9f50256d5e85f48294c"
       }
     ],
     "property": "Use compact points to preserve overlap and edge observations.",
@@ -181,7 +259,14 @@
     "changes": {
       "point_area_pt2": 6.5,
       "aspect": 0.81
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "association.scatter"
+    ],
+    "requires": [
+      "matched"
+    ]
   },
   {
     "family": "association",
@@ -194,7 +279,10 @@
         "doi": "10.1038/s41587-025-02663-3",
         "figure": 4,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13090125/#Fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13090125/#Fig4",
+        "locator": "PMC13090125#Fig4",
+        "image_sha256": "94a7c2987cb8f98f7db869995d0b64c55fda1a5dc69169b0b49c962a5fa9f96c",
+        "caption_sha256": "ab3ef03e7eae331aa5539de7296b35ea2b8ecf767eac898389fe7b015062339e"
       }
     ],
     "property": "Use a square count field with a distinct sequential key.",
@@ -202,7 +290,14 @@
     "changes": {
       "cmap": "cividis",
       "aspect": 0.98
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "association.hex"
+    ],
+    "requires": [
+      "matched"
+    ]
   },
   {
     "family": "paired",
@@ -215,14 +310,20 @@
         "doi": "10.1016/j.cmet.2024.02.009",
         "figure": 2,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010431/#F2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010431/#F2",
+        "locator": "PMC12010431#F2",
+        "image_sha256": "39fa22f1cf5af341caf8a010d957a5fc82cf788b140fad797093eb2cc8547386",
+        "caption_sha256": "a7e3a79bf20b03fa2f98ed2d587c6255ba0cfd2281357b500b16a999243992ec"
       },
       {
         "id": 248,
         "doi": "10.1016/j.cmet.2023.02.008",
         "figure": 6,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10028225/#fig6"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10028225/#fig6",
+        "locator": "PMC10028225#fig6",
+        "image_sha256": "a64dd0b066de76d72910ade7f88539a38c6b02c3223826218fda3effeefa6812",
+        "caption_sha256": "13e232104333832967e240f2cb4609412318640e0dc4baa7c066d650f0f7f0a2"
       }
     ],
     "property": "Keep one thin segment per matched unit behind both endpoints.",
@@ -231,7 +332,14 @@
       "point_area_pt2": 8.5,
       "line_width_pt": 0.6,
       "aspect": 0.97
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "paired.slope"
+    ],
+    "requires": [
+      "matched"
+    ]
   },
   {
     "family": "trajectory",
@@ -244,21 +352,30 @@
         "doi": "10.1016/j.xcrm.2025.102055",
         "figure": 3,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12047500/#fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12047500/#fig3",
+        "locator": "PMC12047500#fig3",
+        "image_sha256": "5631ec7d2f3ef5bb2934175739f5210cadd3a8075916c6a718a88b6c819b4ef5",
+        "caption_sha256": "b40af102d79a6930c65c5de795681d268db22f1968437317c0a073fe33213ff1"
       },
       {
         "id": 1065,
         "doi": "10.1016/j.immuni.2019.12.007",
         "figure": 4,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7369640/#fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7369640/#fig4",
+        "locator": "PMC7369640#fig4",
+        "image_sha256": "d3a68c6d8d5dbcf9ad4721b0d888aa567a5dd46360c74509036231b7f19e7bb7",
+        "caption_sha256": "e68e806212d33214ef1541db03b782d96cee2f6fbd5a45e4ee99da86663fb815"
       },
       {
         "id": 459,
         "doi": "10.1126/scitranslmed.adr1476",
         "figure": 6,
         "panel": "A,C",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617635/#F6"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617635/#F6",
+        "locator": "PMC7617635#F6",
+        "image_sha256": "8080cc528ddd3fbdad59a874a95bce3b8078b6582ed878a9c4bdcd8eb1674c6a",
+        "caption_sha256": "1fc81da63065b1389ae543862a10fb7338cd1496d1c310e9c25e0aa988d13b20"
       }
     ],
     "property": "Use light strokes on a common time axis to preserve individual trajectories.",
@@ -266,7 +383,14 @@
     "changes": {
       "line_width_pt": 0.58,
       "aspect": 0.61
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "trajectory.individual"
+    ],
+    "requires": [
+      "shared_times"
+    ]
   },
   {
     "family": "trajectory",
@@ -279,14 +403,20 @@
         "doi": "10.1016/j.neuron.2020.02.035",
         "figure": 6,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7272120/#fig6"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7272120/#fig6",
+        "locator": "PMC7272120#fig6",
+        "image_sha256": "d051ebdb3fa6ac4f9bf6b791ef080347b93aae9685c393ec041743d76687e129",
+        "caption_sha256": "379e52e900230cad47cb4b6206c32835526197ae82f546330649d33c75858fda"
       },
       {
         "id": 844,
         "doi": "10.1126/scitranslmed.adw2256",
         "figure": 2,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618038/#F2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618038/#F2",
+        "locator": "PMC7618038#F2",
+        "image_sha256": "6ed0fd5ba6b1d3d820548832104c79716afa64c99d0590058415714f8666fe17",
+        "caption_sha256": "2463e6a51402cd427e867c8dd8042f9e1e8a600ccc04b009f13fb3a723e61341"
       }
     ],
     "property": "Give the aggregate trajectory greater line weight than individual paths.",
@@ -294,7 +424,14 @@
     "changes": {
       "line_width_pt": 1.1,
       "aspect": 0.68
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "trajectory.mean"
+    ],
+    "requires": [
+      "shared_times"
+    ]
   },
   {
     "family": "dose",
@@ -307,14 +444,20 @@
         "doi": "10.1038/s41590-020-0765-7",
         "figure": 7,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081071/#F7"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081071/#F7",
+        "locator": "PMC8081071#F7",
+        "image_sha256": "019b2c14713cd392f6527a6054e2cac9b4ed296f7a247debed4be453b2904123",
+        "caption_sha256": "95f1158d637f54767badc50459fbd6fe46fa7a6b43b6c264d25722ee43a3186c"
       },
       {
         "id": 698,
         "doi": "10.1016/j.ccell.2022.07.005",
         "figure": 4,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10393267/#F4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10393267/#F4",
+        "locator": "PMC10393267#F4",
+        "image_sha256": "bc7b6c2deb7f962cc3d102a4c9d23f49e064ccefc3ede9154a3ee893fb018263",
+        "caption_sha256": "f3a966f30e0cb49d2e5bdf26e32c5a67828ec30fb3077c28dbda8fd4edd7d807"
       }
     ],
     "property": "Separate concentration curves with light strokes along a numeric dose axis.",
@@ -322,7 +465,14 @@
     "changes": {
       "line_width_pt": 0.7,
       "aspect": 0.7
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "dose.curves"
+    ],
+    "requires": [
+      "ordered"
+    ]
   },
   {
     "family": "dose",
@@ -335,14 +485,20 @@
         "doi": "10.1038/s41590-020-0765-7",
         "figure": 7,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081071/#F7"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081071/#F7",
+        "locator": "PMC8081071#F7",
+        "image_sha256": "019b2c14713cd392f6527a6054e2cac9b4ed296f7a247debed4be453b2904123",
+        "caption_sha256": "95f1158d637f54767badc50459fbd6fe46fa7a6b43b6c264d25722ee43a3186c"
       },
       {
         "id": 691,
         "doi": "10.1038/s41594-023-01136-y",
         "figure": 3,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10643123/#Fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10643123/#Fig3",
+        "locator": "PMC10643123#Fig3",
+        "image_sha256": "3e17c0b768f306a5bb2f22bb59ea9e9544aed997a6748614380d68e0bb67ebba",
+        "caption_sha256": "8a931c7810c1878ab7e3dae469211ff94f5c9824abcce83f2b9a25eb0c702621"
       }
     ],
     "property": "Retain the concentration axis and distinguish the response line from thinner intervals.",
@@ -350,7 +506,14 @@
     "changes": {
       "line_width_pt": 1.04,
       "aspect": 0.73
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "dose.response"
+    ],
+    "requires": [
+      "ordered"
+    ]
   },
   {
     "family": "histogram",
@@ -363,21 +526,34 @@
         "doi": "10.1038/s41587-023-02034-w",
         "figure": 5,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11217147/#Fig5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11217147/#Fig5",
+        "locator": "PMC11217147#Fig5",
+        "image_sha256": "ee9cc5e7e172e89572d6e437a1916d0ea2a5edd925af634fa5d6bf15f7f03d63",
+        "caption_sha256": "2c684127a294bec1b0c8c4c585a2ad6903123f51a0a294f72ea8e60bb76eee4c"
       },
       {
         "id": 1066,
         "doi": "10.1038/s41590-021-01059-0",
         "figure": 4,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8642243/#Fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8642243/#Fig4",
+        "locator": "PMC8642243#Fig4",
+        "image_sha256": "b6cae50925f8b0dfa48a8726a73c0e98c441ddbb9e15836efee7daa519a5f714",
+        "caption_sha256": "704ec89d3da1f9b005a103fadf22b65c78c39b3d94de9db81a40a59c053541e5"
       }
     ],
     "property": "Allow a wide count axis for bins and tails.",
     "avoid": "Keep bins on a common scale. Do not inherit logarithmic counts or cutoffs.",
     "changes": {
       "aspect": 0.62
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "histogram.count"
+    ],
+    "requires": [
+      "finite"
+    ]
   },
   {
     "family": "cytometry",
@@ -390,14 +566,20 @@
         "doi": "10.1038/s43018-022-00376-z",
         "figure": 3,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9236901/#Fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9236901/#Fig3",
+        "locator": "PMC9236901#Fig3",
+        "image_sha256": "3b00067ba4092cfe9eb4f507f4e205d47991bbcb4690056c8e7c1867f00fe49b",
+        "caption_sha256": "74b037652f9bf72d2ce5439e5dc5826b7e5fb6bdcc5e4760a60cf1d7be2a05cc"
       },
       {
         "id": 803,
         "doi": "10.1038/s41556-022-00877-0",
         "figure": 1,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9037576/#F1"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9037576/#F1",
+        "locator": "PMC9037576#F1",
+        "image_sha256": "924ed5a49ace59c155cb38b04cac8e3bae005bd9559f714a9be582a5ce2e745e",
+        "caption_sha256": "28963e6d099893beac934076076d9acb9a75531c7f52b3e2727a3ab20354e665"
       }
     ],
     "property": "Keep thin event contours and comparable plotting domains.",
@@ -405,7 +587,15 @@
     "changes": {
       "line_width_pt": 0.62,
       "aspect": 0.96
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "cytometry.contours"
+    ],
+    "requires": [
+      "transformed",
+      "verified_domain"
+    ]
   },
   {
     "family": "cytometry",
@@ -418,14 +608,20 @@
         "doi": "10.1038/s41586-025-09539-1",
         "figure": 5,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12657239/#Fig5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12657239/#Fig5",
+        "locator": "PMC12657239#Fig5",
+        "image_sha256": "a9f6b14d91ca456bd6500afe1e6f45f68c728f8200b11a9565cc1410dc5a240c",
+        "caption_sha256": "8bd7d81547edf1899c9640791ee9e556e1882aa61005e7305634b004e6167411"
       },
       {
         "id": 906,
         "doi": "10.1016/j.immuni.2020.03.011",
         "figure": 1,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7156918/#fig1"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7156918/#fig1",
+        "locator": "PMC7156918#fig1",
+        "image_sha256": "bb2cc12155560b789bdddcddef4c5c0e6dbcf96665bfc9a462a113cd11c9bdf4",
+        "caption_sha256": "f35ff2669bc74b31cebf8e033a9b88827575b6992ea05d9959ea319b9b3f9c05"
       }
     ],
     "property": "Reserve a sequential scale for event density and keep a nearly square frame.",
@@ -433,7 +629,15 @@
     "changes": {
       "cmap": "viridis",
       "aspect": 0.97
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "cytometry.bins"
+    ],
+    "requires": [
+      "transformed",
+      "verified_domain"
+    ]
   },
   {
     "family": "channel",
@@ -446,14 +650,20 @@
         "doi": "10.1126/sciadv.ady3070",
         "figure": 5,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12700205/#F5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12700205/#F5",
+        "locator": "PMC12700205#F5",
+        "image_sha256": "97d84ab4f6a42c154515121a891a836a2d5e85de0fde484c8721c31dc63b0f9a",
+        "caption_sha256": "643cb7486fbcd10c8451113a077f03c27c237ca606dc16fd8f429faa640398be"
       },
       {
         "id": 174,
         "doi": "10.1038/s41594-021-00665-8",
         "figure": 6,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8500837/#Fig6"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8500837/#Fig6",
+        "locator": "PMC8500837#Fig6",
+        "image_sha256": "8be1986402789ad078506b37e028176e83d06460485b81dd94d998fe7fa4b4de",
+        "caption_sha256": "6cc273a21fd17130dada49fb8a5e0148702720cb1d27c1150516e97a3535b5cb"
       }
     ],
     "property": "Use a compact frequency profile with a clear signal axis.",
@@ -461,7 +671,15 @@
     "changes": {
       "line_width_pt": 0.82,
       "aspect": 0.66
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "channel.frequency"
+    ],
+    "requires": [
+      "transformed",
+      "verified_domain"
+    ]
   },
   {
     "family": "channel",
@@ -474,7 +692,10 @@
         "doi": "10.1016/j.cell.2022.08.018",
         "figure": 4,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9596383/#fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9596383/#fig4",
+        "locator": "PMC9596383#fig4",
+        "image_sha256": "bad88a4abcb6d5a3943d0f90fa6a96e5427a930af064cddb2386f3fc6d76ad69",
+        "caption_sha256": "84b12cce8b6a9f9a8e407fd96086db38812283c7810050efe470fa3bb57c42ef"
       }
     ],
     "property": "Keep the normalized peak outline readable.",
@@ -482,7 +703,15 @@
     "changes": {
       "line_width_pt": 0.93,
       "aspect": 0.66
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "channel.peak"
+    ],
+    "requires": [
+      "transformed",
+      "verified_domain"
+    ]
   },
   {
     "family": "parent",
@@ -496,14 +725,25 @@
         "doi": "10.1038/s41477-024-01641-y",
         "figure": 2,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035141/#Fig2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035141/#Fig2",
+        "locator": "PMC11035141#Fig2",
+        "image_sha256": "ccbde1e7159fe9c27ec8aba635bed3089a313de1f838ccbcade226901da8f7a5",
+        "caption_sha256": "405a290cf9c7ae041c441f95c5c2539f7ec767ecd828ef41e9d79f9984f9928d"
       }
     ],
     "property": "Allow room for discrete sample slots and their parent-referenced readout.",
     "avoid": "Do not infer gates, pool donors or treat slot positions as continuous dose.",
     "changes": {
       "aspect": 0.76
-    }
+    },
+    "basis": "analogy",
+    "scope": [
+      "parent.fraction",
+      "parent.nested"
+    ],
+    "requires": [
+      "parent_verified"
+    ]
   },
   {
     "family": "identity",
@@ -516,21 +756,30 @@
         "doi": "10.1038/s41587-023-01940-3",
         "figure": 6,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10958532/#Fig6"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10958532/#Fig6",
+        "locator": "PMC10958532#Fig6",
+        "image_sha256": "29fabdc1000fc9635aaf22db1d23ab837c5a4ebf31d70b1c3526b8b881dd943d",
+        "caption_sha256": "9a92dbeb13db50c99b4a97ddfe78b990709b3c7d9e7e508fffda185992a2fc32"
       },
       {
         "id": 814,
         "doi": "10.1038/s41593-025-02075-1",
         "figure": 2,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12586167/#Fig2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12586167/#Fig2",
+        "locator": "PMC12586167#Fig2",
+        "image_sha256": "189469b2ff1425238c30c19c2931ef385d32d1e1acfeff829799bb9091750423",
+        "caption_sha256": "680b88791a36cd7291541c5d4d4b37e55280332ee4fe9d5972141736bd305b6c"
       },
       {
         "id": 132,
         "doi": "10.1038/s41590-025-02259-8",
         "figure": 7,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479350/#Fig7"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479350/#Fig7",
+        "locator": "PMC12479350#Fig7",
+        "image_sha256": "e90fd4b1d60cd3d757fd1573e66584bc486fda16d7b0075a6291cf734b910e56",
+        "caption_sha256": "4eed9ae198a4955f52f546d44ddd31368300190f64e051a131219108dd381804"
       }
     ],
     "property": "Give small categorical marks a separate legend and preserve the supplied embedding.",
@@ -539,7 +788,14 @@
       "point_area_pt2": 2.0,
       "scheme": "identity",
       "aspect": 0.83
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "identity.classes"
+    ],
+    "requires": [
+      "shared_coordinates"
+    ]
   },
   {
     "family": "identity",
@@ -552,14 +808,20 @@
         "doi": "10.1038/s41590-023-01558-2",
         "figure": 2,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382323/#Fig2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382323/#Fig2",
+        "locator": "PMC10382323#Fig2",
+        "image_sha256": "e52a166ed3d982d69cfc78288e111429a0a7b973b77a3437de5c54549ce5ebf6",
+        "caption_sha256": "ff949fa806a3016367815feb0a239daea8d5a72674fd6078d5e9f198f091c9f9"
       },
       {
         "id": 689,
         "doi": "10.1038/s41467-025-67979-9",
         "figure": 1,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864942/#Fig1"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864942/#Fig1",
+        "locator": "PMC12864942#Fig1",
+        "image_sha256": "c8ede4e24867ab31a562502ec7a062a72b07d4bdf6c3e5c170851aac74dd85ce",
+        "caption_sha256": "34f4bad8f65eb3fbe533f61f37ce04f9689b20ec29ea6e19c8920b3b555b2c34"
       }
     ],
     "property": "Keep source facets on common coordinates with fine categorical marks.",
@@ -567,7 +829,14 @@
     "changes": {
       "point_area_pt2": 1.5,
       "scheme": "identity"
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "identity.facets"
+    ],
+    "requires": [
+      "shared_coordinates"
+    ]
   },
   {
     "family": "identity",
@@ -580,7 +849,10 @@
         "doi": "10.1038/s41593-023-01479-1",
         "figure": 6,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6",
+        "locator": "PMC10774144#Fig6",
+        "image_sha256": "5f565fd5c97ceee4c686062973f5dcdad19e628fcdbd33e9d510fa283851b376",
+        "caption_sha256": "22666da1f9e6e4a84fcdf6c0c9981f1f41e081cb7a8fc66229b3040a3d64b2be"
       }
     ],
     "property": "Leave a neutral silhouette behind the highlighted subset and use small filled marks.",
@@ -588,7 +860,14 @@
     "changes": {
       "point_area_pt2": 1.9,
       "aspect": 0.91
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "identity.focus"
+    ],
+    "requires": [
+      "shared_coordinates"
+    ]
   },
   {
     "family": "feature",
@@ -602,21 +881,30 @@
         "doi": "10.1038/s43018-024-00882-2",
         "figure": 6,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779641/#Fig6"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779641/#Fig6",
+        "locator": "PMC11779641#Fig6",
+        "image_sha256": "1719a76411ec2cfd51c805aaf6d641f7b5c859fe1d58626c9f9da103300b9032",
+        "caption_sha256": "fea608f5467000ef5418f6b535166922cedc7e2121fdd9f72f4b2145e39b7f8b"
       },
       {
         "id": 360,
         "doi": "10.1038/s41590-025-02258-9",
         "figure": 7,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig7"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig7",
+        "locator": "PMC12479364#Fig7",
+        "image_sha256": "4cc005c60c5b9661114cfeec76cc1e06fe07d1f0fd53ae937930022e93d58806",
+        "caption_sha256": "45a2fa0a8438e6fd97cccf5fc63296a7e4e1a3c995ae64aacb99c3d5c5348ded"
       },
       {
         "id": 349,
         "doi": "10.1038/s41592-023-01986-w",
         "figure": 4,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10555836/#Fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10555836/#Fig4",
+        "locator": "PMC10555836#Fig4",
+        "image_sha256": "359a3ef90b0c47ac42f2aa5e54a49fcaa9b0dcb5fba40d911d4d6da3d3a3e7d6",
+        "caption_sha256": "1022b6b3f18f358a074481e153cdef35b3b916eba44fe998c9b4bf6230d01075"
       }
     ],
     "property": "Separate continuous feature intensity from the categorical key on fixed coordinates.",
@@ -625,7 +913,15 @@
       "point_area_pt2": 1.9,
       "cmap": "viridis",
       "aspect": 0.89
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "feature.signal",
+      "feature.paired_maps"
+    ],
+    "requires": [
+      "shared_coordinates"
+    ]
   },
   {
     "family": "markers",
@@ -638,7 +934,10 @@
         "doi": "10.1038/s41593-023-01479-1",
         "figure": 6,
         "panel": "b",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6",
+        "locator": "PMC10774144#Fig6",
+        "image_sha256": "5f565fd5c97ceee4c686062973f5dcdad19e628fcdbd33e9d510fa283851b376",
+        "caption_sha256": "22666da1f9e6e4a84fcdf6c0c9981f1f41e081cb7a8fc66229b3040a3d64b2be"
       }
     ],
     "property": "Separate mean expression by color and detection fraction by area, with angled gene labels.",
@@ -647,7 +946,14 @@
       "cmap": "Blues",
       "tick_angle": 62,
       "aspect": 0.7
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "markers.dots"
+    ],
+    "requires": [
+      "measured_zeros"
+    ]
   },
   {
     "family": "composition",
@@ -660,21 +966,30 @@
         "doi": "10.1038/s41590-025-02259-8",
         "figure": 7,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479350/#Fig7"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479350/#Fig7",
+        "locator": "PMC12479350#Fig7",
+        "image_sha256": "e90fd4b1d60cd3d757fd1573e66584bc486fda16d7b0075a6291cf734b910e56",
+        "caption_sha256": "4eed9ae198a4955f52f546d44ddd31368300190f64e051a131219108dd381804"
       },
       {
         "id": 587,
         "doi": "10.1038/s41590-021-01080-3",
         "figure": 1,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612139/#F1"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612139/#F1",
+        "locator": "PMC7612139#F1",
+        "image_sha256": "9ccdbd1d91916407ed1b50fd53373c9e5238f1cf15c808f0d56e173aa9fb984e",
+        "caption_sha256": "d7bb877d0034f52e45fa2898aef9af09574e5e1b9ff26f8eb16c24a4ccf68d3b"
       },
       {
         "id": 49,
         "doi": "10.1016/j.immuni.2020.07.009",
         "figure": 2,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7368915/#fig2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7368915/#fig2",
+        "locator": "PMC7368915#fig2",
+        "image_sha256": "c41b9bef5d3ffd4f24f2fe34a9345eadc56a3e67163fd9448ffe885ace102f58",
+        "caption_sha256": "3639046b2fa90c9efae419b4756ac22bff309f725528a4079d39d77bff357199"
       }
     ],
     "property": "Keep categorical order and colors synchronized with the corresponding identity map.",
@@ -682,7 +997,14 @@
     "changes": {
       "scheme": "identity",
       "aspect": 0.57
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "composition.share"
+    ],
+    "requires": [
+      "disjoint"
+    ]
   },
   {
     "family": "composition",
@@ -695,14 +1017,20 @@
         "doi": "10.1038/s41590-025-02259-8",
         "figure": 7,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479350/#Fig7"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479350/#Fig7",
+        "locator": "PMC12479350#Fig7",
+        "image_sha256": "e90fd4b1d60cd3d757fd1573e66584bc486fda16d7b0075a6291cf734b910e56",
+        "caption_sha256": "4eed9ae198a4955f52f546d44ddd31368300190f64e051a131219108dd381804"
       },
       {
         "id": 69,
         "doi": "10.1038/s41551-023-01011-7",
         "figure": 2,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10195680/#Fig2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10195680/#Fig2",
+        "locator": "PMC10195680#Fig2",
+        "image_sha256": "fe0ba94fe156ae2fd61445e0b83717b25e7dda48264a200c4930a07ce9e46ae6",
+        "caption_sha256": "52e2210b2a53a9f917c20a2a56980e95c5675afcca56f241b48b6f152b1b94ea"
       }
     ],
     "property": "Retain a stable identity key when moving to absolute counts.",
@@ -710,7 +1038,14 @@
     "changes": {
       "scheme": "identity",
       "aspect": 0.72
-    }
+    },
+    "basis": "analogy",
+    "scope": [
+      "composition.counts"
+    ],
+    "requires": [
+      "disjoint"
+    ]
   },
   {
     "family": "spatial",
@@ -725,14 +1060,20 @@
         "doi": "10.1038/s41587-023-01697-9",
         "figure": 2,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10635828/#Fig2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10635828/#Fig2",
+        "locator": "PMC10635828#Fig2",
+        "image_sha256": "61cc9e89156ef223de08bae66d643e12a51f5d6bcb0bb896d33048798f3bce7e",
+        "caption_sha256": "6f25d2bda04218af146684b88dd379fc46af0855b739203a0a3d89ca3defe1b3"
       },
       {
         "id": 259,
         "doi": "10.1038/s41593-025-02054-6",
         "figure": 4,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12497648/#Fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12497648/#Fig4",
+        "locator": "PMC12497648#Fig4",
+        "image_sha256": "a61e504daef1fac2d716fd5f69a44ae43909ca6d39811354c5ce7a92d4a96108",
+        "caption_sha256": "66a61d616224fcba6372926e462c60fd35923c04597ac78e4d9f42a7cb9930a8"
       }
     ],
     "property": "Reserve color intensity for the measured field, keeping a common spatial orientation.",
@@ -740,7 +1081,16 @@
     "changes": {
       "cmap": "viridis",
       "point_area_pt2": 12.0
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "spatial.registered",
+      "spatial.split",
+      "spatial.locations"
+    ],
+    "requires": [
+      "registered"
+    ]
   },
   {
     "family": "volcano",
@@ -754,7 +1104,10 @@
         "doi": "10.1038/s41551-021-00770-5",
         "figure": 1,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9894531/#F1"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9894531/#F1",
+        "locator": "PMC9894531#F1",
+        "image_sha256": "76e3b0e61882e88c868790e6a99630117bc22680dbc848365b769e8f05bb3e8a",
+        "caption_sha256": "460346cf57b0d325e0b406ec4701b045e08cecaa20004265d72b11007e247e9d"
       }
     ],
     "property": "Use small foreground marks and a fine threshold line to reduce crowding.",
@@ -763,7 +1116,15 @@
       "point_area_pt2": 2.7,
       "line_width_pt": 0.58,
       "aspect": 0.74
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "volcano.direction",
+      "volcano.effect"
+    ],
+    "requires": [
+      "adjusted"
+    ]
   },
   {
     "family": "ma",
@@ -776,7 +1137,10 @@
         "doi": "10.1038/s41590-025-02258-9",
         "figure": 3,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3",
+        "locator": "PMC12479364#Fig3",
+        "image_sha256": "5353c9ce0b036163f89b208a1077f85781b552393366639a2e18bbe32be5e586",
+        "caption_sha256": "902bc4bedbc871dec409883d111c58b512ce3dee6ce3669e0e628f6bf4cf4302"
       }
     ],
     "property": "Keep a fine horizontal zero reference across a dense effect cloud.",
@@ -785,7 +1149,14 @@
       "point_area_pt2": 2.4,
       "line_width_pt": 0.6,
       "aspect": 0.72
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "ma.abundance"
+    ],
+    "requires": [
+      "finite"
+    ]
   },
   {
     "family": "cluster",
@@ -799,14 +1170,20 @@
         "doi": "10.1038/s43018-024-00736-x",
         "figure": 1,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056319/#Fig1"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056319/#Fig1",
+        "locator": "PMC11056319#Fig1",
+        "image_sha256": "270dec1da0d8c70fa253f21aed3fcb96f44e1c65a56d07c39c4c30117b10cdb0",
+        "caption_sha256": "913b5897fb2a65e2e50915589015e1d3db8a2176afbea695a4dedc0cf58de686"
       },
       {
         "id": 361,
         "doi": "10.1038/s41590-025-02258-9",
         "figure": 3,
         "panel": "c",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3",
+        "locator": "PMC12479364#Fig3",
+        "image_sha256": "5353c9ce0b036163f89b208a1077f85781b552393366639a2e18bbe32be5e586",
+        "caption_sha256": "902bc4bedbc871dec409883d111c58b512ce3dee6ce3669e0e628f6bf4cf4302"
       }
     ],
     "property": "Use a zero-centered two-sided scale for standardized within-feature values and tilt column labels.",
@@ -815,7 +1192,16 @@
       "cmap": "RdBu_r",
       "tick_angle": 52,
       "aspect": 0.91
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "cluster.rows",
+      "cluster.columns"
+    ],
+    "requires": [
+      "finite",
+      "standardized"
+    ]
   },
   {
     "family": "similarity",
@@ -828,14 +1214,20 @@
         "doi": "10.1038/s41587-022-01624-4",
         "figure": 2,
         "panel": "a上",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10421740/#Fig2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10421740/#Fig2",
+        "locator": "PMC10421740#Fig2",
+        "image_sha256": "7587598b7e2f5336aec14b0dd2c018fe3ad9b74a1a9135fb74727d0936e7117f",
+        "caption_sha256": "d863b38dcbb52dd7c7879249844aa5e4b625cd175dde4d24fca182ab38079bf5"
       },
       {
         "id": 1000,
         "doi": "10.1038/s41467-025-67474-1",
         "figure": 3,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823576/#Fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823576/#Fig3",
+        "locator": "PMC12823576#Fig3",
+        "image_sha256": "140396f3b00242bb7910f284956376d2c315d9995932da646d409e04b2255b02",
+        "caption_sha256": "15ee4875069a9866a9cf8439f1a37ceee6545d7418bdaebb02f3648ec540b65e"
       }
     ],
     "property": "Use a square field for a symmetric matrix and avoid encoding each pair twice.",
@@ -844,7 +1236,14 @@
       "cmap": "PuOr_r",
       "aspect": 1.03,
       "tick_angle": 49
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "similarity.correlation"
+    ],
+    "requires": [
+      "symmetric"
+    ]
   },
   {
     "family": "intersection",
@@ -857,14 +1256,20 @@
         "doi": "10.1016/j.cell.2022.08.004",
         "figure": 5,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9439720/#fig5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9439720/#fig5",
+        "locator": "PMC9439720#fig5",
+        "image_sha256": "43e0959b97c7b4455bb1d7315212f6ab6f4bd4040c25f4241f361e3cf57d073f",
+        "caption_sha256": "45de6d9222c395ea560b39bbececae45eb8633036ba2f9898d8efaf8bab0683b"
       },
       {
         "id": 361,
         "doi": "10.1038/s41590-025-02258-9",
         "figure": 3,
         "panel": "b",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3",
+        "locator": "PMC12479364#Fig3",
+        "image_sha256": "5353c9ce0b036163f89b208a1077f85781b552393366639a2e18bbe32be5e586",
+        "caption_sha256": "902bc4bedbc871dec409883d111c58b512ce3dee6ce3669e0e628f6bf4cf4302"
       }
     ],
     "property": "Make room for distinct combination labels and aligned exclusive counts.",
@@ -872,7 +1277,14 @@
     "changes": {
       "aspect": 0.7,
       "tick_angle": 50
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "intersection.exclusive"
+    ],
+    "requires": [
+      "common_universe"
+    ]
   },
   {
     "family": "survival",
@@ -885,14 +1297,20 @@
         "doi": "10.1038/s41592-025-02795-z",
         "figure": 5,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12446070/#Fig5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12446070/#Fig5",
+        "locator": "PMC12446070#Fig5",
+        "image_sha256": "c7f35b7a6c3e8b7c06922c3f811d4c1d534295648e763d444ebd34ccc781c4b5",
+        "caption_sha256": "c44d49fd1aaaaddcd26ffa79d2581e2321a3374f265ece7da8320253592d5af2"
       },
       {
         "id": 226,
         "doi": "10.1016/j.xcrm.2025.102242",
         "figure": 5,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12432364/#fig5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12432364/#fig5",
+        "locator": "PMC12432364#fig5",
+        "image_sha256": "ea3d9130aca506bb4310bb5ec68f4d920be5f86d1ee9e8bfa0c1ae08f94d08ca",
+        "caption_sha256": "28e341c50a159c4ddb6a436b225298937dc5e4de3e746b00c76799d0eca93f17"
       }
     ],
     "property": "Keep fine step curves, short censor ticks and a consistent arm key.",
@@ -901,7 +1319,14 @@
       "scheme": "outcome",
       "line_width_pt": 0.94,
       "aspect": 0.72
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "survival.km"
+    ],
+    "requires": [
+      "right_censored"
+    ]
   },
   {
     "family": "survival",
@@ -914,14 +1339,20 @@
         "doi": "10.1016/j.cell.2024.01.027",
         "figure": 2,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10988632/#F2"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10988632/#F2",
+        "locator": "PMC10988632#F2",
+        "image_sha256": "7ccce4093bd795c25beabdbe1029cfecc7a8e7617ae5c07f9226f25a1ceccaba",
+        "caption_sha256": "5d2c198aa26ec88b319a150e9a5131f651f020b8a2e401adf8afbe5e73e4619b"
       },
       {
         "id": 226,
         "doi": "10.1016/j.xcrm.2025.102242",
         "figure": 5,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12432364/#fig5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12432364/#fig5",
+        "locator": "PMC12432364#fig5",
+        "image_sha256": "ea3d9130aca506bb4310bb5ec68f4d920be5f86d1ee9e8bfa0c1ae08f94d08ca",
+        "caption_sha256": "28e341c50a159c4ddb6a436b225298937dc5e4de3e746b00c76799d0eca93f17"
       }
     ],
     "property": "Reserve vertical space for arm-specific counts aligned to the time ticks.",
@@ -930,7 +1361,14 @@
       "scheme": "outcome",
       "line_width_pt": 0.94,
       "aspect": 0.94
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "survival.risk"
+    ],
+    "requires": [
+      "right_censored"
+    ]
   },
   {
     "family": "roc",
@@ -943,7 +1381,10 @@
         "doi": "10.1016/j.cell.2024.08.049",
         "figure": 5,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11531390/#F5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11531390/#F5",
+        "locator": "PMC11531390#F5",
+        "image_sha256": "6b37d5c01ea192bfff3aec01977c6c4494f8387d7ebebf7faeac5fc91334463e",
+        "caption_sha256": "77369c5738bdfa66ad95260a96fac18eb810f4b20a56a5cc830efcced4f9843b"
       }
     ],
     "property": "Emphasize the empirical curve over a thin chance diagonal in a square area.",
@@ -951,7 +1392,14 @@
     "changes": {
       "line_width_pt": 1.12,
       "aspect": 0.98
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "roc.curve"
+    ],
+    "requires": [
+      "held_out"
+    ]
   },
   {
     "family": "forest",
@@ -965,14 +1413,20 @@
         "doi": "10.1016/j.cell.2024.12.011",
         "figure": 3,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12035847/#F3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12035847/#F3",
+        "locator": "PMC12035847#F3",
+        "image_sha256": "d536666c41b1ebf4823a8e27d4e2e79c519a50c23f27d8501d3e889134157683",
+        "caption_sha256": "20d21b1ce8989f5174b85850643e253a5af2b65b6e56f8f87807490fee02c1db"
       },
       {
         "id": 1077,
         "doi": "10.1038/s41591-025-04103-w",
         "figure": 4,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920101/#Fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920101/#Fig4",
+        "locator": "PMC12920101#Fig4",
+        "image_sha256": "86d5ff9c1aaf3399b2a2cefc9ba2c398ed0b97249ebdad22dc47b10c26a015d1",
+        "caption_sha256": "796ee7df8fd00e796e826a50925014f921fdc127b3041f63b2f4c3b0df3e78ad"
       }
     ],
     "property": "Use legible square estimates with thinner horizontal intervals.",
@@ -981,7 +1435,15 @@
       "point_area_pt2": 14.0,
       "line_width_pt": 0.84,
       "aspect": 0.68
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "forest.wilson",
+      "forest.residual"
+    ],
+    "requires": [
+      "held_out"
+    ]
   },
   {
     "family": "field",
@@ -994,14 +1456,20 @@
         "doi": "10.1038/s41477-024-01697-w",
         "figure": 4,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11208152/#Fig4"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11208152/#Fig4",
+        "locator": "PMC11208152#Fig4",
+        "image_sha256": "590bdce13d6f7f10b9dd776fd9ad8ee81fb045bb9c994e39d51eeb606cb99774",
+        "caption_sha256": "95167eb114e20bc4ab200445d2d4568d9b58cb751b3df084ff1064d9e38d2e33"
       },
       {
         "id": 859,
         "doi": "10.1038/s41591-024-03400-0",
         "figure": 3,
         "panel": "a、a1",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835754/#Fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835754/#Fig3",
+        "locator": "PMC11835754#Fig3",
+        "image_sha256": "2dc6ca3bdee154b5881e1ae7312cffc61b27fa1497ba6f838598beed18534717",
+        "caption_sha256": "3c660e675cdb0e8e214c41f1d22bf682f3410f3972888e48b29b14cc2474182c"
       }
     ],
     "property": "Outline a small region in the overview and keep the detail unobscured.",
@@ -1009,7 +1477,14 @@
     "changes": {
       "line_width_pt": 0.68,
       "aspect": 0.6
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "field.context"
+    ],
+    "requires": [
+      "roi"
+    ]
   },
   {
     "family": "blot",
@@ -1023,21 +1498,36 @@
         "doi": "10.1016/j.molcel.2021.06.020",
         "figure": 3,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428331/#fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428331/#fig3",
+        "locator": "PMC8428331#fig3",
+        "image_sha256": "23b8e1918c41d03c709827e1b9e8a7c4ae31363a5381ed45a72b4d95354860aa",
+        "caption_sha256": "d4400ccfc70627482a06a04e70654eecc975baa71c55408f8de2c015eb1ee0ec"
       },
       {
         "id": 374,
         "doi": "10.1016/j.ccell.2020.06.005",
         "figure": 5,
         "panel": "B",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7472556/#F5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7472556/#F5",
+        "locator": "PMC7472556#F5",
+        "image_sha256": "8e09e6aa6fca3e9acc6e18c89c803837405f051b4ac1cd6d9b90725b0387ab28",
+        "caption_sha256": "edd9bbd9837f14f70ab2dae8433212160d0a5b32af9fdd571cd72f0fb062dc54"
       }
     ],
     "property": "Use a fine continuous frame around the recorded strip.",
     "avoid": "Preserve lane order and any disclosed boundaries. Never reconstruct bands.",
     "changes": {
       "line_width_pt": 0.56
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "blot.framed",
+      "blot.linked"
+    ],
+    "requires": [
+      "roi",
+      "contiguous"
+    ]
   },
   {
     "family": "response",
@@ -1050,14 +1540,20 @@
         "doi": "10.1126/sciadv.ady8858",
         "figure": 5,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12710696/#F5"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12710696/#F5",
+        "locator": "PMC12710696#F5",
+        "image_sha256": "52dcce081869ec4893ffd4e4fb03d006bcb1030589fe30142e1fbd31ca03366d",
+        "caption_sha256": "56b99a9cfb251c02081053fcc9ad4be0e380a7fd77697758d5832affce11f202"
       },
       {
         "id": 543,
         "doi": "10.1016/j.xcrm.2025.102128",
         "figure": 6,
         "panel": "A",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12147914/#fig6"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12147914/#fig6",
+        "locator": "PMC12147914#fig6",
+        "image_sha256": "2aecf81e78f4f20137f558f18081602df9d0576aa4f8705ef03c431d17e12585",
+        "caption_sha256": "ff7656cec11e3dba8418989780569fff1d5232455489a2eac085345625cf7f4a"
       }
     ],
     "property": "Retain a wide time base with a fine continuous signal stroke.",
@@ -1065,7 +1561,14 @@
     "changes": {
       "line_width_pt": 0.74,
       "aspect": 0.54
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "response.trace"
+    ],
+    "requires": [
+      "ordered"
+    ]
   },
   {
     "family": "standard",
@@ -1078,7 +1581,10 @@
         "doi": "10.1038/s41551-023-01095-1",
         "figure": 3,
         "panel": "a",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10589098/#Fig3"
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10589098/#Fig3",
+        "locator": "PMC10589098#Fig3",
+        "image_sha256": "c20f66d9b299f4077b9348353bad29e0f6febec82ac7062edf49a1e716ccd7f3",
+        "caption_sha256": "3235db00cc70e35015ac85fc534800a7364025ae4c9299a77e93dfca779f948e"
       }
     ],
     "property": "Keep measured calibration points distinct and modest in size.",
@@ -1086,6 +1592,3545 @@
     "changes": {
       "point_area_pt2": 12.0,
       "aspect": 0.76
-    }
+    },
+    "basis": "panel",
+    "scope": [
+      "standard.levels"
+    ],
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "grouped",
+    "views": [
+      "interaction"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "grouped.interaction"
+    ],
+    "sources": [
+      {
+        "id": 58,
+        "doi": "10.1126/scitranslmed.adn2601",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12490786/#F4",
+        "locator": "PMC12490786#F4",
+        "image_sha256": "db98a0a0af1c3fa326877bb950f5f9c62149d307db32ea635f94afeeeee2fcf5",
+        "caption_sha256": "b76e69a15a059087c8803310b3ae4c2bb9f5a1f019a0e25625cfa51657acdae0"
+      },
+      {
+        "id": 391,
+        "doi": "10.1016/j.cmet.2023.07.002",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10432853/#fig3",
+        "locator": "PMC10432853#fig3",
+        "image_sha256": "d9586f2d99952e5c29858611f70b946e86995a64a24d7625d2ee8c073204e7ee",
+        "caption_sha256": "15e9bcfff99efd99537a23563e64ac4617898f51cd6875a4d20c57e35006ee7b"
+      },
+      {
+        "id": 401,
+        "doi": "10.1038/s41588-024-01874-9",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11387198/#Fig4",
+        "locator": "PMC11387198#Fig4",
+        "image_sha256": "58254ebf4008c22897c39d8451cd1ed9eeafb34866645bfa7442e943d6d14842",
+        "caption_sha256": "04f50d7df9da318b837814323af24cd90d000654f3df8985b99a4e6ace7fe852"
+      },
+      {
+        "id": 1041,
+        "doi": "10.1038/s41556-023-01311-9",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10791580/#Fig4",
+        "locator": "PMC10791580#Fig4",
+        "image_sha256": "21e9183b2c3f16dd5354999da58d43cadc4a68f646875fe72625670325e668b8",
+        "caption_sha256": "89fd377b61f9a33ece7eb70114cf7ed2c4065cba35d1107e6803bbe1261bfc90"
+      },
+      {
+        "id": 1056,
+        "doi": "10.1038/s42255-023-00915-7",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10663155/#Fig4",
+        "locator": "PMC10663155#Fig4",
+        "image_sha256": "3dc771f4cc02a57905480535b96cc818f7f87b6a4a69907d337e0cc68cb677e4",
+        "caption_sha256": "391e1b1ddb8b8f835807dcf4e1d8f9d337c1c38a4dcb894194094dd250e312a8"
+      }
+    ],
+    "property": "Thin colored traces keep level means visible at crossings.",
+    "avoid": "Keep the actual factor order. A line alone does not establish interaction.",
+    "changes": {
+      "aspect": 0.73,
+      "line_width_pt": 0.78,
+      "scheme": "block"
+    },
+    "requires": [
+      "independent"
+    ]
+  },
+  {
+    "family": "grouped",
+    "views": [
+      "contrast"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "grouped.contrast"
+    ],
+    "sources": [
+      {
+        "id": 376,
+        "doi": "10.1016/j.ccell.2023.08.008",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11113010/#F1",
+        "locator": "PMC11113010#F1",
+        "image_sha256": "e2ac08b31a729064a8162380c05d02ba75b5c6eea06990ea275ad1312e423c61",
+        "caption_sha256": "daf1662eabe968759fb101af59cade5a087e37774ebc6d78a34985da742995eb"
+      },
+      {
+        "id": 631,
+        "doi": "10.1016/s1470-2045(20)30444-7",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/#fig4",
+        "locator": "PMC7599319#fig4",
+        "image_sha256": "3dff70b0aa54a41392bd3493f04515722af118f40024d25852d3dd0f9f410750",
+        "caption_sha256": "b6eb58b20a8097a9c2b82a8a3f3a92b0a649103799b572b0f2aeb2808b69bd96"
+      }
+    ],
+    "property": "Reserve horizontal room for signed columns spanning a common zero.",
+    "avoid": "Keep level order and the declared subtraction direction. Do not sort by effect.",
+    "changes": {
+      "aspect": 0.72
+    },
+    "requires": [
+      "independent"
+    ]
+  },
+  {
+    "family": "box",
+    "views": [
+      "letter"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "box.letter"
+    ],
+    "sources": [
+      {
+        "id": 17,
+        "doi": "10.1038/s41588-023-01495-8",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10562254/#Fig2",
+        "locator": "PMC10562254#Fig2",
+        "image_sha256": "d3ef7d80562cbb67fbd540ebd8bf68d1a0ee404be8bb5027c49dca7bb3f79965",
+        "caption_sha256": "a471633d602884bf9eff5b92ba99832b1909d58e7b7adbc45e15ce7f17771aa2"
+      },
+      {
+        "id": 343,
+        "doi": "10.1038/s41591-024-03317-8",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11750703/#Fig5",
+        "locator": "PMC11750703#Fig5",
+        "image_sha256": "6f108881c7848567f5b4c61cc7ec68f3477cd07f25f9c49becd4785356d5823e",
+        "caption_sha256": "c0ed378f64fde4512549879cf3208023e1daace64cc1c88c22e52dc2e1dc9c00"
+      },
+      {
+        "id": 406,
+        "doi": "10.1038/s41588-024-01898-1",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11390475/#Fig4",
+        "locator": "PMC11390475#Fig4",
+        "image_sha256": "6083c692987dc291745c812529ce1ec7b72a7afa1a401098e4b959739fac2686",
+        "caption_sha256": "8a248b641e49d06b581fce4cf128bd7692936d6cf42e8c4e59c260902ffc7124"
+      }
+    ],
+    "property": "Leave vertical room for nested intervals and median marks, with compact group names.",
+    "avoid": "Transfer box spacing only. Depths and outliers follow the chosen estimator.",
+    "changes": {
+      "aspect": 0.95,
+      "scheme": "distribution"
+    },
+    "requires": [
+      "independent"
+    ]
+  },
+  {
+    "family": "violin",
+    "views": [
+      "ridge"
+    ],
+    "basis": "panel",
+    "scope": [
+      "violin.ridge"
+    ],
+    "sources": [
+      {
+        "id": 843,
+        "doi": "10.1016/j.cmet.2020.04.015",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7217133/#fig4",
+        "locator": "PMC7217133#fig4",
+        "image_sha256": "589319a864d0988ad0ac48216f6a42beb07dfca82dd3c51710d51a6e911ebccc",
+        "caption_sha256": "fecc8f6bac838ad9574fa9641449d341449fe05a42fb8d8b63f98db1b27cd7f3"
+      }
+    ],
+    "property": "Use distinct fills and a wide shared intensity axis for stacked densities.",
+    "avoid": "Keep the reader bandwidth and common range. Do not import a reference threshold.",
+    "changes": {
+      "aspect": 0.66,
+      "scheme": "distribution"
+    },
+    "requires": [
+      "independent"
+    ]
+  },
+  {
+    "family": "association",
+    "views": [
+      "rank"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "association.rank"
+    ],
+    "sources": [
+      {
+        "id": 541,
+        "doi": "10.1038/s41587-023-01743-6",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10791586/#Fig5",
+        "locator": "PMC10791586#Fig5",
+        "image_sha256": "3ae74483b6c7fea195a78c3b64233d78344c91afe5205461bc4c7973232d1c17",
+        "caption_sha256": "864e37e086c7e4d86d1846c73bbe28eb511a7d816863a838039f5b83cc0fde44"
+      },
+      {
+        "id": 553,
+        "doi": "10.1038/s41586-025-09350-y",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12675292/#Fig1",
+        "locator": "PMC12675292#Fig1",
+        "image_sha256": "c4db09698eb1d6cd4ab405c244db7ee198e5ac1ff30919a778087583b2525d1b",
+        "caption_sha256": "72d27175645359e5ad13ddd4a6ae3ee30c085768d7070e2f8e30ccac71162bd6"
+      },
+      {
+        "id": 1074,
+        "doi": "10.1038/s41477-025-02108-4",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12537493/#Fig3",
+        "locator": "PMC12537493#Fig3",
+        "image_sha256": "55662d185bebe3657f3f62e3a4ad04abd252442e90b8b234405b3a1191c2f6fe",
+        "caption_sha256": "37b02d38826771cbf4c6ca91aaad2f42e94b7aadf4f8adc0a1fb3462ec410da3"
+      }
+    ],
+    "property": "Compact points keep dense paired coordinates separable on comparable axes.",
+    "avoid": "Compute ranks from the paired data. No inherited log transform or regression.",
+    "changes": {
+      "aspect": 0.98,
+      "point_area_pt2": 6
+    },
+    "requires": [
+      "matched"
+    ]
+  },
+  {
+    "family": "association",
+    "views": [
+      "conditional"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "association.conditional"
+    ],
+    "sources": [
+      {
+        "id": 196,
+        "doi": "10.1126/scitranslmed.abo5395",
+        "figure": 6,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097877/#f6",
+        "locator": "PMC9097877#f6",
+        "image_sha256": "4a01630e49d73d694e758369bd8afa0177bbf426c53495490cc1658709933cfc",
+        "caption_sha256": "ccb15612ef1f3ee65e1ca7ba0b0807844e5ec5511bc92b8a6f50222ee8172d43"
+      },
+      {
+        "id": 936,
+        "doi": "10.1038/s41591-025-03565-2",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092275/#Fig3",
+        "locator": "PMC12092275#Fig3",
+        "image_sha256": "d060829b9ebf0fb2d6d08f909815125d049a97541fe651a44517dcb695e713cb",
+        "caption_sha256": "41b55d23a7c8740624286cb336a2ed648ea753029b8b128d6aec499fc8cc8be3"
+      }
+    ],
+    "property": "Give the central trace stronger weight than its band.",
+    "avoid": "The ribbon spans conditional quartiles. Never label it as a confidence interval.",
+    "changes": {
+      "aspect": 0.74,
+      "line_width_pt": 1.02
+    },
+    "requires": [
+      "matched"
+    ]
+  },
+  {
+    "family": "paired",
+    "views": [
+      "difference"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "paired.difference"
+    ],
+    "sources": [
+      {
+        "id": 376,
+        "doi": "10.1016/j.ccell.2023.08.008",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11113010/#F1",
+        "locator": "PMC11113010#F1",
+        "image_sha256": "e2ac08b31a729064a8162380c05d02ba75b5c6eea06990ea275ad1312e423c61",
+        "caption_sha256": "daf1662eabe968759fb101af59cade5a087e37774ebc6d78a34985da742995eb"
+      },
+      {
+        "id": 631,
+        "doi": "10.1016/s1470-2045(20)30444-7",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/#fig4",
+        "locator": "PMC7599319#fig4",
+        "image_sha256": "3dff70b0aa54a41392bd3493f04515722af118f40024d25852d3dd0f9f410750",
+        "caption_sha256": "b6eb58b20a8097a9c2b82a8a3f3a92b0a649103799b572b0f2aeb2808b69bd96"
+      },
+      {
+        "id": 901,
+        "doi": "10.1016/j.xcrm.2025.102322",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12490255/#fig3",
+        "locator": "PMC12490255#fig3",
+        "image_sha256": "81b9af0036f6f9b1d3964b42ca372cf4f2ed83c2b15c2d89a5ab6441c8b89465",
+        "caption_sha256": "ce4529e399561de34c89bcb34985ffec9849e719fc4b38cdf1289a5e6fc7fdd9"
+      }
+    ],
+    "property": "Spread ordered change columns along a wide zero baseline.",
+    "avoid": "Match before subtraction. Keep negative changes and do not import response criteria.",
+    "changes": {
+      "aspect": 0.62
+    },
+    "requires": [
+      "matched"
+    ]
+  },
+  {
+    "family": "paired",
+    "views": [
+      "change_cdf"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "paired.change_cdf"
+    ],
+    "sources": [
+      {
+        "id": 400,
+        "doi": "10.1038/s41588-024-01874-9",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11387198/#Fig2",
+        "locator": "PMC11387198#Fig2",
+        "image_sha256": "11a58d2c5cfc33749bbb1ceee2cdf92850ec4e8f1719e9edca4fedb7248c6d56",
+        "caption_sha256": "18900dac066dc145dd554e3d06dea8dbc5b0d96ef4594a98919fb562f6180a55"
+      },
+      {
+        "id": 436,
+        "doi": "10.1016/j.xcrm.2025.102448",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711663/#fig1",
+        "locator": "PMC12711663#fig1",
+        "image_sha256": "eabbb3467872b03b20b012bd2ea52ead589d887b14dbea921b3b7515c0c9cd8f",
+        "caption_sha256": "af38ed85b0dc6b123587f90b1abf2481089df0b08d7df63704328dc5896efda7"
+      }
+    ],
+    "property": "Use a light trace across the cumulative range.",
+    "avoid": "Keep empirical step locations. No censoring model or regulatory score.",
+    "changes": {
+      "aspect": 0.72,
+      "line_width_pt": 0.92
+    },
+    "requires": [
+      "matched"
+    ]
+  },
+  {
+    "family": "paired",
+    "views": [
+      "change_hist"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "paired.change_hist"
+    ],
+    "sources": [
+      {
+        "id": 242,
+        "doi": "10.1038/s41587-023-02034-w",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11217147/#Fig5",
+        "locator": "PMC11217147#Fig5",
+        "image_sha256": "ee9cc5e7e172e89572d6e437a1916d0ea2a5edd925af634fa5d6bf15f7f03d63",
+        "caption_sha256": "2c684127a294bec1b0c8c4c585a2ad6903123f51a0a294f72ea8e60bb76eee4c"
+      },
+      {
+        "id": 1066,
+        "doi": "10.1038/s41590-021-01059-0",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8642243/#Fig4",
+        "locator": "PMC8642243#Fig4",
+        "image_sha256": "b6cae50925f8b0dfa48a8726a73c0e98c441ddbb9e15836efee7daa519a5f714",
+        "caption_sha256": "704ec89d3da1f9b005a103fadf22b65c78c39b3d94de9db81a40a59c053541e5"
+      }
+    ],
+    "property": "Use a broad axis for adjacent bins of signed changes.",
+    "avoid": "Count one difference per pair, without switching to raw observations.",
+    "changes": {
+      "aspect": 0.68
+    },
+    "requires": [
+      "matched"
+    ]
+  },
+  {
+    "family": "change",
+    "views": [
+      "baseline",
+      "mean_delta"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "change.baseline",
+      "change.mean_delta"
+    ],
+    "sources": [
+      {
+        "id": 198,
+        "doi": "10.1038/s41588-023-01538-0",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632135/#Fig3",
+        "locator": "PMC10632135#Fig3",
+        "image_sha256": "e6dbc590e02ef77d54e0d356d644c1ac7d831685981e26a4f2f8241245322d11",
+        "caption_sha256": "96ad520bf08c6e441a5a56bac2e9f425433e8be17d4fdf15748b7ecfcdb49c2a"
+      },
+      {
+        "id": 42,
+        "doi": "10.1038/s42255-021-00498-1",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688143/#Fig2",
+        "locator": "PMC8688143#Fig2",
+        "image_sha256": "efa20228636ae2a3391921b5dff60828de3bac99b1ea152c5ad7b2727c682316",
+        "caption_sha256": "e67d80ae87758bf5c004c25e6ebc73932849d55bb844e6c5402d1c1a39ae89d5"
+      }
+    ],
+    "property": "Use small marks on a common plane so reference lines remain visible.",
+    "avoid": "Keep the declared x quantity. Percentage changes require a nonzero baseline.",
+    "changes": {
+      "aspect": 0.76,
+      "point_area_pt2": 7
+    },
+    "requires": [
+      "matched"
+    ]
+  },
+  {
+    "family": "trajectory",
+    "views": [
+      "delta"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "trajectory.delta"
+    ],
+    "sources": [
+      {
+        "id": 719,
+        "doi": "10.1038/s41551-022-00999-8",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805653/#Fig5",
+        "locator": "PMC10805653#Fig5",
+        "image_sha256": "b30347eb59aa459f321ef90d274b4acf126700a28813deac5a4337dcd3d7de14",
+        "caption_sha256": "ddbd7a4cf8cba8d3f947969fb028646b38cb130f08e63f058b294b12ccb8f320"
+      },
+      {
+        "id": 746,
+        "doi": "10.1038/s41594-024-01411-6",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11753361/#Fig1",
+        "locator": "PMC11753361#Fig1",
+        "image_sha256": "eecbfce47a0379288baf80c945d9c0731131e1bf064be97eff438833da5b592b",
+        "caption_sha256": "fc143c5a96c31db3d4b6f13f865c967541551a69894dafb8d249e35ce6d73c35"
+      },
+      {
+        "id": 1063,
+        "doi": "10.1016/j.xcrm.2025.102518",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12866164/#fig4",
+        "locator": "PMC12866164#fig4",
+        "image_sha256": "46807901ec4baa75e8744067c51f02b0ce95a9b55ac424c74ecaf8981e756bf6",
+        "caption_sha256": "00b6a262969c9c7c13fd7241c46084285d72fd94915531eaed71a73b1f25f98f"
+      }
+    ],
+    "property": "Use slender traces on a long common time axis.",
+    "avoid": "Subtract each subject’s own baseline and preserve missing intervals.",
+    "changes": {
+      "aspect": 0.57,
+      "line_width_pt": 0.69
+    },
+    "requires": [
+      "shared_times",
+      "complete_baseline"
+    ]
+  },
+  {
+    "family": "trajectory",
+    "views": [
+      "matrix"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "trajectory.matrix"
+    ],
+    "sources": [
+      {
+        "id": 261,
+        "doi": "10.1038/s41593-025-02054-6",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12497648/#Fig6",
+        "locator": "PMC12497648#Fig6",
+        "image_sha256": "014d53a73904048cd713b5bb81add1f43a71ccfa6bb040fcac3bff1570c6eb4e",
+        "caption_sha256": "60f19dc0061d30d91c703beca1c00e783ca66a07cebdee5e3e36c103f3a349c0"
+      },
+      {
+        "id": 492,
+        "doi": "10.1016/j.neuron.2021.10.031",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8823706/#fig3",
+        "locator": "PMC8823706#fig3",
+        "image_sha256": "5a93c6f6a2a336e4ae1907a933d1afa63855c0e356a996eae6056dffbedde8d5",
+        "caption_sha256": "d3ceba6d6ce21b919a3d0436e9514aae4b055a6d7ee83c97d3eec97714daddd7"
+      }
+    ],
+    "property": "Spread ordered time bins along rows on a wide sheet.",
+    "avoid": "Preserve subject order, missing values and the actual time labels. No imported normalization.",
+    "changes": {
+      "aspect": 0.72
+    },
+    "requires": [
+      "shared_times"
+    ]
+  },
+  {
+    "family": "availability",
+    "views": [
+      "observed"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "availability.observed"
+    ],
+    "sources": [
+      {
+        "id": 153,
+        "doi": "10.1038/s41591-025-03732-5",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12353874/#Fig2",
+        "locator": "PMC12353874#Fig2",
+        "image_sha256": "2c5c40212c0ba32bd01357f7fcc33a83a88384c39f77eadc5f4269748f80e453",
+        "caption_sha256": "3ccad4edb6c0073b2b839de4b2758e97f271db29b196e4df68352ef8d818af45"
+      },
+      {
+        "id": 981,
+        "doi": "10.1016/j.xcrm.2025.102396",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12629821/#fig4",
+        "locator": "PMC12629821#fig4",
+        "image_sha256": "f508989bd1d43ebfb8487646207265aa15de8bb42b7390603fb6d7e6f0fdd975",
+        "caption_sha256": "5065d6a7ed6a3b8b20869a92208e1f30cba4ff32e82921e4997ab6e0f9130c94"
+      }
+    ],
+    "property": "Spread discrete event cells across aligned columns.",
+    "avoid": "Keep missingness separate from measured zero. No event-category colors or row clustering.",
+    "changes": {
+      "aspect": 0.74
+    },
+    "requires": [
+      "shared_times"
+    ]
+  },
+  {
+    "family": "availability",
+    "views": [
+      "coverage"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "availability.coverage"
+    ],
+    "sources": [
+      {
+        "id": 753,
+        "doi": "10.1126/sciadv.aea7798",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12674125/#F2",
+        "locator": "PMC12674125#F2",
+        "image_sha256": "c81f4b85b070872176d4e8c13553f3414f1b3c0a41a2b6af5ace735a086d3cbf",
+        "caption_sha256": "1837407d44bd48fe890f40c413e100a8ff7cfcd1562c3ff20f96bbd9fa8c6873"
+      },
+      {
+        "id": 897,
+        "doi": "10.1038/s41477-023-01599-3",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10808059/#Fig2",
+        "locator": "PMC10808059#Fig2",
+        "image_sha256": "31f365094ace5ce4868081358ace964d437a34c4e5333182ddf12f75150651ca",
+        "caption_sha256": "7f8a5787142bbfaddb6e30cb20e71df26c8e13c15d6c1d8e7ed6014e2c0bb343"
+      },
+      {
+        "id": 1023,
+        "doi": "10.1038/s42255-020-0253-2",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614128/#F1",
+        "locator": "PMC7614128#F1",
+        "image_sha256": "193106fbde09281480b532dcdaf586376cda946e80e9433c91e2940dce27729a",
+        "caption_sha256": "9584e08bceb30e9aacc19bbd2fa933cc6cb90eb3991008547c53cf35adc8b945"
+      }
+    ],
+    "property": "Allow equal-width count columns with room for a short label under each visit.",
+    "avoid": "Do not add a summary interval to counts or pool across visits.",
+    "changes": {
+      "aspect": 0.69
+    },
+    "requires": [
+      "shared_times"
+    ]
+  },
+  {
+    "family": "availability",
+    "views": [
+      "retention"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "availability.retention"
+    ],
+    "sources": [
+      {
+        "id": 176,
+        "doi": "10.1038/s41592-023-02124-2",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10864185/#Fig6",
+        "locator": "PMC10864185#Fig6",
+        "image_sha256": "22938baeca35aa1ad1cb854441e92556ec8d67241188c3e1e9979b6b726f8a6b",
+        "caption_sha256": "e623593d528fd94b7620e3f9968aa30a6c794c045489489c20cf3e708744f5c5"
+      },
+      {
+        "id": 283,
+        "doi": "10.1038/s43018-023-00584-1",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10368532/#Fig2",
+        "locator": "PMC10368532#Fig2",
+        "image_sha256": "43778bf129e7d4a4f6de64d70eaa280ad8074f0f82d69006adc4e0b7a669894a",
+        "caption_sha256": "0e1a5dc6cd88b0b9481889429366c402fe82ef86c823e96f5d6813abb9c12c81"
+      },
+      {
+        "id": 436,
+        "doi": "10.1016/j.xcrm.2025.102448",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711663/#fig1",
+        "locator": "PMC12711663#fig1",
+        "image_sha256": "eabbb3467872b03b20b012bd2ea52ead589d887b14dbea921b3b7515c0c9cd8f",
+        "caption_sha256": "af38ed85b0dc6b123587f90b1abf2481089df0b08d7df63704328dc5896efda7"
+      }
+    ],
+    "property": "Leave a wide timeline beneath a thin declining step trace.",
+    "avoid": "Complete observation through a visit is not survival. No censor marks or risk estimator.",
+    "changes": {
+      "aspect": 0.7,
+      "line_width_pt": 0.88
+    },
+    "requires": [
+      "shared_times",
+      "complete_schedule"
+    ]
+  },
+  {
+    "family": "dose",
+    "views": [
+      "increment"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "dose.increment"
+    ],
+    "sources": [
+      {
+        "id": 58,
+        "doi": "10.1126/scitranslmed.adn2601",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12490786/#F4",
+        "locator": "PMC12490786#F4",
+        "image_sha256": "db98a0a0af1c3fa326877bb950f5f9c62149d307db32ea635f94afeeeee2fcf5",
+        "caption_sha256": "b76e69a15a059087c8803310b3ae4c2bb9f5a1f019a0e25625cfa51657acdae0"
+      },
+      {
+        "id": 391,
+        "doi": "10.1016/j.cmet.2023.07.002",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10432853/#fig3",
+        "locator": "PMC10432853#fig3",
+        "image_sha256": "d9586f2d99952e5c29858611f70b946e86995a64a24d7625d2ee8c073204e7ee",
+        "caption_sha256": "15e9bcfff99efd99537a23563e64ac4617898f51cd6875a4d20c57e35006ee7b"
+      },
+      {
+        "id": 401,
+        "doi": "10.1038/s41588-024-01874-9",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11387198/#Fig4",
+        "locator": "PMC11387198#Fig4",
+        "image_sha256": "58254ebf4008c22897c39d8451cd1ed9eeafb34866645bfa7442e943d6d14842",
+        "caption_sha256": "04f50d7df9da318b837814323af24cd90d000654f3df8985b99a4e6ace7fe852"
+      }
+    ],
+    "property": "Leave space between ordered levels with fine connecting strokes.",
+    "avoid": "Retain the reader’s adjacent differences and units. No fitted dose response.",
+    "changes": {
+      "aspect": 0.6,
+      "line_width_pt": 0.73
+    },
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "histogram",
+    "views": [
+      "probability",
+      "pooled"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "histogram.probability",
+      "histogram.pooled"
+    ],
+    "sources": [
+      {
+        "id": 120,
+        "doi": "10.1038/s41586-025-09763-9",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823440/#Fig4",
+        "locator": "PMC12823440#Fig4",
+        "image_sha256": "307aed6be77b459ac261d1dd4a7f957b37b1902f20fafc41418d8d646b124623",
+        "caption_sha256": "ca0db8aff6bfdadcf08548b187f7e7aa5c1c80d5b08bc33dd671c9e4af7d4abb"
+      },
+      {
+        "id": 357,
+        "doi": "10.1038/s41590-021-00948-8",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7611097/#F6",
+        "locator": "PMC7611097#F6",
+        "image_sha256": "331ee46327b68a387868e909d5e624c7a8a0be7af2cb739d7be5c1df41dc8a4e",
+        "caption_sha256": "56fe155051dd9f1cf74e7e9996b91aca4577c9d336922bd27a2221cc992a9a99"
+      },
+      {
+        "id": 613,
+        "doi": "10.1038/s41590-021-00926-0",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8297556/#F2",
+        "locator": "PMC8297556#F2",
+        "image_sha256": "abd691e62cc12ea11b4b22840c4cc229bab002de93c58cb7078ec470a8ec6e99",
+        "caption_sha256": "590323ebc2ba4e0d2e40f9f731dae9e9b65cf6f61857f5755c7bcdc04f005b29"
+      }
+    ],
+    "property": "Use a broad shared range and distinct group hues for overlapping intensity distributions.",
+    "avoid": "Use common bins. Within-group percentages and stacked counts retain their own denominators.",
+    "changes": {
+      "aspect": 0.69,
+      "scheme": "distribution"
+    },
+    "requires": [
+      "finite"
+    ]
+  },
+  {
+    "family": "ecdf",
+    "views": [
+      "below",
+      "above"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "ecdf.below",
+      "ecdf.above"
+    ],
+    "sources": [
+      {
+        "id": 400,
+        "doi": "10.1038/s41588-024-01874-9",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11387198/#Fig2",
+        "locator": "PMC11387198#Fig2",
+        "image_sha256": "11a58d2c5cfc33749bbb1ceee2cdf92850ec4e8f1719e9edca4fedb7248c6d56",
+        "caption_sha256": "18900dac066dc145dd554e3d06dea8dbc5b0d96ef4594a98919fb562f6180a55"
+      },
+      {
+        "id": 287,
+        "doi": "10.1016/j.cell.2024.07.030",
+        "figure": 7,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429458/#fig7",
+        "locator": "PMC11429458#fig7",
+        "image_sha256": "74e77cdfe5cf823040604f389a3ceb48a84eba3225f2706a8c3fd6715df8eca9",
+        "caption_sha256": "9c6ae69418e2791701a1b54394eea3ecdcf8330831b4e01580756978eb5e7b17"
+      },
+      {
+        "id": 436,
+        "doi": "10.1016/j.xcrm.2025.102448",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711663/#fig1",
+        "locator": "PMC12711663#fig1",
+        "image_sha256": "eabbb3467872b03b20b012bd2ea52ead589d887b14dbea921b3b7515c0c9cd8f",
+        "caption_sha256": "af38ed85b0dc6b123587f90b1abf2481089df0b08d7df63704328dc5896efda7"
+      }
+    ],
+    "property": "Separate cumulative traces with fine colored lines on a shared axis.",
+    "avoid": "Use the empirical denominator and correct tail convention. Do not assume censoring.",
+    "changes": {
+      "aspect": 0.73,
+      "line_width_pt": 0.89,
+      "scheme": "distribution"
+    },
+    "requires": [
+      "finite"
+    ]
+  },
+  {
+    "family": "ecdf",
+    "views": [
+      "quantile"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "ecdf.quantile"
+    ],
+    "sources": [
+      {
+        "id": 400,
+        "doi": "10.1038/s41588-024-01874-9",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11387198/#Fig2",
+        "locator": "PMC11387198#Fig2",
+        "image_sha256": "11a58d2c5cfc33749bbb1ceee2cdf92850ec4e8f1719e9edca4fedb7248c6d56",
+        "caption_sha256": "18900dac066dc145dd554e3d06dea8dbc5b0d96ef4594a98919fb562f6180a55"
+      },
+      {
+        "id": 727,
+        "doi": "10.1038/s41556-022-00975-z",
+        "figure": 7,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9481459/#Fig7",
+        "locator": "PMC9481459#Fig7",
+        "image_sha256": "352c33530283d41ec3b1ff3c042848f697bd7721079b6a4ed4f268c30ac6947c",
+        "caption_sha256": "ead598730082189d6b156100cfd85724b1d393eff399534c69cb39d13a6e68c8"
+      }
+    ],
+    "property": "Use distinct light traces along the ordered horizontal range.",
+    "avoid": "Keep quantiles horizontal. Do not borrow ranking scores or assume uniform input values.",
+    "changes": {
+      "aspect": 0.74,
+      "line_width_pt": 0.94,
+      "scheme": "distribution"
+    },
+    "requires": [
+      "finite"
+    ]
+  },
+  {
+    "family": "cytometry",
+    "views": [
+      "margins"
+    ],
+    "basis": "panel",
+    "scope": [
+      "cytometry.margins"
+    ],
+    "sources": [
+      {
+        "id": 890,
+        "doi": "10.1016/j.immuni.2021.05.005",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8459394/#fig2",
+        "locator": "PMC8459394#fig2",
+        "image_sha256": "86f600cb9031d1bcd4acef70f042afa5dbde7591531c614894b9e3c33303e829",
+        "caption_sha256": "a0de06168ad861966dc3f71b8c70f74c6f97867af8c2b46e29b5498608840129"
+      }
+    ],
+    "property": "Reserve room for aligned marginal distributions around a bivariate event plane.",
+    "avoid": "Share parent and transform across all margins. Do not transfer contour levels or gates.",
+    "changes": {
+      "aspect": 1.08
+    },
+    "requires": [
+      "transformed",
+      "verified_domain"
+    ]
+  },
+  {
+    "family": "channel",
+    "views": [
+      "cumulative"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "channel.cumulative"
+    ],
+    "sources": [
+      {
+        "id": 400,
+        "doi": "10.1038/s41588-024-01874-9",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11387198/#Fig2",
+        "locator": "PMC11387198#Fig2",
+        "image_sha256": "11a58d2c5cfc33749bbb1ceee2cdf92850ec4e8f1719e9edca4fedb7248c6d56",
+        "caption_sha256": "18900dac066dc145dd554e3d06dea8dbc5b0d96ef4594a98919fb562f6180a55"
+      },
+      {
+        "id": 436,
+        "doi": "10.1016/j.xcrm.2025.102448",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711663/#fig1",
+        "locator": "PMC12711663#fig1",
+        "image_sha256": "eabbb3467872b03b20b012bd2ea52ead589d887b14dbea921b3b7515c0c9cd8f",
+        "caption_sha256": "af38ed85b0dc6b123587f90b1abf2481089df0b08d7df63704328dc5896efda7"
+      }
+    ],
+    "property": "Use a thin cumulative line across a broad measurement axis.",
+    "avoid": "Preserve the transformed measurement domain and original parent population.",
+    "changes": {
+      "aspect": 0.72,
+      "line_width_pt": 0.92
+    },
+    "requires": [
+      "transformed",
+      "verified_domain"
+    ]
+  },
+  {
+    "family": "parent",
+    "views": [
+      "load"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "parent.load"
+    ],
+    "sources": [
+      {
+        "id": 1074,
+        "doi": "10.1038/s41477-025-02108-4",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12537493/#Fig3",
+        "locator": "PMC12537493#Fig3",
+        "image_sha256": "55662d185bebe3657f3f62e3a4ad04abd252442e90b8b234405b3a1191c2f6fe",
+        "caption_sha256": "37b02d38826771cbf4c6ca91aaad2f42e94b7aadf4f8adc0a1fb3462ec410da3"
+      },
+      {
+        "id": 42,
+        "doi": "10.1038/s42255-021-00498-1",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688143/#Fig2",
+        "locator": "PMC8688143#Fig2",
+        "image_sha256": "efa20228636ae2a3391921b5dff60828de3bac99b1ea152c5ad7b2727c682316",
+        "caption_sha256": "e67d80ae87758bf5c004c25e6ebc73932849d55bb844e6c5402d1c1a39ae89d5"
+      }
+    ],
+    "property": "Use compact points to compare two sample-level measurements.",
+    "avoid": "One point per verified sample. Do not pool events or inherit a regression.",
+    "changes": {
+      "aspect": 0.86,
+      "point_area_pt2": 14
+    },
+    "requires": [
+      "parent_verified"
+    ]
+  },
+  {
+    "family": "feature",
+    "views": [
+      "positive"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "feature.positive"
+    ],
+    "sources": [
+      {
+        "id": 410,
+        "doi": "10.1038/s41593-025-02006-0",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12321583/#Fig4",
+        "locator": "PMC12321583#Fig4",
+        "image_sha256": "001c90ee4ac6e06618126bc7e83e0ec2304d61ddfb0cd9fecc449da59f120e67",
+        "caption_sha256": "cbe3175d60c6be0e9a00531aa29c53a56bd3eb9acf98108e9cb034abf4e86e26"
+      },
+      {
+        "id": 382,
+        "doi": "10.1016/j.immuni.2020.06.002",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7445430/#fig1",
+        "locator": "PMC7445430#fig1",
+        "image_sha256": "01ddd2f967b907e29dee46bd4154b0b6f5c87e62b10266c7fd635b34cf038814",
+        "caption_sha256": "ca0413b417c4b22ec51e957fbf04ca05bbb542ae8965b44094ebcbb9147430dd"
+      }
+    ],
+    "property": "Keep overlaid positive and background points small on the shared embedding.",
+    "avoid": "Retain the supplied expression definition and coordinates. No inferred threshold or gate.",
+    "changes": {
+      "aspect": 0.98,
+      "point_area_pt2": 2
+    },
+    "requires": [
+      "shared_coordinates"
+    ]
+  },
+  {
+    "family": "feature",
+    "views": [
+      "coincident"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "feature.coincident"
+    ],
+    "sources": [
+      {
+        "id": 388,
+        "doi": "10.1016/j.immuni.2020.09.011",
+        "figure": 7,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7840524/#fig7",
+        "locator": "PMC7840524#fig7",
+        "image_sha256": "0e16cf734adfa5457b7159a75ca15cfd06052a5370e56e1216cd536700d2a289",
+        "caption_sha256": "16de99cb650fcc18464ae01e8560e48a2dac036daa088daf07099936bb897b97"
+      },
+      {
+        "id": 161,
+        "doi": "10.1038/s42255-023-00928-2",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730403/#Fig6",
+        "locator": "PMC10730403#Fig6",
+        "image_sha256": "8b036e0848890be5393fa5f15233f60231d98985974f31cdaca34ce8075caa41",
+        "caption_sha256": "857b89375246df4536874d55a18586705438b37b6b28b5cbae74b137c0660edd"
+      }
+    ],
+    "property": "Use compact marks for joint and single states over one background population.",
+    "avoid": "Require both features at the same coordinates. Joint detection is not a significance test.",
+    "changes": {
+      "aspect": 0.98,
+      "point_area_pt2": 1.95
+    },
+    "requires": [
+      "shared_coordinates",
+      "two_features"
+    ]
+  },
+  {
+    "family": "markers",
+    "views": [
+      "specificity"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "markers.specificity"
+    ],
+    "sources": [
+      {
+        "id": 256,
+        "doi": "10.1038/s43018-023-00628-6",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10518256/#Fig2",
+        "locator": "PMC10518256#Fig2",
+        "image_sha256": "1146c8fa88269aafaffa4886bfef1063476c1b2ea6b10c7087886667fb94a57b",
+        "caption_sha256": "0b18c771dac1c83dd54fa7eeeadf7aea3c1ad85f3894ef8d62168579197b70d7"
+      },
+      {
+        "id": 1093,
+        "doi": "10.1038/s42255-023-00801-2",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290955/#Fig1",
+        "locator": "PMC10290955#Fig1",
+        "image_sha256": "7b3f1d8ba30fc9b0882c5824fc2de6c659362b77ffecfffd9cf80c2296e5d3a2",
+        "caption_sha256": "b73e9c85a74c3e36baf4841e81ee316fbe374e96e03804cb3e86d7de3d84a386"
+      },
+      {
+        "id": 437,
+        "doi": "10.1016/j.xcrm.2025.102448",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711663/#fig2",
+        "locator": "PMC12711663#fig2",
+        "image_sha256": "4270f990e6c6b209e7b0af2542ad3bd0792b7a20a3a31e7e0796c9ca8be8139a",
+        "caption_sha256": "fb9662439dd0b21fb80f40838b6815fad6d12f0e4dad38e2ec2f0b016f989939"
+      }
+    ],
+    "property": "Use a diverging scale for signed standardized expression around a neutral center.",
+    "avoid": "Only use for standardized values, never for detection fractions. Preserve symmetric limits.",
+    "changes": {
+      "aspect": 0.8,
+      "cmap": "RdBu_r",
+      "tick_angle": 50
+    },
+    "requires": [
+      "measured_zeros"
+    ]
+  },
+  {
+    "family": "markers",
+    "views": [
+      "detection"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "markers.detection"
+    ],
+    "sources": [
+      {
+        "id": 523,
+        "doi": "10.1038/s41587-021-01093-1",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614850/#F4",
+        "locator": "PMC7614850#F4",
+        "image_sha256": "cc4f2cce1a9a3479ce3f4b02c67fe8d1e3f3c6ffcc48fae02e20d8cb73511188",
+        "caption_sha256": "b56d6f77465a684c4a7adf20f01868ce35b9916739ff55996769c99a8be34828"
+      },
+      {
+        "id": 882,
+        "doi": "10.1038/s41588-025-02389-7",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695649/#Fig2",
+        "locator": "PMC12695649#Fig2",
+        "image_sha256": "0d45eed2204006720944cfc6af94bc825c2e54bc060be18d7dae94b3c4c193d5",
+        "caption_sha256": "cf4d3c9fbcfe182f4fd4ed334a66f82eb6f5dd4f8f91be351e9ed865e81cac1d"
+      }
+    ],
+    "property": "Use a light-to-dark sequential matrix with one scale for all entries.",
+    "avoid": "Preserve measured zeros and the detection denominator. Do not row-standardize.",
+    "changes": {
+      "aspect": 0.83,
+      "cmap": "BuPu",
+      "tick_angle": 50
+    },
+    "requires": [
+      "measured_zeros"
+    ]
+  },
+  {
+    "family": "composition",
+    "views": [
+      "dominance"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "composition.dominance"
+    ],
+    "sources": [
+      {
+        "id": 400,
+        "doi": "10.1038/s41588-024-01874-9",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11387198/#Fig2",
+        "locator": "PMC11387198#Fig2",
+        "image_sha256": "11a58d2c5cfc33749bbb1ceee2cdf92850ec4e8f1719e9edca4fedb7248c6d56",
+        "caption_sha256": "18900dac066dc145dd554e3d06dea8dbc5b0d96ef4594a98919fb562f6180a55"
+      }
+    ],
+    "property": "Use a thin cumulative profile with horizontal space for abundance ranks.",
+    "avoid": "Retain the observed count denominator and verify disjoint memberships. No enrichment test.",
+    "changes": {
+      "aspect": 0.68,
+      "line_width_pt": 0.94
+    },
+    "requires": [
+      "disjoint"
+    ]
+  },
+  {
+    "family": "coexpression",
+    "views": [
+      "joint"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "coexpression.joint"
+    ],
+    "sources": [
+      {
+        "id": 388,
+        "doi": "10.1016/j.immuni.2020.09.011",
+        "figure": 7,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7840524/#fig7",
+        "locator": "PMC7840524#fig7",
+        "image_sha256": "0e16cf734adfa5457b7159a75ca15cfd06052a5370e56e1216cd536700d2a289",
+        "caption_sha256": "16de99cb650fcc18464ae01e8560e48a2dac036daa088daf07099936bb897b97"
+      },
+      {
+        "id": 550,
+        "doi": "10.1038/s43018-024-00904-z",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864981/#Fig2",
+        "locator": "PMC11864981#Fig2",
+        "image_sha256": "36c0ed7361852ebab9c7a2fb61689087635554b0b611f1efde44fdac765dc7c1",
+        "caption_sha256": "f196e56e1bd947b4f9af30930a9b4a0530d1acbfeabe14278dd7176802e2a456"
+      }
+    ],
+    "property": "Use compact marks for coincident classes on a fixed coordinate grid.",
+    "avoid": "Registration and both detection definitions must hold. Do not infer a cell interaction.",
+    "changes": {
+      "aspect": 0.98,
+      "point_area_pt2": 3.8
+    },
+    "requires": [
+      "registered",
+      "two_features"
+    ]
+  },
+  {
+    "family": "coexpression",
+    "views": [
+      "balance"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "coexpression.balance"
+    ],
+    "sources": [
+      {
+        "id": 1093,
+        "doi": "10.1038/s42255-023-00801-2",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290955/#Fig1",
+        "locator": "PMC10290955#Fig1",
+        "image_sha256": "7b3f1d8ba30fc9b0882c5824fc2de6c659362b77ffecfffd9cf80c2296e5d3a2",
+        "caption_sha256": "b73e9c85a74c3e36baf4841e81ee316fbe374e96e03804cb3e86d7de3d84a386"
+      },
+      {
+        "id": 256,
+        "doi": "10.1038/s43018-023-00628-6",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10518256/#Fig2",
+        "locator": "PMC10518256#Fig2",
+        "image_sha256": "1146c8fa88269aafaffa4886bfef1063476c1b2ea6b10c7087886667fb94a57b",
+        "caption_sha256": "0b18c771dac1c83dd54fa7eeeadf7aea3c1ad85f3894ef8d62168579197b70d7"
+      }
+    ],
+    "property": "Use opposite hues for signed deviations on either side of a neutral midpoint.",
+    "avoid": "Only for a signed difference on a common scale. Do not move coordinates or use on counts.",
+    "changes": {
+      "point_area_pt2": 4,
+      "cmap": "RdBu_r"
+    },
+    "requires": [
+      "registered",
+      "common_scale"
+    ]
+  },
+  {
+    "family": "coexpression",
+    "views": [
+      "relationship"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "coexpression.relationship"
+    ],
+    "sources": [
+      {
+        "id": 396,
+        "doi": "10.1016/j.molcel.2022.12.004",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614657/#F2",
+        "locator": "PMC7614657#F2",
+        "image_sha256": "abf7787b0b92af58911057300cdee78bf132c41c508805df18bffe3cde4d7b5f",
+        "caption_sha256": "52f597d5a02157877ba52505e00e633c0546142ec07507b510265d9877d58007"
+      },
+      {
+        "id": 1021,
+        "doi": "10.1038/s41587-025-02663-3",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13090125/#Fig4",
+        "locator": "PMC13090125#Fig4",
+        "image_sha256": "94a7c2987cb8f98f7db869995d0b64c55fda1a5dc69169b0b49c962a5fa9f96c",
+        "caption_sha256": "ab3ef03e7eae331aa5539de7296b35ea2b8ecf767eac898389fe7b015062339e"
+      }
+    ],
+    "property": "Use increasing lightness for count density in a paired measurement plane.",
+    "avoid": "Show binned spot counts. No quadrant gate, interpolation or threshold transfer.",
+    "changes": {
+      "aspect": 0.95,
+      "cmap": "viridis"
+    },
+    "requires": [
+      "registered"
+    ]
+  },
+  {
+    "family": "volcano",
+    "views": [
+      "density"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "volcano.density"
+    ],
+    "sources": [
+      {
+        "id": 396,
+        "doi": "10.1016/j.molcel.2022.12.004",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614657/#F2",
+        "locator": "PMC7614657#F2",
+        "image_sha256": "abf7787b0b92af58911057300cdee78bf132c41c508805df18bffe3cde4d7b5f",
+        "caption_sha256": "52f597d5a02157877ba52505e00e633c0546142ec07507b510265d9877d58007"
+      },
+      {
+        "id": 1021,
+        "doi": "10.1038/s41587-025-02663-3",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13090125/#Fig4",
+        "locator": "PMC13090125#Fig4",
+        "image_sha256": "94a7c2987cb8f98f7db869995d0b64c55fda1a5dc69169b0b49c962a5fa9f96c",
+        "caption_sha256": "ab3ef03e7eae331aa5539de7296b35ea2b8ecf767eac898389fe7b015062339e"
+      }
+    ],
+    "property": "Use an ordered density scale to expose crowded bins.",
+    "avoid": "Color encodes bin count only. Preserve the original adjusted significance axis.",
+    "changes": {
+      "aspect": 0.81,
+      "cmap": "plasma"
+    },
+    "requires": [
+      "adjusted"
+    ]
+  },
+  {
+    "family": "ma",
+    "views": [
+      "bands"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "ma.bands"
+    ],
+    "sources": [
+      {
+        "id": 196,
+        "doi": "10.1126/scitranslmed.abo5395",
+        "figure": 6,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097877/#f6",
+        "locator": "PMC9097877#f6",
+        "image_sha256": "4a01630e49d73d694e758369bd8afa0177bbf426c53495490cc1658709933cfc",
+        "caption_sha256": "ccb15612ef1f3ee65e1ca7ba0b0807844e5ec5511bc92b8a6f50222ee8172d43"
+      },
+      {
+        "id": 936,
+        "doi": "10.1038/s41591-025-03565-2",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092275/#Fig3",
+        "locator": "PMC12092275#Fig3",
+        "image_sha256": "d060829b9ebf0fb2d6d08f909815125d049a97541fe651a44517dcb695e713cb",
+        "caption_sha256": "41b55d23a7c8740624286cb336a2ed648ea753029b8b128d6aec499fc8cc8be3"
+      }
+    ],
+    "property": "Keep the central line legible over a subordinate ribbon.",
+    "avoid": "Use empirical bin percentiles. Do not claim uncertainty in the center estimate.",
+    "changes": {
+      "aspect": 0.69,
+      "line_width_pt": 1.01
+    },
+    "requires": [
+      "finite",
+      "enough_bins"
+    ]
+  },
+  {
+    "family": "ma",
+    "views": [
+      "dispersion"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "ma.dispersion"
+    ],
+    "sources": [
+      {
+        "id": 1074,
+        "doi": "10.1038/s41477-025-02108-4",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12537493/#Fig3",
+        "locator": "PMC12537493#Fig3",
+        "image_sha256": "55662d185bebe3657f3f62e3a4ad04abd252442e90b8b234405b3a1191c2f6fe",
+        "caption_sha256": "37b02d38826771cbf4c6ca91aaad2f42e94b7aadf4f8adc0a1fb3462ec410da3"
+      },
+      {
+        "id": 936,
+        "doi": "10.1038/s41591-025-03565-2",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092275/#Fig3",
+        "locator": "PMC12092275#Fig3",
+        "image_sha256": "d060829b9ebf0fb2d6d08f909815125d049a97541fe651a44517dcb695e713cb",
+        "caption_sha256": "41b55d23a7c8740624286cb336a2ed648ea753029b8b128d6aec499fc8cc8be3"
+      }
+    ],
+    "property": "Use a thin continuous profile across ordered abundance bins.",
+    "avoid": "Preserve median absolute changes, without fitting a regression or importing the source trend.",
+    "changes": {
+      "aspect": 0.68,
+      "line_width_pt": 0.91
+    },
+    "requires": [
+      "finite",
+      "enough_bins"
+    ]
+  },
+  {
+    "family": "multiplicity",
+    "views": [
+      "qq",
+      "adjustment"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "multiplicity.qq",
+      "multiplicity.adjustment"
+    ],
+    "sources": [
+      {
+        "id": 198,
+        "doi": "10.1038/s41588-023-01538-0",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632135/#Fig3",
+        "locator": "PMC10632135#Fig3",
+        "image_sha256": "e6dbc590e02ef77d54e0d356d644c1ac7d831685981e26a4f2f8241245322d11",
+        "caption_sha256": "96ad520bf08c6e441a5a56bac2e9f425433e8be17d4fdf15748b7ecfcdb49c2a"
+      },
+      {
+        "id": 388,
+        "doi": "10.1016/j.immuni.2020.09.011",
+        "figure": 7,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7840524/#fig7",
+        "locator": "PMC7840524#fig7",
+        "image_sha256": "0e16cf734adfa5457b7159a75ca15cfd06052a5370e56e1216cd536700d2a289",
+        "caption_sha256": "16de99cb650fcc18464ae01e8560e48a2dac036daa088daf07099936bb897b97"
+      }
+    ],
+    "property": "Compact points leave the equality guide visible on comparable axes.",
+    "avoid": "Respect expected versus observed or raw versus adjusted roles. Never reuse significance cutoffs.",
+    "changes": {
+      "aspect": 0.99,
+      "point_area_pt2": 3.7
+    },
+    "requires": [
+      "adjusted"
+    ]
+  },
+  {
+    "family": "multiplicity",
+    "views": [
+      "discoveries"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "multiplicity.discoveries"
+    ],
+    "sources": [
+      {
+        "id": 400,
+        "doi": "10.1038/s41588-024-01874-9",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11387198/#Fig2",
+        "locator": "PMC11387198#Fig2",
+        "image_sha256": "11a58d2c5cfc33749bbb1ceee2cdf92850ec4e8f1719e9edca4fedb7248c6d56",
+        "caption_sha256": "18900dac066dc145dd554e3d06dea8dbc5b0d96ef4594a98919fb562f6180a55"
+      },
+      {
+        "id": 727,
+        "doi": "10.1038/s41556-022-00975-z",
+        "figure": 7,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9481459/#Fig7",
+        "locator": "PMC9481459#Fig7",
+        "image_sha256": "352c33530283d41ec3b1ff3c042848f697bd7721079b6a4ed4f268c30ac6947c",
+        "caption_sha256": "ead598730082189d6b156100cfd85724b1d393eff399534c69cb39d13a6e68c8"
+      }
+    ],
+    "property": "Leave horizontal space for ordered thresholds and a compact cumulative trace.",
+    "avoid": "Retain discovery counts and the adjustment rule. Do not turn counts into percentages.",
+    "changes": {
+      "aspect": 0.69,
+      "line_width_pt": 0.91
+    },
+    "requires": [
+      "adjusted"
+    ]
+  },
+  {
+    "family": "ranking",
+    "views": [
+      "strongest",
+      "tails"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "ranking.strongest",
+      "ranking.tails"
+    ],
+    "sources": [
+      {
+        "id": 629,
+        "doi": "10.1016/j.ccell.2023.06.006",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913779/#fig3",
+        "locator": "PMC11913779#fig3",
+        "image_sha256": "9516af67330b0543498de24ea5a87e8a309cd000ea09e99d0bb2a04aa13f5850",
+        "caption_sha256": "72a6dec1bb73122bbc36a69754056d31afc76d432cc8229d765e863bb06a078e"
+      },
+      {
+        "id": 499,
+        "doi": "10.1038/s41593-024-01589-4",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11001582/#Fig6",
+        "locator": "PMC11001582#Fig6",
+        "image_sha256": "e13de8a2a52ab60813a1fb22aa79d3c47ed05e8fa8d3151aa7e93d677d243a81",
+        "caption_sha256": "f02a9fd1a9abd4779af025fac4be63f8c56cc04e38f2921f253928cca6855157"
+      },
+      {
+        "id": 835,
+        "doi": "10.1038/s42255-025-01233-w",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946891/#Fig6",
+        "locator": "PMC11946891#Fig6",
+        "image_sha256": "01a70c431847e8c8291149c7fa9d6de7a9dfc14a22bf681b41819a137fab41d8",
+        "caption_sha256": "e7edd5d9659c297db3e0bbe5bb356ccb32bad977d466f241146ed80b276a8fba"
+      }
+    ],
+    "property": "Give horizontal bars enough vertical separation for long row names.",
+    "avoid": "Keep the target ranking statistic and sign. Do not import significance colors.",
+    "changes": {
+      "aspect": 0.92
+    },
+    "requires": [
+      "adjusted"
+    ]
+  },
+  {
+    "family": "ranking",
+    "views": [
+      "waterfall"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "ranking.waterfall"
+    ],
+    "sources": [
+      {
+        "id": 376,
+        "doi": "10.1016/j.ccell.2023.08.008",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11113010/#F1",
+        "locator": "PMC11113010#F1",
+        "image_sha256": "e2ac08b31a729064a8162380c05d02ba75b5c6eea06990ea275ad1312e423c61",
+        "caption_sha256": "daf1662eabe968759fb101af59cade5a087e37774ebc6d78a34985da742995eb"
+      },
+      {
+        "id": 631,
+        "doi": "10.1016/s1470-2045(20)30444-7",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/#fig4",
+        "locator": "PMC7599319#fig4",
+        "image_sha256": "3dff70b0aa54a41392bd3493f04515722af118f40024d25852d3dd0f9f410750",
+        "caption_sha256": "b6eb58b20a8097a9c2b82a8a3f3a92b0a649103799b572b0f2aeb2808b69bd96"
+      },
+      {
+        "id": 901,
+        "doi": "10.1016/j.xcrm.2025.102322",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12490255/#fig3",
+        "locator": "PMC12490255#fig3",
+        "image_sha256": "81b9af0036f6f9b1d3964b42ca372cf4f2ed83c2b15c2d89a5ab6441c8b89465",
+        "caption_sha256": "ce4529e399561de34c89bcb34985ffec9849e719fc4b38cdf1289a5e6fc7fdd9"
+      }
+    ],
+    "property": "Spread the ordered signed profile across a long baseline.",
+    "avoid": "Retain the signed target metric. No broken scale or response cutoffs.",
+    "changes": {
+      "aspect": 0.56
+    },
+    "requires": [
+      "adjusted"
+    ]
+  },
+  {
+    "family": "pca",
+    "views": [
+      "scores"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "pca.scores"
+    ],
+    "sources": [
+      {
+        "id": 478,
+        "doi": "10.1038/s41564-022-01221-w",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9519440/#Fig1",
+        "locator": "PMC9519440#Fig1",
+        "image_sha256": "df80830b49ab07e0570501964179e99df41858b80d8059303abf3294cfa53768",
+        "caption_sha256": "94e97812c502a869612b1e69f49a4bd96dda69123983920c670e71b8e2ed37b4"
+      },
+      {
+        "id": 557,
+        "doi": "10.1038/s41590-025-02279-4",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12662804/#Fig2",
+        "locator": "PMC12662804#Fig2",
+        "image_sha256": "992779c2800a5bf323706fb89aec4fc3d8d830fe98706d79100495662df81d6d",
+        "caption_sha256": "79250be38e26c9288823d07c83d866c9c85c0397f336b80307e59a693dba10ec"
+      }
+    ],
+    "property": "Use compact colored points in a near-square ordination panel.",
+    "avoid": "Reuse point styling only. Do not substitute a distance ordination or nonlinear embedding for PCA.",
+    "changes": {
+      "aspect": 0.98,
+      "point_area_pt2": 7,
+      "scheme": "block"
+    },
+    "requires": [
+      "finite"
+    ]
+  },
+  {
+    "family": "pca",
+    "views": [
+      "variance"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "pca.variance"
+    ],
+    "sources": [
+      {
+        "id": 1064,
+        "doi": "10.1016/j.ccell.2025.06.011",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813969/#F1",
+        "locator": "PMC13813969#F1",
+        "image_sha256": "576d32406cbc3a334f736295d219128c6866ecf12566045cdbc05216ac7394f6",
+        "caption_sha256": "0253da660f28d44f56a973dae1a090b93c52080a3357cddffdb6a85a280f5b4c"
+      },
+      {
+        "id": 901,
+        "doi": "10.1016/j.xcrm.2025.102322",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12490255/#fig3",
+        "locator": "PMC12490255#fig3",
+        "image_sha256": "81b9af0036f6f9b1d3964b42ca372cf4f2ed83c2b15c2d89a5ab6441c8b89465",
+        "caption_sha256": "ce4529e399561de34c89bcb34985ffec9849e719fc4b38cdf1289a5e6fc7fdd9"
+      }
+    ],
+    "property": "Allow a sequence of narrow columns along the horizontal axis.",
+    "avoid": "Preserve component order, percentage units and total variance. Do not introduce a broken axis.",
+    "changes": {
+      "aspect": 0.69
+    },
+    "requires": [
+      "finite"
+    ]
+  },
+  {
+    "family": "pca",
+    "views": [
+      "loadings"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "pca.loadings"
+    ],
+    "sources": [
+      {
+        "id": 629,
+        "doi": "10.1016/j.ccell.2023.06.006",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11913779/#fig3",
+        "locator": "PMC11913779#fig3",
+        "image_sha256": "9516af67330b0543498de24ea5a87e8a309cd000ea09e99d0bb2a04aa13f5850",
+        "caption_sha256": "72a6dec1bb73122bbc36a69754056d31afc76d432cc8229d765e863bb06a078e"
+      },
+      {
+        "id": 835,
+        "doi": "10.1038/s42255-025-01233-w",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11946891/#Fig6",
+        "locator": "PMC11946891#Fig6",
+        "image_sha256": "01a70c431847e8c8291149c7fa9d6de7a9dfc14a22bf681b41819a137fab41d8",
+        "caption_sha256": "e7edd5d9659c297db3e0bbe5bb356ccb32bad977d466f241146ed80b276a8fba"
+      }
+    ],
+    "property": "Give a horizontal ranked list room for long labels and a signed axis.",
+    "avoid": "Retain loading signs under the chosen component orientation. No enrichment scale.",
+    "changes": {
+      "aspect": 0.93
+    },
+    "requires": [
+      "finite"
+    ]
+  },
+  {
+    "family": "cluster",
+    "views": [
+      "raw"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "cluster.raw"
+    ],
+    "sources": [
+      {
+        "id": 864,
+        "doi": "10.1038/s41551-024-01318-z",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176660/#Fig6",
+        "locator": "PMC12176660#Fig6",
+        "image_sha256": "03878e51e4a4d57029850b7b5638434c74221ce495eb2f1dea3d811484ab7bdf",
+        "caption_sha256": "5f814dcb9b1323d8bc0a72dd4fa66d26eec3684c94d25a45f39aed649180feed"
+      },
+      {
+        "id": 882,
+        "doi": "10.1038/s41588-025-02389-7",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695649/#Fig2",
+        "locator": "PMC12695649#Fig2",
+        "image_sha256": "0d45eed2204006720944cfc6af94bc825c2e54bc060be18d7dae94b3c4c193d5",
+        "caption_sha256": "cf4d3c9fbcfe182f4fd4ed334a66f82eb6f5dd4f8f91be351e9ed865e81cac1d"
+      },
+      {
+        "id": 1099,
+        "doi": "10.1038/s41564-025-02154-w",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12578642/#Fig3",
+        "locator": "PMC12578642#Fig3",
+        "image_sha256": "69e32889d2ce9e04662ef497ceb63734f95a187641789ef109aa3504fd5cfd19",
+        "caption_sha256": "e70b3f5fb8a6a92f7c7cb322f81bd925b74d2feecfcbf41d91f138227d27a01c"
+      }
+    ],
+    "property": "Use one sequential lightness scale on the unstandardized matrix.",
+    "avoid": "Restrict to nonnegative measurements. Do not use a centered contrast palette.",
+    "changes": {
+      "aspect": 0.89,
+      "cmap": "YlOrRd",
+      "tick_angle": 50
+    },
+    "requires": [
+      "finite",
+      "nonnegative"
+    ]
+  },
+  {
+    "family": "similarity",
+    "views": [
+      "distance"
+    ],
+    "basis": "panel",
+    "scope": [
+      "similarity.distance"
+    ],
+    "sources": [
+      {
+        "id": 7,
+        "doi": "10.1016/j.neuron.2023.02.014",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10618408/#fig3",
+        "locator": "PMC10618408#fig3",
+        "image_sha256": "7af900be35fcc38e37c03ac88d392dd3c3f1eebd771c01ae73d4f35972fa6dc7",
+        "caption_sha256": "a6387cb59aada67b8d241904e5278de36fdac64e5f9f15545fe24f404e52cce1"
+      }
+    ],
+    "property": "Keep both dimensions aligned on a square pairwise distance grid.",
+    "avoid": "Use the computed distances and their own units. Reuse no MDS coordinates or correlation scale.",
+    "changes": {
+      "cmap": "magma",
+      "tick_angle": 50
+    },
+    "requires": [
+      "symmetric"
+    ]
+  },
+  {
+    "family": "similarity",
+    "views": [
+      "tree"
+    ],
+    "basis": "panel",
+    "scope": [
+      "similarity.tree"
+    ],
+    "sources": [
+      {
+        "id": 1098,
+        "doi": "10.1038/s43018-025-00963-w",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202500/#Fig4",
+        "locator": "PMC12202500#Fig4",
+        "image_sha256": "a59de2b9267b640643af3b8a13f3f42a589f701615d98aad4400e3481466e4f4",
+        "caption_sha256": "253fd73838f5181f53188a5c0d86cefe230b7fa433375f6ad6819ae56d89aff7"
+      },
+      {
+        "id": 512,
+        "doi": "10.1038/s43018-022-00510-x",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9970878/#Fig3",
+        "locator": "PMC9970878#Fig3",
+        "image_sha256": "a9678e2cae783d61a3d84e4a9fbb545c52f9eaaad5812267cc29d17a3e339197",
+        "caption_sha256": "1ad8cad8130f601013ca90acbd024775d89c3997855ef8795e84601a835f3dd7"
+      }
+    ],
+    "property": "Give terminal labels horizontal room beneath the branching structure.",
+    "avoid": "Do not import leaf order, module colors or cutting thresholds.",
+    "changes": {
+      "aspect": 0.69
+    },
+    "requires": [
+      "linkage_valid"
+    ]
+  },
+  {
+    "family": "intersection",
+    "views": [
+      "inclusive",
+      "jaccard"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "intersection.inclusive",
+      "intersection.jaccard"
+    ],
+    "sources": [
+      {
+        "id": 203,
+        "doi": "10.1016/j.cell.2022.08.004",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9439720/#fig5",
+        "locator": "PMC9439720#fig5",
+        "image_sha256": "43e0959b97c7b4455bb1d7315212f6ab6f4bd4040c25f4241f361e3cf57d073f",
+        "caption_sha256": "45de6d9222c395ea560b39bbececae45eb8633036ba2f9898d8efaf8bab0683b"
+      },
+      {
+        "id": 361,
+        "doi": "10.1038/s41590-025-02258-9",
+        "figure": 3,
+        "panel": "b",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3",
+        "locator": "PMC12479364#Fig3",
+        "image_sha256": "5353c9ce0b036163f89b208a1077f85781b552393366639a2e18bbe32be5e586",
+        "caption_sha256": "902bc4bedbc871dec409883d111c58b512ce3dee6ce3669e0e628f6bf4cf4302"
+      }
+    ],
+    "property": "Give comparison columns a wide footprint with slanted set labels.",
+    "avoid": "Borrow label spacing only. Inclusive overlaps and unions differ from exclusive counts.",
+    "changes": {
+      "aspect": 0.69,
+      "tick_angle": 46
+    },
+    "requires": [
+      "common_universe"
+    ]
+  },
+  {
+    "family": "survival",
+    "views": [
+      "loss",
+      "hazard"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "survival.loss",
+      "survival.hazard"
+    ],
+    "sources": [
+      {
+        "id": 176,
+        "doi": "10.1038/s41592-023-02124-2",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10864185/#Fig6",
+        "locator": "PMC10864185#Fig6",
+        "image_sha256": "22938baeca35aa1ad1cb854441e92556ec8d67241188c3e1e9979b6b726f8a6b",
+        "caption_sha256": "e623593d528fd94b7620e3f9968aa30a6c794c045489489c20cf3e708744f5c5"
+      },
+      {
+        "id": 436,
+        "doi": "10.1016/j.xcrm.2025.102448",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711663/#fig1",
+        "locator": "PMC12711663#fig1",
+        "image_sha256": "eabbb3467872b03b20b012bd2ea52ead589d887b14dbea921b3b7515c0c9cd8f",
+        "caption_sha256": "af38ed85b0dc6b123587f90b1abf2481089df0b08d7df63704328dc5896efda7"
+      },
+      {
+        "id": 685,
+        "doi": "10.1016/j.ccell.2020.06.004",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479515/#fig5",
+        "locator": "PMC7479515#fig5",
+        "image_sha256": "d63908061a6d5b83fcd2ad5a4617d4caacad09c475de29cc919ebd1b6f6013ce",
+        "caption_sha256": "a7f76cf69b4a833b965d39a8196446932cf59da5067fc8000c58c768564a20b2"
+      },
+      {
+        "id": 1072,
+        "doi": "10.1038/s43018-024-00889-9",
+        "figure": 8,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779648/#Fig8",
+        "locator": "PMC11779648#Fig8",
+        "image_sha256": "0d07e0e77732f93360c88610e7553ef9e5be1177681bc5395e08a903ac12391a",
+        "caption_sha256": "ef0b824aa0102f7e3706e354c665da5c36be9c8f0395d43e4149b124ca2cd21c"
+      }
+    ],
+    "property": "Use thin traces for time-aligned steps, with room for group identification.",
+    "avoid": "Only inherit stroke hierarchy. Label event probability or cumulative hazard with the actual estimator.",
+    "changes": {
+      "aspect": 0.71,
+      "line_width_pt": 0.93
+    },
+    "requires": [
+      "right_censored"
+    ]
+  },
+  {
+    "family": "followup",
+    "views": [
+      "reverse"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "followup.reverse"
+    ],
+    "sources": [
+      {
+        "id": 283,
+        "doi": "10.1038/s43018-023-00584-1",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10368532/#Fig2",
+        "locator": "PMC10368532#Fig2",
+        "image_sha256": "43778bf129e7d4a4f6de64d70eaa280ad8074f0f82d69006adc4e0b7a669894a",
+        "caption_sha256": "0e1a5dc6cd88b0b9481889429366c402fe82ef86c823e96f5d6813abb9c12c81"
+      },
+      {
+        "id": 287,
+        "doi": "10.1016/j.cell.2024.07.030",
+        "figure": 7,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429458/#fig7",
+        "locator": "PMC11429458#fig7",
+        "image_sha256": "74e77cdfe5cf823040604f389a3ceb48a84eba3225f2706a8c3fd6715df8eca9",
+        "caption_sha256": "9c6ae69418e2791701a1b54394eea3ecdcf8330831b4e01580756978eb5e7b17"
+      },
+      {
+        "id": 379,
+        "doi": "10.1016/j.ccell.2019.12.012",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008247/#fig2",
+        "locator": "PMC7008247#fig2",
+        "image_sha256": "74881b90b896389def9367862453548b4f53f59f74dbc28668afca3d2a497acd",
+        "caption_sha256": "4a9d16d176269ccb9687062a80b34037134f41e8dc1fe27f6596b565b517ed2b"
+      },
+      {
+        "id": 558,
+        "doi": "10.1038/s41467-025-67523-9",
+        "figure": 6,
+        "panel": "A、B",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824188/#Fig6",
+        "locator": "PMC12824188#Fig6",
+        "image_sha256": "6137e77a7018c81b215ea89b40090b3c25b7451e21a870f6cf6bb613505e0fc8",
+        "caption_sha256": "c2e37d88042d517872ff728726f91ebe9b7000f4dbbf417dc252469273420612"
+      }
+    ],
+    "property": "Keep follow-up steps clear on a common time scale.",
+    "avoid": "Reverse the event indicator as specified. Do not interpret the result as survival.",
+    "changes": {
+      "aspect": 0.72,
+      "line_width_pt": 0.91
+    },
+    "requires": [
+      "right_censored"
+    ]
+  },
+  {
+    "family": "followup",
+    "views": [
+      "rug"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "followup.rug"
+    ],
+    "sources": [
+      {
+        "id": 378,
+        "doi": "10.1016/j.ccell.2024.10.015",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618010/#F2",
+        "locator": "PMC7618010#F2",
+        "image_sha256": "7fb4d893326877f8ca56350544378da954c3bbe75b909c16c65222f0b3894f42",
+        "caption_sha256": "86d57dab780ccc9be25ebdc7fc5e319d510bc1224e2763f5a7130a8c48d69580"
+      }
+    ],
+    "property": "Reserve height for one horizontal segment per subject.",
+    "avoid": "Keep time direction, duration and event status. Do not import source grouping or ranks.",
+    "changes": {
+      "aspect": 1.02
+    },
+    "requires": [
+      "right_censored"
+    ]
+  },
+  {
+    "family": "followup",
+    "views": [
+      "exit"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "followup.exit"
+    ],
+    "sources": [
+      {
+        "id": 357,
+        "doi": "10.1038/s41590-021-00948-8",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7611097/#F6",
+        "locator": "PMC7611097#F6",
+        "image_sha256": "331ee46327b68a387868e909d5e624c7a8a0be7af2cb739d7be5c1df41dc8a4e",
+        "caption_sha256": "56fe155051dd9f1cf74e7e9996b91aca4577c9d336922bd27a2221cc992a9a99"
+      },
+      {
+        "id": 613,
+        "doi": "10.1038/s41590-021-00926-0",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8297556/#F2",
+        "locator": "PMC8297556#F2",
+        "image_sha256": "abd691e62cc12ea11b4b22840c4cc229bab002de93c58cb7078ec470a8ec6e99",
+        "caption_sha256": "590323ebc2ba4e0d2e40f9f731dae9e9b65cf6f61857f5755c7bcdc04f005b29"
+      }
+    ],
+    "property": "Allow aligned distribution outlines along a wide common axis.",
+    "avoid": "Use shared bins and distinguish censored from event counts. No density normalization.",
+    "changes": {
+      "aspect": 0.68
+    },
+    "requires": [
+      "right_censored"
+    ]
+  },
+  {
+    "family": "roc",
+    "views": [
+      "threshold",
+      "youden"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "roc.threshold",
+      "roc.youden"
+    ],
+    "sources": [
+      {
+        "id": 190,
+        "doi": "10.1016/j.cell.2024.08.049",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11531390/#F5",
+        "locator": "PMC11531390#F5",
+        "image_sha256": "6b37d5c01ea192bfff3aec01977c6c4494f8387d7ebebf7faeac5fc91334463e",
+        "caption_sha256": "77369c5738bdfa66ad95260a96fac18eb810f4b20a56a5cc830efcced4f9843b"
+      },
+      {
+        "id": 954,
+        "doi": "10.1038/s41588-024-01659-0",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10937379/#Fig3",
+        "locator": "PMC10937379#Fig3",
+        "image_sha256": "ead944a26da511ed137e406e49701efc7b50c4a7a31c04c1728dc4673780bf34",
+        "caption_sha256": "2d0ad158d2834613dfedec75422ca083e3e53e08045eeb281d70665e7523e6dc"
+      }
+    ],
+    "property": "Draw score-derived lines with sufficient weight to follow turning points.",
+    "avoid": "Thresholds stay on the horizontal axis. Do not import a PR or ROC baseline or optimized cutoff.",
+    "changes": {
+      "aspect": 0.74,
+      "line_width_pt": 1.04
+    },
+    "requires": [
+      "held_out"
+    ]
+  },
+  {
+    "family": "calibration",
+    "views": [
+      "reliability"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "calibration.reliability"
+    ],
+    "sources": [
+      {
+        "id": 198,
+        "doi": "10.1038/s41588-023-01538-0",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632135/#Fig3",
+        "locator": "PMC10632135#Fig3",
+        "image_sha256": "e6dbc590e02ef77d54e0d356d644c1ac7d831685981e26a4f2f8241245322d11",
+        "caption_sha256": "96ad520bf08c6e441a5a56bac2e9f425433e8be17d4fdf15748b7ecfcdb49c2a"
+      },
+      {
+        "id": 388,
+        "doi": "10.1016/j.immuni.2020.09.011",
+        "figure": 7,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7840524/#fig7",
+        "locator": "PMC7840524#fig7",
+        "image_sha256": "0e16cf734adfa5457b7159a75ca15cfd06052a5370e56e1216cd536700d2a289",
+        "caption_sha256": "16de99cb650fcc18464ae01e8560e48a2dac036daa088daf07099936bb897b97"
+      }
+    ],
+    "property": "Give the equality guide a square frame.",
+    "avoid": "Use held-out observed rates and prediction means with the same probability limits.",
+    "changes": {
+      "aspect": 1.0
+    },
+    "requires": [
+      "held_out"
+    ]
+  },
+  {
+    "family": "calibration",
+    "views": [
+      "error"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "calibration.error"
+    ],
+    "sources": [
+      {
+        "id": 376,
+        "doi": "10.1016/j.ccell.2023.08.008",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11113010/#F1",
+        "locator": "PMC11113010#F1",
+        "image_sha256": "e2ac08b31a729064a8162380c05d02ba75b5c6eea06990ea275ad1312e423c61",
+        "caption_sha256": "daf1662eabe968759fb101af59cade5a087e37774ebc6d78a34985da742995eb"
+      },
+      {
+        "id": 631,
+        "doi": "10.1016/s1470-2045(20)30444-7",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/#fig4",
+        "locator": "PMC7599319#fig4",
+        "image_sha256": "3dff70b0aa54a41392bd3493f04515722af118f40024d25852d3dd0f9f410750",
+        "caption_sha256": "b6eb58b20a8097a9c2b82a8a3f3a92b0a649103799b572b0f2aeb2808b69bd96"
+      }
+    ],
+    "property": "Use a wide horizontal baseline for signed columns.",
+    "avoid": "Retain risk-bin order and the observed minus expected sign.",
+    "changes": {
+      "aspect": 0.68
+    },
+    "requires": [
+      "held_out"
+    ]
+  },
+  {
+    "family": "calibration",
+    "views": [
+      "cumulative"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "calibration.cumulative"
+    ],
+    "sources": [
+      {
+        "id": 440,
+        "doi": "10.1016/j.xcrm.2025.102211",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12281435/#fig5",
+        "locator": "PMC12281435#fig5",
+        "image_sha256": "ec0bc74f9406f94618e24eca77e610d548af3d52683d328cd0a5a2fa57f82277",
+        "caption_sha256": "3ccbd05a3f77c00c7a56eb989ed94ccf02aab15aa0c9985091c5f965f67e0520"
+      },
+      {
+        "id": 400,
+        "doi": "10.1038/s41588-024-01874-9",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11387198/#Fig2",
+        "locator": "PMC11387198#Fig2",
+        "image_sha256": "11a58d2c5cfc33749bbb1ceee2cdf92850ec4e8f1719e9edca4fedb7248c6d56",
+        "caption_sha256": "18900dac066dc145dd554e3d06dea8dbc5b0d96ef4594a98919fb562f6180a55"
+      }
+    ],
+    "property": "Use a fine running trace along a broad ordered axis.",
+    "avoid": "Carry cumulative prediction residuals only. No enrichment null or p value.",
+    "changes": {
+      "aspect": 0.69,
+      "line_width_pt": 0.92
+    },
+    "requires": [
+      "held_out"
+    ]
+  },
+  {
+    "family": "classification",
+    "views": [
+      "confusion"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "classification.confusion"
+    ],
+    "sources": [
+      {
+        "id": 954,
+        "doi": "10.1038/s41588-024-01659-0",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10937379/#Fig3",
+        "locator": "PMC10937379#Fig3",
+        "image_sha256": "ead944a26da511ed137e406e49701efc7b50c4a7a31c04c1728dc4673780bf34",
+        "caption_sha256": "2d0ad158d2834613dfedec75422ca083e3e53e08045eeb281d70665e7523e6dc"
+      },
+      {
+        "id": 903,
+        "doi": "10.1038/s41586-025-09812-3",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/#Fig2",
+        "locator": "PMC12851938#Fig2",
+        "image_sha256": "243f29f5815d90eb87a715d30ba361c17b1ab73977af249b6b3ee9887edbf642",
+        "caption_sha256": "d13ac090e0d4c9e23de551d5257773cc043d48a57331e343c12cdf3b5c3df63c"
+      }
+    ],
+    "property": "Use one sequential scale across aligned matrix cells.",
+    "avoid": "Use actual class counts with true and predicted axes labeled. No row scaling.",
+    "changes": {
+      "aspect": 0.98,
+      "cmap": "Blues"
+    },
+    "requires": [
+      "held_out"
+    ]
+  },
+  {
+    "family": "classification",
+    "views": [
+      "rates"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "classification.rates"
+    ],
+    "sources": [
+      {
+        "id": 699,
+        "doi": "10.1038/s43018-023-00694-w",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10899116/#Fig5",
+        "locator": "PMC10899116#Fig5",
+        "image_sha256": "963519ae40fb62c3a91a26a62c6c5c3720ba3e825f3cc47c67e7d1a531f5f75d",
+        "caption_sha256": "970277d8b4bc8253d2d4de21dde5d4242f3a7199da464bb5cc3dd92cb4c9632f"
+      },
+      {
+        "id": 1017,
+        "doi": "10.1016/j.xcrm.2025.102310",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12490250/#fig2",
+        "locator": "PMC12490250#fig2",
+        "image_sha256": "0e3201fccc9f79bdd440c34f59b1ea9beca874e5fcb0fc46af0a0db66e1430a8",
+        "caption_sha256": "8085bb1e57e9f9776b524e1b887721ae51af077fe6cc8ded579cc6b0260daa66"
+      }
+    ],
+    "property": "Leave vertical space for a unit-height stack over each observed class.",
+    "avoid": "Require positive denominators and preserve the class key. No counts inside the bars.",
+    "changes": {
+      "aspect": 0.94
+    },
+    "requires": [
+      "held_out",
+      "both_classes"
+    ]
+  },
+  {
+    "family": "classification",
+    "views": [
+      "scores"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "classification.scores"
+    ],
+    "sources": [
+      {
+        "id": 357,
+        "doi": "10.1038/s41590-021-00948-8",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7611097/#F6",
+        "locator": "PMC7611097#F6",
+        "image_sha256": "331ee46327b68a387868e909d5e624c7a8a0be7af2cb739d7be5c1df41dc8a4e",
+        "caption_sha256": "56fe155051dd9f1cf74e7e9996b91aca4577c9d336922bd27a2221cc992a9a99"
+      },
+      {
+        "id": 613,
+        "doi": "10.1038/s41590-021-00926-0",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8297556/#F2",
+        "locator": "PMC8297556#F2",
+        "image_sha256": "abd691e62cc12ea11b4b22840c4cc229bab002de93c58cb7078ec470a8ec6e99",
+        "caption_sha256": "590323ebc2ba4e0d2e40f9f731dae9e9b65cf6f61857f5755c7bcdc04f005b29"
+      }
+    ],
+    "property": "Use a broad shared scale for two overlaid distribution outlines.",
+    "avoid": "Keep observed-class counts, fixed score bins and the prespecified cutoff.",
+    "changes": {
+      "aspect": 0.69,
+      "scheme": "distribution"
+    },
+    "requires": [
+      "held_out"
+    ]
+  },
+  {
+    "family": "forest",
+    "views": [
+      "observed"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "forest.observed"
+    ],
+    "sources": [
+      {
+        "id": 9,
+        "doi": "10.1016/j.xcrm.2025.102116",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12147913/#fig5",
+        "locator": "PMC12147913#fig5",
+        "image_sha256": "2ef7edebd1babcdb6703407cf6911f357c470bdf031ca00ac6cc586d65730d86",
+        "caption_sha256": "c7b84ecd04dd33ebf1b29affa8aaa6bcd6c9fcefe414b1606e7575f23c138286"
+      },
+      {
+        "id": 255,
+        "doi": "10.1016/j.cmet.2020.05.004",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7267778/#fig5",
+        "locator": "PMC7267778#fig5",
+        "image_sha256": "76911b66267179885d2b3788d5e80883a450f494b2dc72d0c33ca70daa7257ae",
+        "caption_sha256": "f81fd9d555f9cdb66d7ffcdd1809a64b0cfa791d8a0a7b7d2a2f61615378aa0e"
+      },
+      {
+        "id": 1082,
+        "doi": "10.1038/s42255-022-00553-5",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9050834/#F2",
+        "locator": "PMC9050834#F2",
+        "image_sha256": "8298002b2c8511668fbd3c8e66d7e8fadb776c58e4f28e26689194e1475ad0a4",
+        "caption_sha256": "e7899745dd0fcd081cc915614874f7b9a83664fac86647904720f04f83a34e3b"
+      }
+    ],
+    "property": "Leave horizontal room for paired bars within each stratum.",
+    "avoid": "Respect observed and predicted proportions and retain the specified denominator. No inherited uncertainty.",
+    "changes": {
+      "aspect": 0.7
+    },
+    "requires": [
+      "held_out"
+    ]
+  },
+  {
+    "family": "precision",
+    "views": [
+      "pr"
+    ],
+    "basis": "panel",
+    "scope": [
+      "precision.pr"
+    ],
+    "sources": [
+      {
+        "id": 954,
+        "doi": "10.1038/s41588-024-01659-0",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10937379/#Fig3",
+        "locator": "PMC10937379#Fig3",
+        "image_sha256": "ead944a26da511ed137e406e49701efc7b50c4a7a31c04c1728dc4673780bf34",
+        "caption_sha256": "2d0ad158d2834613dfedec75422ca083e3e53e08045eeb281d70665e7523e6dc"
+      }
+    ],
+    "property": "Use a clear precision versus recall trace within a compact near-square plane.",
+    "avoid": "Keep the prevalence baseline and observed thresholds for the evaluated sample.",
+    "changes": {
+      "aspect": 0.96,
+      "line_width_pt": 1.04
+    },
+    "requires": [
+      "held_out"
+    ]
+  },
+  {
+    "family": "precision",
+    "views": [
+      "lift",
+      "gain"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "precision.lift",
+      "precision.gain"
+    ],
+    "sources": [
+      {
+        "id": 954,
+        "doi": "10.1038/s41588-024-01659-0",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10937379/#Fig3",
+        "locator": "PMC10937379#Fig3",
+        "image_sha256": "ead944a26da511ed137e406e49701efc7b50c4a7a31c04c1728dc4673780bf34",
+        "caption_sha256": "2d0ad158d2834613dfedec75422ca083e3e53e08045eeb281d70665e7523e6dc"
+      },
+      {
+        "id": 190,
+        "doi": "10.1016/j.cell.2024.08.049",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11531390/#F5",
+        "locator": "PMC11531390#F5",
+        "image_sha256": "6b37d5c01ea192bfff3aec01977c6c4494f8387d7ebebf7faeac5fc91334463e",
+        "caption_sha256": "77369c5738bdfa66ad95260a96fac18eb810f4b20a56a5cc830efcced4f9843b"
+      }
+    ],
+    "property": "Use a distinct primary stroke for the evaluation curve.",
+    "avoid": "Retain selected fraction on x and the correct gain or lift scale. Do not transfer a PR baseline.",
+    "changes": {
+      "aspect": 0.84,
+      "line_width_pt": 1.02
+    },
+    "requires": [
+      "held_out"
+    ]
+  },
+  {
+    "family": "profile",
+    "views": [
+      "mean",
+      "vertical"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "profile.mean",
+      "profile.vertical"
+    ],
+    "sources": [
+      {
+        "id": 71,
+        "doi": "10.1038/s43018-021-00203-x",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8224818/#F4",
+        "locator": "PMC8224818#F4",
+        "image_sha256": "f57a95b4e7a12929ec803c693c7fa84242f5fb6842ff711dac34f7a57e947407",
+        "caption_sha256": "4c41b3b07f565da00a421d42de417cfe6a986c937a17d84ebc2a83e67fbe6dc0"
+      },
+      {
+        "id": 600,
+        "doi": "10.1016/j.neuron.2021.03.015",
+        "figure": 8,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8153253/#fig8",
+        "locator": "PMC8153253#fig8",
+        "image_sha256": "591f4cb2ae0316dba46a649443e4712832a4416683e8c6a2897068212588428b",
+        "caption_sha256": "679a401bcb788bcd01513593d98194dff5a6cc5bd5e10300c46e8c27b2355475"
+      }
+    ],
+    "property": "Use a fine line to follow local variation along the sampled axis.",
+    "avoid": "Keep ROI orientation and the chosen mean or median. Never smooth or normalize from the example.",
+    "changes": {
+      "line_width_pt": 0.73
+    },
+    "requires": [
+      "roi"
+    ]
+  },
+  {
+    "family": "profile",
+    "views": [
+      "envelope"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "profile.envelope"
+    ],
+    "sources": [
+      {
+        "id": 196,
+        "doi": "10.1126/scitranslmed.abo5395",
+        "figure": 6,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097877/#f6",
+        "locator": "PMC9097877#f6",
+        "image_sha256": "4a01630e49d73d694e758369bd8afa0177bbf426c53495490cc1658709933cfc",
+        "caption_sha256": "ccb15612ef1f3ee65e1ca7ba0b0807844e5ec5511bc92b8a6f50222ee8172d43"
+      },
+      {
+        "id": 936,
+        "doi": "10.1038/s41591-025-03565-2",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092275/#Fig3",
+        "locator": "PMC12092275#Fig3",
+        "image_sha256": "d060829b9ebf0fb2d6d08f909815125d049a97541fe651a44517dcb695e713cb",
+        "caption_sha256": "41b55d23a7c8740624286cb336a2ed648ea753029b8b128d6aec499fc8cc8be3"
+      }
+    ],
+    "property": "Make the median line stronger than the envelope.",
+    "avoid": "Keep empirical pixel quartiles separate from uncertainty across replicates.",
+    "changes": {
+      "aspect": 0.68,
+      "line_width_pt": 1.03
+    },
+    "requires": [
+      "roi"
+    ]
+  },
+  {
+    "family": "pixels",
+    "views": [
+      "bins"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "pixels.bins"
+    ],
+    "sources": [
+      {
+        "id": 242,
+        "doi": "10.1038/s41587-023-02034-w",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11217147/#Fig5",
+        "locator": "PMC11217147#Fig5",
+        "image_sha256": "ee9cc5e7e172e89572d6e437a1916d0ea2a5edd925af634fa5d6bf15f7f03d63",
+        "caption_sha256": "2c684127a294bec1b0c8c4c585a2ad6903123f51a0a294f72ea8e60bb76eee4c"
+      },
+      {
+        "id": 1066,
+        "doi": "10.1038/s41590-021-01059-0",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8642243/#Fig4",
+        "locator": "PMC8642243#Fig4",
+        "image_sha256": "b6cae50925f8b0dfa48a8726a73c0e98c441ddbb9e15836efee7daa519a5f714",
+        "caption_sha256": "704ec89d3da1f9b005a103fadf22b65c78c39b3d94de9db81a40a59c053541e5"
+      }
+    ],
+    "property": "Allow a broad run of adjacent intensity bins.",
+    "avoid": "Use the actual image values. Do not inherit thresholds or assume independent pixels.",
+    "changes": {
+      "aspect": 0.68
+    },
+    "requires": [
+      "roi"
+    ]
+  },
+  {
+    "family": "pixels",
+    "views": [
+      "spatial"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "pixels.spatial"
+    ],
+    "sources": [
+      {
+        "id": 882,
+        "doi": "10.1038/s41588-025-02389-7",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695649/#Fig2",
+        "locator": "PMC12695649#Fig2",
+        "image_sha256": "0d45eed2204006720944cfc6af94bc825c2e54bc060be18d7dae94b3c4c193d5",
+        "caption_sha256": "cf4d3c9fbcfe182f4fd4ed334a66f82eb6f5dd4f8f91be351e9ed865e81cac1d"
+      },
+      {
+        "id": 523,
+        "doi": "10.1038/s41587-021-01093-1",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614850/#F4",
+        "locator": "PMC7614850#F4",
+        "image_sha256": "cc4f2cce1a9a3479ce3f4b02c67fe8d1e3f3c6ffcc48fae02e20d8cb73511188",
+        "caption_sha256": "b56d6f77465a684c4a7adf20f01868ce35b9916739ff55996769c99a8be34828"
+      }
+    ],
+    "property": "Use a sequential count scale for a rectangular field of bins.",
+    "avoid": "Keep the original scan direction, counts and bin edges. Never alter source intensity.",
+    "changes": {
+      "aspect": 0.9,
+      "cmap": "magma"
+    },
+    "requires": [
+      "roi"
+    ]
+  },
+  {
+    "family": "pixels",
+    "views": [
+      "tails"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "pixels.tails"
+    ],
+    "sources": [
+      {
+        "id": 436,
+        "doi": "10.1016/j.xcrm.2025.102448",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711663/#fig1",
+        "locator": "PMC12711663#fig1",
+        "image_sha256": "eabbb3467872b03b20b012bd2ea52ead589d887b14dbea921b3b7515c0c9cd8f",
+        "caption_sha256": "af38ed85b0dc6b123587f90b1abf2481089df0b08d7df63704328dc5896efda7"
+      },
+      {
+        "id": 1072,
+        "doi": "10.1038/s43018-024-00889-9",
+        "figure": 8,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779648/#Fig8",
+        "locator": "PMC11779648#Fig8",
+        "image_sha256": "0d07e0e77732f93360c88610e7553ef9e5be1177681bc5395e08a903ac12391a",
+        "caption_sha256": "ef0b824aa0102f7e3706e354c665da5c36be9c8f0395d43e4149b124ca2cd21c"
+      }
+    ],
+    "property": "Use a thin descending staircase across ordered intensity thresholds.",
+    "avoid": "Use the empirical pixel fraction. No patient-level inference or censoring.",
+    "changes": {
+      "aspect": 0.72,
+      "line_width_pt": 0.9
+    },
+    "requires": [
+      "roi"
+    ]
+  },
+  {
+    "family": "blot",
+    "views": [
+      "projection"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "blot.projection"
+    ],
+    "sources": [
+      {
+        "id": 71,
+        "doi": "10.1038/s43018-021-00203-x",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8224818/#F4",
+        "locator": "PMC8224818#F4",
+        "image_sha256": "f57a95b4e7a12929ec803c693c7fa84242f5fb6842ff711dac34f7a57e947407",
+        "caption_sha256": "4c41b3b07f565da00a421d42de417cfe6a986c937a17d84ebc2a83e67fbe6dc0"
+      },
+      {
+        "id": 1028,
+        "doi": "10.1038/s41592-024-02314-6",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239490/#Fig4",
+        "locator": "PMC11239490#Fig4",
+        "image_sha256": "601ea48b085844fa736060728f9489a06ed0f8dbe09f8e577f56f68f5733d4f4",
+        "caption_sha256": "55f15cf82a49c81a797427ee47011b78c24b2dd765e4f2194239cadaee187a1e"
+      }
+    ],
+    "property": "Use a fine profile line along the sampled axis beneath the original field.",
+    "avoid": "Preserve the crop and intensities. No peak fitting or lane normalization.",
+    "changes": {
+      "line_width_pt": 0.74
+    },
+    "requires": [
+      "roi",
+      "contiguous"
+    ]
+  },
+  {
+    "family": "registration",
+    "views": [
+      "joint"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "registration.joint"
+    ],
+    "sources": [
+      {
+        "id": 396,
+        "doi": "10.1016/j.molcel.2022.12.004",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614657/#F2",
+        "locator": "PMC7614657#F2",
+        "image_sha256": "abf7787b0b92af58911057300cdee78bf132c41c508805df18bffe3cde4d7b5f",
+        "caption_sha256": "52f597d5a02157877ba52505e00e633c0546142ec07507b510265d9877d58007"
+      },
+      {
+        "id": 1021,
+        "doi": "10.1038/s41587-025-02663-3",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13090125/#Fig4",
+        "locator": "PMC13090125#Fig4",
+        "image_sha256": "94a7c2987cb8f98f7db869995d0b64c55fda1a5dc69169b0b49c962a5fa9f96c",
+        "caption_sha256": "ab3ef03e7eae331aa5539de7296b35ea2b8ecf767eac898389fe7b015062339e"
+      }
+    ],
+    "property": "Use ordered lightness to separate dense bins from sparse bins.",
+    "avoid": "Use registered pixels at the same locations. Do not transfer gates or claim colocalization.",
+    "changes": {
+      "aspect": 0.95,
+      "cmap": "viridis"
+    },
+    "requires": [
+      "registered"
+    ]
+  },
+  {
+    "family": "backbone",
+    "views": [
+      "trace",
+      "ends"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "backbone.trace",
+      "backbone.ends"
+    ],
+    "sources": [
+      {
+        "id": 227,
+        "doi": "10.1016/j.molcel.2025.10.012",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721022/#F2",
+        "locator": "PMC12721022#F2",
+        "image_sha256": "6fa0a11c83198a2906ca19aded06abc1c26a871f6f886c37ca88e04ebce37069",
+        "caption_sha256": "48f8cef1d8dc49b9b1e089375b896458ac5a59eb23497a4e08aa64ec8440a188"
+      },
+      {
+        "id": 314,
+        "doi": "10.1038/s41586-025-09746-w",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727532/#Fig5",
+        "locator": "PMC12727532#Fig5",
+        "image_sha256": "22785f8770a31acc5aa90480305a8dc509fc599ff195fd0f89c52db7f39b255a",
+        "caption_sha256": "61c1b3a61d852de502405a6acba0455b32193f4a12e534668d95d464a43f4dfb"
+      }
+    ],
+    "property": "Use a slender outline so neighboring projected segments remain separable.",
+    "avoid": "Keep the original projection, equal axes and breaks. Do not infer a fold comparison.",
+    "changes": {
+      "line_width_pt": 0.97
+    },
+    "requires": [
+      "same_chain"
+    ]
+  },
+  {
+    "family": "backbone",
+    "views": [
+      "views"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "backbone.views"
+    ],
+    "sources": [
+      {
+        "id": 316,
+        "doi": "10.1016/j.cell.2024.08.036",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11531391/#F3",
+        "locator": "PMC11531391#F3",
+        "image_sha256": "bc1c529ea6c128e146eec3023963997fadf9cedad8dde8b14945d94b05cf48ee",
+        "caption_sha256": "580e32992632ec87f69d53c440beb78226f2d3eef8c46c514743e3520d20fd7f"
+      },
+      {
+        "id": 894,
+        "doi": "10.1126/science.adr5507",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617938/#F1",
+        "locator": "PMC7617938#F1",
+        "image_sha256": "22cd8acf55da4c2fc9690da07a9cd985c90552e7ec041ef900bde48089654cfb",
+        "caption_sha256": "9916c4daca8848e3bccddaf31ddc0a93ac4a91cdeaa8efe983029de34beaabef"
+      }
+    ],
+    "property": "Allow side-by-side projections to retain equal spatial scale in each panel.",
+    "avoid": "Use the same chain and coordinates. Do not substitute experimental density or structural alignment.",
+    "changes": {
+      "aspect": 0.57
+    },
+    "requires": [
+      "same_chain"
+    ]
+  },
+  {
+    "family": "residue",
+    "views": [
+      "distances"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "residue.distances"
+    ],
+    "sources": [
+      {
+        "id": 335,
+        "doi": "10.1126/science.adj8321",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11309785/#F4",
+        "locator": "PMC11309785#F4",
+        "image_sha256": "af8e70f6fc3710903216b8b2a19b8dc2ae63f356bdeef727348cae0ba19e4ebd",
+        "caption_sha256": "bfc7b2155210acec80328defc91fa94355228992f1cb6a6b32674b55ff3b7cb6"
+      },
+      {
+        "id": 600,
+        "doi": "10.1016/j.neuron.2021.03.015",
+        "figure": 8,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8153253/#fig8",
+        "locator": "PMC8153253#fig8",
+        "image_sha256": "591f4cb2ae0316dba46a649443e4712832a4416683e8c6a2897068212588428b",
+        "caption_sha256": "679a401bcb788bcd01513593d98194dff5a6cc5bd5e10300c46e8c27b2355475"
+      }
+    ],
+    "property": "Emphasize horizontal sequence order with a slender trace.",
+    "avoid": "Preserve residue numbering, gaps and distances in angstroms.",
+    "changes": {
+      "aspect": 0.61,
+      "line_width_pt": 0.77
+    },
+    "requires": [
+      "same_chain"
+    ]
+  },
+  {
+    "family": "residue",
+    "views": [
+      "nearest"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "residue.nearest"
+    ],
+    "sources": [
+      {
+        "id": 1064,
+        "doi": "10.1016/j.ccell.2025.06.011",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813969/#F1",
+        "locator": "PMC13813969#F1",
+        "image_sha256": "576d32406cbc3a334f736295d219128c6866ecf12566045cdbc05216ac7394f6",
+        "caption_sha256": "0253da660f28d44f56a973dae1a090b93c52080a3357cddffdb6a85a280f5b4c"
+      },
+      {
+        "id": 897,
+        "doi": "10.1038/s41477-023-01599-3",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10808059/#Fig2",
+        "locator": "PMC10808059#Fig2",
+        "image_sha256": "31f365094ace5ce4868081358ace964d437a34c4e5333182ddf12f75150651ca",
+        "caption_sha256": "7f8a5787142bbfaddb6e30cb20e71df26c8e13c15d6c1d8e7ed6014e2c0bb343"
+      }
+    ],
+    "property": "Reserve room for tilted category labels on a ranked column display.",
+    "avoid": "Keep site labels, measured distances and the nonlocal criterion. No source thresholds.",
+    "changes": {
+      "aspect": 0.76,
+      "tick_angle": 49
+    },
+    "requires": [
+      "same_chain"
+    ]
+  },
+  {
+    "family": "contact",
+    "views": [
+      "matrix"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "contact.matrix"
+    ],
+    "sources": [
+      {
+        "id": 7,
+        "doi": "10.1016/j.neuron.2023.02.014",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10618408/#fig3",
+        "locator": "PMC10618408#fig3",
+        "image_sha256": "7af900be35fcc38e37c03ac88d392dd3c3f1eebd771c01ae73d4f35972fa6dc7",
+        "caption_sha256": "a6387cb59aada67b8d241904e5278de36fdac64e5f9f15545fe24f404e52cce1"
+      }
+    ],
+    "property": "Show pairwise distances on one ordered scale with matching row and column order.",
+    "avoid": "Keep the actual chain geometry and distance units. No clustering or borrowed cutoffs.",
+    "changes": {
+      "cmap": "magma"
+    },
+    "requires": [
+      "same_chain"
+    ]
+  },
+  {
+    "family": "contact",
+    "views": [
+      "degree"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "contact.degree"
+    ],
+    "sources": [
+      {
+        "id": 376,
+        "doi": "10.1016/j.ccell.2023.08.008",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11113010/#F1",
+        "locator": "PMC11113010#F1",
+        "image_sha256": "e2ac08b31a729064a8162380c05d02ba75b5c6eea06990ea275ad1312e423c61",
+        "caption_sha256": "daf1662eabe968759fb101af59cade5a087e37774ebc6d78a34985da742995eb"
+      },
+      {
+        "id": 901,
+        "doi": "10.1016/j.xcrm.2025.102322",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12490255/#fig3",
+        "locator": "PMC12490255#fig3",
+        "image_sha256": "81b9af0036f6f9b1d3964b42ca372cf4f2ed83c2b15c2d89a5ab6441c8b89465",
+        "caption_sha256": "ce4529e399561de34c89bcb34985ffec9849e719fc4b38cdf1289a5e6fc7fdd9"
+      }
+    ],
+    "property": "Use a wide baseline for a dense sequence of narrow columns.",
+    "avoid": "Keep residue order, nonlocal criterion and count scale. Do not sort by magnitude.",
+    "changes": {
+      "aspect": 0.59
+    },
+    "requires": [
+      "same_chain"
+    ]
+  },
+  {
+    "family": "geometry",
+    "views": [
+      "step",
+      "bend"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "geometry.step",
+      "geometry.bend"
+    ],
+    "sources": [
+      {
+        "id": 840,
+        "doi": "10.1038/s41467-025-67864-5",
+        "figure": 1,
+        "panel": "(a)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852816/#Fig1",
+        "locator": "PMC12852816#Fig1",
+        "image_sha256": "8f3ccb587c3a937a8e61f2606e702c37aeffc491c6a9d8f895638ca49ef4faf0",
+        "caption_sha256": "cea9009fd5b74661889091a66c4f9eab85713d5d686c5aeddbd79330f0a22ec2"
+      },
+      {
+        "id": 335,
+        "doi": "10.1126/science.adj8321",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11309785/#F4",
+        "locator": "PMC11309785#F4",
+        "image_sha256": "af8e70f6fc3710903216b8b2a19b8dc2ae63f356bdeef727348cae0ba19e4ebd",
+        "caption_sha256": "bfc7b2155210acec80328defc91fa94355228992f1cb6a6b32674b55ff3b7cb6"
+      }
+    ],
+    "property": "Use compact marks across a long ordered axis.",
+    "avoid": "Keep true residue gaps. Do not connect unsupported steps or copy an outlier rule.",
+    "changes": {
+      "aspect": 0.58,
+      "point_area_pt2": 4.6
+    },
+    "requires": [
+      "same_chain"
+    ]
+  },
+  {
+    "family": "geometry",
+    "views": [
+      "torsion"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "geometry.torsion"
+    ],
+    "sources": [
+      {
+        "id": 242,
+        "doi": "10.1038/s41587-023-02034-w",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11217147/#Fig5",
+        "locator": "PMC11217147#Fig5",
+        "image_sha256": "ee9cc5e7e172e89572d6e437a1916d0ea2a5edd925af634fa5d6bf15f7f03d63",
+        "caption_sha256": "2c684127a294bec1b0c8c4c585a2ad6903123f51a0a294f72ea8e60bb76eee4c"
+      },
+      {
+        "id": 1066,
+        "doi": "10.1038/s41590-021-01059-0",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8642243/#Fig4",
+        "locator": "PMC8642243#Fig4",
+        "image_sha256": "b6cae50925f8b0dfa48a8726a73c0e98c441ddbb9e15836efee7daa519a5f714",
+        "caption_sha256": "704ec89d3da1f9b005a103fadf22b65c78c39b3d94de9db81a40a59c053541e5"
+      }
+    ],
+    "property": "Keep count bins contiguous on a broad horizontal scale.",
+    "avoid": "Retain the specified angular domain and periodic seam. No linear tail inference.",
+    "changes": {
+      "aspect": 0.69
+    },
+    "requires": [
+      "same_chain"
+    ]
+  },
+  {
+    "family": "response",
+    "views": [
+      "change"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "response.change"
+    ],
+    "sources": [
+      {
+        "id": 486,
+        "doi": "10.1038/s42255-023-00956-y",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10896730/#Fig2",
+        "locator": "PMC10896730#Fig2",
+        "image_sha256": "71eab70bf18a3e78787470f2928c46999f267c3828cb149d6d7e30bdde8bd6c5",
+        "caption_sha256": "229b3aec873177632af8df3f2cb14e942541cd68fd53a88c53fddda16e79b47a"
+      },
+      {
+        "id": 1063,
+        "doi": "10.1016/j.xcrm.2025.102518",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12866164/#fig4",
+        "locator": "PMC12866164#fig4",
+        "image_sha256": "46807901ec4baa75e8744067c51f02b0ce95a9b55ac424c74ecaf8981e756bf6",
+        "caption_sha256": "00b6a262969c9c7c13fd7241c46084285d72fd94915531eaed71a73b1f25f98f"
+      },
+      {
+        "id": 1079,
+        "doi": "10.1016/j.ccell.2020.08.016",
+        "figure": 6,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7562820/#fig6",
+        "locator": "PMC7562820#fig6",
+        "image_sha256": "457ae31f441dcc76a03513c907730d93075a391d21d3ec338e0bce8e6a6452f7",
+        "caption_sha256": "97d1793a53bc16d4f67cd5283d6ba718bf2f4d036e68c7d4be3c80fa8ae4e3bf"
+      }
+    ],
+    "property": "Use a slender time trace so local changes remain visible.",
+    "avoid": "Keep baseline subtraction, sampling times and gaps. Do not import smoothing or effect claims.",
+    "changes": {
+      "aspect": 0.58,
+      "line_width_pt": 0.73
+    },
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "response",
+    "views": [
+      "slope"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "response.slope"
+    ],
+    "sources": [
+      {
+        "id": 840,
+        "doi": "10.1038/s41467-025-67864-5",
+        "figure": 1,
+        "panel": "(a)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852816/#Fig1",
+        "locator": "PMC12852816#Fig1",
+        "image_sha256": "8f3ccb587c3a937a8e61f2606e702c37aeffc491c6a9d8f895638ca49ef4faf0",
+        "caption_sha256": "cea9009fd5b74661889091a66c4f9eab85713d5d686c5aeddbd79330f0a22ec2"
+      }
+    ],
+    "property": "Use compact points across a long ordered axis.",
+    "avoid": "Keep adjacent-interval midpoints and respect the maximum gap. Do not connect intervals.",
+    "changes": {
+      "aspect": 0.58,
+      "point_area_pt2": 3.9
+    },
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "standard",
+    "views": [
+      "sensitivity"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "standard.sensitivity"
+    ],
+    "sources": [
+      {
+        "id": 376,
+        "doi": "10.1016/j.ccell.2023.08.008",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11113010/#F1",
+        "locator": "PMC11113010#F1",
+        "image_sha256": "e2ac08b31a729064a8162380c05d02ba75b5c6eea06990ea275ad1312e423c61",
+        "caption_sha256": "daf1662eabe968759fb101af59cade5a087e37774ebc6d78a34985da742995eb"
+      }
+    ],
+    "property": "Allow adjacent interval columns to span a broad baseline.",
+    "avoid": "Preserve interval widths and slope units. Do not sort by magnitude.",
+    "changes": {
+      "aspect": 0.68
+    },
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "standard",
+    "views": [
+      "residual"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "standard.residual"
+    ],
+    "sources": [
+      {
+        "id": 198,
+        "doi": "10.1038/s41588-023-01538-0",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632135/#Fig3",
+        "locator": "PMC10632135#Fig3",
+        "image_sha256": "e6dbc590e02ef77d54e0d356d644c1ac7d831685981e26a4f2f8241245322d11",
+        "caption_sha256": "96ad520bf08c6e441a5a56bac2e9f425433e8be17d4fdf15748b7ecfcdb49c2a"
+      }
+    ],
+    "property": "Use compact points so the zero guide remains visible.",
+    "avoid": "Use signed residuals from the specified fit and no imported classification threshold.",
+    "changes": {
+      "aspect": 0.73,
+      "point_area_pt2": 10
+    },
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "cycle",
+    "views": [
+      "history"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "cycle.history"
+    ],
+    "sources": [
+      {
+        "id": 719,
+        "doi": "10.1038/s41551-022-00999-8",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805653/#Fig5",
+        "locator": "PMC10805653#Fig5",
+        "image_sha256": "b30347eb59aa459f321ef90d274b4acf126700a28813deac5a4337dcd3d7de14",
+        "caption_sha256": "ddbd7a4cf8cba8d3f947969fb028646b38cb130f08e63f058b294b12ccb8f320"
+      },
+      {
+        "id": 47,
+        "doi": "10.1038/s41593-024-01839-5",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11802454/#Fig6",
+        "locator": "PMC11802454#Fig6",
+        "image_sha256": "1bdf47f1376a442696a55927ceace2f48a7404beb47dbb472ffe737069a32ba2",
+        "caption_sha256": "73a24e89270751256ad5f87968eeba8ef5cea701a6459842ebbe3d1eca86ee72"
+      }
+    ],
+    "property": "Use thin vertically aligned traces on one ordered axis.",
+    "avoid": "Use acquisition index, without assuming a common sampling interval or interpolating.",
+    "changes": {
+      "aspect": 0.86,
+      "line_width_pt": 0.76
+    },
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "variability",
+    "views": [
+      "moving"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "variability.moving"
+    ],
+    "sources": [
+      {
+        "id": 584,
+        "doi": "10.1038/s41564-024-01729-3",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11371657/#Fig5",
+        "locator": "PMC11371657#Fig5",
+        "image_sha256": "0ccaa7ed1460fcd111d7cd011b5ca792de6715f61564a3efd5089ce4e96d94b6",
+        "caption_sha256": "b87e8576163d004549093abfe51a09c230f19ebdd30d64e62275314716f8634d"
+      }
+    ],
+    "property": "Use a clear summary trace with a long horizontal axis.",
+    "avoid": "Retain the specified window and break at gaps. Do not borrow smoothing parameters.",
+    "changes": {
+      "aspect": 0.57,
+      "line_width_pt": 0.93
+    },
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "variability",
+    "views": [
+      "lag"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "variability.lag"
+    ],
+    "sources": [
+      {
+        "id": 541,
+        "doi": "10.1038/s41587-023-01743-6",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10791586/#Fig5",
+        "locator": "PMC10791586#Fig5",
+        "image_sha256": "3ae74483b6c7fea195a78c3b64233d78344c91afe5205461bc4c7973232d1c17",
+        "caption_sha256": "864e37e086c7e4d86d1846c73bbe28eb511a7d816863a838039f5b83cc0fde44"
+      },
+      {
+        "id": 1074,
+        "doi": "10.1038/s41477-025-02108-4",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12537493/#Fig3",
+        "locator": "PMC12537493#Fig3",
+        "image_sha256": "55662d185bebe3657f3f62e3a4ad04abd252442e90b8b234405b3a1191c2f6fe",
+        "caption_sha256": "37b02d38826771cbf4c6ca91aaad2f42e94b7aadf4f8adc0a1fb3462ec410da3"
+      }
+    ],
+    "property": "Use compact marks in a near-square paired plane.",
+    "avoid": "Pair adjacent valid measurements only. Do not fit an independent-sample model.",
+    "changes": {
+      "aspect": 0.97,
+      "point_area_pt2": 4.5
+    },
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "variability",
+    "views": [
+      "increments"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "variability.increments"
+    ],
+    "sources": [
+      {
+        "id": 242,
+        "doi": "10.1038/s41587-023-02034-w",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11217147/#Fig5",
+        "locator": "PMC11217147#Fig5",
+        "image_sha256": "ee9cc5e7e172e89572d6e437a1916d0ea2a5edd925af634fa5d6bf15f7f03d63",
+        "caption_sha256": "2c684127a294bec1b0c8c4c585a2ad6903123f51a0a294f72ea8e60bb76eee4c"
+      },
+      {
+        "id": 1066,
+        "doi": "10.1038/s41590-021-01059-0",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8642243/#Fig4",
+        "locator": "PMC8642243#Fig4",
+        "image_sha256": "b6cae50925f8b0dfa48a8726a73c0e98c441ddbb9e15836efee7daa519a5f714",
+        "caption_sha256": "704ec89d3da1f9b005a103fadf22b65c78c39b3d94de9db81a40a59c053541e5"
+      }
+    ],
+    "property": "Use a broad run of adjacent bins for signed increments.",
+    "avoid": "Exclude increments across gaps and retain the count scale.",
+    "changes": {
+      "aspect": 0.67
+    },
+    "requires": [
+      "ordered"
+    ]
+  },
+  {
+    "family": "kinetics",
+    "views": [
+      "peak",
+      "peak_time",
+      "exposure"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "kinetics.peak",
+      "kinetics.peak_time",
+      "kinetics.exposure"
+    ],
+    "sources": [
+      {
+        "id": 1064,
+        "doi": "10.1016/j.ccell.2025.06.011",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813969/#F1",
+        "locator": "PMC13813969#F1",
+        "image_sha256": "576d32406cbc3a334f736295d219128c6866ecf12566045cdbc05216ac7394f6",
+        "caption_sha256": "0253da660f28d44f56a973dae1a090b93c52080a3357cddffdb6a85a280f5b4c"
+      },
+      {
+        "id": 897,
+        "doi": "10.1038/s41477-023-01599-3",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10808059/#Fig2",
+        "locator": "PMC10808059#Fig2",
+        "image_sha256": "31f365094ace5ce4868081358ace964d437a34c4e5333182ddf12f75150651ca",
+        "caption_sha256": "7f8a5787142bbfaddb6e30cb20e71df26c8e13c15d6c1d8e7ed6014e2c0bb343"
+      }
+    ],
+    "property": "Give consecutive sample columns enough horizontal room to remain distinct.",
+    "avoid": "Keep subject indexing, measured timing, peak or integrated units and original ordering.",
+    "changes": {
+      "aspect": 0.69
+    },
+    "requires": [
+      "subject_ids"
+    ]
+  },
+  {
+    "family": "change",
+    "views": [
+      "percent"
+    ],
+    "basis": "analogy",
+    "scope": [
+      "change.percent"
+    ],
+    "sources": [
+      {
+        "id": 198,
+        "doi": "10.1038/s41588-023-01538-0",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632135/#Fig3",
+        "locator": "PMC10632135#Fig3",
+        "image_sha256": "e6dbc590e02ef77d54e0d356d644c1ac7d831685981e26a4f2f8241245322d11",
+        "caption_sha256": "96ad520bf08c6e441a5a56bac2e9f425433e8be17d4fdf15748b7ecfcdb49c2a"
+      },
+      {
+        "id": 42,
+        "doi": "10.1038/s42255-021-00498-1",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8688143/#Fig2",
+        "locator": "PMC8688143#Fig2",
+        "image_sha256": "efa20228636ae2a3391921b5dff60828de3bac99b1ea152c5ad7b2727c682316",
+        "caption_sha256": "e67d80ae87758bf5c004c25e6ebc73932849d55bb844e6c5402d1c1a39ae89d5"
+      }
+    ],
+    "property": "Use small marks on a common plane so reference lines remain visible.",
+    "avoid": "Keep the declared x quantity. Percentage changes require a nonzero baseline.",
+    "changes": {
+      "aspect": 0.76,
+      "point_area_pt2": 7
+    },
+    "requires": [
+      "matched",
+      "nonzero_baseline"
+    ]
   }
 ]

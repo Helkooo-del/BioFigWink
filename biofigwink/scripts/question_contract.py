@@ -5,7 +5,7 @@ def question(request):
     text=request.get('comparison',raw)
     if not isinstance(text,str) or not raw or len(text.strip())<3:
         raise ValueError("Supply a study question")
-    if 'comparison' in request and (len(text)>500 or re.search(r"[\{\}\[\]\n]|(?:view|family|backend|图型|图形类型)\s*[:=]|^\w+$",text,re.I)):
+    if 'comparison' in request and (len(text)>500 or re.search(r"[\{\}\[\]\n]|(?:view|family|backend|图型|图形类型)\s*[:=]|^[A-Za-z0-9_]+$",text,re.I)):
         raise ValueError("Use a short scientific statement, never a routing directive")
     return text.strip()
 
@@ -35,4 +35,5 @@ def contract(request,q,d,o,files,k,candidates):
     return dict(material=kind,claim=q,interpretation='host' if 'comparison' in request else 'verbatim',
                 roles=roles,measured=obs,scope="descriptive only; IDs do not establish independent replication",
                 purpose=candidates[0]['meaning'],alternatives=[dict(purpose=x['meaning'],reason="ineligible on supplied material" if not x['eligible'] else "lower evidence for requested comparison",score=x['score']) for x in candidates[1:]])
+
 

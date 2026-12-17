@@ -29,10 +29,30 @@ assert decision["style"]["cmap"] == "Blues"
 
 A paper can justify using a thin line, a neutral background group, a shared key or an asymmetric emphasis. The exact hexadecimal values, physical sizes and fitting factors are engineering choices. No fitted curve, P value, threshold, test, uncertainty definition, acquisition method or software identity comes from the source figure.
 
-## Scope in the v4 review
+## Evidence and controls
 
-The source archive covers 1,100 figure records from 1,000 DOIs. Earlier panel observations and 100 previous second reviews were cross-checked against original figure hashes, article identities, figure anchors, captions and methods headings. The new full-set pass was automated. An additional review covered the layouts of all 64 selected figures in thumbnail sheets and six originals at full resolution.
+Each rule lists the allowed family and views in `scope`, named prerequisites in `requires`, a transferable property and a limit in `avoid`. Each citation resolves to a DOI, PMC figure, panel, figure SHA-256 and caption SHA-256. The hashes identify the reviewed local snapshot. Compare the figure and panel if the publisher changes an asset.
 
-Of those records, 64 supplied visual properties for the current catalog, 685 remain comparisons, 280 concern other formats such as experimental schematics and 71 were held back. The last group includes the prior 42 unresolved cases. In total, 68 panels from 63 DOIs contribute to 40 rules for 48 views across 29 families. The remaining 105 views use engineering conventions. Eleven rules have one DOI and 29 have multiple DOIs. Different DOIs can describe overlapping cohorts.
+- `panel` means the cited display has the same visual form. The statistical analysis remains the reader's responsibility.
+- `analogy` permits a listed visual property across related forms. For example, the compact marks in [this ordination panel](https://pmc.ncbi.nlm.nih.gov/articles/PMC9519440/#Fig1) inform PCA scores. The target reader still computes its own components and variance. Set `allow_analogy=False` to use only same-form precedents.
+- `engineering` retains fitted reader defaults where the rule is absent, disabled or fully vetoed.
+- `blocked` means that an explicitly supplied data fact contradicts a requirement. Resolve the contradiction before rendering. A disabled analogy cannot bypass a scientific check.
 
-Run `python -m unittest discover -s biofigwink/tests -p test_paper_rules.py` from the repository root. The tests cover all catalog views at two widths, data conflicts, source locators, category consistency and continuous scales. The local review ledger records each disposition and reason. Raw figure exports require separate visual checks.
+Use `style_locks` to omit specified changes such as `["aspect", "point_area_pt2"]`. The rendering adapter applies project values. Use `palette_locked` and `cmap_locked` for fixed color keys. Inspect `changes` for the subset still applied. Requests for monochrome suppress both paper color recommendations. The renderer must supply the final grayscale mapping.
+
+```python
+assert select("pca", "scores")["basis"] == "analogy"
+assert select("pca", "scores", {"allow_analogy": False})["basis"] == "engineering"
+assert select("change", "percent", {"nonzero_baseline": False})["basis"] == "blocked"
+assert select("change", "baseline", {"nonzero_baseline": False})["basis"] == "analogy"
+```
+
+## Review scope
+
+The archive has 1,100 figure records from 1,000 DOIs. The earlier automated pass checked image hashes, article identities, figure anchors, captions and methods headings against previous readings. It identified 64 linked figures, 685 comparisons, 280 other formats and 71 records with evidence gaps. The initial check included overview sheets for 64 linked figures and full-resolution review of six.
+
+The expansion rechecked all 685 comparison image hashes against the archive and used earlier panel observations to shortlist candidates. A thumbnail review covered 88 additional originals. One example of variable-height stacks was excluded from a normalized rate display. The other 87 contributed properties, leaving 598 comparisons. The 280 other formats and 71 unresolved records remain outside the table.
+
+The resulting 123 rules link 155 panel locators in 151 figure records from 146 DOIs. Of these rules, 22 use one DOI and 101 use several. Different DOIs may share data. Across the 153 catalog views, 50 have a same-form precedent and 95 use a limited analogy. The remaining eight use engineering defaults. Full and cropped fields and separate and merged channels preserve source geometry. Binary contact grids, neighborhood projections, cycle loops and directional branches lack an approved visual match. These counts describe selection coverage. Verify actual exported marks separately.
+
+Run `python -m unittest discover -s biofigwink/tests -p test_paper_rules.py` from the repository root. Tests exercise every view at two widths and densities, all declared vetoes, citation integrity, lock behavior and evidence levels.

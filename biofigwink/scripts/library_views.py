@@ -2036,6 +2036,10 @@ def draw(files, j, w):
                     stroke.set_linewidth(style["line_width_pt"])
                     applied.append([i, "stroke", n, stroke.get_linewidth()])
             for n, art in enumerate(list(ax.collections) + list(ax.images)):
+                from matplotlib.collections import LineCollection
+                if isinstance(art, LineCollection) and (k,v) in (("backbone","trace"),("backbone","ends"),("similarity","tree")):
+                    art.set_linewidth(style["line_width_pt"])
+                    applied.append([i,"collection stroke",n,style["line_width_pt"]])
                 if (
                     style.get("cmap")
                     and art.get_array() is not None
@@ -2064,7 +2068,7 @@ def draw(files, j, w):
                         "paired",
                         "change",
                         "standard",
-                        "kinetics",
+                        "kinetics", "ma","multiplicity","volcano","pca","coexpression","geometry","response","variability","parent",
                     )
                 ):
                     size = style["point_area_pt2"]
@@ -2073,7 +2077,7 @@ def draw(files, j, w):
                     art.set_sizes([size])
                     art.set_edgecolor("none")
                     applied.append([i, "points", n, float(art.get_sizes()[0])])
-            if style.get("tick_angle") and k in ("cluster", "similarity", "markers"):
+            if style.get("tick_angle") and k in ("cluster", "similarity", "markers","intersection"):
                 rotate(ax)
         meta["basis"] = {
             "type": decision["basis"],

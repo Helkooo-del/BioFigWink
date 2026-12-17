@@ -301,6 +301,10 @@ def build(config, target):
             before = set(plt.get_fignums())
             try:
                 fig, m = draw(files, j, j["width_mm"])
+                if "_v4" in j:
+                    if __package__:from .printproof import proof
+                    else:from printproof import proof
+                    m["print"]=proof(fig,j)
                 fig.canvas.draw()
                 size = fig.get_size_inches() * 25.4
                 if fig.get_layout_engine():
