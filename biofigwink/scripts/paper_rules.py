@@ -266,7 +266,7 @@ def select(family, view, facts=None):
         )
     fitted = _fit(s, *fit)
     if (family, view) == ("composition", "counts"):
-        fitted["tick_angle"] = 45
+        default["tick_angle"] = fitted["tick_angle"] = 45
         reasons.append("Anchor category labels at 45 degrees beneath their bars.")
     if facts.get("palette_locked") or facts.get("monochrome"):
         fitted["scheme"] = None
