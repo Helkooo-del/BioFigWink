@@ -617,6 +617,33 @@ def validate(k, v, o, d, files, info):
                 d[o["id"]].nunique() >= 2 and d[o["x"]].nunique() >= 2,
                 "Check unit ID and observation index",
             )
+        if k in ("pca", "cluster", "similarity", "intersection"):
+            require(
+                d.columns[0] == "id" and d.id.is_unique,
+                "Expected unique feature IDs in the first column",
+            )
+            mat = d.iloc[:, 1:].to_numpy(float)
+            require(
+                np.isfinite(mat).all() and mat.min() >= 0,
+                "Normalized counts must be finite and nonnegative",
+            )
+            require(
+                (np.ptp(mat, axis=1) > 0).all(),
+                "Constant feature cannot be standardized. Review filtering.",
+            )
+        if k == "ma":
+            require(d["baseMean"].dropna().ge(0).all(), "Negative mean abundance")
+        if k == "box":
+            require(
+                d.groupby(o["group"]).size().min() > 1,
+                "Need multiple observations for within-group quantiles",
+            )
+        if k == "grouped":
+            n = d.groupby([o["group"], o["x"]]).size().unstack(fill_value=0)
+            require(
+                n.min().min() >= 2,
+                "Missing factor combination or insufficient observations for SD",
+            )
         if k == "parent":
             require(
                 d["count"].between(0, d["parent"]).all() and (d.parent > 0).all(),
@@ -646,6 +673,11 @@ def validate(k, v, o, d, files, info):
         w, h = info["image"]["shape"]
         if "table" in files:
             require([w, h] == o["shape"], "Wrong registration dimensions")
+            x, y = d[o["x"]], d[o["y"]]
+            require(
+                ((x >= 0) & (x < w) & (y >= 0) & (y < h)).all(),
+                "Registered spot outside tissue image. Check pixel origin and scaling.",
+            )
         else:
             lo, hi = o["range"]
             require(hi > lo, "Invalid display range")

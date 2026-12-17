@@ -107,3 +107,19 @@ class Verified(unittest.TestCase):
             check(f, dict(meta, c=2), a)
         with self.assertRaises(ValueError):
             check(f, meta, a + 1)
+
+    def test_offslide(self):
+        from PIL import Image
+
+        Image.new("L", (20, 10)).save(self.p / "tissue.png")
+        (self.p / "cells.csv").write_text(
+            "barcode,x,y,total,A,B\na,19,2,3,1,2\nb,20,5,3,1,2\n"
+        )
+        job = dict(
+            prompt="实测坐标上基因表达",
+            source="test",
+            files=dict(image="tissue.png", table="cells.csv"),
+            data=dict(x="x", y="y", total="total", features=["A", "B"], shape=[20, 10]),
+        )
+        with self.assertRaisesRegex(ValueError, "outside tissue"):
+            studio.plan(job, self.p)

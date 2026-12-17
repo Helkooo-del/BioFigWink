@@ -1134,7 +1134,8 @@ def draw(files, j, w):
         den = col("total")
         need((den > 0).all() and d["barcode"].is_unique)
         u, z = [np.log1p(1e4 * scale(d[i]) / den) for i in opts["features"][:2]]
-        im = Image.open(files["image"])
+        with Image.open(files["image"]) as original:
+            im = original.copy()
         W, H = im.size
         need(
             [W, H] == opts["shape"]
