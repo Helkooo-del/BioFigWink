@@ -183,7 +183,8 @@ class PaperRules(unittest.TestCase):
                 ]
             },
         )
-        self.assertGreater(long["style"]["tick_angle"], 0)
+        self.assertIsNone(long["style"]["tick_angle"])
+        self.assertTrue(any("clearance" in r for r in long["reasons"]))
         self.assertEqual(
             paper_rules.select("markers", "dots")["references"][0]["panel"], "b"
         )

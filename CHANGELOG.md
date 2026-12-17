@@ -2,7 +2,7 @@
 
 ## 4.0.0
 
-- Anchor category count labels at 45° even for long cell names. Check the exported SVG text and use rotated label bounds to distinguish real overlap from empty corners.
+- Fit categorical labels to the available space at print size. Measure rotated text at 0°, 30°, 45° and 60°, retain the first readable layout, and check the exported SVG against the selected angle and label order.
 
 - Choose bar outlines at print size from background contrast, grouping, uncertainty and segment density. Match legend keys and inspect exported SVG strokes. Explicit controls remain available.
 

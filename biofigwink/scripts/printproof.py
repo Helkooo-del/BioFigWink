@@ -38,8 +38,9 @@ def swarm(ax, artist, center):
     return overlaps
 
 
-def measure(fig):
-    fig.canvas.draw()
+def measure(fig, *, redraw=True):
+    if redraw:
+        fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     hidden = set()
     # Locators include guard ticks outside the plotted range. Only score drawn labels.
@@ -91,7 +92,8 @@ def measure(fig):
 
 
 def proof(fig, j):
-    trials = [measure(fig)]
+    categories = tick_layout.fit(fig)
+    trials = [measure(fig, redraw=not categories)]
 
     def count(t):
         return len(t["collision_candidates"]) + 2 * len(t["overflow"])
@@ -102,7 +104,9 @@ def proof(fig, j):
         t
         for ax in fig.axes
         for t in ax.get_xticklabels()
-        if len(t.get_text()) > 2 and t.get_rotation() == 0
+        if len(t.get_text()) > 2
+        and t.get_rotation() == 0
+        and not hasattr(ax, "_bfw_categories")
     ]
     if (
         count(trials[0])
@@ -157,7 +161,15 @@ def proof(fig, j):
                     digest=sha256(np.ascontiguousarray(arr).tobytes()).hexdigest(),
                 )
             marks[a.get_gid()] = row
-    return dict(trials=trials, final=measure(fig), marks=marks, crowded_points=crowding)
+    final = measure(fig)
+    tick_layout.verify(fig, categories)
+    return dict(
+        trials=trials,
+        final=final,
+        marks=marks,
+        crowded_points=crowding,
+        category_ticks=categories,
+    )
 
 
 def numeric(svg_path, table, j, scale):
@@ -216,7 +228,7 @@ def crosscheck(svg, folder, m):
     from pypdf import PdfReader
     from PIL import Image
 
-    tick_layout.check_count_ticks(svg, m)
+    tick_layout.check_category_ticks(svg, m)
     ids = {node.get("id") for node in svg.iter()}
     marks = m.get("print", {}).get("marks", {})
     unmatched = [k for k, v in marks.items() if k not in ids and not v["raster"]]

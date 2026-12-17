@@ -33,6 +33,23 @@ _EXTRA = (
     "#9882BE",
     "#508E32",
 )
+# These views use discrete x labels. Their final angle belongs to the
+# rendered proof, since a request alone gives neither glyph widths nor limits.
+_AUTO_TICKS = {
+    "column": "mean_sd median_range",
+    "grouped": "bars contrast",
+    "box": "quartiles letter",
+    "violin": "density rain",
+    "paired": "slope",
+    "composition": "counts",
+    "availability": "coverage",
+    "parent": "nested fraction",
+    "intersection": "exclusive inclusive jaccard",
+    "classification": "rates",
+    "forest": "observed",
+    "residue": "nearest",
+}
+
 _CATEGORICAL = {
     "column": "mean_sd median_range",
     "grouped": "bars interaction",
@@ -265,9 +282,9 @@ def select(family, view, facts=None):
             "No approved analogy for this exact view. Use reader conventions."
         )
     fitted = _fit(s, *fit)
-    if (family, view) == ("composition", "counts"):
-        default["tick_angle"] = fitted["tick_angle"] = 45
-        reasons.append("Anchor category labels at 45 degrees beneath their bars.")
+    if view in _AUTO_TICKS.get(family, "").split():
+        default["tick_angle"] = fitted["tick_angle"] = None
+        reasons.append("Fit category ticks at print size by measured label clearance.")
     if facts.get("palette_locked") or facts.get("monochrome"):
         fitted["scheme"] = None
         default["scheme"] = None

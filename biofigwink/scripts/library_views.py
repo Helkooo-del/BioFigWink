@@ -348,12 +348,7 @@ def grid(f, n):
 
 
 def tidy(a, names):
-    a.set_xticks(
-        range(len(names)),
-        names,
-        rotation=35 if max(map(len, names)) > 6 else 0,
-        ha="right" if max(map(len, names)) > 6 else "center",
-    )
+    tick_layout.categories(a, names)
 
 
 def field(a, m, names, labels, cmap="magma", **kw):
@@ -1129,8 +1124,7 @@ def draw(files, j, w):
                         color=colors[: len(names)],
                     )
                 if v == "counts":
-                    a.set_xticks(range(len(names)), names)
-                    tick_layout.set_count_ticks(a)
+                    tidy(a, names)
                     a.set_ylabel("Observations")
     elif k in ("spatial", "coexpression"):
         x, y = col("x"), col("y")
@@ -1394,14 +1388,13 @@ def draw(files, j, w):
             if v == "exclusive":
                 nums = sets @ np.array([1, 2, 4])
                 a.bar(range(7), np.bincount(nums, minlength=8)[1:], color=green)
-                a.set_xticks(
-                    range(7),
+                tidy(
+                    a,
                     [
                         "+".join(n for i, n in enumerate(names) if 2**i & k0)
                         for k0 in range(1, 8)
                     ],
                 )
-                rotate(a)
                 a.set_ylabel("Exclusive genes")
             else:
                 both = sets.T @ sets
@@ -1846,7 +1839,6 @@ def draw(files, j, w):
                 idx = np.argsort(np.where(abs(ids - i) > 1, dist, np.inf))[:8]
                 a.bar(range(len(idx)), dist[idx], color=green)
                 tidy(a, [coords[x][0] + str(x) for x in ids[idx]])
-                rotate(a)
                 a.set_ylabel("Distance to " + str(i) + " (Å)")
             else:
                 mask = dist < opts["radius"]
@@ -2107,11 +2099,16 @@ def draw(files, j, w):
                     art.set_sizes([size])
                     art.set_edgecolor("none")
                     applied.append([i, "points", n, float(art.get_sizes()[0])])
-            if style.get("tick_angle") and k in (
-                "cluster",
-                "similarity",
-                "markers",
-                "intersection",
+            if (
+                not hasattr(ax, "_bfw_categories")
+                and style.get("tick_angle")
+                and k
+                in (
+                    "cluster",
+                    "similarity",
+                    "markers",
+                    "intersection",
+                )
             ):
                 rotate(ax)
         meta["basis"] = {
@@ -2119,4 +2116,6 @@ def draw(files, j, w):
             "objects": applied,
             "actual_aspect": f.get_figheight() / f.get_figwidth(),
         }
+    if not decision:
+        tick_layout.fit(f)
     return f, meta

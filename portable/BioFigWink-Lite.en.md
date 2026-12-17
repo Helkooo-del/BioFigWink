@@ -40,4 +40,4 @@ Keep the user’s question and summarize the estimand, direction, unit and denom
 
 Choose bar edges at final width. Prefer fine outlines on pale or open bars and grouped summaries with error bars or individual observations. Leave well-separated saturated counts, narrow dense bars and histogram bins unoutlined. Use fine boundaries for low-contrast stacks. Match the legend and keep points free of white rims.
 
-Rotate cell-type count labels 45° up to the right, anchoring each label’s right end at its tick. Reserve space below the axis and between ticks. Never switch to 90° based on character count. Check the exported angle, order, overlap and clipping.
+Measure categorical ticks at final size using the actual font and spacing. Prefer horizontal text, then try 30°, 45° and 60° in order, anchoring angled text at the right end. If crowded, adjust margins, widen or split the panel while keeping full labels and readable type. Reserve 90° for specialized views such as dense matrices. Verify exported text, order, angle, spacing and clipping.
