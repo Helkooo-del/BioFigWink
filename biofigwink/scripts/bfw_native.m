@@ -25,7 +25,7 @@ if strcmp(stage,'create')
             else
                 h=plot(ax,fr,mean(z,2),'LineWidth',1.25);
             end
-            h.Tag=s.names{k-1}; h.DisplayName=h.Tag;
+            h.Tag=s.names{k-1}; if ~strcmp(m,'timefrequency'), h.DisplayName=h.Tag; end
         end
     else
         for k=2:size(A,2)
@@ -58,7 +58,7 @@ elseif strcmp(stage,'check')
     assert(strcmp(ax.XDir,'normal')&&strcmp(ax.YDir,'normal'));
     for k=1:numel(s.names)
         h=findobj(ax,'Tag',s.names{k});assert(isscalar(h));
-        assert(strcmp(h.DisplayName,s.names{k}));
+        assert(strcmp(h.Visible,'on')); if ~strcmp(m,'timefrequency'), assert(strcmp(h.DisplayName,s.names{k})); else, cb=findobj(f,'Type','ColorBar');assert(strcmp(cb.Label.String,s.power));end
         if strcmp(m,'timefrequency')
             writematrix(h.CData,'power.csv');
             writematrix([h.XData(1) h.XData(end) h.YData(1) h.YData(end) ax.CLim],'extent.csv');
@@ -78,3 +78,4 @@ else
     error('Expected create or check')
 end
 end
+
