@@ -431,6 +431,10 @@ def draw(files, j, w):
         "#645A83",
         "#87684A",
     ]
+    decision = j.get("_v4", {})
+    style = decision.get("style", {})
+    palette = decision.get("palette", [])
+    colors[: len(palette)] = palette
     blue, red, green = colors[:3]
     f = plt.figure(
         figsize=(
@@ -455,6 +459,8 @@ def draw(files, j, w):
         ),
         layout="constrained",
     )
+    if style:
+        f.set_figheight(w / 25.4 * style["aspect"])
     a = f.subplots()
 
     def axes(n=2, vertical=False):
@@ -465,7 +471,7 @@ def draw(files, j, w):
         axis.legend(
             loc="lower center",
             bbox_to_anchor=(0.5, 1),
-            ncol=3,
+            ncol=style.get("legend_columns", 3),
             handlelength=1.3,
             columnspacing=0.9,
         )
@@ -477,7 +483,7 @@ def draw(files, j, w):
         a.set(xlabel=x, ylabel=y)
 
     def rotate(axis):
-        axis.tick_params(axis="x", labelrotation=55)
+        axis.tick_params(axis="x", labelrotation=style.get("tick_angle") or 55)
         for t in axis.get_xticklabels():
             t.set_ha("right")
 
@@ -787,6 +793,26 @@ def draw(files, j, w):
                     vmax=1,
                 )
                 label(xl, "Subject index")
+                if decision:
+                    if len(tab.index) <= 24:
+                        a.set_yticks(range(len(tab.index)), [str(z) for z in tab.index])
+                        a.set_ylabel(opts["id"])
+                    a.set_xticks(range(len(times)), [f"{x:g}" for x in times])
+                    a.set_xticks(np.arange(len(times) + 1) - 0.5, minor=True)
+                    a.set_yticks(np.arange(len(tab.index) + 1) - 0.5, minor=True)
+                    a.grid(which="minor", color="white", linewidth=0.45)
+                    a.tick_params(which="minor", length=0)
+                    from matplotlib.patches import Patch
+
+                    a.legend(
+                        handles=[
+                            Patch(facecolor=blue, label="Observed"),
+                            Patch(facecolor="#ECECEF", label="Missing"),
+                        ],
+                        loc="lower center",
+                        bbox_to_anchor=(0.5, 1),
+                        ncol=2,
+                    )
             elif v == "coverage":
                 a.bar(range(len(times)), observed.sum(0), color=green)
                 tidy(a, [f"{x:g}" for x in times])
@@ -1169,6 +1195,9 @@ def draw(files, j, w):
         im.close()
     elif k in ("volcano", "ma", "multiplicity", "ranking"):
         need(d.id.is_unique)
+        if v == "qq" and j.get("_v4"):
+            d = d.copy()
+            d["padj"] = d["pvalue"]
         valid = d[["padj", "pvalue", "baseMean", "log2FoldChange"]].notna().all(axis=1)
         meta["excluded"] = int((~valid).sum())
         d = d[valid].reset_index(drop=True)
@@ -1176,14 +1205,19 @@ def draw(files, j, w):
             scale(d[c]) for c in ("padj", "pvalue", "baseMean", "log2FoldChange")
         ]
         need(((q > 0) & (q <= 1) & (p > 0) & (p <= 1) & (mu > 0)).all())
-        cut = opts["alpha"]
+        cut = (
+            opts.get("alpha", 0.05)
+            if k in ("multiplicity", "ranking")
+            else opts["alpha"]
+        )
         need(0 < cut < 1)
         e = -np.log10(q)
         mask = q < cut
         if v == "effect":
             mask &= abs(fc) >= opts["effect"]
         c = np.where(mask, np.where(fc > 0, red, blue), "#C7CBD2")
-        meta.update(highlighted=int(mask.sum()))
+        if k in ("ma", "volcano"):
+            meta.update(highlighted=int(mask.sum()))
         if k == "volcano":
             if v == "density":
                 bar(
@@ -1955,4 +1989,95 @@ def draw(files, j, w):
     else:
         from library_policy import trace
     meta["basis"] = trace(k, v)
+    if decision and "table" in files:
+        if k == "markers":
+            meta["fraction_detected"] = fraction.tolist()
+            meta["feature_order"] = feats
+            meta["group_order"] = names
+            meta["group_sizes"] = [int(counts[n]) for n in names]
+        if k in ("paired", "change"):
+            meta["pairs"] = len(d)
+            meta["direction"] = [xl, yl]
+            meta["delta"] = dy.tolist()
+        if k in ("composition", "identity", "feature"):
+            meta["counts"] = {str(n): int(counts[n]) for n in names}
+        if k == "column":
+            meta["summaries"] = [
+                dict(
+                    mean=float(g.mean()),
+                    sd=float(g.std(ddof=1)),
+                    median=float(np.median(g)),
+                    low=float(g.min()),
+                    high=float(g.max()),
+                )
+                for g in groups
+            ]
+        if k in ("trajectory", "availability", "dose", "kinetics"):
+            meta["time_or_dose"] = tab.columns.tolist()
+            meta["denominator"] = len(tab)
+        if k in ("response", "variability"):
+            meta["gaps"] = np.flatnonzero(~use).tolist()
+    if decision:
+        from matplotlib.collections import PathCollection
+
+        applied = []
+        for i, ax in enumerate(f.axes):
+            if ax.get_label() == "<colorbar>":
+                continue
+            if k == "blot":
+                for edge in ax.spines.values():
+                    edge.set_linewidth(style["line_width_pt"])
+            for n, stroke in enumerate(ax.lines):
+                if (
+                    stroke.get_linestyle() == "-"
+                    and len(stroke.get_xdata()) > 1
+                    and stroke.get_linewidth() >= 0.6
+                ):
+                    stroke.set_linewidth(style["line_width_pt"])
+                    applied.append([i, "stroke", n, stroke.get_linewidth()])
+            for n, art in enumerate(list(ax.collections) + list(ax.images)):
+                if (
+                    style.get("cmap")
+                    and art.get_array() is not None
+                    and np.ndim(art.get_array()) <= 2
+                ):
+                    if k == "markers" and v == "dots":
+                        art.set_cmap(
+                            ListedColormap(
+                                plt.get_cmap(style["cmap"])(np.linspace(0.27, 1, 256)),
+                                name=style["cmap"] + "_trimmed",
+                            )
+                        )
+                    else:
+                        art.set_cmap(style["cmap"])
+                    applied.append([i, "cmap", n, art.get_cmap().name])
+                if (
+                    isinstance(art, PathCollection)
+                    and len(art.get_sizes()) == 1
+                    and k
+                    in (
+                        "column",
+                        "association",
+                        "identity",
+                        "feature",
+                        "spatial",
+                        "paired",
+                        "change",
+                        "standard",
+                        "kinetics",
+                    )
+                ):
+                    size = style["point_area_pt2"]
+                    if k in ("identity", "feature"):
+                        size = min(size, max(0.08, 8500 / len(d)))
+                    art.set_sizes([size])
+                    art.set_edgecolor("none")
+                    applied.append([i, "points", n, float(art.get_sizes()[0])])
+            if style.get("tick_angle") and k in ("cluster", "similarity", "markers"):
+                rotate(ax)
+        meta["basis"] = {
+            "type": decision["basis"],
+            "objects": applied,
+            "actual_aspect": f.get_figheight() / f.get_figwidth(),
+        }
     return f, meta

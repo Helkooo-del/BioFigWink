@@ -1,5 +1,12 @@
 # BioFigWink changes
 
+## 4.0.0
+
+- Added a bilingual question planner with source inspection, column checks, bounded view selection, paper-derived styling and export inspection. Existing explicit version 1 to 3 jobs retain their original routes.
+- Added MATLAB batch round trips on Linux, Seurat marker and embedding checks, PyMOL session checks, FlowKit replay and Scanpy extraction. Prism template problems stay visible. An audited label layer is available separately. Origin and Fiji handoffs require local application verification.
+- Added dependency-aware revisions, immutable snapshots, cross-software paper composition, journal-specific review prompts and six evidence-linked graphical abstract cases.
+- The initial development set selected an allowed family and view on 42 of 100 requests. The revised version reproduced all 100 targets and stopped all 50 invalid inputs on that same set. The 90% first-pass target on unseen requests is outstanding. No claim of user preference or overall journal compliance.
+
 ## 3.0.0
 
 - Added task-driven single-cell and experimental panels, validated panel composition and frozen manuscript revisions.

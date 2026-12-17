@@ -1,0 +1,110 @@
+{
+  "id": "retina",
+  "pmc": "5840349",
+  "doi": "10.1038/s41467-018-03212-0",
+  "question": "Can a subretinal array support light responses after photoreceptor loss?",
+  "claim": "Nanowires restore retinal light responses",
+  "scope": "Blind mouse retina ex vivo and mouse cortical and pupillary readouts in vivo.",
+  "omit": "Do not infer normal vision, human efficacy or exclusive direct activation of ganglion cells.",
+  "methods": "Array characterisation, retinal recordings and calcium imaging. Test glutamatergic blockade and washout separately from cortical recordings and pupillometry. Supplementary references remain contextual.",
+  "source_sha256": "36b28fbf872f4c18ea18a032c9731ddcdf505f92fe9dc719cb5e9831d8bea62a",
+  "nodes": [
+    {
+      "id": "eye",
+      "mark": "eye",
+      "label": "Blind mouse eye",
+      "system": "mouse retina",
+      "finding": "Au–TiO2 nanowire array interfaces with the retina.",
+      "figure": "Fig1",
+      "anchor": "retina",
+      "control": "Unimplanted retina"
+    },
+    {
+      "id": "light",
+      "mark": "retina",
+      "label": "Light responses",
+      "system": "ex vivo retina",
+      "finding": "Ganglion cells responded to light with the array.",
+      "figure": "Fig3",
+      "anchor": "light",
+      "control": "Blind retina without the array"
+    },
+    {
+      "id": "block",
+      "mark": "retina",
+      "label": "Responses lost",
+      "system": "ex vivo retina",
+      "finding": "Glutamatergic blockade abolished ganglion cell responses.",
+      "figure": "Fig4",
+      "anchor": "RGCs",
+      "control": "Before blockade"
+    },
+    {
+      "id": "wash",
+      "mark": "retina",
+      "label": "Responses return",
+      "system": "ex vivo retina",
+      "finding": "Responses returned after washout.",
+      "figure": "Fig4",
+      "anchor": "RGCs",
+      "control": "During blockade"
+    },
+    {
+      "id": "cortex",
+      "mark": "brain",
+      "label": "Cortical activity",
+      "system": "in vivo mouse",
+      "finding": "Light evoked responses in visual cortex.",
+      "figure": "Fig7",
+      "anchor": "implant",
+      "control": "Blind mouse control"
+    },
+    {
+      "id": "pupil",
+      "mark": "eye",
+      "label": "Pupil constriction",
+      "system": "in vivo mouse",
+      "finding": "Stronger pupillary light reflex in implanted eyes.",
+      "figure": "Fig8",
+      "anchor": "pupillary",
+      "control": "Contralateral eye without implant"
+    }
+  ],
+  "links": [
+    {
+      "start": "eye",
+      "end": "light",
+      "kind": "detail",
+      "label": "Ex vivo",
+      "basis": "light"
+    },
+    {
+      "start": "light",
+      "end": "block",
+      "kind": "intervention",
+      "label": "Blockade",
+      "basis": "block"
+    },
+    {
+      "start": "block",
+      "end": "wash",
+      "kind": "rescue",
+      "label": "Washout",
+      "basis": "wash"
+    },
+    {
+      "start": "eye",
+      "end": "cortex",
+      "kind": "sequence",
+      "label": "In vivo",
+      "basis": "cortex"
+    },
+    {
+      "start": "eye",
+      "end": "pupil",
+      "kind": "comparison",
+      "label": "Implant vs control",
+      "basis": "pupil"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "p62",
+  "pmc": "10552648",
+  "doi": "10.1016/j.molcel.2023.09.004",
+  "question": "How are p62 droplets recruited to autophagic membranes?",
+  "claim": "S-acylation promotes p62 droplet recruitment",
+  "scope": "Mammalian cell lines with separate reconstituted membrane-binding assays.",
+  "omit": "Avoid inferring an obligatory ER route or total loss of binding in the site mutant.",
+  "methods": "Acylation-site and enzyme mapping, imaging of droplet recruitment, reconstitution on LC3-positive membranes and independent protein turnover assays.",
+  "source_sha256": "475c2e53f80d3c450415a17de1f363c1f87557eca3eb7a652db875c885921182",
+  "nodes": [
+    {
+      "id": "sites",
+      "mark": "enzyme",
+      "label": "Cys289 and Cys290",
+      "system": "mammalian cells",
+      "finding": "Two adjacent sites undergo reversible S-acylation.",
+      "figure": "fig1",
+      "anchor": "Cys289",
+      "control": "Cysteine substitution"
+    },
+    {
+      "id": "enzyme",
+      "mark": "enzyme",
+      "label": "ZDHHC19",
+      "system": "mammalian cells",
+      "finding": "ZDHHC19 promotes p62 acylation.",
+      "figure": "fig2",
+      "anchor": "ZDHHC19",
+      "control": "Catalytic control"
+    },
+    {
+      "id": "reverse",
+      "mark": "enzyme",
+      "label": "APT1",
+      "system": "mammalian cells",
+      "finding": "APT1 promotes deacylation.",
+      "figure": "fig7",
+      "anchor": "APT1",
+      "control": "Control expression"
+    },
+    {
+      "id": "capture",
+      "mark": "droplet",
+      "label": "Droplet capture",
+      "system": "mammalian cells",
+      "finding": "More autophagic membrane association with acylation-competent p62.",
+      "figure": "fig5",
+      "anchor": "membrane",
+      "control": "C289,290S mutant"
+    },
+    {
+      "id": "binding",
+      "mark": "droplet",
+      "label": "Higher affinity",
+      "system": "reconstitution",
+      "finding": "S-acylation enhanced association with LC3-positive membranes in vitro.",
+      "figure": "fig6",
+      "anchor": "LC3",
+      "control": "Non-acylated p62"
+    }
+  ],
+  "links": [
+    {
+      "start": "sites",
+      "end": "enzyme",
+      "kind": "sequence",
+      "label": "Enzyme screen",
+      "basis": "enzyme"
+    },
+    {
+      "start": "sites",
+      "end": "reverse",
+      "kind": "sequence",
+      "label": "Reverse reaction",
+      "basis": "reverse"
+    },
+    {
+      "start": "sites",
+      "end": "capture",
+      "kind": "comparison",
+      "label": "WT vs mutant",
+      "basis": "capture"
+    },
+    {
+      "start": "capture",
+      "end": "binding",
+      "kind": "sequence",
+      "label": "Reconstitution",
+      "basis": "binding"
+    }
+  ]
+}

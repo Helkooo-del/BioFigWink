@@ -5,17 +5,27 @@ description: Plan figure briefs and blind comparisons. Design, audit and export 
 
 # BioFigWink
 
-## 3.0.0
+## 4.0.0
+
+新任务先走[第 4 版工作流](references/studio.md)。研究者只说数据、实验设计、科学问题和希望读者看懂的意义。助手负责列映射、机制证据核对、文献参照、软件选择与实际出图。用户无需准备 JSON。
+
+1. 先识别独立单位、配对、剂量或时间角色、分母、缺测和来源。运行 scripts/studio.py inspect 与 plan。用问题复核候选画法能否直接支持主张，必要时停在有问题的局部。保留最有信息量的一张成稿。
+2. 确认类别后调用[分图规则](references/paper-rules.md)或采用明确的方法默认。检查真正改变的对象、终稿比例和图例可读性。对照组与单剂量处理保留简短名称，浓度放图注。时间或剂量轨迹保留顺序和缺口。
+3. 需要原生工程时按[软件接入说明](references/adapter.md)检查可执行文件。MATLAB、Prism、Origin、R/Seurat、PyMOL、FlowKit、Scanpy、Fiji 分开核实。外部标签层不得宣称已修复原生页。保留可追溯的脚本、工程、数据和 readback。
+4. 图文摘要先按[全文证据与构图](references/ga-review.md)核查对照、研究系统、图注、因果方向与首要发现。先画决定性关系，再添加必要的定位或放大。新研究的符号草图必须经过目视精绘和缩略图复查。
+5. 通过 scripts/manuscript.py 修订多图项目，检查变化和冻结冲突。交付前核对实际 PNG、灰度、可编辑文件、图注与原始数值。审稿人可读的结论由数据支持，自动检查只报告实际完成的项目。
+
+## 兼容与专项路径
 
 以当前科研问题决定路径。研究者提供数据、实验设计、问题和图要表达的意义即可。先查原始材料与目标期刊，助手在内部完成任务配置。无需研究者选择模板、配色或填写字段。
 
-- 先确定读者需要比较什么。常规问题先用实验与单细胞入口。其他单图按[科研问题与组图](references/release.md)从 50 类读图任务中筛选。先排除不合适的条件，核对数据列、独立单位、量纲和缺测，再选择最简充分的表达。每次只交付一种首选方案。
+- 先确定读者需要比较什么。常规问题先用 v4 检查材料，再按需要用实验与单细胞入口。其他单图按[科研问题与组图](references/release.md)从 50 类读图任务中筛选。先排除不合适的条件，核对数据列、独立单位、量纲和缺测，再选择最简充分的表达。每次只交付一种首选方案。
 - 同源印迹与定量、结构与功能、跨软件拼版和论文项目按[科研问题与组图](references/release.md)执行。原始图的方向以显示变换为准。实测、重绘和既有成图分别标记。
-- 常规实验与单细胞。使用[实验与工具指南](references/alpha2.md)和[单细胞图谱](references/atlas-alpha.md)。按问题生成 version 3 任务。核对主图左下角方向轴，标准 UMAP 横轴为 UMAP 1、纵轴为 UMAP 2。独立输出的投影必须保留轴名。相同投影分面共用方向轴。
+- 常规实验与单细胞。使用[实验与工具指南](references/alpha2.md)和[单细胞图谱](references/atlas-alpha.md)。复用旧版专题模板时生成 version 3 任务。核对主图左下角方向轴，标准 UMAP 横轴为 UMAP 1、纵轴为 UMAP 2。独立输出的投影必须保留轴名。相同投影分面共用方向轴。
 - Origin 或 OriginPro。需要原生工程时按[接入说明](references/alpha2.md#origin)检查环境和工作表，单独调用官方接口。Prism、R 等路径继续按任务选用。明确区分原生实测、仅准备交接文件和其他后端出图。
 - Graphical Abstract 或 graphic abstract。按[论文总览](references/alpha2.md#paper-overview)先从全文选出一项值得展示的发现或方法。以生物对象为视觉中心，先看可比的原图构图，再决定对照、局部放大或单场景。只显示理解主旨所需的文字，检查 360 px 预览。独立结果图仍按数据问题绘制。
 
-入口统一为 python scripts/render.py job.json result。多图可用 scripts/project.py。先看最终成图，再交付 PNG、可编辑文件、图注和复现资料。已锁定的 v1、v2 项目复现和未覆盖任务继续使用原入口。
+数据图入口为 python scripts/render.py job.json result。多图可用 scripts/project.py。先看最终成图，再交付 PNG、可编辑文件、图注和复现资料。已锁定的 v1、v2 项目复现和未覆盖任务继续使用原入口。
 
 ## 2.0 兼容入口
 

@@ -1,0 +1,1091 @@
+[
+  {
+    "family": "column",
+    "views": [
+      "mean_sd"
+    ],
+    "sources": [
+      {
+        "id": 374,
+        "doi": "10.1016/j.ccell.2020.06.005",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7472556/#F5"
+      },
+      {
+        "id": 602,
+        "doi": "10.1038/s41590-022-01208-z",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9174055/#Fig4"
+      }
+    ],
+    "property": "Keep individual points legible on either side of the centered summary.",
+    "avoid": "No assumption about the paper’s error definition. Do not apply to repeated observations.",
+    "changes": {
+      "point_area_pt2": 10.0,
+      "line_width_pt": 0.8,
+      "aspect": 0.88
+    }
+  },
+  {
+    "family": "column",
+    "views": [
+      "median_range"
+    ],
+    "sources": [
+      {
+        "id": 602,
+        "doi": "10.1038/s41590-022-01208-z",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9174055/#Fig4"
+      }
+    ],
+    "property": "Use horizontal separation for measurements with similar values.",
+    "avoid": "Only the point spacing transfers. The source does not specify this summary.",
+    "changes": {
+      "point_area_pt2": 9.5,
+      "aspect": 0.85
+    }
+  },
+  {
+    "family": "grouped",
+    "views": [
+      "bars"
+    ],
+    "sources": [
+      {
+        "id": 253,
+        "doi": "10.1016/j.cmet.2020.05.004",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7267778/#fig2"
+      },
+      {
+        "id": 963,
+        "doi": "10.1016/j.immuni.2021.04.007",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8116309/#fig4"
+      }
+    ],
+    "property": "Repeat the two group colors and their order across each block.",
+    "avoid": "No connecting lines between independent groups. Neither error type nor hypothesis test transfers.",
+    "changes": {
+      "scheme": "block",
+      "aspect": 0.75
+    }
+  },
+  {
+    "family": "box",
+    "views": [
+      "quartiles"
+    ],
+    "sources": [
+      {
+        "id": 306,
+        "doi": "10.1038/s41593-024-01634-2",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11156583/#Fig5"
+      },
+      {
+        "id": 862,
+        "doi": "10.1038/s41588-025-02168-4",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12081298/#Fig2"
+      }
+    ],
+    "property": "Use fine outlines so the median and distribution remain distinguishable.",
+    "avoid": "Whisker definitions stay with the user’s data. A cell is not an independent sample.",
+    "changes": {
+      "line_width_pt": 0.68,
+      "aspect": 0.85
+    }
+  },
+  {
+    "family": "violin",
+    "views": [
+      "density"
+    ],
+    "sources": [
+      {
+        "id": 696,
+        "doi": "10.1016/j.molcel.2025.02.012",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12052203/#F4"
+      },
+      {
+        "id": 639,
+        "doi": "10.1126/scitranslmed.ade9078",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10243212/#F2"
+      }
+    ],
+    "property": "Leave vertical space for distribution tails and separate group silhouettes.",
+    "avoid": "Never infer logarithmic scaling, detection limits or the bandwidth from the figure.",
+    "changes": {
+      "aspect": 0.84,
+      "scheme": "distribution"
+    }
+  },
+  {
+    "family": "violin",
+    "views": [
+      "rain"
+    ],
+    "sources": [
+      {
+        "id": 1010,
+        "doi": "10.1016/j.molcel.2023.02.011",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10114495/#fig3"
+      }
+    ],
+    "property": "Reserve one side of each density for small individual marks.",
+    "avoid": "Do not join groups or turn summary values into trajectories.",
+    "changes": {
+      "aspect": 0.88,
+      "point_area_pt2": 5.5,
+      "scheme": "distribution"
+    }
+  },
+  {
+    "family": "association",
+    "views": [
+      "scatter"
+    ],
+    "sources": [
+      {
+        "id": 582,
+        "doi": "10.1038/s41551-024-01201-x",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11310081/#Fig5"
+      },
+      {
+        "id": 1015,
+        "doi": "10.1038/s43018-024-00787-0",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11424488/#Fig5"
+      }
+    ],
+    "property": "Use compact points to preserve overlap and edge observations.",
+    "avoid": "Do not smooth discrete readings or imply a fitted model.",
+    "changes": {
+      "point_area_pt2": 6.5,
+      "aspect": 0.81
+    }
+  },
+  {
+    "family": "association",
+    "views": [
+      "hex"
+    ],
+    "sources": [
+      {
+        "id": 1021,
+        "doi": "10.1038/s41587-025-02663-3",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13090125/#Fig4"
+      }
+    ],
+    "property": "Use a square count field with a distinct sequential key.",
+    "avoid": "The key represents counts, never model quality or correlation.",
+    "changes": {
+      "cmap": "cividis",
+      "aspect": 0.98
+    }
+  },
+  {
+    "family": "paired",
+    "views": [
+      "slope"
+    ],
+    "sources": [
+      {
+        "id": 748,
+        "doi": "10.1016/j.cmet.2024.02.009",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010431/#F2"
+      },
+      {
+        "id": 248,
+        "doi": "10.1016/j.cmet.2023.02.008",
+        "figure": 6,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10028225/#fig6"
+      }
+    ],
+    "property": "Keep one thin segment per matched unit behind both endpoints.",
+    "avoid": "Do not connect unmatched or ambiguous pairs. Never interpret line overlap as the sample size.",
+    "changes": {
+      "point_area_pt2": 8.5,
+      "line_width_pt": 0.6,
+      "aspect": 0.97
+    }
+  },
+  {
+    "family": "trajectory",
+    "views": [
+      "individual"
+    ],
+    "sources": [
+      {
+        "id": 79,
+        "doi": "10.1016/j.xcrm.2025.102055",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12047500/#fig3"
+      },
+      {
+        "id": 1065,
+        "doi": "10.1016/j.immuni.2019.12.007",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7369640/#fig4"
+      },
+      {
+        "id": 459,
+        "doi": "10.1126/scitranslmed.adr1476",
+        "figure": 6,
+        "panel": "A,C",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617635/#F6"
+      }
+    ],
+    "property": "Use light strokes on a common time axis to preserve individual trajectories.",
+    "avoid": "No interpolation of missing visits. The last observed time is not an outcome.",
+    "changes": {
+      "line_width_pt": 0.58,
+      "aspect": 0.61
+    }
+  },
+  {
+    "family": "trajectory",
+    "views": [
+      "mean"
+    ],
+    "sources": [
+      {
+        "id": 211,
+        "doi": "10.1016/j.neuron.2020.02.035",
+        "figure": 6,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7272120/#fig6"
+      },
+      {
+        "id": 844,
+        "doi": "10.1126/scitranslmed.adw2256",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618038/#F2"
+      }
+    ],
+    "property": "Give the aggregate trajectory greater line weight than individual paths.",
+    "avoid": "Line weight alone transfers. No batch, uncertainty or test definition transfers.",
+    "changes": {
+      "line_width_pt": 1.1,
+      "aspect": 0.68
+    }
+  },
+  {
+    "family": "dose",
+    "views": [
+      "curves"
+    ],
+    "sources": [
+      {
+        "id": 97,
+        "doi": "10.1038/s41590-020-0765-7",
+        "figure": 7,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081071/#F7"
+      },
+      {
+        "id": 698,
+        "doi": "10.1016/j.ccell.2022.07.005",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10393267/#F4"
+      }
+    ],
+    "property": "Separate concentration curves with light strokes along a numeric dose axis.",
+    "avoid": "Do not borrow the spacing or fit. Zero cannot be placed on a pure log axis.",
+    "changes": {
+      "line_width_pt": 0.7,
+      "aspect": 0.7
+    }
+  },
+  {
+    "family": "dose",
+    "views": [
+      "response"
+    ],
+    "sources": [
+      {
+        "id": 97,
+        "doi": "10.1038/s41590-020-0765-7",
+        "figure": 7,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8081071/#F7"
+      },
+      {
+        "id": 691,
+        "doi": "10.1038/s41594-023-01136-y",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10643123/#Fig3"
+      }
+    ],
+    "property": "Retain the concentration axis and distinguish the response line from thinner intervals.",
+    "avoid": "Do not infer an EC50 or extrapolate a response model.",
+    "changes": {
+      "line_width_pt": 1.04,
+      "aspect": 0.73
+    }
+  },
+  {
+    "family": "histogram",
+    "views": [
+      "count"
+    ],
+    "sources": [
+      {
+        "id": 242,
+        "doi": "10.1038/s41587-023-02034-w",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11217147/#Fig5"
+      },
+      {
+        "id": 1066,
+        "doi": "10.1038/s41590-021-01059-0",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8642243/#Fig4"
+      }
+    ],
+    "property": "Allow a wide count axis for bins and tails.",
+    "avoid": "Keep bins on a common scale. Do not inherit logarithmic counts or cutoffs.",
+    "changes": {
+      "aspect": 0.62
+    }
+  },
+  {
+    "family": "cytometry",
+    "views": [
+      "contours"
+    ],
+    "sources": [
+      {
+        "id": 62,
+        "doi": "10.1038/s43018-022-00376-z",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9236901/#Fig3"
+      },
+      {
+        "id": 803,
+        "doi": "10.1038/s41556-022-00877-0",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9037576/#F1"
+      }
+    ],
+    "property": "Keep thin event contours and comparable plotting domains.",
+    "avoid": "No automatic gate placement or transformation inferred from published contours.",
+    "changes": {
+      "line_width_pt": 0.62,
+      "aspect": 0.96
+    }
+  },
+  {
+    "family": "cytometry",
+    "views": [
+      "bins"
+    ],
+    "sources": [
+      {
+        "id": 534,
+        "doi": "10.1038/s41586-025-09539-1",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12657239/#Fig5"
+      },
+      {
+        "id": 906,
+        "doi": "10.1016/j.immuni.2020.03.011",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7156918/#fig1"
+      }
+    ],
+    "property": "Reserve a sequential scale for event density and keep a nearly square frame.",
+    "avoid": "Do not infer gates, parent counts or scaling from the color key.",
+    "changes": {
+      "cmap": "viridis",
+      "aspect": 0.97
+    }
+  },
+  {
+    "family": "channel",
+    "views": [
+      "frequency"
+    ],
+    "sources": [
+      {
+        "id": 166,
+        "doi": "10.1126/sciadv.ady3070",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12700205/#F5"
+      },
+      {
+        "id": 174,
+        "doi": "10.1038/s41594-021-00665-8",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8500837/#Fig6"
+      }
+    ],
+    "property": "Use a compact frequency profile with a clear signal axis.",
+    "avoid": "Gate lines and percentages require separate verified measurements.",
+    "changes": {
+      "line_width_pt": 0.82,
+      "aspect": 0.66
+    }
+  },
+  {
+    "family": "channel",
+    "views": [
+      "peak"
+    ],
+    "sources": [
+      {
+        "id": 780,
+        "doi": "10.1016/j.cell.2022.08.018",
+        "figure": 4,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9596383/#fig4"
+      }
+    ],
+    "property": "Keep the normalized peak outline readable.",
+    "avoid": "Peak height cannot stand for total event count.",
+    "changes": {
+      "line_width_pt": 0.93,
+      "aspect": 0.66
+    }
+  },
+  {
+    "family": "parent",
+    "views": [
+      "fraction",
+      "nested"
+    ],
+    "sources": [
+      {
+        "id": 6,
+        "doi": "10.1038/s41477-024-01641-y",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035141/#Fig2"
+      }
+    ],
+    "property": "Allow room for discrete sample slots and their parent-referenced readout.",
+    "avoid": "Do not infer gates, pool donors or treat slot positions as continuous dose.",
+    "changes": {
+      "aspect": 0.76
+    }
+  },
+  {
+    "family": "identity",
+    "views": [
+      "classes"
+    ],
+    "sources": [
+      {
+        "id": 105,
+        "doi": "10.1038/s41587-023-01940-3",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10958532/#Fig6"
+      },
+      {
+        "id": 814,
+        "doi": "10.1038/s41593-025-02075-1",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12586167/#Fig2"
+      },
+      {
+        "id": 132,
+        "doi": "10.1038/s41590-025-02259-8",
+        "figure": 7,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479350/#Fig7"
+      }
+    ],
+    "property": "Give small categorical marks a separate legend and preserve the supplied embedding.",
+    "avoid": "Do not transfer cluster identities, projection, or axis ranges.",
+    "changes": {
+      "point_area_pt2": 2.0,
+      "scheme": "identity",
+      "aspect": 0.83
+    }
+  },
+  {
+    "family": "identity",
+    "views": [
+      "facets"
+    ],
+    "sources": [
+      {
+        "id": 951,
+        "doi": "10.1038/s41590-023-01558-2",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382323/#Fig2"
+      },
+      {
+        "id": 689,
+        "doi": "10.1038/s41467-025-67979-9",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864942/#Fig1"
+      }
+    ],
+    "property": "Keep source facets on common coordinates with fine categorical marks.",
+    "avoid": "Apply only on a shared embedding. No inferred alignment across independently fitted maps.",
+    "changes": {
+      "point_area_pt2": 1.5,
+      "scheme": "identity"
+    }
+  },
+  {
+    "family": "identity",
+    "views": [
+      "focus"
+    ],
+    "sources": [
+      {
+        "id": 702,
+        "doi": "10.1038/s41593-023-01479-1",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6"
+      }
+    ],
+    "property": "Leave a neutral silhouette behind the highlighted subset and use small filled marks.",
+    "avoid": "No inference of movement from separately projected points.",
+    "changes": {
+      "point_area_pt2": 1.9,
+      "aspect": 0.91
+    }
+  },
+  {
+    "family": "feature",
+    "views": [
+      "signal",
+      "paired_maps"
+    ],
+    "sources": [
+      {
+        "id": 298,
+        "doi": "10.1038/s43018-024-00882-2",
+        "figure": 6,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779641/#Fig6"
+      },
+      {
+        "id": 360,
+        "doi": "10.1038/s41590-025-02258-9",
+        "figure": 7,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig7"
+      },
+      {
+        "id": 349,
+        "doi": "10.1038/s41592-023-01986-w",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10555836/#Fig4"
+      }
+    ],
+    "property": "Separate continuous feature intensity from the categorical key on fixed coordinates.",
+    "avoid": "Do not assume identical normalization across markers.",
+    "changes": {
+      "point_area_pt2": 1.9,
+      "cmap": "viridis",
+      "aspect": 0.89
+    }
+  },
+  {
+    "family": "markers",
+    "views": [
+      "dots"
+    ],
+    "sources": [
+      {
+        "id": 702,
+        "doi": "10.1038/s41593-023-01479-1",
+        "figure": 6,
+        "panel": "b",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774144/#Fig6"
+      }
+    ],
+    "property": "Separate mean expression by color and detection fraction by area, with angled gene labels.",
+    "avoid": "The two keys must retain different meanings. Unmeasured features are not zeros.",
+    "changes": {
+      "cmap": "Blues",
+      "tick_angle": 62,
+      "aspect": 0.7
+    }
+  },
+  {
+    "family": "composition",
+    "views": [
+      "share"
+    ],
+    "sources": [
+      {
+        "id": 132,
+        "doi": "10.1038/s41590-025-02259-8",
+        "figure": 7,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479350/#Fig7"
+      },
+      {
+        "id": 587,
+        "doi": "10.1038/s41590-021-01080-3",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612139/#F1"
+      },
+      {
+        "id": 49,
+        "doi": "10.1016/j.immuni.2020.07.009",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7368915/#fig2"
+      }
+    ],
+    "property": "Keep categorical order and colors synchronized with the corresponding identity map.",
+    "avoid": "Pooled cell fractions must not be interpreted as donor estimates.",
+    "changes": {
+      "scheme": "identity",
+      "aspect": 0.57
+    }
+  },
+  {
+    "family": "composition",
+    "views": [
+      "counts"
+    ],
+    "sources": [
+      {
+        "id": 132,
+        "doi": "10.1038/s41590-025-02259-8",
+        "figure": 7,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479350/#Fig7"
+      },
+      {
+        "id": 69,
+        "doi": "10.1038/s41551-023-01011-7",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10195680/#Fig2"
+      }
+    ],
+    "property": "Retain a stable identity key when moving to absolute counts.",
+    "avoid": "Transfer category identity only. Never convert a plotted fraction into a count.",
+    "changes": {
+      "scheme": "identity",
+      "aspect": 0.72
+    }
+  },
+  {
+    "family": "spatial",
+    "views": [
+      "registered",
+      "split",
+      "locations"
+    ],
+    "sources": [
+      {
+        "id": 368,
+        "doi": "10.1038/s41587-023-01697-9",
+        "figure": 2,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10635828/#Fig2"
+      },
+      {
+        "id": 259,
+        "doi": "10.1038/s41593-025-02054-6",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12497648/#Fig4"
+      }
+    ],
+    "property": "Reserve color intensity for the measured field, keeping a common spatial orientation.",
+    "avoid": "Do not infer tissue registration or compare values across unverified scales.",
+    "changes": {
+      "cmap": "viridis",
+      "point_area_pt2": 12.0
+    }
+  },
+  {
+    "family": "volcano",
+    "views": [
+      "direction",
+      "effect"
+    ],
+    "sources": [
+      {
+        "id": 1008,
+        "doi": "10.1038/s41551-021-00770-5",
+        "figure": 1,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9894531/#F1"
+      }
+    ],
+    "property": "Use small foreground marks and a fine threshold line to reduce crowding.",
+    "avoid": "No published cutoff, significance color, labels or probability adjustment is imported.",
+    "changes": {
+      "point_area_pt2": 2.7,
+      "line_width_pt": 0.58,
+      "aspect": 0.74
+    }
+  },
+  {
+    "family": "ma",
+    "views": [
+      "abundance"
+    ],
+    "sources": [
+      {
+        "id": 361,
+        "doi": "10.1038/s41590-025-02258-9",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3"
+      }
+    ],
+    "property": "Keep a fine horizontal zero reference across a dense effect cloud.",
+    "avoid": "The original point shapes and gene annotations are not significance calls.",
+    "changes": {
+      "point_area_pt2": 2.4,
+      "line_width_pt": 0.6,
+      "aspect": 0.72
+    }
+  },
+  {
+    "family": "cluster",
+    "views": [
+      "rows",
+      "columns"
+    ],
+    "sources": [
+      {
+        "id": 124,
+        "doi": "10.1038/s43018-024-00736-x",
+        "figure": 1,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056319/#Fig1"
+      },
+      {
+        "id": 361,
+        "doi": "10.1038/s41590-025-02258-9",
+        "figure": 3,
+        "panel": "c",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3"
+      }
+    ],
+    "property": "Use a zero-centered two-sided scale for standardized within-feature values and tilt column labels.",
+    "avoid": "Do not compare absolute abundance across row-standardized features.",
+    "changes": {
+      "cmap": "RdBu_r",
+      "tick_angle": 52,
+      "aspect": 0.91
+    }
+  },
+  {
+    "family": "similarity",
+    "views": [
+      "correlation"
+    ],
+    "sources": [
+      {
+        "id": 65,
+        "doi": "10.1038/s41587-022-01624-4",
+        "figure": 2,
+        "panel": "a上",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10421740/#Fig2"
+      },
+      {
+        "id": 1000,
+        "doi": "10.1038/s41467-025-67474-1",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823576/#Fig3"
+      }
+    ],
+    "property": "Use a square field for a symmetric matrix and avoid encoding each pair twice.",
+    "avoid": "No triangular masking on asymmetric inputs. Only the layout transfers, not significance annotations.",
+    "changes": {
+      "cmap": "PuOr_r",
+      "aspect": 1.03,
+      "tick_angle": 49
+    }
+  },
+  {
+    "family": "intersection",
+    "views": [
+      "exclusive"
+    ],
+    "sources": [
+      {
+        "id": 203,
+        "doi": "10.1016/j.cell.2022.08.004",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9439720/#fig5"
+      },
+      {
+        "id": 361,
+        "doi": "10.1038/s41590-025-02258-9",
+        "figure": 3,
+        "panel": "b",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479364/#Fig3"
+      }
+    ],
+    "property": "Make room for distinct combination labels and aligned exclusive counts.",
+    "avoid": "Do not transfer inclusive totals or imply that omitted intersections sum to the union.",
+    "changes": {
+      "aspect": 0.7,
+      "tick_angle": 50
+    }
+  },
+  {
+    "family": "survival",
+    "views": [
+      "km"
+    ],
+    "sources": [
+      {
+        "id": 187,
+        "doi": "10.1038/s41592-025-02795-z",
+        "figure": 5,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12446070/#Fig5"
+      },
+      {
+        "id": 226,
+        "doi": "10.1016/j.xcrm.2025.102242",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12432364/#fig5"
+      }
+    ],
+    "property": "Keep fine step curves, short censor ticks and a consistent arm key.",
+    "avoid": "Never infer treatment interactions or censoring from the image.",
+    "changes": {
+      "scheme": "outcome",
+      "line_width_pt": 0.94,
+      "aspect": 0.72
+    }
+  },
+  {
+    "family": "survival",
+    "views": [
+      "risk"
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "doi": "10.1016/j.cell.2024.01.027",
+        "figure": 2,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10988632/#F2"
+      },
+      {
+        "id": 226,
+        "doi": "10.1016/j.xcrm.2025.102242",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12432364/#fig5"
+      }
+    ],
+    "property": "Reserve vertical space for arm-specific counts aligned to the time ticks.",
+    "avoid": "Risk counts come only from the supplied event table. Do not infer missing follow-up.",
+    "changes": {
+      "scheme": "outcome",
+      "line_width_pt": 0.94,
+      "aspect": 0.94
+    }
+  },
+  {
+    "family": "roc",
+    "views": [
+      "curve"
+    ],
+    "sources": [
+      {
+        "id": 190,
+        "doi": "10.1016/j.cell.2024.08.049",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11531390/#F5"
+      }
+    ],
+    "property": "Emphasize the empirical curve over a thin chance diagonal in a square area.",
+    "avoid": "No threshold, model performance or validation status transfers.",
+    "changes": {
+      "line_width_pt": 1.12,
+      "aspect": 0.98
+    }
+  },
+  {
+    "family": "forest",
+    "views": [
+      "wilson",
+      "residual"
+    ],
+    "sources": [
+      {
+        "id": 207,
+        "doi": "10.1016/j.cell.2024.12.011",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12035847/#F3"
+      },
+      {
+        "id": 1077,
+        "doi": "10.1038/s41591-025-04103-w",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920101/#Fig4"
+      }
+    ],
+    "property": "Use legible square estimates with thinner horizontal intervals.",
+    "avoid": "Only interval hierarchy transfers. Never borrow a reference value, effect scale or interval method.",
+    "changes": {
+      "point_area_pt2": 14.0,
+      "line_width_pt": 0.84,
+      "aspect": 0.68
+    }
+  },
+  {
+    "family": "field",
+    "views": [
+      "context"
+    ],
+    "sources": [
+      {
+        "id": 35,
+        "doi": "10.1038/s41477-024-01697-w",
+        "figure": 4,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11208152/#Fig4"
+      },
+      {
+        "id": 859,
+        "doi": "10.1038/s41591-024-03400-0",
+        "figure": 3,
+        "panel": "a、a1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835754/#Fig3"
+      }
+    ],
+    "property": "Outline a small region in the overview and keep the detail unobscured.",
+    "avoid": "No calibration or crop origin transfers across views.",
+    "changes": {
+      "line_width_pt": 0.68,
+      "aspect": 0.6
+    }
+  },
+  {
+    "family": "blot",
+    "views": [
+      "framed",
+      "linked"
+    ],
+    "sources": [
+      {
+        "id": 291,
+        "doi": "10.1016/j.molcel.2021.06.020",
+        "figure": 3,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428331/#fig3"
+      },
+      {
+        "id": 374,
+        "doi": "10.1016/j.ccell.2020.06.005",
+        "figure": 5,
+        "panel": "B",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7472556/#F5"
+      }
+    ],
+    "property": "Use a fine continuous frame around the recorded strip.",
+    "avoid": "Preserve lane order and any disclosed boundaries. Never reconstruct bands.",
+    "changes": {
+      "line_width_pt": 0.56
+    }
+  },
+  {
+    "family": "response",
+    "views": [
+      "trace"
+    ],
+    "sources": [
+      {
+        "id": 209,
+        "doi": "10.1126/sciadv.ady8858",
+        "figure": 5,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12710696/#F5"
+      },
+      {
+        "id": 543,
+        "doi": "10.1016/j.xcrm.2025.102128",
+        "figure": 6,
+        "panel": "A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12147914/#fig6"
+      }
+    ],
+    "property": "Retain a wide time base with a fine continuous signal stroke.",
+    "avoid": "Use recorded time and sign. Do not join across missing intervals.",
+    "changes": {
+      "line_width_pt": 0.74,
+      "aspect": 0.54
+    }
+  },
+  {
+    "family": "standard",
+    "views": [
+      "levels"
+    ],
+    "sources": [
+      {
+        "id": 1040,
+        "doi": "10.1038/s41551-023-01095-1",
+        "figure": 3,
+        "panel": "a",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10589098/#Fig3"
+      }
+    ],
+    "property": "Keep measured calibration points distinct and modest in size.",
+    "avoid": "No linear fit, sign inversion or accuracy claim transfers.",
+    "changes": {
+      "point_area_pt2": 12.0,
+      "aspect": 0.76
+    }
+  }
+]

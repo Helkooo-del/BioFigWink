@@ -1,0 +1,93 @@
+{
+  "id": "auxin",
+  "pmc": "10783624",
+  "doi": "10.1016/j.cell.2023.11.021",
+  "question": "Which kinases couple rapid auxin responses to cytoplasmic streaming?",
+  "claim": "RAF kinases enable auxin-induced streaming",
+  "scope": "Rapid phosphorylation was surveyed in five species. The rescue shown is in Arabidopsis root epidermis.",
+  "omit": "Do not extend the genetic rescue to algae, infer a direct myosin substrate or identify an upstream receptor.",
+  "methods": "Compare phosphoproteomes, examine kinase mutants, then track mitochondrial movement as a streaming readout under mock and IAA in wild type, mutant and complemented lines. Videos S3 and S4 are referenced by the authors. The schematic uses no extracted trajectories.",
+  "source_sha256": "062671b2376b278f8ca1c1e7b956a09724f1ecf24ab484ea764d1eeaa6bb1d57",
+  "nodes": [
+    {
+      "id": "survey",
+      "mark": "plant",
+      "label": "Five species",
+      "system": "plants and algae",
+      "finding": "Rapid phosphoresponses were detected across five species.",
+      "figure": "fig2",
+      "anchor": "phosphoproteomics",
+      "control": "Mock"
+    },
+    {
+      "id": "kinase",
+      "mark": "enzyme",
+      "label": "RAF-like kinases",
+      "system": "plants and algae",
+      "finding": "Comparative analysis prioritised RAF-like kinases.",
+      "figure": "fig4",
+      "anchor": "RAF",
+      "control": "Mock"
+    },
+    {
+      "id": "wild",
+      "mark": "cell",
+      "label": "Faster streaming",
+      "system": "Arabidopsis",
+      "finding": "IAA accelerated cytoplasmic streaming.",
+      "figure": "fig7",
+      "anchor": "auxin",
+      "control": "Mock"
+    },
+    {
+      "id": "mutant",
+      "mark": "cell",
+      "label": "Response lost",
+      "system": "Arabidopsis",
+      "finding": "The raf mutant lacked auxin-induced acceleration.",
+      "figure": "fig7",
+      "anchor": "auxin",
+      "control": "Wild type and mock"
+    },
+    {
+      "id": "rescue",
+      "mark": "cell",
+      "label": "Response restored",
+      "system": "Arabidopsis",
+      "finding": "RAF20 or RAF24 complementation restored the response.",
+      "figure": "fig7",
+      "anchor": "auxin",
+      "control": "Uncomplemented mutant and mock"
+    }
+  ],
+  "links": [
+    {
+      "start": "survey",
+      "end": "kinase",
+      "kind": "sequence",
+      "label": "Candidate screen",
+      "basis": "kinase"
+    },
+    {
+      "start": "kinase",
+      "end": "wild",
+      "kind": "sequence",
+      "label": "Tracking",
+      "basis": "wild"
+    },
+    {
+      "start": "wild",
+      "end": "mutant",
+      "kind": "intervention",
+      "label": "raf mutant",
+      "basis": "mutant"
+    },
+    {
+      "start": "mutant",
+      "end": "rescue",
+      "kind": "rescue",
+      "label": "Complementation",
+      "basis": "rescue"
+    }
+  ]
+}

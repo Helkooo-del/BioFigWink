@@ -1,6 +1,6 @@
 interface:
   display_name: "BioFigWink"
-  short_description: "科研绘图、任务书与审图，核实绘图要求，检查信息取舍、布局和导出"
+  short_description: "按实验设计选图，核查原生工程、图文摘要与论文返修"
   default_prompt: "使用 $biofigwink，依据我的数据和参考图完成科研绘图并检查配色，交付 PNG、可编辑矢量文件、脚本和检查结果。"
 policy:
   allow_implicit_invocation: true

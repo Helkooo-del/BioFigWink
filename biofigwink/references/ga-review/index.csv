@@ -1,0 +1,270 @@
+pmc,doi,centre,read,pattern,anchor,shared_terms,xml_sha256,review
+10009780,10.1016/j.cmet.2023.02.005,mouse liver to brain,vertical,scene,F6,noradrenergic fgf21 anti-intoxicant reflex,1fbc2e8cfdc5f7928b1b0fe38c973bcf0b87614d5bd3420ba13bfcf17fed7619,case
+10028007,10.1016/j.cmet.2023.02.004,neuronal nucleus and hypothalamus,spatial,detail,fig5,cited1 estradiol leptin hypothalamic,ba1bc7e539dadfe9ec884348af34f1538067b74986c94f8a883dcf66bd1c785d,screen
+10028225,10.1016/j.cmet.2023.02.008,hunger and thirst cues,horizontal,comparison,fig6,hunger pressure social leprlh,fe2c59ea2f136cabe3ff8d8d10a823e0b824583058545ee2226289a508bb9c02,screen
+10068808,10.1016/j.cmet.2022.07.012,carbon entry into TCA,vertical,sequence,F1,carbon utilization cd8 medium,d5d62ef4c809fdcb0548910b39f40554fb3310ed0d93eaa08e88da370af00c57,screen
+10098372,10.1016/j.cell.2023.02.006,damage and vascular response,vertical,detail,fig7,ricca electrical factors signaling,2e7856e8f678d1d1d1b2e4295dfb3552f9144ce1b12b2a045f410c6fc340a80b,screen
+10114495,10.1016/j.molcel.2023.02.011,Cas9 and chromatin states,vertical,branches,fig1,crispr parallel induced efficacy,6923b09c990e48912cffe2d52d35460d482e5b0287e23f27caf7411c3fe2ec78,screen
+10155758,10.1016/j.molcel.2023.01.018,membrane insertion topologies,horizontal,comparison,fig7,signal-anchor membrane during docks,d6de28f7a7870454728a3721df35ee51889271d38305917104d7d6e595b1c37c,screen
+10168607,10.1016/j.molcel.2023.03.018,Polycomb routes and tracks,vertical,comparison,fig2,prc2 recruitment cbx7-cprc1 h3k27me3,fd2bbec6f6ad19a12c751bacec93733086667a2e3876154861d50a3b39cecae3,screen
+10171335,10.1016/j.ccell.2023.04.002,sample to graft validation,vertical,sequence,fig3,invasive risk progression factors,a8d5dea1945a0a4dd2030202c53086517347968c46e713330bc9684c58032e41,screen
+10173804,10.1016/j.cmet.2023.03.019,feeding circuit and vessels,vertical,detail,fig4,agrp deprivation autophagy liver,29c31a6841bebe71c2fa1ea6d87b28064cbc2c944839fdcf0ca514c8e394b237,screen
+10187114,10.1016/j.cell.2023.04.003,COMMANDER subcomplexes,vertical,detail,fig6,commander complex ccc ccdc22,4580ee5316e56d1cf40aeeef2e22119686267a5d24727d8fae720cb273c74535,screen
+10354834,10.1016/j.cell.2023.05.006,sleep and odor retention,vertical,comparison,F5,odor olfactory sleep synapses,0316e533fe9a47c38b41db7f0f6e3fbc1eb2551180c2157a953434d7aff3c286,case
+10387374,10.1016/j.cell.2022.08.019,habenula and response traces,horizontal,detail,F7,reward population dynamics attractor,f035c048a3aa6d04ea6fbc7305e06f5a1736d3436a791fbd642a789bd93382a1,screen
+10393267,10.1016/j.ccell.2022.07.005,antibody target recognition,vertical,scene,F1,g12c k-ras mhc-i peptide,6209fdd4daad3da168ade2167233393a98fa9f4c2ab3af431eecd5b2d4c16c20,screen
+10403364,10.1016/j.cell.2023.04.038,olfactory decision branches,vertical,branches,fig7,olfactory parallel angular cva,e339022b1aa77630b29bea99f521c883297811724e40a9f8ceed5d26cda223dc,screen
+10501318,10.1016/j.cell.2023.07.006,wild type and mutant nerves,vertical,comparison,F2,piezo2 transit neurons tract,a081298c159cbc5245d35726f0132af618c8519b7a6571f0bae1cf33ec2659f9,screen
+10507426,10.1016/j.ccell.2023.07.010,recordings and prediction,horizontal,sequence,fig5,machine experimental metastasis subtypes,ce1886aef5d0afd5f291f834649eedc3f575bd257e3cdbc116876cb8b6ecc975,screen
+10522804,10.1016/j.neuron.2023.06.005,translation before and after injury,vertical,comparison,fig7,customization cns regeneration translation,03790a293fdd5e43c6c22d39fd397be0be25b3b219985845677597066c5e2c6f,screen
+10552648,10.1016/j.molcel.2023.09.004,acylation and cargo fate,vertical,branches,fig5,p62 s-acylation autophagy lc3-positive,475c2e53f80d3c450415a17de1f363c1f87557eca3eb7a652db875c885921182,case
+10644900,10.1016/j.ccell.2023.09.001,human and model immunity,vertical,comparison,fig3,tim-3 antitumor blockade dipg,2a81ab7f7e8c02b0d05d9f67ec1320712ee6d720c9021919cc33ea327a717615,screen
+10649891,10.1016/j.immuni.2023.06.007,split immune cell states,spatial,comparison,F3,cd137 differentiation cd8 promotes,a464cb4d51e3ebd241d6b2293b2a81cd4377f8cc4ca57e75564bfa10762ae0a8,screen
+10659773,10.1016/j.cell.2023.09.010,cell division variants,vertical,branches,F3,cdk cycles cyclin division,471c5f01309b19f742d6057a295fe1bf1a2360912af3308b8a02527d299fa8f1,screen
+10722468,10.1016/j.cmet.2023.10.017,axon and Schwann cell,horizontal,detail,fig7,nerve regeneration mediates peripheral,88729b69985f2ecdb84d9e19eb76d00fb75d1b83aa591306e59d9fd0843bbd20,screen
+10729843,10.1016/j.ccell.2023.10.004,gland architecture and progression,vertical,comparison,fig7,metaplasia gastric intestinal genomic,1f2966f3311dedea8e69492e8afd7857f8b66553bb1560510d25e4680d257df7,screen
+10732579,10.1016/j.cmet.2023.07.013,isotopomer patterns,vertical,comparison,F5,isotopomer aspartate glutamate tissue,1b7ddfc42abc19d0206bcc0dae209b2c7def545f5532e3d27dc99002801ceee1,screen
+10760936,10.1016/j.cell.2023.11.007,protein roles in chloroplasts,vertical,branches,F1,photosynthetic identification genes chlamydomonas,1dbe34be0c03659712c26a04d2f9ed1c87fe26ca496419c7df5d375d0e82c511,screen
+10783624,10.1016/j.cell.2023.11.021,species screen and growth,horizontal,sequence,fig6,auxin raf-like kinases conserved,062671b2376b278f8ca1c1e7b956a09724f1ecf24ab484ea764d1eeaa6bb1d57,case
+10783637,10.1016/j.molcel.2023.10.012,RNA damage and resolution,horizontal,sequence,fig7,translation-coupled atypical k48-linked k6-,1eb17566d9c458484b885696a2dc846354cacd7df5cf18bb42735b2d302a4249,screen
+10783804,10.1016/j.immuni.2023.12.002,microglial states and neurons,spatial,comparison,fig5,trem2 microglia neuronal ca1,896d428b9edc4ebedc7ec70c6b62d6ee212760ed9c3032b35596fbd6d2bf9555,screen
+10804999,10.1016/j.molcel.2023.11.016,ubiquitin linkages and assays,vertical,branches,fig2,polyubiquitylation ubiquiton tool k48-,00e908729bc8ab00e93df34e337c5f2ee3357a149edd720b51c477bdb02ae967,screen
+10841658,10.1016/j.cell.2023.09.024,ribosome and immune outcome,vertical,branches,F4,jak2 mcts1-dependent translation ribosome,9ed5973de7d98d054d9e703112c00c17a7051acac695b6b01797aac396e9545c,screen
+10842264,10.1016/j.cell.2023.09.017,tomography to structure matches,horizontal,sequence,F2,sperm alphafold2 protein ccdc105,4a26551a3e42eefcef1b2ca677d258c33575bc298277d783de4c4930d665a15e,screen
+10864002,10.1016/j.ccell.2023.12.005,tumour response classes,vertical,comparison,fig6,neutrophils immunotherapy auc baseline,b94aa6247a783d4a8defe6c36dfcb4a5ccca4e89e7d46404294e915cb06c25ef,screen
+10864003,10.1016/j.ccell.2023.12.008,immune shifts and intervention,vertical,sequence,fig8,neuroblastoma sequencing rna single-cell,60ca0be9df9490807dec7c8fc6ec564fc2d03ab9ac39aadeca7a9c36d8e732fd,screen
+10869139,10.1016/j.cell.2024.01.012,microglia at tissue borders,horizontal,comparison,fig5,integrity microglia brain axon-tract-associated,ec3da441817ba539aba8a5e6a1a789e20bcc8df914be8c473d0a34c38558f5b5,screen
+10939742,10.1016/j.cmet.2024.01.011,hepatocyte lipid synthesis,spatial,scene,F2,dgat2 srebp-1 hepatic inhibition,18f9ba708700275b2d7f7be648223f4952805550edc2d6509fd135b4a1e8d414,screen
+10988632,10.1016/j.cell.2024.01.027,immune subtypes and organs,vertical,branches,F4,pan-cancer subtype based cancers,f8b736660a03b758f1607e4f0683539d24eea529c59b41abcc4283a3caa86d13,screen
+10997478,10.1016/j.molcel.2024.01.022,ligase and substrate geometry,vertical,branches,F1,catalytic substrate neo-substrate ube2r2,d395a01003f7a0aaccfdf8cdadde58c8dd59b214805932262a85f50651ef32e6,screen
+11003464,10.1016/j.ccell.2024.02.004,cell phenotypes by therapy,spatial,comparison,fig3,senescence enhances activation adapalene,9476a092c11ed1b5c95b862574aeae0e77e9ced8394290776ca1f411f521e485,screen
+11003465,10.1016/j.ccell.2024.02.016,fitness screen and validation,vertical,sequence,fig6,fitness limiting multimodal screens,81501931b2bcb7db79d4aba3d32452326bc24af62e1785e3b82ed0f8d9e01bda,screen
+11008188,10.1016/j.ccell.2024.03.003,B cell stages and sensitivity,vertical,sequence,F5,combination asparaginase b-all venetoclax,d0a3617609655cfcb2da5a4abc78dea5315229b1dc7a5be86ffb5cd6798308da,screen
+11011246,10.1016/j.cell.2024.02.023,liver repair and inhibition,spatial,scene,F1,mkk4 regeneration liver hepatectomy,718321966bd5ca967d3e360231ec62c18fbeaeb79ca2dc1eeb36db7c1df6b742,screen
+11106717,10.1016/j.cell.2024.03.016,synapse classification and circuit,vertical,sequence,fig1,classification melanogaster synaptic sites,fc8b9c3c574643be2f5949e0715d8a2fbbf0e2c8c113bc59a20f91a4568be2f1,screen
+11113010,10.1016/j.ccell.2023.08.008,screen and recycling mechanism,horizontal,sequence,F3,cd58 cmtm6 pd-l1 expression,2669716956ac5dc6fe0d4e2c08a2e2969d01911b1318869e78aa4e88c6840c3c,screen
+11129317,10.1016/j.molcel.2024.04.012,amino acid substitutions,spatial,scene,fig5,substitutants cysteine arginine lung,df263532b91b284cb5604bc42d80112da576bc78e0290bcd6057249ed20988a3,screen
+11250091,10.1016/j.immuni.2024.05.017,vessel and brain damage,vertical,detail,fig5,cerebral brain ags ifn-α,40893db71655beeac31833334eb68d3c2db97f7dacf2249aa06249a24d2eb30a,screen
+11348917,10.1016/j.neuron.2024.06.001,circuit model alternatives,vertical,comparison,fig6,specialized visual interneurons inhibitory,c45c15634e870d10a114a570a7797d4924d2f1870f9d2906a28a87f47d17bc66,screen
+11429458,10.1016/j.cell.2024.07.030,macrophage and tumour contacts,vertical,detail,figs7,macrophage-mediated myelin recycling cancer,0112c71b8493fec144252221700e5f3e29cbdaac5163986c8c13bada1f7dc242,screen
+11470960,10.1016/j.immuni.2024.04.010,receptor pockets in endosome,horizontal,detail,fig4,pld tlr7 cgmp fragments,62a3b66c34bde81734bbc66453b35f25bbab1891bee35806eeadb229cecae1ec,screen
+11531380,10.1016/j.cell.2024.08.017,screen to structural assay,vertical,sequence,F5,rab-family rho- gtpases targeting,eee99cb73fb9d253306c8466268feba21253e06d52bbf8f58e0a6baaccba94be,screen
+11531390,10.1016/j.cell.2024.08.049,cohort and proteome model,vertical,sequence,F1,csf adad mcs ncs,4ae5dc92ba8999ab17fa4c53c9b868cb03a1a4e70aa2201c537edeea30d0423d,screen
+11531391,10.1016/j.cell.2024.08.036,latent and active complex,vertical,comparison,F7,autocrine paracrine tgf-β signaling,fb6d0aef76c74b6bb3476ba68c8c8431a41e3939782d86a47246f5fc1ceb186d,screen
+11583848,10.1126/science.adq8587,ribosome fate states,horizontal,branches,F6,trnas decay ribosomes mrna,f21c7db015ee80f98fbeb7375b5f6082f12f7b91132ab0ceb505c3abd0f43f07,screen
+11602199,10.1016/j.neuron.2024.08.015,cone synapse feedback,spatial,scene,fig2,slc4a5 feedback cones horizontal,8a6959ae924483fa351708ffbf685ba0c1d0ef745c2c6ec77cb98677a38d0f24,screen
+11605990,10.1016/j.cell.2022.11.022,fish brain and behaviour,horizontal,detail,F6,self-location positional memory homeostasis,a82f5a30c8d91cb59e863505e33bbbcc9abbcd4f4208632ae39acfc3fa310d89,screen
+11671030,10.1016/j.molcel.2024.10.044,kinase mutation and stress,vertical,comparison,fig7,ribotoxic thickening epidermal skin,3c631f27f4f19c06e42ffeb6935ca722725de36f83b7174a7de55ac054cfdec4,screen
+11709122,10.1126/science.ado6836,pregnancy and progenitor changes,horizontal,sequence,F3,erythropoiesis hematopoietic counts hsc,0a0c2831c7c2bbfefedffaf97ce6264d49d7734998a4fa632701762470c41754,screen
+11813165,10.1016/j.cell.2024.12.021,polymerase and structure,horizontal,detail,figs2,virus polymerase complex niv,90071822b138497ac89f25819e356af0f34b1bcdd92616e7f2d12c8390753d6b,screen
+11832192,10.1016/j.immuni.2024.12.012,gut and marrow connection,vertical,detail,fig1,marrow microbiota progenitors bone,ee2cf2c61eec64cec4b9004cfa425129defde4caeaf43779f5237b8b87fc1c1f,screen
+11833509,10.1016/j.cell.2024.06.022,antennal lobe and branch selection,vertical,detail,F7,partner matching synaptic signaling,60757da676186decd9435ed7f781d0e719ae5db33ebb1344e1f3dd5e15b0f147,screen
+11872692,10.1016/j.cmet.2024.12.002,maternal rhythms and offspring,vertical,comparison,F7,circadian offspring metabolic during,f98948a318b2a339656e7cefb90d49190aee5403dd1a15ab99c8f287e77f7428,screen
+11913779,10.1016/j.ccell.2023.06.006,therapy and biomarker signatures,vertical,sequence,fig1,immunochemotherapy outcomes ctx ici-4w,62468616dae1f38bc99bfb3b78e8427a0b223c6a4b01f18d2215e40f996836b8,screen
+11949768,10.1016/j.ccell.2024.12.002,multimodal classifier pipeline,vertical,sequence,F5,sets feature cancer top,1279e81d3c56059aa05502a5140eeec7a7b97113950c6ed6de35c944b5784014,screen
+11961024,10.1016/j.cell.2024.06.001,hypothalamic pathway and symptoms,spatial,detail,F1,obesity trpc5 deletions chromosome,98d8f32349601ad373fd9ec8c9ff1556881c279bd721547318ab06217b4d904b,screen
+11995519,10.1126/science.adl5816,paired protein conformations,vertical,comparison,F1,nua4 tip60 structural complex,6fd47c9b3ff6dfc11a77b72e38941e7860be0883af4bbfddc1ef289d84380a61,screen
+12010431,10.1016/j.cmet.2024.02.009,tumour and lipid droplets,spatial,detail,F2,lipid cd8 storage confocal,da40b4f9540e73c7d68419b31b426f7af6f2c0e2ae1eeff35ab9811cdd5af5f9,screen
+12035847,10.1016/j.cell.2024.12.011,microbiome subtypes,horizontal,branches,F4,genera molbv reads rrna,9292d4e7697d21f0b13df5af5c0e17a41452fbf190c4a726ecea71838128e5b2,screen
+12047471,10.1016/j.xcrm.2025.102036,biomarker and intervention,vertical,sequence,fig1,klrg1 lymphocytic granular leukemia,0a944769d620624dd3e5b4a701c1f23448db42a159e44fe9c073313866aa4149,screen
+12047472,10.1016/j.xcrm.2025.102038,receptor status and lymphocytes,vertical,comparison,fig3,acvr2a lactate conditions high-lactate,7ff0ef8aafc827a02b95a0bac90b9cb7ba43e50e1871d858978ec5fa64350822,screen
+12047500,10.1016/j.xcrm.2025.102055,disease trajectory and metabolites,horizontal,comparison,fig7,microbiota metabolites linked microbes,dd9d09fca826071de561ea4aafdf4371f66057b53fcd97ab93504551280a18cd,screen
+12052203,10.1016/j.molcel.2025.02.012,labelling and nuclear domains,vertical,detail,F1,tag compartments nuclear within,824b9918af9e3288552478329a6133cb18c24accd73a2648441e61c0b547c948,screen
+12087876,10.1016/j.cell.2025.03.001,hinge to inhibitor,vertical,sequence,fig6,hect allosteric inhibition cavity,f53610fe050fbd62e0d5f2303fc60b1c980f73c5fbbb8f2dc2128da8d83cbbd4,screen
+12137002,10.1016/j.cmet.2025.03.009,adipocyte and calcium pump,horizontal,detail,F4,ucp1-independent ca2 thermogenesis c4orf3,efedf4f7af0a4544754013aebdf74d32c5483ad41499ca4a8362dfb6584422cf,screen
+12147849,10.1016/j.xcrm.2025.102093,trial and gut metabolites,vertical,sequence,fig6,postbiotic chronic promoting mucin-2,e9a078cd3af79856f5419995eef68eb0a27e88cfe026e3aa01fc3c97442559f4,screen
+12147895,10.1016/j.xcrm.2025.102096,trial and immune readouts,vertical,sequence,fig2,regulatory cd3 tmes infusion,94bbf3b26d28807668abf07094507082242ec556f3d2d85b9fa37576532b5fba,screen
+12147913,10.1016/j.xcrm.2025.102116,muscle receptor and metabolism,vertical,comparison,fig6,exercise muscle adaptation mitochondrial,85aa94840080479e46f4491d0d5f06bc0b9dd138a15332b25559675186cf8865,screen
+12147914,10.1016/j.xcrm.2025.102128,cohorts and circadian rhythm,vertical,branches,fig3,circadian acids fatty type,63a5ca8c32a5fd8b25cc6b9d4a43967d22d259f2c62a4514a791cb6ed0aa0150,screen
+12158643,10.1016/j.immuni.2025.04.007,astrocyte signalling states,spatial,comparison,F5,inflammasome astrocytes hippocampal modulates,acc9b67a34ad6e467be87f0093567320d75af8c16181ecb6406fc1a316e10be8,screen
+12173716,10.1016/j.cell.2025.04.017,enhancer screen and design,vertical,sequence,fig7,design activator-repressor gradients tfs,c25c742e47519888a5acb7ac12fec4fc6f03ae66ef9532f202ee611cf8fc2756,screen
+12186697,10.1016/j.cell.2025.01.029,genotype and oxygen treatments,vertical,comparison,F1,hypoxystat hypoxia affinity offloading,0a24bda4d1c3f817dab963ba5f5e0a366dcf620f1fa613bc0c93615fc7fe19f9,screen
+12208320,10.1016/j.xcrm.2025.102164,sampling and survival factors,vertical,branches,fig1,residual spatial profiling cancer,615997b4358d2476cb94f6f43806dbd547e207cee96687cd5fc238067902575d,screen
+12208333,10.1016/j.xcrm.2025.102143,stage and immune microenvironment,vertical,comparison,fig1,nasopharyngeal carcinoma tumor ascending,8a31ebe86b7e6704eca6bba8f559a4642c334795a4301e02dbee512e031aac67,screen
+12270473,10.1016/j.ccell.2025.04.007,lung and marrow responses,spatial,comparison,fig2,mammary myelopoiesis tumor-driven accelerate,8fcff18c278dbe715c7cd6cc12ab0eed8efca2fa7908271bbe795533e9e708ee,screen
+12281361,10.1016/j.xcrm.2025.102207,image encoder and reconstruction,vertical,sequence,fig3,models hwdae pet images,f5dd3a1e647133422a121c4bdd789c4ea019dbc19ba9ed8540c62ff5263d8b8c,screen
+12281386,10.1016/j.xcrm.2025.102199,receptor and immune interface,vertical,detail,fig4,c1galt1 egfr-mutant tkis tnmuc1,db3d2227716a0389ffabdbad08c82c8b4a1e4f0686c9d26686d22c4c8d3463b2,screen
+12281401,10.1016/j.xcrm.2025.102197,fibrotic tissue and metabolism,vertical,sequence,fig4,cd9 fibrosis progenitors adipose,ac4020235fb68777fb77d25427bed29ad562e07c3a2f51766efefdcf755e3e1c,screen
+12281410,10.1016/j.xcrm.2025.102195,T cell contact modes,horizontal,scene,fig3,hncd16 modalities car tcr,feae99f7ebb5d572b49eaeca5a19df0cbdc99420e4bc94b816b91f29805afd5c,screen
+12281411,10.1016/j.xcrm.2025.102208,membrane and lineage states,vertical,detail,fig7,cldn4 palmitoylation lineage resistance,40c6678b1fc4aa8497b0982d0a271a5e60a309fa8d6fc3003fdb887c5d6d842d,screen
+12281420,10.1016/j.xcrm.2025.102192,chromatin inhibition combinations,vertical,branches,fig2,kat6a menin estrogen gene,a4facfe3b472dc25f774f76655f6c428b02f505ce6a615501296a4dacd742529,screen
+12281435,10.1016/j.xcrm.2025.102211,immune synapse and degradation,vertical,branches,fig2,proteasome breast cancer amd3100,e759f5c7b1ebcde54afb6fe4391bc43be5f5919bc44ff6f2fd08ae3d7891f33f,screen
+12281436,10.1016/j.xcrm.2025.102237,diet trial and metabolic outcomes,vertical,sequence,fig1,chicory root colonic fibers,ffd8157c960f2dc900bbc9b91e4b50c8379263840cf348fbfd2079bfbec0374b,screen
+12324982,10.1016/j.cell.2025.05.022,mosaic perturbation and imaging,vertical,sequence,F1,platform imaging sequencing tissue,4e947946979553efcb6948d79d56585c16743576341060e34f6a33962b1634f5,screen
+12360486,10.1016/j.cell.2025.06.015,speech recording and decoding,vertical,branches,F6,speech inner attempted decoded,e33cf44ffd241f1923f10f67969ec9a3f624543c3f7e7a9d59a3c8128a1f8d3e,screen
+12416865,10.1016/j.ccell.2025.06.015,liver metastasis and immunity,vertical,comparison,fig7,tim3 breast during cancer,652f83af27b971893a9cc770d2f5a360dd42ad1130fa39599f58146ce7f56460,screen
+12432356,10.1016/j.xcrm.2025.102284,drug screen and validation,vertical,branches,fig7,mek radiation parp combined,7b61b4ffed2b34141b7f64a0fffc674706b5236da12066b768cdc57366078e3f,screen
+12432364,10.1016/j.xcrm.2025.102242,scan to response model,vertical,sequence,fig1,swin transformer chemotherapy immunotherapy,3fddf1ed9a7fe48ce1b221d42f78bad445c427879c4fbbc91c3cd0a253872e71,screen
+12432379,10.1016/j.xcrm.2025.102292,lipid and oxidative pathways,vertical,branches,fig5,ferroptosis acsl4 cd147 h3k9,6c1b871790a8174d88e61bb7456147a7877a97742310e486cbe876d481d4dafa,screen
+12456964,10.1016/j.cell.2025.04.030,nuclear pore and axon growth,spatial,scene,fig7,circuit neuronal growth ap-1,e1b953dc4e207341295e612618acaaa103ee305001a5ee46880b81f306c82027,screen
+12490211,10.1016/j.xcrm.2025.102312,tumour and node antigen display,vertical,branches,fig3,panoptosis tumor irradiation nir,664ca68b9edad47780ba1b3fa4fe4f72bf8b8efd9ab3a8d88000824fd0680b22,screen
+12490212,10.1016/j.xcrm.2025.102305,receptor variants and specificity,vertical,branches,fig4,az14289671 egfrexon20ins line-derived egfr,77aa4aee7b63e0a9ed30ec683267aaaa03ecb80eb32732198227d2bbfff6ad27,screen
+12490226,10.1016/j.xcrm.2025.102298,lymphoid niches and fibroblasts,vertical,comparison,fig1,tertiary lymphoid therapy haic,aae96b1a7361326077f00eb51fa7bf7e05741c551c80c2d5c8357e0f42200e26,screen
+12490232,10.1016/j.xcrm.2025.102291,immune states and tumour response,vertical,comparison,fig2,high-dose lkb1-deficient pyroptosis selectively,d1a603011d2ee6f367329ae88c50c481aa09d4c2616d0fc97522934c04cb98dd,screen
+12490235,10.1016/j.xcrm.2025.102333,metabolism of two tumours,vertical,comparison,fig3,gastric targeting cancer aqp5,483d3ab5c59657dc0ebe644a4a5b65a05c82baded6879c785401e29c4a8e4e3e,screen
+12490238,10.1016/j.xcrm.2025.102355,primate generation and phenotype,vertical,sequence,fig6,macaque purkinje degeneration atm,f721f9a1810728fb3d5911dd85229f57eb32f48bad5a3fbbb578c33bf3b8f94d,screen
+12490250,10.1016/j.xcrm.2025.102310,age trends and immune signals,vertical,branches,fig7,leptin cd8 tumor older,dd8638f3d1d8bec8e8dc0d72a61c94f1b7e0b8bb0c75648ec461385a646889b1,screen
+12490252,10.1016/j.xcrm.2025.102300,epithelial and tumour niche,vertical,comparison,fig1,nasopharyngeal sox4 npc rna-seq,d3f40a55151dafe139bdc9e8c5f39bdeb0fb6ec7796a90da14e2737ff1222858,screen
+12490255,10.1016/j.xcrm.2025.102322,matrix and receptor blockade,vertical,comparison,fig1,fibronectin matrix α5β1 adhesion,00d1ed7d9b19d84555be129202721191a6887452ccb84b5efe9287cbed7e7e79,screen
+12506828,10.1016/j.ccell.2025.07.001,lymphocyte interactions,spatial,scene,F4,th17 host tumor germinal,b33f31c194700048a3fff570c348cf0503a509d7b4151f145c6f2bb1e21c9ad6,screen
+12551790,10.1016/j.cell.2025.05.027,sample processing and readout,vertical,sequence,F7,stamp nuclei transcripts types,f4151a86a1eb0d380028d7649e6aa21f9ee391a375c849bcedafb9e62084ec21,screen
+12573303,10.1016/j.cell.2025.06.031,brain omics and regulatory network,vertical,sequence,F5,epigenomic resilience progression cell-type,b84b0ed1c198f83a0d76e60364cd597cb479df9f97e6aa7f5dc6202110d712d9,screen
+12629791,10.1016/j.xcrm.2025.102360,tumour cell contacts and outcome,spatial,detail,fig4,cd39 immunosuppressive exhibit carcinoma,6fd682a1841c34db693db00756f0fe3d8f9f9023d3fa0b362320aeb630c26b99,screen
+12629797,10.1016/j.xcrm.2025.102417,two diets and microbiota,vertical,comparison,fig2,food- supplement-based very-low-energy index,9567fc5cb9fbb5aebe1b3a25cd863f5963b164433a05b52a19c884d6457c145e,screen
+12629799,10.1016/j.xcrm.2025.102398,regimen outcomes and biomarkers,vertical,branches,fig1,sintilimab carboplatin pfs gemcitabine,b66069f974bf8789c427fa6d41bd88119e11e5d17d71d278295c4c15b5613936,screen
+12629800,10.1016/j.xcrm.2025.102371,cell death and validation,vertical,branches,fig4,foxo1 hmox1 vorapaxar ferroptosis,4d4f2bdbe784baa7a44971b4cbab6b1ef6904a5fae88d9db8a69e29ed1ee48b6,screen
+12629804,10.1016/j.xcrm.2025.102416,sample atlas and survival,vertical,sequence,fig6,pan-cancer tumor hubs publicly,a37f176f3a86e3abb2cfcd0967c1ea4843e3233c3d170a470a6d3985afb11ce7,screen
+12629816,10.1016/j.xcrm.2025.102375,development and immune recognition,vertical,sequence,fig3,anti-gd2 chromosomal instability neuroblastoma,2adf3c5fe25e1313e772c7d668cb114c7c6bf8e4589faed3c1d3f8a742b84c3b,screen
+12629817,10.1016/j.xcrm.2025.102349,cell sorting and infusion,spatial,sequence,fig1,cfe sctils cd28 car,3ef69a594ef3d033e51fce68731567aa905d058da69a7da11b7e04022db93918,screen
+12629820,10.1016/j.xcrm.2025.102358,small RNA and outcomes,vertical,sequence,fig5,isomir patients hazard rrmm,3a4a0b6f8d0721da811d7813ea45f19733823153eb020158f0cca68ef9a6fed2,screen
+12629821,10.1016/j.xcrm.2025.102396,two cancers and treatment,vertical,branches,fig2,ql1706 phase cervical non-small-cell,8a6da73d92dd7e6d0f7da2e3fc8d2fc5df6da72e6366e7b22438442a68838a5c,screen
+12629829,10.1016/j.xcrm.2025.102410,metabolites and gut phenotype,vertical,comparison,fig4,bacterium-derived propionate progression ifitm1,cee5b18626b1021389d7a1157aca0f397cc003814d41576ffbfc85ac2f12580c,screen
+12629831,10.1016/j.xcrm.2025.102399,gel delivery and immune niches,vertical,sequence,fig7,instantly postoperative resection recurrence,4793da65147256050b479ae4e54758fac0d6c7e55dbad84997f31b044bfb49ce,screen
+12687738,10.1016/j.neuron.2025.09.032,plaque and microglial activation,horizontal,comparison,F3,microglial plaques sex-dependent t96k,ac7bc2ae8853ce80184004504720d611e0526fa80459b687380d7f978b12f9d5,screen
+12693071,10.1016/j.immuni.2025.10.001,immune pressure and tumour evolution,spatial,comparison,F1,apoptotic genomic cnvs patient-matched,21c69c1d2df36684ca070a50995309d4f40fb95afab7df6bb02f61815eb48a21,screen
+12711663,10.1016/j.xcrm.2025.102448,STAT1 and nuclear binding,vertical,scene,fig7,stat1 acetylation tumor hnscc,f701eb370b24a733dab6d0361d8a62cc3dc8b0ef20402b1904f31a139217d55b,screen
+12711670,10.1016/j.xcrm.2025.102433,vessel and thrombosis,vertical,detail,fig2,antithymocyte microvasculopathy atg globulin,be873588a814465ff064f6906d61568362e14d0a569109dd795494ceb36fe6e3,screen
+12714141,10.1016/j.cmet.2025.07.007,beta cell expression and loci,vertical,branches,fig7,a1cf hnf1a diabetes axis,ba5c391ff06e802f2212d26dfe7e59131024f6b047de63b09940b9e83fddd6e7,screen
+12721022,10.1016/j.molcel.2025.10.012,carbon sources and mitochondria,vertical,comparison,F5,biogenesis translation mitochondrial metabolic,ec1bf77db5cfcec3537f40a2a5b65e16e3785e5652ce20520cc9f35008c54ab8,screen
+12765826,10.1016/j.xcrm.2025.102479,multimodal model interpretation,vertical,branches,fig1,multimodal model espark generalizability,dfc1e8abf729af86ae1efb6fb424e157bbaa2cc5ea98454177f0286cdda7e5d7,screen
+12765834,10.1016/j.xcrm.2025.102471,diet and molecular profiles,horizontal,sequence,fig1,low-protein diet lean recurrence,2cb475c1795f3a7b9c990e034dbe89c517a076640876ed305af1ae119aabc1e6,screen
+12765842,10.1016/j.xcrm.2025.102464,ovarian lesion and signalling,vertical,detail,fig2,endometriosis carcinogenesis eaoc endometrium,8450abb23fba0dd85a8b4cf18f92538464bbc3396b9b7e102525e65db9afe6b1,screen
+12765850,10.1016/j.xcrm.2025.102466,allergy states and metabolites,vertical,comparison,fig3,l-phenylalanine th2 th1 th17,654227922cb3b89c1e87c4fe23457aa28eb657173b3bd2b4cd8dd860df59503e,screen
+12774452,10.1016/j.ccell.2025.09.010,tumour microbes and antibodies,vertical,branches,F7,bacteria epithelial cancer fusobacterium,b1665297d8c2c5e55c871e702034f7ad24e542e78bb6b1b62d7b19db1c831df4,screen
+12866143,10.1016/j.xcrm.2025.102522,serum marker validation,spatial,sequence,fig3,masld panels fibrosis significant,ae1475ba5f0bd80710228b2ef901967c46e8824632a8e188e9a7ef306c141f6c,screen
+12866164,10.1016/j.xcrm.2025.102518,receptor engagement alternatives,vertical,comparison,fig4,df6215 il-2-fc anti-tumor activity,06522c7851406cc06e1776117edd3232c91fe0e372dbe4e3beb4317c0bf8b0a1,screen
+12979251,10.1016/j.ccell.2024.04.010,tissue niche and bound cells,vertical,detail,fig3,colitis cpi cpi-bound cpi-colitis,5223417d27dd747da424196242ae2ea27fef728b61cc630da8fb607bce605b6c,screen
+12991876,10.1016/j.ccell.2025.03.027,circular RNA and progression,spatial,branches,F1,rmst circrmst nepc sclc,5e1037a6f02bbe2b8b7c76993e8a7603c9335564b722ac00eb10516bdc9dad6c,screen
+13075997,10.1016/j.molcel.2025.04.013,splice factor and exon fate,vertical,comparison,F5,chromatin-bound u2af2 exon inclusion,460dcc9b92a379e5a619eeaed0c4e2c762158fe70c2dce91ef2e90738a4ceb27,screen
+13138122,10.1016/j.immuni.2024.08.019,naive cell maturation,vertical,branches,F5,cd38 naive remodeling expression,3e8d10ada829743152b4e9d5dba4fad6f912973b1aca10825cf91cb041b1b198,screen
+13353800,10.1126/science.adk3079,fish aging and omics,vertical,sequence,F6,killifish elongation hallmarks altered,a942801e59024c6b5017686c01f545af7191423daf8552613557d7e2f51bbace,screen
+13384395,10.1016/j.ccell.2025.10.010,lineage shifts and treatment,spatial,branches,F3,paneth-like kras transition resistance,20906b410f8a49cc2ba9019982257a890cf9025adf5bfe99f49fe28865532c3c,screen
+13813969,10.1016/j.ccell.2025.06.011,tumour status and intervention,vertical,detail,F6,atr stk11 keap1 lkb1,f823513575af81f9ac8a6f9d83738f563c3e3aeb4f376caf1827f087ee5cd019,screen
+13819233,10.1126/science.adl2528,biomolecule predictions,vertical,branches,F1,biomolecular modeling bonded nucleic,2ecdd72e20636855dd48d239eb49fe9c0d79a33898d74f6eff7c1b0ff3980165,screen
+6958528,10.1016/j.ccell.2019.12.003,resistant states and inhibition,horizontal,sequence,fig4,myosin melanoma rock-myosin melanomas,0f0bbe2d1ce8d66b3287c12b79f8021db2d9f2cfc45a4f4921f37ce3f4af63a0,screen
+7008247,10.1016/j.ccell.2019.12.012,redox state and tumour phase,vertical,comparison,fig2,tigar pancreatic invasion pdac,971460d44bada4f9eb930998a40f9adc2613546e8dec60dae98b93ea3fa73abd,screen
+7026712,10.1016/j.immuni.2019.12.002,tissue precursors and chromatin,horizontal,sequence,fig7,batf precursors treg nfil3,da95ba7fc97f4194a9a29dcfac93826d51be824e7c6cefb466108610c2967469,screen
+7156915,10.1016/j.cmet.2020.02.016,diet and hydration outcomes,vertical,branches,fig1,drosophila survival dehydration high-sugar,779a020a719f19e4ae6860b668507bd240bb3fe08106dfe0d118b1f8d4a5f5e9,screen
+7156916,10.1016/j.cmet.2020.03.003,gut metabolites and spleen,horizontal,sequence,fig2,arthritis regulatory breg bregs,38b3e1da31bca27706aa9306602540fcb80e3399776f941cc09842b8587fc5b7,screen
+7156918,10.1016/j.immuni.2020.03.011,omentum and neutrophils,vertical,detail,fig5,peritoneal clusters neutrophil capture,c00de54d02918541eeb2b9b0a6de292d59fa6c40f1633ef4af39a6ff1a042dd1,screen
+7217133,10.1016/j.cmet.2020.04.015,age and autophagy,spatial,comparison,fig6,metformin autophagy mitochondrial il-17a,42443c5bb5d00189e75951e652331a342483698196ac3d31b695cfc0d3043c69,screen
+7267778,10.1016/j.cmet.2020.05.004,muscle repair and endothelium,spatial,comparison,fig7,ischemia m2-like macrophage polarization,2b07fef936be0092244aa90495b68467001ab47bc05f61712ca413ee58f71128,screen
+7272120,10.1016/j.neuron.2020.02.035,warmth responses and channels,vertical,branches,fig8,warm sensory c-fibers cool-driven,d72c0b1c8d4c199ac0b414f5a0672a000185a59f633fd19863fd49303d019fb7,screen
+7272126,10.1016/j.cmet.2020.05.001,astrocyte knockout and metabolism,spatial,comparison,fig2,astrocytes integrity mitochondrial cultured,aa238670eb7bca5a1558245293a17de620c6840498b0119ce9ef6a58a6236cbe,screen
+7280789,10.1016/j.ccell.2020.04.013,antibody isotypes and targets,spatial,comparison,fig8,anti-cd40 isotype switching antagonist,0aaa8d5a6a14063d9845ada0e8413fd6d7388f5189c98b86e4ca49e7db47b4ba,screen
+7318944,10.1016/j.molcel.2020.06.011,fly circular RNA and survival,vertical,sequence,fig5,lifespan drosophila rna circrnas,e4be853743a61a156ae066daa298114b9996e7030a3ce6d75c55e1c83bc862f3,screen
+7332993,10.1016/j.molcel.2020.04.032,ligase and degradation,vertical,scene,fig7,ring-mediated destruction antibody endogenous,576751792b9cbb35ea94ec6c87846c100f4df76d90da65b038b04dc54354ceb4,screen
+7341821,10.1016/j.immuni.2020.06.011,regulatory screen and tumour,vertical,sequence,fig3,baf foxp3 regulatory complex,30cd6e64264eb22c1f5165c3b006a387072ded20525384152c6b320969fcb569,screen
+7342013,10.1016/j.cmet.2020.06.004,vesicles by age,vertical,comparison,fig4,gst have activity gstm2,cb8f0ea1bd345982116d7a28f61c95e3f138ed004e72a83bf4aba6f9bf4c5fd5,screen
+7368915,10.1016/j.immuni.2020.07.009,plasma cells by infection,horizontal,comparison,fig4,covid-19 single-cell patients iav,d9f3460372ee3f86d988e5c88741f0795ce2cfabd911f51572bc499af8b14e0a,screen
+7369640,10.1016/j.immuni.2019.12.007,regulatory cell depletion,horizontal,comparison,fig1,cytotoxic cd4 gzmb t-bet,8fb94428d17af63490a735e5787679bb460aebcf2bf07b8380e8d2753155b8c3,screen
+7445430,10.1016/j.immuni.2020.06.002,marrow and blood lineages,vertical,branches,fig2,cd163 cd1c subset cd14,1e2915db93906f7c797c46a969048f0019b4863325b07d4a3af037f6f475a162,screen
+7472556,10.1016/j.ccell.2020.06.005,stromal cells and resistance,vertical,comparison,F5,nrg1 resistance tumor castration-resistant,bbdf88288e6d4a4be4a25dcb6a34cc2cd9de0bde41736eeb902051bfffdadc81,screen
+7479515,10.1016/j.ccell.2020.06.004,patient model and cell lineages,vertical,branches,fig3,trajectories malignant prognostic enriched,0a39d74b22768d2eee98d987054062f00fda32e2d6b73e369ae9dbe4756be169,screen
+7534798,10.1016/j.molcel.2020.08.003,DNA substrates and protease,vertical,comparison,fig6,sprtn structure-specific protease dna,14db2dd91f141608c735f52a05f84249f03b4b749c88e4ac17c672ab84236596,screen
+7562820,10.1016/j.ccell.2020.08.016,response and resistance,horizontal,comparison,fig6,foxm1 pi3kα persistent breast,de56140d5b20fa80e245db5c884e501dd602cdb7243d63c7e3cf3ec397488afd,screen
+7562821,10.1016/j.immuni.2020.09.015,transcript recovery approaches,horizontal,comparison,fig1,second-strand features molecular per,b6ee0ae97772e013de392997c88cd4cdbf386f47bb44ae6bfaa5eef055917000,screen
+7612807,10.1016/j.molcel.2021.09.007,receptor and arrestin pairing,horizontal,comparison,F1,c5a c5ar2 d6r gpcr,935f3fd9d47e10e35cd90be240cbb71a1c927b20f8122b5be548daf2f5337c7d,screen
+7612941,10.1016/j.immuni.2021.08.017,B cell memory trajectory,horizontal,branches,F3,early aps day immunization,120055bb2a4d4c67621528d3c528c238b71fe93fe895322dcc726629088178bb,screen
+7612983,10.1126/scitranslmed.abn3248,blood and leukaemia lineages,horizontal,comparison,F2,cks1 lscs aml key,2ae5e95c2fc3710402e30aa96cb256ea1ea8c40c2e0e2ce68f4b5345ef3ce109,screen
+7614657,10.1016/j.molcel.2022.12.004,cell cycle and origin firing,vertical,branches,F7,cdt1 cmg helicase inhibits,f21038793ff76e3c98e185d6e6ffcf52347336ec1bee7ef85868cfae83d26986,screen
+7616277,10.1016/j.molcel.2024.05.016,termination complex states,vertical,comparison,F6,module termination chromatin transcription,9597073894d9b0552ea40a090c7c8580c0ce5567b27a46ee146978c73a34b7ea,screen
+7616646,10.1016/j.immuni.2024.05.001,cohort and antibody functions,vertical,sequence,F2,fc-mediated effector immunity clinical,20e052e2cd8b1045ca48bbc444e3237425092727967c3aec45bb63929c4b3ebb,screen
+7617427,10.1016/j.molcel.2024.11.024,polymerase pausing alternatives,vertical,comparison,F7,integrator pol phosphatase stages,0c53d7ae444f45479f9caf50afb2532c9ced04728f20ceb2c81122a92d5c9167,screen
+7617692,10.1016/j.cell.2023.11.025,fibril assembly stages,horizontal,sequence,F1,polymorphs amyloid fibril assembly,7a68f46664ca72d5513136a1a1deb42f87c30585580d2de61fdf5e5afb82d2c4,screen
+7617805,10.1016/j.cell.2025.02.032,chromosome loading and gate,vertical,detail,F5,mukbef capture dna mechanism,5263af16fe95d68306fe366641fd84891e4b9f90b664a7d4b06eb821b20af1f1,screen
+7617965,10.1016/j.molcel.2025.05.036,interactome to complex structure,vertical,sequence,F3,aifm1 ak2a interaction aifm1-ak2a,4575a462b6928c405730c8dcdf95449028aa0b803ab5bb5cc139466a00c922e6,screen
+7618010,10.1016/j.ccell.2024.10.015,treatment resistance trajectory,vertical,sequence,F2,frameshift radiological reversion reversions,3dbd39d32ee73627d3973450156b332d7ffbfc28dee319dd2bfb2440b1f7aca1,screen
+7618239,10.1016/j.neuron.2023.11.013,neuron development and fate,vertical,branches,F4,interneurons trajectories developmental neurons,2152a2db0e5595958684744cea4240087fc76fb8adf3d8f556d5ef9c4f8a2b2d,screen
+7618578,10.1016/j.cell.2025.10.013,chromatin map and model,vertical,detail,F1,base-pair resolution chromatin nanoscale,8ba9c9da718f0565933d1463f7bd480354fcc1ee639fe7ad5681055e1fd34f83,screen
+7618711,10.1016/j.molcel.2025.08.031,metabolic stress and translation,vertical,sequence,F1,ntp translational yeast rapid,ab1c73962e36a94a69157bdefc277df2a05f49d4fa852f0717f7c0f400080338,screen
+7619360,10.1016/j.ccell.2025.06.005,relapse and protocol comparison,vertical,sequence,F3,drift mitigate context targets,67c332948209fdea4b4f67b11146c3904884e7b339e10f3a712523961715ac64,screen
+7619399,10.1016/j.cell.2022.12.036,cell cycle and replication stress,spatial,sequence,F6,replicative stress endoreduplication phase,4d23bde47093318a03ae7ed28d348e9ae48339b93a8feb05bb5da1153dc23bf5,screen
+7619400,10.1016/j.molcel.2025.06.002,fork collapse and checkpoints,vertical,scene,F5,collapse pcna rfc forks,7aa057409c96eca529a403d0091a2b77ad9e9cb241b7b2e967bc1987efc3fc4e,screen
+7619417,10.1016/j.cmet.2023.06.007,placenta and offspring growth,vertical,sequence,F1,igf2 maternal fetal fetuses,39f39c02418fa58cfb2ea19769352f3c196f063baed2fe96a1d9281b0961e8bc,screen
+7658808,10.1016/j.cmet.2020.09.001,energy and redox defence,vertical,branches,fig4,antioxidant defense chemotherapy bmscs,4a28b9fe04c805c80edc78222126d90b78348f559841d7d392dcf33307d13158,screen
+7671941,10.1016/j.cmet.2020.04.013,metabolic and heart responses,vertical,comparison,fig4,cardiovascular amph heart pegyamph,d5055ae44b922d77806eed321b341c5895c58ca85193b396ae3c176c10407a4c,screen
+7689306,10.1016/j.immuni.2020.11.017,longitudinal marrow profiling,vertical,sequence,fig2,megakaryocytes longitudinal covid-19 points,d90f35a930a3a7e892a98fc762c50cb0169262ac9c090e333c4c0cacabb91598,screen
+7721104,10.1016/j.cmet.2020.11.003,mitochondrial lipid remodelling,spatial,scene,fig5,cardiolipin cd8 barth tafazzin,834b188c13a282541769cad01f233bd25eec431968600ea6d1b8ba03874a2220,screen
+7721475,10.1016/j.molcel.2020.10.030,vesicle routes and degradation,vertical,comparison,fig1,endocytic autophagy protein ede1,fde58175ac591b0f8c3a9e9c6184d219ab91de1a00a5856386d0831ce7b984a0,screen
+7772752,10.1016/j.immuni.2020.10.005,antibody repertoire and epitopes,horizontal,branches,fig6,polyreactive influenza neutralizing viruses,c912adac996ba597f0ecc09d57ffb47017a508d08a45894182aafbdc3046aec2,screen
+7837214,10.1016/j.immuni.2020.11.001,mitochondria and T cell state,vertical,comparison,fig2,effector mitochondrial function linezolid,1ccdbd1070e12b57dc26797a82a2851610d2b399b18472b5e54d8ec1fe6a8bba,screen
+7837267,10.1016/j.molcel.2020.10.040,kinetochore binding and exchange,spatial,comparison,fig7,kinetochore plk1 cdk1 main,2d0723b192a6a29afd4ef9eeef994857ff5579ff377b9a6367e4ea75076c9372,screen
+7840524,10.1016/j.immuni.2020.09.011,tolerance and survival,vertical,comparison,fig6,infection crif1 etc phenformin,8525238d1795e12c6f96323e5b080ab9ce9b79a40de564e6cd66add70f42dcf8,screen
+7928941,10.1016/j.cmet.2021.01.001,allele through bone traits,horizontal,comparison,fig1,mineral q21 pleiotropic density,cca7d6735d00d253956f785e1065ceba3e9f8febf921cb15606e1e329583e952,screen
+7928942,10.1016/j.cmet.2021.01.004,inheritance and methylation,vertical,comparison,fig4,process methylated methylation pcos,d67efb9cfb6fb80d3221ad504f87003376e251b79778e32c359d4d5116269492,screen
+7939521,10.1016/j.molcel.2020.12.025,fork proteomics and fate,vertical,sequence,fig7,broken forks replication proteome,ad6f05039a41d1a793b6abac4e187ff8724ff91e81074c20c78c8735b658c38a,screen
+7939545,10.1016/j.molcel.2021.01.016,stress and recovery condensates,vertical,comparison,fig6,nelf downregulation stress-induced condensation,d0ef7a2a5dc4057f7fe6d2b54d650a979a5e03164a512640b7b105cb9f8b1c5b,screen
+7941204,10.1016/j.molcel.2020.12.020,DNA filament assembly,vertical,scene,fig7,filament nucleation growth nucleates,3ad8e664aa74c468fc5a2c2f601bb188360e3cb27db64595ef27ed31310e7ecd,screen
+7980223,10.1016/j.molcel.2020.12.046,membrane quality control,vertical,comparison,fig4,hsp90 transmembrane toward proteins,78cbb276769baaa39b594bf950f4a19404835a1a72fdbba7e00fd2861d15ad5e,screen
+8050210,10.1016/j.immuni.2021.03.007,mouse and human tissues,vertical,comparison,fig1,accessibility landscape repair tissue,362a1c6b4168a9028a433d73ff2a5caf0a7b64ba573bb0061299cb4d3e84eb25,screen
+8063718,10.1016/j.neuron.2021.02.011,early stimulation and behaviour,vertical,comparison,fig5,prefrontal transient adult network,319e0d23371ade3136c7b2f26bdca8ef74f05a47b1087640c430abd362603368,screen
+8116309,10.1016/j.immuni.2021.04.007,colon and sympathetic innervation,vertical,comparison,fig2,colitis sympathetic attenuates optogenetic,69d13f3e01f2d14f60c2dc27c98146b3c5d8886640cda2084972055b63a49527,screen
+8122139,10.1016/j.molcel.2021.02.034,nucleus and RNA maps,vertical,detail,fig1,technology intact point nascent,00f8fc9ae501fe48824d06c07f73f936bd7f4321e293b64e003acf5def09a01a,screen
+8153253,10.1016/j.neuron.2021.03.015,retina and stimulus patterns,vertical,comparison,fig2,bipolar nonlinear integration spatial,6193ece1d0dbc41466bc054729c5473de813d8aef7766f0ca3e1bac0d314a58d,screen
+8183500,10.1016/j.cmet.2021.04.007,brain vessel changes and pressure,horizontal,detail,fig5,hypertension angiopathy astroglial arterial,5c10591f6c3c2192ee7f70a5e778021e9537697518098dfaf24f3a9fccc8fc78,screen
+8189435,10.1016/j.molcel.2021.04.018,proteome screen and receptor,vertical,sequence,fig5,gid substrate receptor substrates,1b96e2df8800593e6dbc1065796bc95f938ff69fdb9cb79cd79d394be9ad65c8,screen
+8221567,10.1016/j.molcel.2021.04.028,ADP modification states,vertical,comparison,fig6,arh3 arh3-deficient mar par,143bb28fb02f9ba30a4c64c40e9ff3905e4ce57d5289acc627121b67825b8b0e,screen
+8260207,10.1016/j.molcel.2021.05.018,ribosome and cytosolic DNA,spatial,scene,fig7,collided cgas ribosomes stress,a87adaf3b844f8aa69d8ade2436b1c0e70838f1e0a87383b751b85fbf0f71999,screen
+8284598,10.1016/j.immuni.2021.04.025,injury and remote lung,vertical,detail,fig1,inflamed neutrophil aberrant tissues,becae10dec92e68dd11eb55cd3c5bef4780a7d95e6f47561cb267d9996042525,screen
+8285666,10.1016/j.neuron.2021.05.005,cue delay and behaviour,horizontal,sequence,fig4,delayed suppression activation lick,bc00e34fc4ceb778f0a05c6c49721f0985fc0ce5ba287eea85f02a61c32349f3,screen
+8315304,10.1016/j.neuron.2021.05.016,motor timing and movement,vertical,sequence,fig6,context-dependent movement behavioral initiation,815f317b4a452c80ce98841ec77055a6e00b716fd7443d5de032396fefb2dee7,screen
+8382303,10.1016/j.molcel.2021.06.017,extracellular secretion states,horizontal,comparison,fig7,secretion extracellular grasp55 mtorc1,413e28d935bc0316636b1ff4c0369aa3ac8800098792d110d2d553aec1e60177,screen
+8403986,10.1016/j.molcel.2021.07.013,substrate capture and turnover,spatial,scene,fig7,apc reconstitution β-catenin ubiquitylation,c6f66b7c3ddd0a39469351c5c2f402a066654fcdca23c7ea3132d6619c28b519,screen
+8428331,10.1016/j.molcel.2021.06.020,chromatin and nuclear effects,vertical,branches,fig7,bap1 h2ak119ub1 repression polycomb,3c8fd3de107e86c656a79b358cdcd1b9a7c8ce9d19f1b45b8a79ee4d3abb3898,screen
+8432967,10.1016/j.cmet.2021.07.015,running and muscle vessels,horizontal,detail,fig4,angiogenesis atf3 metabolically red,23de756101d8a1603813562799b8da93936914904d97137de8d15f33550f9725,screen
+8432968,10.1016/j.cmet.2021.07.008,hypothalamus and mitochondria,horizontal,detail,fig6,lipolysis ca2 pomc mitochondrial,bcdbc811a119cd727631c5d8941f073c64b21f28de98b0b532efb9c2c16d60cc,screen
+8443273,10.1016/j.ccell.2021.07.003,protein turnover and survival,vertical,comparison,fig1,ewing ews fli trim8,82c8a7e85b5be92e76b950707b67434ac697c178ffb97850e3a59d511f5f2f47,screen
+8443274,10.1016/j.ccell.2021.06.017,screen and fibroblast groups,vertical,sequence,fig4,pancreatic cd105 cd105neg cd105pos,f643bb423648cd8633d0da571cc960cceb61c42fe5d0bf52f0c0a377f48a9d3e,screen
+8459394,10.1016/j.immuni.2021.05.005,liver immune contacts,horizontal,scene,fig4,identification subset hbv kc2,5fa89088fca8261eb1b01944e99811d14ec78a969e0f2411f4cf75b502923e94,screen
+8480389,10.1016/j.cell.2021.08.001,organelle translation sites,vertical,detail,fig2,film-like organelles orthogonal enable,851e01f01315344f319ef655420139af46539b92d612a2fa40849657f777869d,screen
+8527836,10.1016/j.cell.2021.09.007,immune and nerve cell contacts,vertical,comparison,fig2,fibrillar degrade microglia α-syn,8bb17c838607fa60211f044806e8e286923d0dd7b5c26c1a88e421b58fb03c74,screen
+8570411,10.1016/j.cmet.2021.10.002,temperature and immune responses,vertical,sequence,fig7,cold exposure cold-induced eae,f6557aeb7e70c386cc2fa45ecaa5316083f7353a6bc349b53bd2d6ae96719af2,screen
+8584034,10.1016/j.cell.2021.09.018,editing screen and performance,vertical,sequence,figs5,editing prime systems byproducts,41829f548bc02befc51a397612117b5c6c8d6f05fb0f9251017d4877bfab95aa,screen
+8595878,10.1016/j.cell.2021.10.007,microtubule structure and function,vertical,detail,F1,cryo-em bovine dmt dmts,69ce7142252f37b6016bb7c2ce96e6764796fe6c694e6f3f04f143989a03376f,screen
+8599450,10.1016/j.ccell.2021.10.001,response groups and infiltrates,vertical,comparison,fig8,resistance nivolumab pre-existing pre-treatment,3671909dccfeced326059fe74ea8bc86f03e487fde58d3c759b7b754c520cd59,screen
+8664129,10.1016/j.cmet.2021.11.001,proteome integration and resources,vertical,branches,fig4,quantitative proteome cellular mitocop,8befc60688a8c83f2f4a1111eff7c66b504a0566489fb86c8e6554cedb5b4bb6,screen
+8675084,10.1016/j.molcel.2021.11.024,expression and antibody screening,horizontal,sequence,fig1,spike characterization display surface,49c5ec82ce62dbead540d169597ecc21970bb0954ff0b073e8356e18060cc8a0,screen
+8693860,10.1016/j.molcel.2021.10.024,vesicle assembly and recruitment,horizontal,detail,fig1,atg1 autophagosome autophagy kinase,142f411bd2fce52925892567d3c383cd0042842be3587684801bdfd505612c7d,screen
+8730507,10.1016/j.neuron.2021.10.007,cultured and injured axons,vertical,comparison,fig7,axon cns vesicle injury,248b3f029a73e280c7be6d951c17cab4b3f872f0229aa42bc9fde867e97e8249,screen
+8733004,10.1016/j.cmet.2021.12.007,metabolism and inflammation,spatial,branches,fig3,sting between desaturation fads2,51ed0bf6c8e7953688a71b2fbbca4893fa91f67806096730863192fe5ff83eb5,screen
+8740935,10.1016/j.cell.2021.12.008,fingerprints and development,spatial,branches,fig1,fingerprint patterns genes digits,b6ef36e945039026729db02540037464e3870f158905cb3e8d71ff3f94dfc54f,screen
+8751639,10.1016/j.immuni.2021.11.008,mucosa and immune cells,spatial,detail,fig6,colonization epithelial gut their,bf1f09136c7a8c03703c0bbc190810eb0875c0b55efe2c59f128faa530d887c1,screen
+8802628,10.1016/j.cell.2021.07.004,glycolysis and oxidative response,spatial,scene,F4,burst pfkl oxidative activation,38b982b0bc2c9a345194997f33a1ba6f56caf61a84340fe4718835ee4110050b,screen
+8809251,10.1016/j.cell.2021.12.011,genomic classification workflow,vertical,sequence,fig1,hiv-1 proviruses integration sequence,7c3cff8bba2d4ce93f96fe2dee5081ca0950928bf8f4dd2c74a4c57d687b5883,screen
+8815774,10.1016/j.cmet.2021.12.023,neuron metabolism and memory,vertical,detail,fig2,pregnenolone recognition memory star,c56e08b09fe4c2c6971cec1e245d2f1bee3c5ec445dce9cdbd9fd8db9cb805ec,screen
+8815775,10.1016/j.cmet.2021.12.017,muscle fibres and mitochondria,vertical,comparison,fig2,mitophagy muscle mitochondrial lysosomal,641811ea83886c9cb402c548d84dd41915f550acf6c55f3df144713acac151b3,screen
+8823707,10.1016/j.molcel.2021.12.039,chromatin proteome time course,vertical,sequence,fig6,chromosome chromatin dt40 lamin,45c93d9d9b5f1266480347228c33440eae53d6d134fdf61d9163e31ee7c823d5,screen
+8832557,10.1016/j.cmet.2022.01.008,receptor activity and organs,vertical,branches,fig6,imatinib methazolamide ace2 entry,fd5e7f2f46e2cb9b63a05251ac70f55f5cd23ccb9d791ac4859ed7e1114e65fb,screen
+8860380,10.1016/j.molcel.2021.12.037,histone and transcription states,vertical,comparison,fig5,h3k36me3 h3k9me3 setdb1 enhancers,3846f4ca0663b1433df51be8cdb3e6c2ca514fc5be3be7dedb85edab94eca916,screen
+8937303,10.1016/j.molcel.2022.02.005,receptor assembly and signalling,vertical,detail,fig7,phase fgfr2 plcγ1 sh2,848efd1fa563fb79a088fe4335f97274a2c143a6bc4621fae91d49ab8465bb5b,screen
+9017068,10.1016/j.neuron.2021.12.031,synapse and vesicle trafficking,spatial,comparison,F8,atg-9 autophagy synaptic exo-endocytosis,f72459d54fe4554130a562b56d0b7c61212e842ac7961861d571139cb6ce1938,screen
+9116152,10.1016/j.cmet.2022.03.013,nutrient states and CD8 fate,spatial,comparison,fig1,pyruvate memory differentiation mitochondrial,0071c5e48549c307b5da5b5582ca7b4b066cd3e298f3ada750caa830bed83729,screen
+9220322,10.1016/j.immuni.2022.05.013,immune cell subsets and models,horizontal,branches,fig7,cdc1 cdc2 metabolic ccr7,a4bf2d96af0f1345ae80c44276c48acb5f46c1fe341d381abf41e8fcf906eaad,screen
+9240326,10.1016/j.cell.2022.05.009,substrate and degradation complex,spatial,detail,fig5,bacprotacs degradation protein mycobacteria,30a78c039364f0b1b0507b5be0119d437a15821c09fd96fa9775ce54f7be31cd,screen
+9240327,10.1016/j.cell.2022.04.039,marrow mobilisation and engraftment,vertical,sequence,fig5,gene-edited engraftment advantage hspcs,9b68c4a83bb05ae8d4db0daa0f0ea0db988b6d7b29bd2ac9dea5d08caf1d11ac,screen
+9287124,10.1016/j.immuni.2022.02.005,cohorts and receptor engagement,vertical,comparison,F1,tigit pd-1 cd8 responses,9b52fbc40200c4c3b06aaff1eede2ce9f8d08561f8bd02494d5757a2270c8a7a,screen
+9308760,10.1016/j.molcel.2022.05.005,transposon complex structure,spatial,detail,F1,tn7 transposon end right,c4814a4237c75de4e96a6a654b46f79f5a73495c8ca9a3ba51e33256352b560d,screen
+9350677,10.1016/j.immuni.2022.07.020,antibody diversity and recruitment,vertical,comparison,fig4,naive antibodies responses hiv,57799b2c83bddb8810d11482cbc6153c165527b1fd4cbce0cebf10389df6f4da,screen
+9365314,10.1016/j.neuron.2022.05.016,receptor and neuronal currents,vertical,detail,fig2,glun3a glycine cortical adult,0aaf858c7a1f9734c302598b3b880c1f99ab894fc90c4bfae4e1f4552c5d7a80,screen
+9371440,10.1126/science.abn5800,embryo age and annotation,vertical,sequence,F2,development ages window windows,953884d23891e1257260bfc484ef331272d7dbf9b33014aa816c605545730562,screen
+9380774,10.1016/j.molcel.2022.04.021,pre-mRNA complex and processing,horizontal,detail,fig1,mpe1 cpf pre-mrna-sensing psr,98ed49122f320742116ed94af05705d56dca911e84a392f8b4a02e0925be9e9d,screen
+9387775,10.1016/j.ccell.2022.06.010,protein datasets and networks,vertical,branches,fig1,pan-cancer map proteomic lines,0dad3521226f49fef6cc314c76ed44381980e6870a9668407797aeeb52568567,screen
+9433625,10.1016/j.molcel.2022.03.004,chromatin and RNA decay,spatial,scene,F6,hush decay next chromatin,359aba3e2d86e154c0c0b565f7bb275685c89eb652a8d9490c28ed99ceaf24c0,screen
+9439720,10.1016/j.cell.2022.08.004,family cohort and sequencing,vertical,sequence,figs6,high-coverage trios cohort including,b8970f13ff68e8b98c5c5802897608895265324e13be2070b5d98521ddeb8811,screen
+9458870,10.1016/j.cmet.2022.07.014,brain metabolism and intervention,vertical,branches,fig7,neuronal metabolic competency ins,d4adc44216f33d9edd27248d2c6594daa65d2cd98834ef93026e54b3f15ec5bf,screen
+9464905,10.1016/j.cell.2022.06.050,microbial study outcomes,horizontal,sequence,F1,chassis coli native transgene,a2147ffa13e91bd92035ffb3edb5f6c50c9917cff280a542cd2085ac6426e693,screen
+9515386,10.1016/j.ccell.2022.07.011,metabolic targeting and validation,vertical,comparison,F1,pyrimidine glioma novo synthesis,814f3d8f87e069e3bd8f5755020e25655ef766ffbabed98344f5d08234c60ef2,screen
+9534359,10.1016/j.cmet.2022.08.015,genetics and metabolite mapping,vertical,sequence,fig6,modulators systems genetic bxd,a45fb41ef4d99df90051f1436d8a87a4e01d8d27bbb692ff40f1067e96e186b2,screen
+9596381,10.1016/j.cell.2022.09.025,protein contact and migration,vertical,detail,figs7,gpc3-unc5 migration complex gpc3,94fcad192b9860dfae5ffe3a5f5c6ec0bc7f71f3a43a9bf6fe69c13607aedfa1,screen
+9596383,10.1016/j.cell.2022.08.018,macrophage states and mitochondria,horizontal,comparison,fig5,mycobacterium-induced cytotoxicity mitochondrial metabolism,6fc04d8908a4ae136819906ff373fc014b05c9564dbc1f0e3d048b5022204921,screen
+9617784,10.1016/j.cell.2022.09.030,glial clearance and damage,horizontal,comparison,F7,syk disease debris demyelinating,edcf6c50f42d4427fc142206c6d6ddd4a3081ab694e3fad79f5fa42cccc0f807,screen
+9767677,10.1016/j.ccell.2022.11.001,kidney and immune niche,vertical,detail,fig4,kidney calling tumor-normal location,41fbcf085dc13b9bec03b4defc3a97bbb5bae2c7d3aea42a7f4840cd3ca6f922,screen
+9767679,10.1016/j.ccell.2022.10.008,lung atlas and prognosis,vertical,sequence,fig6,tissue-resident atlas neutrophils cancer,3bd6440037ea5d21dfaca0eb17942df3d0fd5c905129dff156938f38fceb4b85,screen
+9833846,10.1016/j.ccell.2022.12.003,repair status and tumour growth,vertical,comparison,fig4,heterogeneous dna tumors immune,04bd7ce08d96af6e7defda318675b857d5c330fc9af2d00a1499aa2c609bdddc,screen
+9839362,10.1016/j.immuni.2022.12.014,antibody and extravasation,horizontal,comparison,fig7,inkt17 extravasation resident facilitate,e8cf25833b5a882866d7447e5b874f9a93f4b07aefc1036dd9b674522a933eea,screen
+9839367,10.1016/j.immuni.2022.12.010,immune synapse and lung spread,spatial,scene,fig4,cd155 metastasis expression il22,703c47669843a690f49956ac96df3141024d1784f1944e7feca5a07c420fca6c,screen
+9942873,10.1016/j.immuni.2023.01.009,antibody characterisation,vertical,sequence,fig2,mosquitoes pfs48 falciparum plasmodium,950423558294f5857f81d46af8ef8584bbd4cc688f6f0b29598b0ada6c3ffe78,screen
+9949351,10.1016/j.molcel.2022.10.033,nucleolar assembly,spatial,scene,F7,nucleophosmin biogenesis chromatin fkbp39,d8e28f3813a3e408b5560f2c5d3502c6cf9324cd3ae34a551870d08efd610dba,screen
+9957601,10.1016/j.molcel.2023.01.013,ribosome flux and RNA decay,vertical,comparison,fig7,single-molecule mrnas imaging reveals,e8e50953ff629123d9b979e8538de57b9ef94162147b7d40c1234b456d70dd57,screen
+9994263,10.1016/j.cell.2023.01.007,chromatin replication and histones,vertical,detail,fig7,h2a-h2b recycling states chromatin,d231e45ca5b1c1ad1763a612a3e3816c8f8f39b7757372c0b22c94ee84deea0c,screen

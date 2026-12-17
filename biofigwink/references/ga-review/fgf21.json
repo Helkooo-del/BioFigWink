@@ -1,0 +1,93 @@
+{
+  "id": "fgf21",
+  "pmc": "10009780",
+  "doi": "10.1016/j.cmet.2023.02.005",
+  "question": "Does FGF21 alter ethanol clearance or behavioural recovery?",
+  "claim": "FGF21 speeds recovery of righting after ethanol",
+  "scope": "Ethanol-exposed mice. Locus coeruleus region and noradrenergic signalling.",
+  "omit": "Exclude human efficacy, proof of a unique neuronal target and claims of accelerated ethanol breakdown.",
+  "methods": "Measure righting and ethanol levels, compare tissue-specific deletions, administer FGF21 or vehicle, and test activation and pathway dependence. Supplementary data are not needed for the selected endpoints.",
+  "source_sha256": "1fbc2e8cfdc5f7928b1b0fe38c973bcf0b87614d5bd3420ba13bfcf17fed7619",
+  "nodes": [
+    {
+      "id": "liver",
+      "mark": "liver",
+      "label": "Liver FGF21",
+      "system": "mouse",
+      "finding": "Hepatic Fgf21 deletion delayed recovery.",
+      "figure": "F2",
+      "anchor": "hepatocyte",
+      "control": "Littermates"
+    },
+    {
+      "id": "neuron",
+      "mark": "brain",
+      "label": "Locus coeruleus",
+      "system": "mouse",
+      "finding": "FGF21 activated noradrenergic neurons in this region.",
+      "figure": "F5",
+      "anchor": "locus coeruleus",
+      "control": "Vehicle"
+    },
+    {
+      "id": "righting",
+      "mark": "mouse",
+      "label": "Earlier righting",
+      "system": "mouse",
+      "finding": "FGF21 shortened the time to regain righting after ethanol.",
+      "figure": "F3",
+      "anchor": "righting",
+      "control": "Vehicle"
+    },
+    {
+      "id": "signal",
+      "mark": "neuron",
+      "label": "Response lost",
+      "system": "mouse",
+      "finding": "Disrupting noradrenergic signalling blocked the benefit.",
+      "figure": "F6",
+      "anchor": "noradrenergic",
+      "control": "Intact signalling"
+    },
+    {
+      "id": "clearance",
+      "mark": "tube",
+      "label": "Ethanol levels",
+      "system": "mouse",
+      "finding": "Ethanol concentrations in knockout and control mice were similar.",
+      "figure": "F1",
+      "anchor": "ethanol",
+      "control": "Wild-type mice"
+    }
+  ],
+  "links": [
+    {
+      "start": "liver",
+      "end": "neuron",
+      "kind": "intervention",
+      "label": "FGF21",
+      "basis": "neuron"
+    },
+    {
+      "start": "neuron",
+      "end": "righting",
+      "kind": "intervention",
+      "label": "FGF21 vs vehicle",
+      "basis": "righting"
+    },
+    {
+      "start": "neuron",
+      "end": "signal",
+      "kind": "intervention",
+      "label": "Block signalling",
+      "basis": "signal"
+    },
+    {
+      "start": "liver",
+      "end": "clearance",
+      "kind": "comparison",
+      "label": "Genotype check",
+      "basis": "clearance"
+    }
+  ]
+}

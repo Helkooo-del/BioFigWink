@@ -18,7 +18,7 @@
 
 把数据、实验设计和你想回答的问题交给 AI。BioFigWink 帮助它选择图型、核对实验单位，并按论文栏宽交付 PNG、SVG、PDF 和图注。
 
-[**v3.0.0**](https://github.com/Helkooo-del/BioFigWink/releases/tag/v3.0.0)　[技能包](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-skill.zip)　[中英文通用包](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-portable.zip)　[可编辑图集](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-Figures.zip)　[校验值](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/SHA256SUMS.txt)
+**4.0.0**　[选图、原生工具与项目返修](biofigwink/references/studio.md)　[全文到图文摘要](biofigwink/references/ga-review.md)　[MATLAB 示例](examples/native/README.md)
 
 **同一批肾脏细胞核，怎样同时看清细胞类型、基因定位和标志物特异性？**
 

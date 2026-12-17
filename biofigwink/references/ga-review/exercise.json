@@ -1,0 +1,93 @@
+{
+  "id": "exercise",
+  "pmc": "7879650",
+  "doi": "10.1126/science.aaw2622",
+  "question": "Which circulating changes reproduce effects of exercise on the aged mouse brain?",
+  "claim": "Exercise plasma improves memory in aged mice",
+  "scope": "Aged mice and a separate cell assay. Plasma transfer and hepatic overexpression test distinct interventions. Human plasma findings are associative.",
+  "omit": "Do not imply direct entry of Gpld1 into brain, necessity of this factor for the transfer effect or human efficacy.",
+  "methods": "Plasma transfer, dentate gyrus histology and behavioural tests. Mass spectrometry nominates candidates. Separate hepatic expression and a cell-based cleavage assay probe catalytic activity. Supplementary methods are referenced, not independently archived.",
+  "source_sha256": "3e802ee93f2bb55568a9512a20b6e03472ab227528ae37dbf10e59ea5549135a",
+  "nodes": [
+    {
+      "id": "donors",
+      "mark": "runner",
+      "label": "Aged donors",
+      "system": "aged mice",
+      "finding": "Voluntary running versus sedentary housing.",
+      "figure": "F1",
+      "anchor": "plasma",
+      "control": "Sedentary donors"
+    },
+    {
+      "id": "recipients",
+      "mark": "mouse",
+      "label": "Better memory",
+      "system": "aged mice",
+      "finding": "Recipients of runner plasma had more new hippocampal neurons and better memory.",
+      "figure": "F1",
+      "anchor": "sedentary",
+      "control": "Sedentary plasma"
+    },
+    {
+      "id": "screen",
+      "mark": "tube",
+      "label": "Higher Gpld1",
+      "system": "mouse plasma",
+      "finding": "Proteomics prioritised circulating Gpld1.",
+      "figure": "F2",
+      "anchor": "proteomic",
+      "control": "Sedentary donors"
+    },
+    {
+      "id": "source",
+      "mark": "liver",
+      "label": "Hepatic expression",
+      "system": "aged mice",
+      "finding": "Increasing hepatic expression reproduced selected benefits.",
+      "figure": "F3",
+      "anchor": "liver",
+      "control": "GFP expression"
+    },
+    {
+      "id": "activity",
+      "mark": "enzyme",
+      "label": "Activity matters",
+      "system": "aged mice and cell assay",
+      "finding": "Active enzyme cleaved a GPI anchor in culture. H133N did not reproduce the behavioural improvement in mice.",
+      "figure": "F5",
+      "anchor": "H133N",
+      "control": "GFP and inactive H133N"
+    }
+  ],
+  "links": [
+    {
+      "start": "donors",
+      "end": "recipients",
+      "kind": "transfer",
+      "label": "Plasma",
+      "basis": "recipients"
+    },
+    {
+      "start": "donors",
+      "end": "screen",
+      "kind": "sequence",
+      "label": "Proteomics",
+      "basis": "screen"
+    },
+    {
+      "start": "screen",
+      "end": "source",
+      "kind": "sequence",
+      "label": "Expression test",
+      "basis": "source"
+    },
+    {
+      "start": "source",
+      "end": "activity",
+      "kind": "comparison",
+      "label": "Active vs H133N",
+      "basis": "activity"
+    }
+  ]
+}

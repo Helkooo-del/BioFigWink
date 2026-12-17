@@ -5,12 +5,71 @@ from importlib import metadata
 import json
 from pathlib import Path
 import platform
+import shutil, os
 import sys
+
+
+def adapters():
+    bins = {
+        "matlab": "matlab",
+        "prism": "prism_EN_10.exe",
+        "origin": "Origin64.exe",
+        "seurat": "Rscript",
+        "pymol": "pymol",
+        "fiji": "ImageJ-win64.exe",
+        "qupath": "QuPath",
+    }
+    result = {}
+    for k, v in bins.items():
+        hit = os.environ.get("BFW_" + k.upper()) or shutil.which(v)
+        if not hit and platform.system() == "Windows":
+            candidate = {
+                "prism": "D:/Prism10/prism_EN_10.exe",
+                "pymol": "D:/PYMOL/python.exe",
+            }.get(k)
+            if candidate and Path(candidate).is_file():
+                hit = candidate
+        if not hit and k == "seurat" and platform.system() == "Windows":
+            hit = next(
+                iter(
+                    sorted(
+                        Path("C:/Program Files/R").glob("R-*/bin/Rscript.exe"),
+                        reverse=True,
+                    )
+                ),
+                None,
+            )
+        result[k] = dict(
+            path=str(hit) if hit and Path(hit).is_file() else None,
+            status="not launched",
+            version="unverified",
+        )
+    for pkg in (
+        "flowkit",
+        "scanpy",
+        "resvg-py",
+        "PyMuPDF",
+        "originpro",
+        "matlabengine",
+    ):
+        try:
+            result[pkg] = dict(version=metadata.version(pkg), status="package present")
+        except metadata.PackageNotFoundError:
+            result[pkg] = dict(status="package not detected")
+    return result
 
 
 def inspect(chinese=False):
     packages = {}
-    for key in ("matplotlib", "numpy", "Pillow", "pypdf", "colorspacious"):
+    for key in (
+        "matplotlib",
+        "numpy",
+        "Pillow",
+        "pypdf",
+        "colorspacious",
+        "pandas",
+        "scipy",
+    ):
         try:
             packages[key] = metadata.version(key)
         except metadata.PackageNotFoundError:
@@ -46,6 +105,7 @@ def inspect(chinese=False):
         python=platform.python_version(),
         system=platform.system(),
         packages=packages,
+        adapters=adapters(),
         fonts=fonts,
         engine_import=ready,
         error=failure,

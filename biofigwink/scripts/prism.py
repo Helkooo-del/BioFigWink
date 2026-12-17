@@ -125,12 +125,26 @@ def run(
     shutil.copyfile(project, staged)
     lines = [f'Open "{staged}"']
     saved = dest / "figure.prism"
+    if contract and contract.get("set_titles"):
+        axis = contract["value_axis"]
+        if not re.fullmatch(r"[A-Za-z0-9 ()/.,+_-]{1,72}", axis):
+            raise ValueError("Unsafe axis")
+        lines.extend(
+            [f"GoTo G {graph}", f'SetAxisTitle Y "{axis}"', 'SetGraphTitle ""']
+        )
     if scheme:
         scheme_command(scheme)
     if source:
         matrix = dest / "input.tsv"
         shutil.copyfile(source, matrix)
         lines += [f"GoTo D {sheet}", "ClearTable", f'Import "{matrix}"']
+    if contract and contract.get("set_titles"):
+        axis = contract["value_axis"]
+        if not re.fullmatch(r"[A-Za-z0-9 ()/.,+_-]{1,72}", axis):
+            raise ValueError("Unsafe axis")
+        lines.extend(
+            [f"GoTo G {graph}", f'SetAxisTitle Y "{axis}"', 'SetGraphTitle ""']
+        )
     if scheme:
         lines.extend([f"GoTo G {graph}", scheme_command(scheme)])
     if source or scheme:

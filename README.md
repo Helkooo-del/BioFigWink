@@ -18,7 +18,7 @@
 
 Give your AI assistant the data, the experimental design and the question your figure should answer. BioFigWink helps it choose a view, check the units of observation and export PNG, SVG and PDF files with a caption at manuscript size.
 
-[**v3.0.0**](https://github.com/Helkooo-del/BioFigWink/releases/tag/v3.0.0)　[Skill ZIP](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-skill.zip)　[Portable prompts](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-portable.zip)　[Editable figures](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/BioFigWink-3.0.0-Figures.zip)　[Checksums](https://github.com/Helkooo-del/BioFigWink/releases/download/v3.0.0/SHA256SUMS.txt)
+**4.0.0**　[Studio and revision guide](biofigwink/references/studio.md)　[Adapters](biofigwink/references/adapter.md)　[Graphical abstracts](biofigwink/references/ga-review.md)　[MATLAB example](examples/native/README.md)
 
 **Which kidney cell types express these four genes?**
 

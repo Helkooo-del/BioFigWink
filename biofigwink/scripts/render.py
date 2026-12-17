@@ -652,6 +652,12 @@ def run(config, destination):
     config = Path(config).resolve()
     dest = Path(destination)
     job = json.loads(config.read_text(encoding="utf-8-sig"))
+    if job.get("version") == 4:
+        if __package__:
+            from .studio import run as run4
+        else:
+            from studio import run as run4
+        return run4(config, destination)
     if job.get("version") == 3 and job.get("design") in ("composite", "matched_blot", "structure_function", "library"):
         if __package__:
             from .plates import build

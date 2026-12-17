@@ -1,0 +1,83 @@
+{
+  "id": "sleep",
+  "pmc": "10354834",
+  "doi": "10.1016/j.cell.2023.05.006",
+  "question": "Does early sleep link olfactory training to long-term memory and synaptic change?",
+  "claim": "Early sleep supports odor memory in C. elegans",
+  "scope": "Butanone-trained nematodes. Memory and synaptic labelling are parallel readouts.",
+  "omit": "Do not show synapse loss causing memory. GRASP intensity is a reporter and does not count synapses directly.",
+  "methods": "Spaced training, post-training disturbance or rest, later chemotaxis and AWC–AIY NLG-1 GRASP signal. The PHB–AVA comparison is supplementary context only.",
+  "source_sha256": "0316e533fe9a47c38b41db7f0f6e3fbc1eb2551180c2157a953434d7aff3c286",
+  "nodes": [
+    {
+      "id": "training",
+      "mark": "worm",
+      "label": "Odor training",
+      "system": "C. elegans",
+      "finding": "Spaced training induced a period of quiescence.",
+      "figure": "F1",
+      "anchor": "quiescence",
+      "control": "Buffer training"
+    },
+    {
+      "id": "memory",
+      "mark": "worm",
+      "label": "Memory at 16 h",
+      "system": "C. elegans",
+      "finding": "Disturbance during the first two hours disrupted memory.",
+      "figure": "F3",
+      "anchor": "memory",
+      "control": "Undisturbed trained animals"
+    },
+    {
+      "id": "circuit",
+      "mark": "neuron",
+      "label": "AIY interneurons",
+      "system": "C. elegans",
+      "finding": "AIY was required for consolidation.",
+      "figure": "F5",
+      "anchor": "AIY",
+      "control": "Wild type"
+    },
+    {
+      "id": "synapse",
+      "mark": "synapse",
+      "label": "Lower GRASP",
+      "system": "C. elegans",
+      "finding": "AWC–AIY GRASP was lower in trained animals allowed to sleep.",
+      "figure": "F6",
+      "anchor": "AWC",
+      "control": "Buffer and sleep disruption"
+    }
+  ],
+  "links": [
+    {
+      "start": "training",
+      "end": "memory",
+      "kind": "intervention",
+      "label": "Disturbance",
+      "basis": "memory"
+    },
+    {
+      "start": "training",
+      "end": "circuit",
+      "kind": "sequence",
+      "label": "Circuit test",
+      "basis": "circuit"
+    },
+    {
+      "start": "circuit",
+      "end": "synapse",
+      "kind": "detail",
+      "label": "AWC–AIY",
+      "basis": "synapse"
+    },
+    {
+      "start": "memory",
+      "end": "synapse",
+      "kind": "association",
+      "label": "Co-occurrence",
+      "basis": "synapse"
+    }
+  ]
+}
