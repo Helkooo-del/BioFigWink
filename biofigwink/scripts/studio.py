@@ -667,7 +667,9 @@ def validate(k, v, o, d, files, info):
 
 def plan(request, base):
     base = Path(base).resolve()
-    q = request["prompt"].strip()
+    if __package__:from .question_contract import question,contract
+    else:from question_contract import question,contract
+    q = question(request)
     require(
         not set(request) & {"family", "view", "question", "caption", "_v4"},
         "Use observations and prompt, or use v3 explicit recipes",
@@ -805,7 +807,8 @@ def plan(request, base):
             notes.append("Channel order: " + o["xlabel"] + ", " + o["ylabel"] + ".")
     return dict(
         version=4,
-        prompt=q,
+        prompt=request['prompt'].strip(),
+        evidence=contract(request,q,d,o,files,k,candidates),
         design="library",
         family=k,
         view=v,
