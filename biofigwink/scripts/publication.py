@@ -97,7 +97,8 @@ def pdf_fonts(resources, seen=None):
 
 
 def export_figure(fig: Figure, stem, expected_mm, dpi=600,
-                  sources=(), config=None, review=None, *, allow_table=False):
+                  sources=(), config=None, review=None, *, allow_table=False,
+                  bar_outline="auto", bar_context=("", "")):
     """Write PNG, PDF, SVG, QC JSON. Raise if structural checks fail.
 
     Caller must visually inspect outputs and validate data, statistics, overlap,
@@ -132,6 +133,11 @@ def export_figure(fig: Figure, stem, expected_mm, dpi=600,
             fig.canvas.draw()
         except UserWarning as error:
             raise ValueError(f"Resolve missing glyph before export: {error}") from error
+    if __package__:
+        from . import bar_edges
+    else:
+        import bar_edges
+    outlines = bar_edges.apply(fig, bar_outline, *bar_context)
     renderer = fig.canvas.get_renderer()
     visible_labels = []
     outside = []
@@ -197,7 +203,9 @@ def export_figure(fig: Figure, stem, expected_mm, dpi=600,
     check('svg_size_mm', all(abs(a-b)<0.01 for a,b in zip(svg_mm, (width,height))), svg_mm)
     text_count = len(list(root.iter('{http://www.w3.org/2000/svg}text')))
     check('svg_text_retained', text_count > 0 or not text_fonts, text_count)
+    bar_edges.verify(root, outlines)
     report = {
+        'bar_outlines': outlines,
         'structural_status': 'pass' if all(x['passed'] for x in checks) else 'fail',
         'expected_mm': [width, height], 'dpi': dpi, 'checks': checks,
         'visual_review': 'not_performed_by_exporter',

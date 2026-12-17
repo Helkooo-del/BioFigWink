@@ -37,3 +37,5 @@ Choose by task. Keep UMAP 1 and UMAP 2 direction arrows at lower left on shared 
 Inspect actual units, pairing, denominators, dose roles and missingness before selecting the view. Map columns internally. Transfer only matched properties from references. Verify native software runs and reopened values. Link graphical abstract arrows to controls and source figures. Keep unchanged entities frozen on revision.
 
 Keep the user’s question and summarize the estimand, direction, unit and denominator separately. Distinguish a matched example from a transferable style detail or an engineering default. Check values, intervals, endpoints and labels after export.
+
+Choose bar edges at final width. Prefer fine outlines on pale or open bars and grouped summaries with error bars or individual observations. Leave well-separated saturated counts, narrow dense bars and histogram bins unoutlined. Use fine boundaries for low-contrast stacks. Match the legend and keep points free of white rims.

@@ -325,8 +325,15 @@ def build(config, target):
                     folder / "figure",
                     tuple(size),
                     sources=list(files.values()),
+                    bar_outline=j.get("_v4", {}).get(
+                        "bar_outline",
+                        j.get("bar_outline", "auto" if "_v4" in j else "preserve"),
+                    ),
+                    bar_context=(j.get("family", ""), m.get("view", "")),
                     review={"min_pt": 6, "min_dpi": 300},
                 )
+                if qc.get("bar_outlines"):
+                    m["bar_outlines"] = qc["bar_outlines"]
                 flags = qc["screening"]["flags"]
             finally:
                 for num in set(plt.get_fignums()) - before:

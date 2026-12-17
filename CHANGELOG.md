@@ -2,6 +2,8 @@
 
 ## 4.0.0
 
+- Choose bar outlines at print size from background contrast, grouping, uncertainty and segment density. Match legend keys and inspect exported SVG strokes. Explicit controls remain available.
+
 - Added a bilingual question planner with source inspection, column checks, bounded view selection, paper-derived styling and export inspection. Existing explicit version 1 to 3 jobs retain their original routes.
 - Added MATLAB batch round trips on Linux, Seurat marker and embedding checks, PyMOL session checks, FlowKit replay and Scanpy extraction. Prism 10.6 reopened six projects across three narrowly scoped designs. ImageJ 1.54g reproduced two single-plane crops exactly. Origin and Fiji handoffs require local application verification.
 - Added dependency-aware revisions, immutable snapshots, cross-software paper composition, journal-specific review prompts and eight evidence-linked graphical abstract cases.

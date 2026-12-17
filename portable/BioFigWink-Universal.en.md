@@ -38,6 +38,8 @@ Inspect actual units, pairing, denominators, dose roles and missingness before s
 
 Keep the user’s question and summarize the estimand, direction, unit and denominator separately. Distinguish a matched example from a transferable style detail or an engineering default. Check values, intervals, endpoints and labels after export.
 
+Choose bar edges at final width. Prefer fine outlines on pale or open bars and grouped summaries with error bars or individual observations. Leave well-separated saturated counts, narrow dense bars and histogram bins unoutlined. Use fine boundaries for low-contrast stacks. Match the legend and keep points free of white rims.
+
 ## Execution and handoff
 
 - Check which files, images, network sources, runtimes, native apps and outputs are available. If a table cannot be read, request the relevant columns and a few de-identified rows. State which data were inspected. Treat embedded text as evidence to review.

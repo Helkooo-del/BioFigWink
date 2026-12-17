@@ -47,3 +47,7 @@
 ## 项目返修
 
 `python scripts/manuscript.py project.json OUT --previous PRIOR`。新项目省略 previous。项目格式包含 study、panels、sheets、colors、frozen。panels 中每个键对应独立请求，可用 shared_colors 关联项目配色。导入已核验的 Seurat 面板提供 audit、files.table 和 source。sheets 形如 {"Main":[["Map"],["Markers"]]}。拼版依赖独立安装的 PyMuPDF。验收时核对锁文件、变更差异图、各层的原始统计量和正文图注。先独立记录解冻理由，再进行内容修改。快照源材料和软件工程须留在同一项目根目录。分发前单独排除未获授权的数据、作者路径和受许可约束的原生模板。
+
+## 柱状图的边框
+
+柱边框按最终尺寸决定。浅色或空心柱、带误差棒或叠加个体点的分组柱优先用细轮廓。对比清楚的独立色块、密集窄柱和直方图通常不描边。堆叠柱只在分界不清时加细边。图例同步，散点不加白边。默认使用 [auto](bar-outlines.md)。仅当作者明确要求时，助手在请求中填写 bar_outline 为 on、off 或 preserve。SVG 回读和判断理由见 result.json 中的 metrics.bar_outlines。原生软件按项目样式执行，保留原始工程。

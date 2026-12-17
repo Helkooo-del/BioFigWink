@@ -824,7 +824,12 @@ def plan(request, base):
     locked = request.get("colors", {})
     if locked:
         facts["palette_locked"] = True
+    if __package__:
+        from .bar_edges import validate as validate_outline
+    else:
+        from bar_edges import validate as validate_outline
     design = paper_rules.select(k, v, facts)
+    design["bar_outline"] = validate_outline(request.get("bar_outline", "auto"))
     require(not design["conflicts"], str(design["conflicts"]))
     if locked:
         require(

@@ -10,7 +10,7 @@ description: Plan figure briefs and blind comparisons. Design, audit and export 
 新任务先走[第 4 版工作流](references/studio.md)。研究者只说数据、实验设计、科学问题和希望读者看懂的意义。助手负责列映射、机制证据核对、文献参照、软件选择与实际出图。用户无需准备 JSON。
 
 1. 先识别独立单位、配对、剂量或时间角色、分母、缺测和来源。保留用户原句 prompt。助手另用一句自然语言 comparison 归纳要比较的对象、方向和统计量，逐项与原句核对，不输入内部图型键。运行 scripts/studio.py inspect 与 plan。用问题复核候选画法能否直接支持主张，必要时停在有问题的局部。保留最有信息量的一张成稿。
-2. 确认类别后调用[分图规则](references/paper-rules.md)或采用明确的方法默认。检查真正改变的对象、终稿比例和图例可读性。对照组与单剂量处理保留简短名称，浓度放图注。时间或剂量轨迹保留顺序和缺口。
+2. 确认类别后调用[分图规则](references/paper-rules.md)或采用明确的方法默认。检查真正改变的对象、终稿比例和图例可读性。按[柱边框规则](references/bar-outlines.md)判断。柱边框按最终尺寸决定。浅色或空心柱、带误差棒或叠加个体点的分组柱优先用细轮廓。对比清楚的独立色块、密集窄柱和直方图通常不描边。堆叠柱只在分界不清时加细边。图例同步，散点不加白边。对照组与单剂量处理保留简短名称，浓度放图注。时间或剂量轨迹保留顺序和缺口。
 3. 需要原生工程时按[软件接入说明](references/adapter.md)检查可执行文件。MATLAB、Prism、Origin、R/Seurat、PyMOL、FlowKit、Scanpy、Fiji 分开核实。按[实测范围与命令](references/verification.md)选择 Prism 重开、ImageJ 独立复跑、作者改稿比对和投稿包。外部标签层不得宣称已修复原生页。保留可追溯的脚本、工程、数据和 readback。
 4. 图文摘要先按[全文证据与构图](references/ga-review.md)核查对照、研究系统、图注、因果方向与首要发现。先画决定性关系，再添加必要的定位或放大。新研究的符号草图必须经过目视精绘和缩略图复查。
 5. 通过 scripts/manuscript.py 修订多图项目，检查变化和冻结冲突。交付前核对实际 PNG、灰度、可编辑文件、图注与原始数值。审稿人可读的结论由数据支持，自动检查只报告实际完成的项目。

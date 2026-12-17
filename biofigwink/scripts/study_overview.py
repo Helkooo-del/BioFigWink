@@ -87,6 +87,12 @@ def build(project, target, group, gene):
     )
     a.set_title(gene, fontsize=10, fontweight="bold")
     a.tick_params(axis="x", length=0, pad=5)
+    if __package__:
+        from .bar_edges import apply
+    else:
+        from bar_edges import apply
+    fig.canvas.draw()
+    apply(fig)
     fig.savefig(out / "overview.png", dpi=500, facecolor="white")
     fig.savefig(out / "overview.pdf", dpi=450)
     fig.savefig(out / "overview.svg", dpi=450)
