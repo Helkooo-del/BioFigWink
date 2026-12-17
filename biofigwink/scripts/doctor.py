@@ -18,6 +18,7 @@ def adapters():
         "pymol": "pymol",
         "fiji": "ImageJ-win64.exe",
         "imagej": "ij.jar",
+        "bioformats": "bioformats_package.jar",
         "qupath": "QuPath",
     }
     result = {}

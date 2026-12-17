@@ -12,7 +12,8 @@
 
 - `python scripts/prism_native.py EXE TEMPLATE INPUT.tsv pairs "Response (ms)" OUT`。Windows Prism 10.6 的 Spaghetti plot 模板用于完整配对和时间曲线。配对每行两个同单位测量，顺序即方向。占位的前八个模板位置留空以保留全部真实图例。S1 等只标明原表行序。time 模式第一列时间严格递增，其余列为完整序列，最多 20 条。限定非负值。缺测、配对身份和入选个体须在准备原表时复核，不自动填补。
 - columns 模式仅用于研究问题明确要求几何均值和对数尺度 t 区间的两个独立正值组，使用 Geometric mean 模板。每列一个组，可在短列末尾留空，结局写在图注，单位随短组名。普通算术均值和 SD 用常规独立组路径。三个模式均校验模板哈希、重开工程及导出表和 SVG，点或轨迹与源数值偏差上限 0.24 pt。时间示例仅使用各研究前八条完整序列，禁止将这一展示选择当作完整队列推断。
-- `python scripts/imagej_batch.py JVM_DLL IJ_JAR PLANE SPEC.json OUT`。单通道无损平面。SPEC 是 source_bridge 显微图交接 crop.json 的 details 对象。实测 ImageJ 1.54g、Java 8 和 JPype1 1.5.2。独立进程运行两次，每次用源区域检验 TIFF 的位深、形状与每个像素。多维堆栈另行校验序列、通道及光学标定。此路径不调用 Fiji 或 Bio-Formats。
+- `python scripts/imagej_batch.py JVM_DLL IJ_JAR PLANE SPEC.json OUT`。单通道无损平面。SPEC 是 source_bridge 显微图交接 crop.json 的 details 对象。实测 ImageJ 1.54g、Java 8 和 JPype1 1.5.2。独立进程运行两次，每次用源区域检验 TIFF 的位深、形状与每个像素。多维堆栈另行校验序列、通道及光学标定。此路径不调用 Fiji。
+- `python scripts/bioformats_plane.py JVM_DLL JAR PLANE OUT` 使用另行下载的 [Bio-Formats 8.3.0](https://downloads.openmicroscopy.org/bio-formats/8.3.0/artifacts/) bioformats_package.jar，按发布方 SHA256 校验。独立进程两次读取测得的单平面数据后，与 Pillow 解码结果逐像素比较。实测两份 8 位灰度 PNG。无物理标定时保留空值，不绘制比例尺。16 位 TIFF 路径仍需真实数据验证。
 - MATLAB 验证范围、Seurat、FlowKit、Scanpy、PyMOL 和 Origin 见 [软件说明](studio.md)。Origin 在缺少授权应用时仅交接，不标记为原生运行。
 
 ## 稿件和投稿

@@ -92,3 +92,18 @@ class Verified(unittest.TestCase):
         self.assertEqual(data[2][9:], ["3", "4"])
         with self.assertRaises(ValueError):
             prism_native.prepare("pairs", p, 'unsafe"\nClose')
+
+    def test_plane(self):
+        from bioformats_plane import check, digest
+        import numpy as np
+        from PIL import Image
+
+        f = self.p / "raw.png"
+        a = np.arange(12, dtype="uint8").reshape(3, 4)
+        Image.fromarray(a).save(f)
+        meta = dict(sha256=digest(f), height=3, width=4, z=1, c=1, t=1, series=1)
+        self.assertTrue(check(f, meta, a))
+        with self.assertRaises(ValueError):
+            check(f, dict(meta, c=2), a)
+        with self.assertRaises(ValueError):
+            check(f, meta, a + 1)
