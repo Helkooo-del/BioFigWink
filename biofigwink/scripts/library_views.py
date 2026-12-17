@@ -2,6 +2,11 @@
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+if __package__:
+    from . import tick_layout
+else:
+    import tick_layout
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Rectangle
 from PIL import Image
@@ -1125,9 +1130,7 @@ def draw(files, j, w):
                     )
                 if v == "counts":
                     a.set_xticks(range(len(names)), names)
-                    rotate(a)
-                    if decision and max(map(len, names)) >= 13:
-                        a.tick_params(axis="x", labelrotation=90)
+                    tick_layout.set_count_ticks(a)
                     a.set_ylabel("Observations")
     elif k in ("spatial", "coexpression"):
         x, y = col("x"), col("y")

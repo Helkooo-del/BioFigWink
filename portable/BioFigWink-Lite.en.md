@@ -39,3 +39,5 @@ Inspect actual units, pairing, denominators, dose roles and missingness before s
 Keep the user’s question and summarize the estimand, direction, unit and denominator separately. Distinguish a matched example from a transferable style detail or an engineering default. Check values, intervals, endpoints and labels after export.
 
 Choose bar edges at final width. Prefer fine outlines on pale or open bars and grouped summaries with error bars or individual observations. Leave well-separated saturated counts, narrow dense bars and histogram bins unoutlined. Use fine boundaries for low-contrast stacks. Match the legend and keep points free of white rims.
+
+Rotate cell-type count labels 45° up to the right, anchoring each label’s right end at its tick. Reserve space below the axis and between ticks. Never switch to 90° based on character count. Check the exported angle, order, overlap and clipping.

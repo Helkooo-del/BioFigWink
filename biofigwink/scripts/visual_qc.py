@@ -3,6 +3,11 @@ import itertools
 import json
 from pathlib import Path
 import numpy as np
+
+if __package__:
+    from . import tick_layout
+else:
+    import tick_layout
 from PIL import Image
 from matplotlib.colors import to_rgba
 from matplotlib.collections import PathCollection
@@ -113,6 +118,8 @@ def inspect_figure(fig, min_pt=5, min_dpi=300, aligned=(), palette=None):
                 break
             overlap = Bbox.intersection(b, rect)
             if overlap and min(overlap.width, overlap.height) > fig.dpi/144:
+                if tick_layout.separated(a, b, other, rect, renderer):
+                    continue
                 flag("text_collision", labels=[a.get_text(), other.get_text()])
     for index, ax in enumerate(fig.axes):
         if not ax.get_visible():

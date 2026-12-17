@@ -265,6 +265,9 @@ def select(family, view, facts=None):
             "No approved analogy for this exact view. Use reader conventions."
         )
     fitted = _fit(s, *fit)
+    if (family, view) == ("composition", "counts"):
+        fitted["tick_angle"] = 45
+        reasons.append("Anchor category labels at 45 degrees beneath their bars.")
     if facts.get("palette_locked") or facts.get("monochrome"):
         fitted["scheme"] = None
         default["scheme"] = None

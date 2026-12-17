@@ -1,6 +1,11 @@
 """Measure labels at print scale and fingerprint exported plotting primitives."""
 
 import numpy as np
+
+if __package__:
+    from . import tick_layout
+else:
+    import tick_layout
 from matplotlib.collections import PathCollection, LineCollection
 from matplotlib.text import Text
 from hashlib import sha256
@@ -74,6 +79,7 @@ def measure(fig):
             w > 1
             and h > 1
             and w * h > 0.12 * min(b.width * b.height, d.width * d.height)
+            and not tick_layout.separated(a, b, c, d, renderer)
         ):
             hits.append([a.get_text(), c.get_text()])
     return dict(
@@ -210,6 +216,7 @@ def crosscheck(svg, folder, m):
     from pypdf import PdfReader
     from PIL import Image
 
+    tick_layout.check_count_ticks(svg, m)
     ids = {node.get("id") for node in svg.iter()}
     marks = m.get("print", {}).get("marks", {})
     unmatched = [k for k, v in marks.items() if k not in ids and not v["raster"]]

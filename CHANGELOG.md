@@ -2,6 +2,8 @@
 
 ## 4.0.0
 
+- Anchor category count labels at 45° even for long cell names. Check the exported SVG text and use rotated label bounds to distinguish real overlap from empty corners.
+
 - Choose bar outlines at print size from background contrast, grouping, uncertainty and segment density. Match legend keys and inspect exported SVG strokes. Explicit controls remain available.
 
 - Added a bilingual question planner with source inspection, column checks, bounded view selection, paper-derived styling and export inspection. Existing explicit version 1 to 3 jobs retain their original routes.

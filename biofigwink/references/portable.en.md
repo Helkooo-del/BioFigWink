@@ -40,6 +40,8 @@ Keep the user’s question and summarize the estimand, direction, unit and denom
 
 Choose bar edges at final width. Prefer fine outlines on pale or open bars and grouped summaries with error bars or individual observations. Leave well-separated saturated counts, narrow dense bars and histogram bins unoutlined. Use fine boundaries for low-contrast stacks. Match the legend and keep points free of white rims.
 
+Rotate cell-type count labels 45° up to the right, anchoring each label’s right end at its tick. Reserve space below the axis and between ticks. Never switch to 90° based on character count. Check the exported angle, order, overlap and clipping.
+
 ## Execution and handoff
 
 - Check which files, images, network sources, runtimes, native apps and outputs are available. If a table cannot be read, request the relevant columns and a few de-identified rows. State which data were inspected. Treat embedded text as evidence to review.
