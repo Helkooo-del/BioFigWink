@@ -21,7 +21,7 @@ if strcmp(stage,'create')
                 tt=A(1,1)+(idx(1,:)-1+n/2)/s.fs;
                 h=imagesc(ax,tt,fr,z); axis(ax,'xy');axis(ax,'tight');
                 colormap(ax,parula(256)); cb=colorbar(ax);
-                cb.Label.String=s.power; cb.Label.Interpreter='none';
+                cb.Title.String=s.power; cb.Title.Interpreter='none'; cb.Title.FontSize=8;
             else
                 h=plot(ax,fr,mean(z,2),'LineWidth',1.25);
             end
@@ -45,10 +45,17 @@ if strcmp(stage,'create')
         end
     end
     if size(A,2)>2
-        legend(ax,'show','Interpreter','none','Box','off','Location','best');
+        legend(ax,'show','Interpreter','none','Box','off','Location','northoutside','Orientation','horizontal');
     end
     xlabel(ax,s.xlabel,'Interpreter','none');ylabel(ax,s.ylabel,'Interpreter','none');
     set(ax,'TickDir','out','FontName','Arial','FontSize',9,'Box','off','XColor','k','YColor','k');
+    if isfield(s,'event_times')
+        for j=1:numel(s.event_times)
+            e=xline(ax,s.event_times(j),'--','Color',[.22 .22 .22],'LineWidth',.8);
+            e.Tag=sprintf('bfwEvent%d',j);
+            e.HandleVisibility='off';
+        end
+    end
     ax.Tag='bfwAxes';
     drawnow;savefig(f,'figure.fig');close(f);
 elseif strcmp(stage,'check')
@@ -56,9 +63,19 @@ elseif strcmp(stage,'check')
     ax=findobj(f,'Tag','bfwAxes');assert(isscalar(ax));
     assert(strcmp(ax.XLabel.String,s.xlabel)&&strcmp(ax.YLabel.String,s.ylabel));
     assert(strcmp(ax.XDir,'normal')&&strcmp(ax.YDir,'normal'));
+    if isfield(s,'event_times')
+        for j=1:numel(s.event_times)
+            e=findall(ax,'Tag',sprintf('bfwEvent%d',j));
+            assert(isscalar(e)&&abs(e.Value-s.event_times(j))<1e-10&&strcmp(e.Visible,'on'));
+        end
+    end
+    if numel(s.names)>1
+        lg=findobj(f,'Type','legend');
+        assert(isequal(string(lg.String(:)),string(s.names(:))));
+    end
     for k=1:numel(s.names)
         h=findobj(ax,'Tag',s.names{k});assert(isscalar(h));
-        assert(strcmp(h.Visible,'on')); if ~strcmp(m,'timefrequency'), assert(strcmp(h.DisplayName,s.names{k})); else, cb=findobj(f,'Type','ColorBar');assert(strcmp(cb.Label.String,s.power));end
+        assert(strcmp(h.Visible,'on')); if ~strcmp(m,'timefrequency'), assert(strcmp(h.DisplayName,s.names{k})); else, cb=findobj(f,'Type','ColorBar');assert(strcmp(cb.Title.String,s.power));end
         if strcmp(m,'timefrequency')
             writematrix(h.CData,'power.csv');
             writematrix([h.XData(1) h.XData(end) h.YData(1) h.YData(end) ax.CLim],'extent.csv');
