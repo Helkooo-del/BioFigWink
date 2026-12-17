@@ -17,6 +17,7 @@ def adapters():
         "seurat": "Rscript",
         "pymol": "pymol",
         "fiji": "ImageJ-win64.exe",
+        "imagej": "ij.jar",
         "qupath": "QuPath",
     }
     result = {}
@@ -26,6 +27,7 @@ def adapters():
             candidate = {
                 "prism": "D:/Prism10/prism_EN_10.exe",
                 "pymol": "D:/PYMOL/python.exe",
+                "imagej": "D:/ij154-win-java8/ImageJ/ij.jar",
             }.get(k)
             if candidate and Path(candidate).is_file():
                 hit = candidate
@@ -51,6 +53,7 @@ def adapters():
         "PyMuPDF",
         "originpro",
         "matlabengine",
+        "jpype1",
     ):
         try:
             result[pkg] = dict(version=metadata.version(pkg), status="package present")

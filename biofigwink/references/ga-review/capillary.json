@@ -1,0 +1,59 @@
+{
+  "id": "capillary",
+  "pmc": "8432967",
+  "doi": "10.1016/j.cmet.2021.07.015",
+  "claim": "Endothelial ATF4 supports vessel growth in running mice",
+  "question": "How does endothelial Atf4 loss change the exercise response in oxidative muscle?",
+  "methods": "After single-cell profiling and regional mapping, the authors tested endothelial Atf4 deletion in mice. IB4-positive area and EdU-positive ERG-positive cells were compared in oxidative and glycolytic quadriceps after 14 days of running versus sedentary housing.",
+  "scope": "Mouse oxidative quadriceps. Vessel patterns are qualitative schematics. The tissue comparison uses matched regions at one scale.",
+  "omit": "Figures 1–4 nominate endothelial populations and test metabolism in distinct assays. Omit molecular intermediates and RNA velocity. Neither exercise performance nor human benefit is the endpoint.",
+  "source_sha256": "23de756101d8a1603813562799b8da93936914904d97137de8d15f33550f9725",
+  "nodes": [
+    {
+      "id": "running",
+      "mark": "runner",
+      "label": "14 days of running",
+      "figure": "fig5",
+      "anchor": "14 days voluntary running",
+      "control": "Sedentary mice and glycolytic regions.",
+      "finding": "Figure 5C–D and 5I. Vascular area and endothelial proliferation preferentially increased in oxidative regions.",
+      "system": "Mouse quadriceps in vivo"
+    },
+    {
+      "id": "normal",
+      "mark": "muscle-dense",
+      "label": "Wild type",
+      "figure": "fig6",
+      "anchor": "IB4 vascular staining",
+      "control": "Sedentary wild-type littermates.",
+      "finding": "Figure 6G–I. Exercise increased vascular density in oxidative muscle.",
+      "system": "Mouse quadriceps in vivo"
+    },
+    {
+      "id": "loss",
+      "mark": "muscle-sparse",
+      "label": "Endothelial Atf4 loss",
+      "figure": "fig6",
+      "anchor": "Deletion of Atf4 in ECs",
+      "control": "Sedentary mice of both genotypes and exercised wild-type littermates.",
+      "finding": "Figure 6G–I. The exercise-associated vascular expansion was impaired after endothelial Atf4 deletion. Baseline density was similar.",
+      "system": "Mouse quadriceps in vivo"
+    }
+  ],
+  "links": [
+    {
+      "start": "running",
+      "end": "normal",
+      "kind": "detail",
+      "label": "Oxidative muscle",
+      "basis": "normal"
+    },
+    {
+      "start": "normal",
+      "end": "loss",
+      "kind": "comparison",
+      "label": "Reduced expansion",
+      "basis": "loss"
+    }
+  ]
+}

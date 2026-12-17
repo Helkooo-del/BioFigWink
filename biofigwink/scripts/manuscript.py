@@ -2,7 +2,11 @@
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import argparse, hashlib, json, shutil, re
+import argparse
+import hashlib
+import json
+import shutil
+import re
 
 if __package__:
     from .studio import local, save, sha, require, run_request
@@ -271,6 +275,11 @@ def build(config, target, previous=None):
                 removed=sorted(prior["ids"].keys() - panels.keys()),
             ),
         )
+        if __package__:
+            from .revision import dependencies
+        else:
+            from revision import dependencies
+        dependencies(stage, spec, read(stage / "changes.json"))
         save(
             stage / "lock.json",
             dict(

@@ -3,9 +3,9 @@
 ## 4.0.0
 
 - Added a bilingual question planner with source inspection, column checks, bounded view selection, paper-derived styling and export inspection. Existing explicit version 1 to 3 jobs retain their original routes.
-- Added MATLAB batch round trips on Linux, Seurat marker and embedding checks, PyMOL session checks, FlowKit replay and Scanpy extraction. Prism template problems stay visible. An audited label layer is available separately. Origin and Fiji handoffs require local application verification.
-- Added dependency-aware revisions, immutable snapshots, cross-software paper composition, journal-specific review prompts and six evidence-linked graphical abstract cases.
-- The initial development set selected an allowed family and view on 42 of 100 requests. The revised version reproduced all 100 targets and stopped all 50 invalid inputs on that same set. The 90% first-pass target on unseen requests is outstanding. No claim of user preference or overall journal compliance.
+- Added MATLAB batch round trips on Linux, Seurat marker and embedding checks, PyMOL session checks, FlowKit replay and Scanpy extraction. Prism 10.6 reopened six projects across three narrowly scoped designs. ImageJ 1.54g reproduced two single-plane crops exactly. Origin and Fiji handoffs require local application verification.
+- Added dependency-aware revisions, immutable snapshots, cross-software paper composition, journal-specific review prompts and eight evidence-linked graphical abstract cases.
+- The initial development set selected an allowed family and view on 42 of 100 requests. The revised version reproduced all 100 targets and stopped all 50 invalid inputs on that same set. A later frozen set of 100 new questions on reused studies yielded 96 allowed choices with host interpretation and 48 from the original sentences alone. Two additional layout alerts left 94 automatic passes. See the verification guide for earlier failures and limits. No claim of user preference or overall journal compliance.
 
 ## 3.0.0
 

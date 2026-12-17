@@ -1126,6 +1126,8 @@ def draw(files, j, w):
                 if v == "counts":
                     a.set_xticks(range(len(names)), names)
                     rotate(a)
+                    if decision and max(map(len, names)) >= 13:
+                        a.tick_params(axis="x", labelrotation=90)
                     a.set_ylabel("Observations")
     elif k in ("spatial", "coexpression"):
         x, y = col("x"), col("y")
@@ -1810,11 +1812,21 @@ def draw(files, j, w):
                 p.axis("off")
                 p.set_aspect("equal")
                 if v == "ends":
+                    order = np.argsort([xy[0, 0], xy[-1, 0]])
                     for t, txt in [(0, "First"), (-1, "Last")]:
                         p.annotate(
                             txt + " " + str(ids[t]),
                             xy[t],
-                            xytext=(0.1, 0.93 if t == 0 else 0.05),
+                            xytext=(
+                                (-0.06 if order[0] == abs(t) else 1.06),
+                                np.clip(
+                                    (xy[t, 1] - p.get_ylim()[0]) / np.ptp(p.get_ylim()),
+                                    0.06,
+                                    0.94,
+                                ),
+                            ),
+                            ha="right" if order[0] == abs(t) else "left",
+                            va="center",
                             textcoords="axes fraction",
                             arrowprops={"arrowstyle": "-", "lw": 0.7},
                         )
@@ -2037,9 +2049,14 @@ def draw(files, j, w):
                     applied.append([i, "stroke", n, stroke.get_linewidth()])
             for n, art in enumerate(list(ax.collections) + list(ax.images)):
                 from matplotlib.collections import LineCollection
-                if isinstance(art, LineCollection) and (k,v) in (("backbone","trace"),("backbone","ends"),("similarity","tree")):
+
+                if isinstance(art, LineCollection) and (k, v) in (
+                    ("backbone", "trace"),
+                    ("backbone", "ends"),
+                    ("similarity", "tree"),
+                ):
                     art.set_linewidth(style["line_width_pt"])
-                    applied.append([i,"collection stroke",n,style["line_width_pt"]])
+                    applied.append([i, "collection stroke", n, style["line_width_pt"]])
                 if (
                     style.get("cmap")
                     and art.get_array() is not None
@@ -2068,7 +2085,16 @@ def draw(files, j, w):
                         "paired",
                         "change",
                         "standard",
-                        "kinetics", "ma","multiplicity","volcano","pca","coexpression","geometry","response","variability","parent",
+                        "kinetics",
+                        "ma",
+                        "multiplicity",
+                        "volcano",
+                        "pca",
+                        "coexpression",
+                        "geometry",
+                        "response",
+                        "variability",
+                        "parent",
                     )
                 ):
                     size = style["point_area_pt2"]
@@ -2077,7 +2103,12 @@ def draw(files, j, w):
                     art.set_sizes([size])
                     art.set_edgecolor("none")
                     applied.append([i, "points", n, float(art.get_sizes()[0])])
-            if style.get("tick_angle") and k in ("cluster", "similarity", "markers","intersection"):
+            if style.get("tick_angle") and k in (
+                "cluster",
+                "similarity",
+                "markers",
+                "intersection",
+            ):
                 rotate(ax)
         meta["basis"] = {
             "type": decision["basis"],

@@ -18,6 +18,8 @@
 
 把数据、实验设计和你想回答的问题交给 AI。BioFigWink 帮助它选择图型、核对实验单位，并按论文栏宽交付 PNG、SVG、PDF 和图注。
 
+[实测范围、评测结果和可复用命令](biofigwink/references/verification.md)
+
 **4.0.0**　[选图、原生工具与项目返修](biofigwink/references/studio.md)　[全文到图文摘要](biofigwink/references/ga-review.md)　[MATLAB 示例](examples/native/README.md)
 
 **同一批肾脏细胞核，怎样同时看清细胞类型、基因定位和标志物特异性？**
@@ -86,7 +88,7 @@ Copy-Item -Recurse biofigwink "$HOME/.codex/skills/"
 
 同一批配对样本可以看原始水平，也可以看每个对象的变化量。对纵向数据，先确认时间间隔、实验单位与缺测，再决定展示个体轨迹、组均值或观测矩阵。[图型库](biofigwink/references/view-index.json)记录每个方案的输入条件和适用问题。153 个方案各用两份不同输入在本机运行，共 306 例。
 
-[文献索引](biofigwink/references/atlas.md)收录 26 种期刊的 1,000 篇论文和 1,100 张整图的[分图阅读记录](biofigwink/references/readings.json)。其中 14 条已关联到具体绘图规则，1,044 条用于设计对照，42 条保留待核。公开库仅提供归纳和索引。
+[文献索引](biofigwink/references/atlas.md)覆盖 26 种期刊的 1,000 篇论文。1,100 份整图记录中，151 份关联到可执行的[分图规则](biofigwink/references/paper-rules.md)，598 份限作比较，280 份排除，71 份证据不足。153 种画法中，50 种有同型分图依据，95 种只借鉴指定视觉属性，8 种采用工程默认。
 
 ## 从一张图到整篇论文
 
@@ -95,7 +97,7 @@ Copy-Item -Recurse biofigwink "$HOME/.codex/skills/"
 这组图把同一项研究的原始条带、R 绘制的表达曲线和表型统计放到一起。调整配套图的宽度后，主图和冻结的补充图保持不变。[Brunner 等的原始数据](https://doi.org/10.5281/zenodo.20787133)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[配套图与补充图](examples/v3/README.md#companion-figure)
 
 - [跨工具组图与改稿](biofigwink/references/release.md)支持带嵌入字体的 PDF、静态 SVG 及原始图像。跨工具拼版需另装 PyMuPDF。
-- [Prism](biofigwink/references/prism.md) 可复核导回数值、轴名和模板残留。v3 实测中四对数据回读正确，图页因残留旧标签被拦截。
+- [Prism 10.6](biofigwink/references/verification.md) 重开了 6 份工程，分别核对完整配对、独立正值组几何均值和完整时间序列。
 - [Origin](biofigwink/references/alpha2.md#origin) 已核对两份交接表的 62 个均值。原生执行需要有授权的 Origin 安装，本次未实测原生工程。
 
 ## 验证与适用范围

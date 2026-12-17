@@ -18,6 +18,8 @@
 
 Give your AI assistant the data, the experimental design and the question your figure should answer. BioFigWink helps it choose a view, check the units of observation and export PNG, SVG and PDF files with a caption at manuscript size.
 
+[Verified workflows, measurement limits and evaluation](biofigwink/references/verification.md)
+
 **4.0.0**　[Studio and revision guide](biofigwink/references/studio.md)　[Adapters](biofigwink/references/adapter.md)　[Graphical abstracts](biofigwink/references/ga-review.md)　[MATLAB example](examples/native/README.md)
 
 **Which kidney cell types express these four genes?**
@@ -86,7 +88,7 @@ Restart Codex if needed. Try this with the [included table](examples/geo/GSE5277
 
 Paired measurements can show the original levels or the change for each unit. For longitudinal data, check the observation times, experimental units and missing visits before choosing individual paths, group means or an availability matrix. The [view index](biofigwink/references/view-index.json) lists each question and the data it requires. All 153 views ran locally with two different inputs each, for 306 renders.
 
-The [literature index](biofigwink/references/atlas.md) spans 1,000 papers in 26 journals. Of the [1,100 figure readings](biofigwink/references/readings.json), 14 have explicit links to rendering rules, 1,044 serve as design comparisons and 42 await clarification. The public index includes observations and source identifiers only.
+The [literature index](biofigwink/references/atlas.md) spans 1,000 papers in 26 journals. Of 1,100 records, 151 contribute [visual rules](biofigwink/references/paper-rules.md), 598 are comparisons, 280 were excluded and 71 have insufficient evidence. Among 153 views, 50 have same-view precedents, 95 use limited visual analogies and 8 retain engineering defaults.
 
 ## From one figure to a manuscript
 
@@ -95,7 +97,7 @@ The [literature index](biofigwink/references/atlas.md) spans 1,000 papers in 26 
 The blot strips, R plots and phenotype measurements come from one study. Resizing the companion figure left the main figure and the frozen supplement unchanged. [Brunner et al.](https://doi.org/10.5281/zenodo.20787133) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Companion and supplement](examples/v3/README.md#companion-figure)
 
 - [Panel assembly and revision](biofigwink/references/release.md) supports PDFs with embedded fonts, standalone static SVGs and raster images. Imported plate assembly requires a separate PyMuPDF installation.
-- [Prism](biofigwink/references/prism.md) checks table values, axis labels and template leftovers. In the v3 test, four pairs matched but stale graph labels triggered a hold.
+- [Prism 10.6](biofigwink/references/verification.md) reopened six projects across paired measurements, geometric means of two independent positive groups and complete longitudinal series.
 - [Origin](biofigwink/references/alpha2.md#origin) handoff checks covered 62 means in two worksheets. Native project execution requires a licensed installation and was not tested for this release.
 
 ## Checks and limits

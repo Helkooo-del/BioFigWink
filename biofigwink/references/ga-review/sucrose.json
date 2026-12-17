@@ -1,0 +1,59 @@
+{
+  "id": "sucrose",
+  "pmc": "7156915",
+  "doi": "10.1016/j.cmet.2020.02.016",
+  "claim": "Water restores lifespan despite excess fat",
+  "question": "Does access to water reverse both shortened lifespan and adiposity in flies fed a high-sucrose diet?",
+  "methods": "Adult wild-type females received 5% or 20% sucrose with or without a separate agar water source. Survival was followed over time. Confocal lipid staining and whole-body triglyceride assays were performed on day 28. A pooled sample of four flies was one biochemical replicate.",
+  "scope": "Adult female flies on 20% sucrose. Parallel endpoints from separate assays. The 5% group provides a survival reference and a comparison for adiposity.",
+  "omit": "Figures 3–6 investigate additional physiological responses and purines. Omit them to isolate the dissociation. The human cohort in Figure 7 cannot establish a lifespan effect. Do not infer that adiposity never affects survival.",
+  "source_sha256": "779a020a719f19e4ae6860b668507bd240bb3fe08106dfe0d118b1f8d4a5f5e9",
+  "nodes": [
+    {
+      "id": "diet",
+      "mark": "hydrated-fly",
+      "label": "High-sugar diet with extra water",
+      "figure": "fig1",
+      "anchor": "agar-filled tips",
+      "control": "Both sucrose concentrations without extra water and 5% with water.",
+      "finding": "Figure 1A and 1E. Water was available separately, without diluting the diet.",
+      "system": "Adult female Drosophila"
+    },
+    {
+      "id": "survival",
+      "mark": "lifespan",
+      "label": "Lifespan restored",
+      "figure": "fig1",
+      "anchor": "Lifespan of WT females",
+      "control": "20% without added water and 5% with or without water.",
+      "finding": "Figure 1E. Water restored lifespan on 20% sucrose to control levels.",
+      "system": "Adult female Drosophila"
+    },
+    {
+      "id": "lipids",
+      "mark": "fat-body",
+      "label": "Fat stores stay high",
+      "figure": "fig2",
+      "anchor": "Whole body TAG levels",
+      "control": "5% sucrose with matched water availability and 20% without extra water.",
+      "finding": "Figure 2A–B. Fat-body lipid staining and whole-body triglycerides remained elevated despite added water.",
+      "system": "Adult female Drosophila"
+    }
+  ],
+  "links": [
+    {
+      "start": "diet",
+      "end": "survival",
+      "kind": "intervention",
+      "label": "Life course",
+      "basis": "survival"
+    },
+    {
+      "start": "diet",
+      "end": "lipids",
+      "kind": "intervention",
+      "label": "Day 28",
+      "basis": "lipids"
+    }
+  ]
+}

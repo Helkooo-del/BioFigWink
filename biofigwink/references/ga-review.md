@@ -18,7 +18,7 @@ Start from the paper, the biological question and the intended audience. Create 
 - **Sequence** keeps events in experimental order. Label the substance for a transfer or the manipulation for an intervention. Adjacent steps alone support chronology.
 - **Branches** retain the common starting material and separate readouts. Keep parallel endpoints separate even if they vary together. A loss and its reversal belong on the same experimental branch.
 
-## Inspect six full-paper cases
+## Inspect eight full-paper cases
 
 Each [case record](ga-review/) contains a question, methods, scope, exclusions, figure anchors and a directed evidence map. The images are original illustrations. The first two adapt earlier project artwork. All are schematics. The illustrations use no extracted bands, trajectories or microscopy pixels.
 
@@ -29,21 +29,27 @@ Each [case record](ga-review/) contains a question, methods, scope, exclusions, 
 - [Autophagic recruitment](ga-review/p62.svg) and [source](https://doi.org/10.1016/j.molcel.2023.09.004). Figures 1, 2 and 7 identify sites and enzymes. Figures 5 and 6 distinguish cellular recruitment from a reconstituted assay. Align the membranes, compare wild type with the C289,290S mutant and describe relative recruitment. Distances are schematic.
 - [Auxin response](ga-review/auxin.svg) and [source](https://doi.org/10.1016/j.cell.2023.11.021). Figures 2 and 4 narrow a multispecies survey to candidate kinases. Figure 7 tests movement and complementation. Show the Arabidopsis root experiment only. Arrows indicate the additional response to auxin over mock. Basal movement may persist in the mutant.
 
+Two additional studies use the same layout engine as new papers. They have editable biological objects and no fixed illustration.
+
+- [Hydration and lifespan](ga-review/sucrose.json) from [van Dam et al.](https://doi.org/10.1016/j.cmet.2020.02.016). Figure 1E shows restoration to the reference lifespan with extra water. Figure 2A–B shows persistent lipid accumulation at day 28. Split the branches at the treatment. Connecting the two readouts would suggest an unsupported chain. The fly, hourglass and fat body are qualitative symbols.
+- [Muscle angiogenesis](ga-review/capillary.json) from [Fan et al.](https://doi.org/10.1016/j.cmet.2021.07.015). Figure 5 localizes the exercise response to oxidative muscle. Figure 6G–I compares endothelial Atf4 loss with wild type and sedentary baselines. Magnify the muscle, align the two regions, and change only schematic capillary density. No vessel count is encoded.
+
 ## Reproduce or adapt
 
 Run inside the skill folder.
 
 ~~~bash
 python scripts/ga_review.py list
+python scripts/ga_review.py audit local-jats-folder
 python scripts/ga_review.py find "synapse" --pattern comparison
 python scripts/ga_review.py examples output --width-mm 178
 python scripts/ga_review.py check references/ga-review/sleep.json --xml article.xml
 python scripts/ga_review.py render my-story.json output --xml article.xml
 ~~~
 
-Use an unoccupied output folder. The four selected corpus papers use JATS XML. The plasma case uses a PMC BioC JSON document, the retinal case JATS. Include the exact source snapshot when checking a recorded checksum. With no article, only the graph and artwork binding can be checked. With an article, the script verifies identity, optional byte digest and a caption phrase for each node. Biological interpretation, the control choice and the direction of change remain author review items.
+Use an unoccupied output folder. The six selected corpus papers use JATS XML. The plasma case uses a PMC BioC JSON document, the retinal case JATS. Include the exact source snapshot when checking a recorded checksum. With no article, only the graph and artwork binding can be checked. With an article, the script verifies identity, optional byte digest and a caption phrase for each node. Biological interpretation, the control choice and the direction of change remain author review items.
 
-Copy one case JSON to create an internal story. Assign a unique ID, supply the new paper and recompute the SHA-256 digest from its bytes. Numeric PMC and DOI anchors are required for this published-paper workflow. Use the regular [overview process](overview-design.md) for unpublished work. Order nodes from earliest evidence to latest. A node records one figure ID, a short contiguous caption anchor, system, finding, control, concise display label and one available mark. Choose from mouse, runner, tube, liver, brain, eye, retina, worm, neuron, synapse, droplet, enzyme, plant and cell. Commission a specific vector object when none fits.
+Copy one case JSON to create an internal story. Assign a unique ID, supply the new paper and recompute the SHA-256 digest from its bytes. Numeric PMC and DOI anchors are required for this published-paper workflow. Use the regular [overview process](overview-design.md) for unpublished work. Order nodes from earliest evidence to latest. A node records one figure ID, a short contiguous caption anchor, system, finding, control, concise display label and one available mark. Choose from mouse, runner, tube, liver, brain, eye, retina, worm, neuron, synapse, droplet, enzyme, plant, cell, fly, hydrated-fly, water, fat-body, lifespan, muscle-dense and muscle-sparse. Commission a specific vector object when none fits.
 
 Each link has start, end, kind, display label and basis. Basis is the supporting endpoint ID. Use comparison, detail, association, transfer, sequence, intervention, rescue or causal. A rescue requires an earlier controlled disruption in the same system. A causal link also requires mechanism and perturbation fields. Keep them out of the narrative if the paper cannot establish them. Avoid causal links from a screen, co-occurrence, expression change or predicted interaction alone.
 
@@ -53,4 +59,12 @@ SVG, the story and the review JSON use the Python standard library. Installing r
 
 [The index](ga-review/index.csv) extends the [269 original image records](overview-index.csv) by PMC and DOI. Each source was programmatically checked for article identity, title, graphical abstract link, image hash and dimensions, main text, methods section and a caption with an in-text cross-reference. The candidate figure anchor ranks shared terms from the title, abstract, caption and referencing paragraphs. XML hashes identify the actual full-text snapshots. A match is a retrieval aid.
 
-A visual pass over 269 thumbnails recorded focal objects, a suggested reading path and one primary composition per image. Counts were 87 comparisons, 68 sequences, 48 branches, 45 details and 21 single scenes. These are interpretive choices for reuse. The earlier layout index describes spatial arrangement and can classify the same image differently. The four rows marked case have full study-specific evidence records. The other 265 rows remain screen-level visual references with unresolved arrow semantics. Never import a molecular relationship from one of those rows. Resolve it against the source or leave it out. Two additional non-Cell Press studies are separate from the 269. Local source XML, article text and original publisher images are excluded from the distribution.
+A visual pass over 269 thumbnails recorded focal objects, a suggested reading path and one primary composition per image. Counts were 87 comparisons, 68 sequences, 48 branches, 45 details and 21 single scenes. These are interpretive choices for reuse. The earlier layout index describes spatial arrangement and can classify the same image differently. Four rows marked case and two marked scene have study-specific evidence records. The other 263 rows remain screen-level visual references with unresolved arrow semantics. Never import a molecular relationship from one of those rows. Resolve it against the source or leave it out. Two additional non-Cell Press studies are separate from the 269. Local source XML, article text and original publisher images are excluded from the distribution.
+
+## Decide what to draw
+
+For each indexed article, [caption cues](ga-review/checks.json) retain exact words from its candidate panel. The optional referring paragraph and methods words belong to the same lexical category. Other panel IDs suggest further reading. An empty field indicates no detected match. The audit command needs the original numeric PMC filenames with an XML extension. It verifies article hashes, panel IDs, citation links and literal anchors. Neither a word match nor an indexed pattern establishes direction.
+
+Use the verification prompts returned by find to check controls, assay, timing and spatial scale in the new paper. For instance, a genotype cue calls for the correct tissue and baseline. A modeled complex calls for distinguishing predicted and resolved structure. Select the layout from the verified relationships. Multiple endpoints branch before any detail enlargement. Single paths prioritize local detail, aligned comparisons, a two-object scene, then a sequence. Related PMCs in the review file are visual references only.
+
+The draft checks reserved artwork, label, leader and connector regions, records their coordinates and rejects labels below a 5 pt engineering floor. Verify the target journal size separately. Arial metrics use Pillow when available. Otherwise check the approximate advances against the actual font in the exported proof. Recheck every custom object at final size and at 360 px.

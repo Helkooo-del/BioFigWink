@@ -144,7 +144,7 @@ pmc,doi,centre,read,pattern,anchor,shared_terms,xml_sha256,review
 6958528,10.1016/j.ccell.2019.12.003,resistant states and inhibition,horizontal,sequence,fig4,myosin melanoma rock-myosin melanomas,0f0bbe2d1ce8d66b3287c12b79f8021db2d9f2cfc45a4f4921f37ce3f4af63a0,screen
 7008247,10.1016/j.ccell.2019.12.012,redox state and tumour phase,vertical,comparison,fig2,tigar pancreatic invasion pdac,971460d44bada4f9eb930998a40f9adc2613546e8dec60dae98b93ea3fa73abd,screen
 7026712,10.1016/j.immuni.2019.12.002,tissue precursors and chromatin,horizontal,sequence,fig7,batf precursors treg nfil3,da95ba7fc97f4194a9a29dcfac93826d51be824e7c6cefb466108610c2967469,screen
-7156915,10.1016/j.cmet.2020.02.016,diet and hydration outcomes,vertical,branches,fig1,drosophila survival dehydration high-sugar,779a020a719f19e4ae6860b668507bd240bb3fe08106dfe0d118b1f8d4a5f5e9,screen
+7156915,10.1016/j.cmet.2020.02.016,diet and hydration outcomes,vertical,branches,fig1,drosophila survival dehydration high-sugar,779a020a719f19e4ae6860b668507bd240bb3fe08106dfe0d118b1f8d4a5f5e9,scene
 7156916,10.1016/j.cmet.2020.03.003,gut metabolites and spleen,horizontal,sequence,fig2,arthritis regulatory breg bregs,38b3e1da31bca27706aa9306602540fcb80e3399776f941cc09842b8587fc5b7,screen
 7156918,10.1016/j.immuni.2020.03.011,omentum and neutrophils,vertical,detail,fig5,peritoneal clusters neutrophil capture,c00de54d02918541eeb2b9b0a6de292d59fa6c40f1633ef4af39a6ff1a042dd1,screen
 7217133,10.1016/j.cmet.2020.04.015,age and autophagy,spatial,comparison,fig6,metformin autophagy mitochondrial il-17a,42443c5bb5d00189e75951e652331a342483698196ac3d31b695cfc0d3043c69,screen
@@ -212,7 +212,7 @@ pmc,doi,centre,read,pattern,anchor,shared_terms,xml_sha256,review
 8382303,10.1016/j.molcel.2021.06.017,extracellular secretion states,horizontal,comparison,fig7,secretion extracellular grasp55 mtorc1,413e28d935bc0316636b1ff4c0369aa3ac8800098792d110d2d553aec1e60177,screen
 8403986,10.1016/j.molcel.2021.07.013,substrate capture and turnover,spatial,scene,fig7,apc reconstitution β-catenin ubiquitylation,c6f66b7c3ddd0a39469351c5c2f402a066654fcdca23c7ea3132d6619c28b519,screen
 8428331,10.1016/j.molcel.2021.06.020,chromatin and nuclear effects,vertical,branches,fig7,bap1 h2ak119ub1 repression polycomb,3c8fd3de107e86c656a79b358cdcd1b9a7c8ce9d19f1b45b8a79ee4d3abb3898,screen
-8432967,10.1016/j.cmet.2021.07.015,running and muscle vessels,horizontal,detail,fig4,angiogenesis atf3 metabolically red,23de756101d8a1603813562799b8da93936914904d97137de8d15f33550f9725,screen
+8432967,10.1016/j.cmet.2021.07.015,running and muscle vessels,horizontal,detail,fig4,angiogenesis atf3 metabolically red,23de756101d8a1603813562799b8da93936914904d97137de8d15f33550f9725,scene
 8432968,10.1016/j.cmet.2021.07.008,hypothalamus and mitochondria,horizontal,detail,fig6,lipolysis ca2 pomc mitochondrial,bcdbc811a119cd727631c5d8941f073c64b21f28de98b0b532efb9c2c16d60cc,screen
 8443273,10.1016/j.ccell.2021.07.003,protein turnover and survival,vertical,comparison,fig1,ewing ews fli trim8,82c8a7e85b5be92e76b950707b67434ac697c178ffb97850e3a59d511f5f2f47,screen
 8443274,10.1016/j.ccell.2021.06.017,screen and fibroblast groups,vertical,sequence,fig4,pancreatic cd105 cd105neg cd105pos,f643bb423648cd8633d0da571cc960cceb61c42fe5d0bf52f0c0a377f48a9d3e,screen

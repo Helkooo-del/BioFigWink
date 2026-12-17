@@ -302,13 +302,24 @@ def build(config, target):
             try:
                 fig, m = draw(files, j, j["width_mm"])
                 if "_v4" in j:
-                    if __package__:from .printproof import proof
-                    else:from printproof import proof
-                    m["print"]=proof(fig,j)
+                    if __package__:
+                        from .printproof import proof
+                    else:
+                        from printproof import proof
+                    m["print"] = proof(fig, j)
                 fig.canvas.draw()
                 size = fig.get_size_inches() * 25.4
                 if fig.get_layout_engine():
                     fig.set_layout_engine("none")
+                if "_v4" in j and (
+                    j["family"] == "column"
+                    or (j["family"], j["view"]) == ("paired", "slope")
+                ):
+                    ax = fig.axes[0]
+                    m["print"]["axis_y_pt"] = [
+                        float((fig.bbox.height - y) * 72 / fig.dpi)
+                        for y in ax.transData.transform([[0, 0], [0, 1]])[:, 1]
+                    ]
                 qc = publication.export_figure(
                     fig,
                     folder / "figure",

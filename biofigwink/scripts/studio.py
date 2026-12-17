@@ -1,14 +1,21 @@
 """BioFigWink v4. Infer intent within the capabilities of the actual source."""
 
 from pathlib import Path
-import argparse, hashlib, json, re, tempfile, shutil
+import argparse
+import hashlib
+import json
+import re
+import tempfile
+import shutil
 import numpy as np
 import pandas as pd
 
 if __package__:
     from . import library_views as views, paper_rules, plates
 else:
-    import library_views as views, paper_rules, plates
+    import library_views as views
+    import paper_rules
+    import plates
 
 
 def require(ok, message):
@@ -139,6 +146,8 @@ def intent(q, files, o, d):
             ("位点|邻域|附近|周围|邻居|邻近|指定|中心残基|site|neighbo", "residue"),
         )
     if "events" in files:
+        if has("双通道|两个通道|joint.*marginal|共同出现"):
+            return "cytometry"
         return pick(
             "cytometry",
             (
@@ -185,6 +194,8 @@ def intent(q, files, o, d):
             ("表达|基因|信号|阳性|检出|expression|transcript|feature", "feature"),
         )
     if {"pvalue", "padj", "log2FoldChange"} <= cols:
+        if has("双阈值|效应阈值|effect cutoff"):
+            return "volcano"
         return pick(
             "volcano",
             (
@@ -210,7 +221,7 @@ def intent(q, files, o, d):
             ("随访|观察期|跟踪|退出|删失时间|follow.up|observation length", "followup"),
         )
     if {"score", "y", "group"} <= cols:
-        if has("四种组合|阳性门槛|分类错误"):
+        if has("四种组合|阳性门槛|分类错误|分类结果.*分数分布|按实际类别"):
             return "classification"
         return pick(
             "roc",
@@ -261,7 +272,9 @@ def intent(q, files, o, d):
     ):
         return "standard"
     if o.get("id") and o.get("x"):
-        if d[o["id"]].is_unique and has("变化.*平均|平均.*变化量|增减量.*关系|相对.*起始值|基线.*(增加量|减少量|增量)"):
+        if d[o["id"]].is_unique and has(
+            "变化.*平均|平均.*变化量|增减量.*关系|相对.*起始值|基线.*(增加量|减少量|增量)"
+        ):
             return "change"
         if (
             not o.get("unit")
@@ -295,6 +308,8 @@ def intent(q, files, o, d):
             return "paired"
         return "trajectory"
     if o.get("group"):
+        if o.get("x") and o.get("y") and has("条件中位|conditional median"):
+            return "association"
         if has("中位.*(极差|最小|最大)"):
             return "column"
         if has("分布.*峰|核密度|多峰"):
@@ -381,7 +396,11 @@ def choose(k, q, o, n):
             "两个|两种|两基因|并排|two|both",
             "共现|同时阳性|coincident",
         ],
-        "markers": ["", "特异|specific", "只.*检出|仅.*阳性|能检测到.*占多少|detection only"],
+        "markers": [
+            "",
+            "特异|specific",
+            "只.*检出|仅.*阳性|能检测到.*占多少|detection only",
+        ],
         "composition": ["", "绝对|多少|数量|计数|counts", "优势|dominance"],
         "spatial": ["", "坐标|位置分布|location", "分别|并列|两种|split"],
         "coexpression": ["", "比值|平衡|差值|偏向|balance", "关系|相关|relationship"],
@@ -667,8 +686,10 @@ def validate(k, v, o, d, files, info):
 
 def plan(request, base):
     base = Path(base).resolve()
-    if __package__:from .question_contract import question,contract
-    else:from question_contract import question,contract
+    if __package__:
+        from .question_contract import question, contract
+    else:
+        from question_contract import question, contract
     q = question(request)
     require(
         not set(request) & {"family", "view", "question", "caption", "_v4"},
@@ -807,8 +828,8 @@ def plan(request, base):
             notes.append("Channel order: " + o["xlabel"] + ", " + o["ylabel"] + ".")
     return dict(
         version=4,
-        prompt=request['prompt'].strip(),
-        evidence=contract(request,q,d,o,files,k,candidates),
+        prompt=request["prompt"].strip(),
+        evidence=contract(request, q, d, o, files, k, candidates),
         design="library",
         family=k,
         view=v,
@@ -816,7 +837,8 @@ def plan(request, base):
         data=o,
         width_mm=width,
         source=request["source"],
-        caption=spec["views"][v].capitalize()
+        caption=spec["views"][v][:1].upper()
+        + spec["views"][v][1:]
         + ". "
         + spec["requires"].rstrip(".")
         + ". "
@@ -834,8 +856,10 @@ def readback(folder, j, r):
     import xml.etree.ElementTree as ET
 
     svg = ET.parse(folder / "figure.svg").getroot()
-    if __package__:from .printproof import crosscheck
-    else:from printproof import crosscheck
+    if __package__:
+        from .printproof import crosscheck
+    else:
+        from printproof import crosscheck
     tags = ["".join(x.itertext()) for x in svg.findall(".//{*}text")]
     palette = j["_v4"]["palette"]
     raw = (folder / "figure.svg").read_text(encoding="utf8").lower()
@@ -853,7 +877,7 @@ def readback(folder, j, r):
         )
     return dict(
         svg_labels=tags,
-        crosscheck=crosscheck(svg,folder,r["metrics"]),
+        crosscheck=crosscheck(svg, folder, r["metrics"]),
         vector_colors=[c for c in palette if c.lower() in raw],
         raster_layers=len(svg.findall(".//{*}image")),
         width_mm=j["width_mm"],
@@ -896,6 +920,17 @@ def run_request(request, base, destination):
         folder = tmp / "panel"
         r = plates.build(src / "_bfw_plan.json", folder)
         r.update(version=4, objects=readback(folder, j, r))
+        if "axis_y_pt" in r["metrics"]["print"]:
+            if __package__:
+                from .printproof import numeric
+            else:
+                from printproof import numeric
+            r["objects"]["numeric"] = numeric(
+                folder / "figure.svg",
+                pd.read_csv(src / j["files"]["table"]),
+                j,
+                r["metrics"]["print"]["axis_y_pt"],
+            )
         save(folder / "result.json", r)
         save(folder / "decision.json", j)
         if __package__:
@@ -931,6 +966,19 @@ def run_request(request, base, destination):
             )
             if key in m
         )
+        if j["family"] == "column":
+            counts = ", ".join(
+                f"{g} (n = {n})" for g, n in zip(j["groups"], m["sizes"])
+            )
+            details = (
+                counts
+                + ". "
+                + (
+                    "Centre and bars show the arithmetic mean and sample SD."
+                    if j["view"] == "mean_sd"
+                    else "Centre and bars show the median and observed range."
+                )
+            )
         (folder / "alt.txt").write_text(
             " ".join([m["meaning"], ", ".join(j["groups"]), details]), encoding="utf8"
         )
