@@ -1,0 +1,2678 @@
+{
+  "metadata": {
+    "schema": 1,
+    "scope": "R首批24种画法和旧版8个工具默认项。每项核对两篇不同论文。直接支持按分图的关键读图关系判定，局部支持只采用明示的部分。跨论文的数据重用另核，不作独立验证。",
+    "dimensions": "visual_aspect_estimate为目视估计的轴内或图像框宽高比，用于判断横排、竖排或方形。近似值不代表原稿物理尺寸。style中的宽高比、点径、字线、拥挤条件和位置均为本版试排参数。空间数据本身的比例优先。",
+    "palette": "sample为原始位图局部窗口中按RGB每通道24级宽分箱的像素中位数。窗口边界按整图宽高百分比记录。仅为该光栅图的近似色，不代表作者色码。保持项目已锁定配色，适配灰度和色觉差异时增加点型、线型或位置。无适用取样时返回空列表。",
+    "audit": "原图、全文按字节计算SHA-256。图注与方法段落按JATS文本连接、空白压缩后计算UTF-8摘要。方法段落定位核对测量和分析，不能从软件名称反推绘图参数。"
+  },
+  "views": {
+    "column.mean_sd": {
+      "view": "column.mean_sd",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41586-025-09411-2",
+          "pmcid": "PMC12507684",
+          "figure": "Fig. 5",
+          "anchor": "Fig5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507684/#Fig5",
+          "journal": "Nature",
+          "title": "Axonal injury is a targetable driver of glioblastoma progression",
+          "xml_sha256": "aa00efe6702c7e37694f49d6f861c4102e10c07d9d628953215b9ef7abad0a01",
+          "image_sha256": "5870250dda5cbc5d903393496048507b8f77691a0a255cf2e6b9c2e8dad58c22",
+          "caption_sha256": "56b8685feb213f2704644150c34639db777c7e1596ca7bd2a6d60ea678d708ef",
+          "panel": "i",
+          "fit": "direct",
+          "observation": "灰色与蓝绿色点分列，黑色横线及端帽标示均值和SD，点在中轴附近。",
+          "method": "流式分析按小鼠分组，样本量为5和4。",
+          "limits": "仅借鉴对齐方式，点压线时左右避让。",
+          "method_anchors": [
+            {
+              "section": "Methods > Flow cytometry analysis",
+              "paragraph_sha256": "eeed3346b5fe2cdca4e766b0053a389dc8310e9da459e60f30c6fb42554a1e5e"
+            },
+            {
+              "section": "Methods > Statistical analysis and data visualization",
+              "paragraph_sha256": "7d8e1d005cfb02cbb65e2fb9c18bd98a68a373917307b83ee77b19ea824cb46c"
+            }
+          ],
+          "visual_aspect_estimate": 0.9
+        },
+        {
+          "doi": "10.1016/j.cmet.2021.10.002",
+          "pmcid": "PMC8570411",
+          "figure": "Figure 2",
+          "anchor": "fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8570411/#fig2",
+          "journal": "Cell Metabolism",
+          "title": "Cold exposure protects from neuroinflammation through immunologic reprogramming",
+          "xml_sha256": "f6557aeb7e70c386cc2fa45ecaa5316083f7353a6bc349b53bd2d6ae96719af2",
+          "image_sha256": "d374581691c5c8903dc3f57b1b64d499ec3e3355851764111f6f4473faa79d15",
+          "caption_sha256": "33e87e895f631ce7476a53e8ecb9e4d8139882b85205ee3ccd415c91fa65ca38",
+          "panel": "D",
+          "fit": "direct",
+          "observation": "组别按横轴排列，红蓝实心点叠加短横线和纵向误差棒。",
+          "method": "每点代表一只小鼠，合并三次实验，图注说明均值和SD。",
+          "limits": "组名已能辨认时可共用一种点色。",
+          "method_anchors": [
+            {
+              "section": "STAR★Methods > Method details > Flow cytometry",
+              "paragraph_sha256": "c7d0a84dcd4e9439933716f177e89f25fd046151a81d62be740dd46ffe2e6a39"
+            },
+            {
+              "section": "STAR★Methods > Quantification and statistical analysis",
+              "paragraph_sha256": "dd80ec1a1e514049c9b0c0da7f2fc9d9e5f8669980815b6b3cbed7b82bb23f42"
+            }
+          ],
+          "visual_aspect_estimate": 0.8
+        }
+      ],
+      "style": {
+        "aspect": 1.05,
+        "point_pt": 3.6,
+        "line_pt": 0.9,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "组名直接置于横轴",
+        "geometry": "轴心短线与双端帽",
+        "marker": "实心点靠近中线避让",
+        "color_role": "小样本组色按身份复用",
+        "layout": "密集处改为分面，保留每个独立单位",
+        "logic": "读出组均值和离散程度",
+        "palette": [
+          "#353D92",
+          "#E51C0A"
+        ],
+        "sample": {
+          "doi": "10.1016/j.cmet.2021.10.002",
+          "figure": "Figure 2",
+          "window_percent": [
+            0,
+            61,
+            100,
+            97
+          ],
+          "samples": [
+            {
+              "bin": "#3C3C9C",
+              "pixels": 2155,
+              "median": "#353D92"
+            },
+            {
+              "bin": "#E4240C",
+              "pixels": 3069,
+              "median": "#E51C0A"
+            }
+          ]
+        }
+      },
+      "avoid": "同一对象测两次时保留配对",
+      "caption": "图注给各组独立样本量和样本SD",
+      "crowding": {
+        "n": 24,
+        "groups": 6
+      }
+    },
+    "column.median_range": {
+      "view": "column.median_range",
+      "status": "analogy_only",
+      "sources": [
+        {
+          "doi": "10.1038/s43018-023-00584-1",
+          "pmcid": "PMC10368532",
+          "figure": "Fig. 6",
+          "anchor": "Fig6",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10368532/#Fig6",
+          "journal": "Nature Cancer",
+          "title": "Interferon signaling promotes tolerance to chromosomal instability during metastatic evolution in renal cancer",
+          "xml_sha256": "40926fb35b85fa12b8116753777354a619b42c9b9d6e8ddd1c73612344840cea",
+          "image_sha256": "9b1baaf4b80392aec9c7c3eaafbbd5f0ffbed3e1606794063c28ed674df79d8a",
+          "caption_sha256": "82add3ab508c382e9d2619524fd0fad9d792fa9294fb661287f9dc4e199759fd",
+          "panel": "d",
+          "fit": "partial",
+          "observation": "白色、橙红和紫灰箱内横线配极值须，两项指标分开。",
+          "method": "图注报告每组8个肿瘤及中位数、最小值和最大值。",
+          "limits": "原图含箱体，新图只保留中位线、极值须及个体。",
+          "method_anchors": [
+            {
+              "section": "Methods > Animal procedures > Euthanasia, necropsy and tissue collection",
+              "paragraph_sha256": "15620dd5f1ced343a2f797b289136f5fdf83ae316875d05a685c6e89ba71cee1"
+            }
+          ],
+          "visual_aspect_estimate": 0.7
+        },
+        {
+          "doi": "10.1038/s41587-023-01680-4",
+          "pmcid": "PMC10635827",
+          "figure": "Fig. 1",
+          "anchor": "Fig1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10635827/#Fig1",
+          "journal": "Nature Biotechnology",
+          "title": "Engineered human hepatocyte organoids enable CRISPR-based target discovery and drug screening for steatosis",
+          "xml_sha256": "f16382a649b7ab2422cd3a7dd0acd7975e210a52b1b0ba48e2d63f6df14d97d6",
+          "image_sha256": "68de8bd386432559fbfe564ac19f1ef1616981535dbb95199f0204fb2637c54a",
+          "caption_sha256": "653013b9b1516938886f585d2b6c7b0bea358ac2291f0096f877f453930c7402",
+          "panel": "f",
+          "fit": "partial",
+          "observation": "基因型横排，空白到深红的箱体上叠个体点。",
+          "method": "图注明确箱缘为四分位数，须伸至最小和最大观测值。",
+          "limits": "仅借极值跨度和中心位置，省去四分位箱。",
+          "method_anchors": [
+            {
+              "section": "Methods > Confocal imaging and lipid scoring",
+              "paragraph_sha256": "be32b68effce6c8c00a32ae5fcd7ef0335f19e32256f3f11743f923df160663a"
+            },
+            {
+              "section": "Methods > Statistical analysis",
+              "paragraph_sha256": "2afd8d453e8c6f3364508c0ea401b7b0300975ee3d63c8e8983cdf95e0bb59d5"
+            }
+          ],
+          "visual_aspect_estimate": 0.9
+        }
+      ],
+      "style": {
+        "aspect": 1.02,
+        "point_pt": 3.4,
+        "line_pt": 0.88,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "横轴组名",
+        "geometry": "极值端帽与中位横线",
+        "marker": "实心点只横向移动",
+        "color_role": "层级由位置分开",
+        "layout": "极端值拉长纵轴时保留完整范围",
+        "logic": "比较中位数和全距",
+        "palette": []
+      },
+      "avoid": "四分位距不能代替极值",
+      "caption": "图注定义全距及样本量",
+      "crowding": {
+        "n": 26,
+        "groups": 6
+      }
+    },
+    "paired.slope": {
+      "view": "paired.slope",
+      "status": "one_direct",
+      "sources": [
+        {
+          "doi": "10.1016/j.cell.2023.07.006",
+          "pmcid": "PMC10501318",
+          "figure": "Figure 4",
+          "anchor": "F4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501318/#F4",
+          "journal": "Cell",
+          "title": "PIEZO2 in somatosensory neurons controls gastrointestinal transit",
+          "xml_sha256": "a081298c159cbc5245d35726f0132af618c8519b7a6571f0bae1cf33ec2659f9",
+          "image_sha256": "dfd3f63e56c627430226fb5fc971890b4e9787a9d09e96bda4f0e80d5b92561b",
+          "caption_sha256": "f656259a08e5be2c3bcba24d9165467d4adb6279fd417cb61a34841d5b21d4f8",
+          "panel": "H",
+          "fit": "direct",
+          "observation": "成对的实心和空心点由细斜线相连，按基因型留空。",
+          "method": "同鼠手术前后测胃肠通过时间，两种基因型分别比较。",
+          "limits": "颜色改为辅助编码，两个端点保留时序。",
+          "method_anchors": [
+            {
+              "section": "STAR Methods > METHOD DETAILS > Celiac ganglionectomy",
+              "paragraph_sha256": "f101bf623934e5f6d28aeddc8e7e3ebd29a3491751eb0be63ac59448e52fd7c2"
+            },
+            {
+              "section": "STAR Methods > Behavioral and physiological assays > Whole gastrointestinal transit",
+              "paragraph_sha256": "e115dbd76b66461c8da2343cec44ae67854adc84ff265f5a1532ddf69b565717"
+            }
+          ],
+          "visual_aspect_estimate": 0.9
+        },
+        {
+          "doi": "10.1038/s43018-024-00882-2",
+          "pmcid": "PMC11779641",
+          "figure": "Fig. 6",
+          "anchor": "Fig6",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779641/#Fig6",
+          "journal": "Nature Cancer",
+          "title": "Circulating tumor cell plasticity determines breast cancer therapy resistance via neuregulin 1–HER3 signaling",
+          "xml_sha256": "abadd037ce37644e6487a530b85b2f1bcd357cb2fbe231f9665c89f3db19da37",
+          "image_sha256": "1719a76411ec2cfd51c805aaf6d641f7b5c859fe1d58626c9f9da103300b9032",
+          "caption_sha256": "e19a90638378ce2dac965c91eb86291678bffecd4c0ca3c8977a7d8c19d3326c",
+          "panel": "e",
+          "fit": "partial",
+          "observation": "箱体上覆盖彩色配对线，颜色对应不同治疗。",
+          "method": "RNA测序比较同一病例治疗前后配对活检。",
+          "limits": "仅借配对连线，不移植箱线汇总。",
+          "method_anchors": [
+            {
+              "section": "Methods > Gene expression analysis in longitudinal clinical lesions",
+              "paragraph_sha256": "c26e0ea0319dbae25a076aafe4031ea8eb9ebb97c6f932bd71e54a856c7e9638"
+            }
+          ],
+          "visual_aspect_estimate": 0.7
+        }
+      ],
+      "style": {
+        "aspect": 0.91,
+        "point_pt": 3.1,
+        "line_pt": 0.65,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "时间顺序按横轴标",
+        "geometry": "两列相对排列",
+        "marker": "同一ID细线连两个端点",
+        "color_role": "线用中性灰，分层使用组色",
+        "layout": "线交叉过密且只关心变化时另绘差值",
+        "logic": "比较同一对象两次水平",
+        "palette": []
+      },
+      "avoid": "原表未提供配对键时不连接",
+      "caption": "图注交代完整对数和失访",
+      "crowding": {
+        "n": 16,
+        "groups": 3
+      }
+    },
+    "paired.difference": {
+      "view": "paired.difference",
+      "status": "one_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41591-025-03572-3",
+          "pmcid": "PMC12092244",
+          "figure": "Fig. 3",
+          "anchor": "Fig3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092244/#Fig3",
+          "journal": "Nature Medicine",
+          "title": "Pelabresib plus ruxolitinib for JAK inhibitor-naive myelofibrosis: a randomized phase 3 trial",
+          "xml_sha256": "8d92607ee7f496062ccfd15da03d8de13361eedeed630d42383d7ded8f42286e",
+          "image_sha256": "17c7119c0f0c3b2f3b83c7285ae1416acbfa91921fca731d47aa6d91c8a25668",
+          "caption_sha256": "7744bc7bb360f080201ccf2ebe45862c71442df19d782a2c9ce32c9c6bc9dab5",
+          "panel": "a",
+          "fit": "direct",
+          "observation": "每人一条，按变化量排序，零线上下保留方向。",
+          "method": "图注区分24周症状评分实际差值和模型估计，图中跳过缺少访视的患者。",
+          "limits": "仅取有配对的原始差值，不用插补估计代替。",
+          "method_anchors": [
+            {
+              "section": "Methods > Statistical analysis",
+              "paragraph_sha256": "9ef5f4e7826ff2bbee09a5b447b9fdc24907571b88ef7720a9cbc8dbc599e297"
+            }
+          ],
+          "visual_aspect_estimate": 2.1
+        },
+        {
+          "doi": "10.1016/S1470-2045(20)30444-7",
+          "pmcid": "PMC7599319",
+          "figure": "Figure 4",
+          "anchor": "fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/#fig4",
+          "journal": "The Lancet. Oncology",
+          "title": "Circulating tumour DNA analysis to direct therapy in advanced breast cancer (plasmaMATCH): a multicentre, multicohort, phase 2a, platform trial",
+          "xml_sha256": "7ed8ebf44370ab49d816415a38a1a70c12ff499fc86d7db76584607d160cea47",
+          "image_sha256": "3dff70b0aa54a41392bd3493f04515722af118f40024d25852d3dd0f9f410750",
+          "caption_sha256": "aebd8046a74951d09db51b890c15b41aa29c22e4e1b566d43a7fc3e23c1c6048",
+          "panel": "A",
+          "fit": "partial",
+          "observation": "正负条形共用零线，上方独立色块表示治疗史。",
+          "method": "逐患者报告相对基线的肿瘤大小最大变化百分比。",
+          "limits": "排序可借鉴，百分比和最佳反应不能代替两次测量之差。",
+          "method_anchors": [
+            {
+              "section": "Methods > Procedures",
+              "paragraph_sha256": "6a4707954df35e3a88c6adf57b3c68cc04e605587a7da34df23e17aeadddabaf"
+            },
+            {
+              "section": "Methods > Outcomes",
+              "paragraph_sha256": "35dd7b9bfe0d0387440d4fd0956f2ef651b724d3d15d367abd5aa1377164def5"
+            }
+          ],
+          "visual_aspect_estimate": 1.5
+        }
+      ],
+      "style": {
+        "aspect": 1.55,
+        "point_pt": 3.1,
+        "line_pt": 0.78,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "轴名标明后值减前值",
+        "geometry": "零线居中并按差值排序",
+        "marker": "实心点或窄条",
+        "color_role": "方向由零线两侧表示",
+        "layout": "超过单栏容量时增加宽度，保留所有对象",
+        "logic": "查看个体变化方向和排序",
+        "palette": []
+      },
+      "avoid": "绝对变化不能用百分比替换",
+      "caption": "图注给计量单位和配对数",
+      "crowding": {
+        "n": 50,
+        "groups": 4
+      }
+    },
+    "grouped.bars": {
+      "view": "grouped.bars",
+      "status": "one_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41586-025-09763-9",
+          "pmcid": "PMC12823440",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823440/#Fig4",
+          "journal": "Nature",
+          "title": "Inhibitors supercharge kinase turnover through native proteolytic circuits",
+          "xml_sha256": "84f3b1eb4695159d24b0ab5cdd5b25d5ac966f450958db848af088452e87d38a",
+          "image_sha256": "307aed6be77b459ac261d1dd4a7f957b37b1902f20fafc41418d8d646b124623",
+          "caption_sha256": "db6d34b4be87615eb807cc8d0b73a6e5db351d4745c3d08c65912883838f843f",
+          "panel": "g",
+          "fit": "direct",
+          "observation": "青灰和洋红柱配对，基因型之间留宽间距，图例放在上缘。",
+          "method": "印迹定量按基因型与处理分层，图注区分生物学重复和技术重复并给出SD。",
+          "limits": "整套保留组序，窄柱依可见性决定轮廓。",
+          "method_anchors": [
+            {
+              "section": "Methods > Immunoblotting",
+              "paragraph_sha256": "b883d971ca063cdab63b802e4b1fc7f319e5668711a5b86db93b039b884352dc"
+            },
+            {
+              "section": "Methods > Data plotting and statistical analysis",
+              "paragraph_sha256": "cbd382f391c5c0cb2e7c0417cb5153ef1acdb92bed3f572085cf26e4db0c1a3f"
+            }
+          ],
+          "visual_aspect_estimate": 2.1
+        },
+        {
+          "doi": "10.1016/j.cell.2023.07.006",
+          "pmcid": "PMC10501318",
+          "figure": "Figure 4",
+          "anchor": "F4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501318/#F4",
+          "journal": "Cell",
+          "title": "PIEZO2 in somatosensory neurons controls gastrointestinal transit",
+          "xml_sha256": "a081298c159cbc5245d35726f0132af618c8519b7a6571f0bae1cf33ec2659f9",
+          "image_sha256": "dfd3f63e56c627430226fb5fc971890b4e9787a9d09e96bda4f0e80d5b92561b",
+          "caption_sha256": "f656259a08e5be2c3bcba24d9165467d4adb6279fd417cb61a34841d5b21d4f8",
+          "panel": "B",
+          "fit": "partial",
+          "observation": "同一时点的灰柱与浅蓝柱相邻，叠加观测和误差棒。",
+          "method": "不同基因型按给药后时间分组，每时点各有3至4只小鼠。",
+          "limits": "借用分组和点层，误差定义单独核对。",
+          "method_anchors": [
+            {
+              "section": "STAR Methods > QUANTIFICATION AND STATISTICAL ANALYSIS",
+              "paragraph_sha256": "014862e5cdb0afde76c39a88d9aef75a77fdfd6b49a465b86af4423e98e97d57"
+            }
+          ],
+          "visual_aspect_estimate": 1.4
+        }
+      ],
+      "style": {
+        "aspect": 1.45,
+        "point_pt": 3.1,
+        "line_pt": 0.73,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "上缘横排",
+        "geometry": "组内间隙小于组间间隙",
+        "marker": "误差端帽居中，点置前",
+        "color_role": "同一子组按名称取色",
+        "layout": "组数多则按主因素分面，缺组合空缺",
+        "logic": "比较两个因素组合的均值",
+        "palette": []
+      },
+      "avoid": "基线不含零时换点区间",
+      "caption": "图注交代重复层级及误差定义",
+      "crowding": {
+        "n": 15,
+        "groups": 5
+      }
+    },
+    "grouped.interaction": {
+      "view": "grouped.interaction",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41591-025-03944-9",
+          "pmcid": "PMC12532634",
+          "figure": "Fig. 3",
+          "anchor": "Fig3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532634/#Fig3",
+          "journal": "Nature Medicine",
+          "title": "Prevention of type 2 diabetes through prediabetes remission without weight loss",
+          "xml_sha256": "dd126c1a598c44695b56f9dd7dedb903545937eac066371e817d5ae85650a9c2",
+          "image_sha256": "298f84efd0460c11b5f705450cc9955cc3e3c694edfbc6a9ba8d831c4dd5e3ce",
+          "caption_sha256": "df8c528ed621cad0ed2c01dc9b3ebd19d84905f04db947538d51aaf372903ba5",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "两组用方形和三角形区分，真实的两时点分别连线。",
+          "method": "分组和时间交互项进入混合模型，原图给原始均值和95%置信区间。",
+          "limits": "可去除背景填色，置信区间不能改称SD。",
+          "method_anchors": [
+            {
+              "section": "Methods > Statistical analysis",
+              "paragraph_sha256": "d21d3e012e70bc75a223ad0f056c9fcb0c01525db6b911b1e6a9692811e5324d"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        },
+        {
+          "doi": "10.1038/s43018-022-00331-y",
+          "pmcid": "PMC8885417",
+          "figure": "Fig. 3",
+          "anchor": "Fig3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8885417/#Fig3",
+          "journal": "Nature Cancer",
+          "title": "Pharmacological targeting of MTHFD2 suppresses acute myeloid leukemia by inducing thymidine depletion and replication stress",
+          "xml_sha256": "6add60c298e411116c75589ae49e23a90279023f1c17c6f71815d6974a57e7e4",
+          "image_sha256": "ddd73a4fd83766ec7e76d24de24c5ce9e3bcc4856206f15a99bc267b152518ee",
+          "caption_sha256": "e812c619dee1edea3c6729f902cb717f6905cc9690b7fa233cf0fbbb0b850519",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "同一浓度下黑色与红色实心点垂直对齐，每条组均值线独立延伸。",
+          "method": "两种细胞系按剂量比较晚期凋亡，图注给合并均值和SD。",
+          "limits": "连线只表示各细胞系的有序均值。",
+          "method_anchors": [
+            {
+              "section": "Methods > Annexin V apoptosis assay",
+              "paragraph_sha256": "a6346f4db631be17e5d8af9dc0c3465f448a9209437fe4517200db57c2519352"
+            }
+          ],
+          "visual_aspect_estimate": 1.2
+        }
+      ],
+      "style": {
+        "aspect": 1.35,
+        "point_pt": 3.6,
+        "line_pt": 1.0,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "公共图例置顶",
+        "geometry": "水平按数值排列",
+        "marker": "每个系列独立线型和点型",
+        "color_role": "颜色按组绑定",
+        "layout": "交叉密集时上下对齐分面",
+        "logic": "比较组别随有序水平的变化趋势",
+        "palette": [
+          "#0373B6",
+          "#E28728"
+        ],
+        "sample": {
+          "doi": "10.1038/s41591-025-03944-9",
+          "figure": "Fig. 3",
+          "window_percent": [
+            0,
+            0,
+            94,
+            63
+          ],
+          "samples": [
+            {
+              "bin": "#0C6CB4",
+              "pixels": 374,
+              "median": "#0373B6"
+            },
+            {
+              "bin": "#E48424",
+              "pixels": 378,
+              "median": "#E28728"
+            }
+          ]
+        }
+      },
+      "avoid": "无序条件不连成剂量趋势",
+      "caption": "图注说明均值与误差算法",
+      "crowding": {
+        "n": 30,
+        "groups": 4
+      }
+    },
+    "grouped.contrast": {
+      "view": "grouped.contrast",
+      "status": "analogy_only",
+      "sources": [
+        {
+          "doi": "10.1038/s41591-025-04103-w",
+          "pmcid": "PMC12920101",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920101/#Fig4",
+          "journal": "Nature Medicine",
+          "title": "Intrathecal onasemnogene abeparvovec in treatment-naive patients with spinal muscular atrophy: a phase 3, randomized controlled trial",
+          "xml_sha256": "e9a4cb64b9e227ccc7151bd6092617093b0941833f4ae5dd6bf336396c94374d",
+          "image_sha256": "86d5ff9c1aaf3399b2a2cefc9ba2c398ed0b97249ebdad22dc47b10c26a015d1",
+          "caption_sha256": "0f81f9f13c04db5e69871bdec2ba4e5f1568b3edde9045437840647f283c9c81",
+          "panel": "a",
+          "fit": "partial",
+          "observation": "蓝色点及水平区间以竖虚线为参照，分开列出终点。",
+          "method": "随机试验按年龄分层，连续终点用重复测量模型估计治疗效应。",
+          "limits": "只借连续终点行，模型效应和对数优势比分开处理。",
+          "method_anchors": [
+            {
+              "section": "Methods > Primary, secondary and exploratory efficacy motor outcomes",
+              "paragraph_sha256": "602ec403aba32e0c50d8d03b38bf5476882bf5442f946767d08ac0ceaa6abecf"
+            },
+            {
+              "section": "Methods > Primary, secondary and exploratory efficacy motor outcomes",
+              "paragraph_sha256": "7505b179cb5edfaad23aadaa0ec207d2da0b6aa4f91c1543dc82e0e2a676f4d9"
+            }
+          ],
+          "visual_aspect_estimate": 2.7
+        },
+        {
+          "doi": "10.1038/s41593-023-01511-4",
+          "pmcid": "PMC10774124",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774124/#Fig4",
+          "journal": "Nature Neuroscience",
+          "title": "A neural mechanism for conserved value computations integrating information and rewards",
+          "xml_sha256": "df0de1f0ef330b03595ae72b1981b22c5e96745f954b501262260c4c5c889910",
+          "image_sha256": "3f3d44f9b8d0157d36a590523f8838008cde3fc736ebb7bc89307856b708f9d4",
+          "caption_sha256": "4d5401b87b40d9c830011a5d3ba3e687507c10bdc88b9c86148aef9c228a438b",
+          "panel": "c",
+          "fit": "partial",
+          "observation": "小点与细误差线按选项类型排列，旁边另放模型结果。",
+          "method": "按选项类型比较信息与无信息选项的选择比例差。",
+          "limits": "借层内差值的排序，同一参与者的选择不能当作独立两组。",
+          "method_anchors": [
+            {
+              "section": "Methods > Data analysis > Modeling framework",
+              "paragraph_sha256": "c6aa315607ec50532b1b510b06a7280526f0cea94965013fd38dd73c65e793f0"
+            }
+          ],
+          "visual_aspect_estimate": 1.5
+        }
+      ],
+      "style": {
+        "aspect": 1.37,
+        "point_pt": 4.3,
+        "line_pt": 0.9,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "左侧直接列出层名",
+        "geometry": "每层一行，零值竖线",
+        "marker": "估计量用实心点，区间用细线",
+        "color_role": "同一对比保留单色",
+        "layout": "层数增多时加高画布，保留行距",
+        "logic": "比较各层内两组均值之差",
+        "palette": []
+      },
+      "avoid": "比值和差值分别选1和0作参照",
+      "caption": "图注注明减法方向和区间来源",
+      "crowding": {
+        "n": 14,
+        "groups": 5
+      }
+    },
+    "trajectory.individual": {
+      "view": "trajectory.individual",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1016/j.ccell.2025.07.001",
+          "pmcid": "PMC12506828",
+          "figure": "Figure 4",
+          "anchor": "F4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12506828/#F4",
+          "journal": "Cancer cell",
+          "title": "Adoptively transferred Th17 cells cooperate with host B cells to achieve durable tumor immunity",
+          "xml_sha256": "b33f31c194700048a3fff570c348cf0503a509d7b4151f145c6f2bb1e21c9ad6",
+          "image_sha256": "54c5f0c606453fb54fec11085af19ba295773fbbea20712094ce55b2a193ddde",
+          "caption_sha256": "17805bf8139f90f0ec7cf30d8c0afe53d3815493728f2899d2c23006e2a3e686",
+          "panel": "K",
+          "fit": "direct",
+          "observation": "各组并排，组内细线同色，共用纵轴。",
+          "method": "每只小鼠按随访日记录肿瘤面积，四个处理分开。",
+          "limits": "相同时间轴的分面能避免曲线缠绕。",
+          "method_anchors": [
+            {
+              "section": "STAR★METHODS > METHOD DETAILS > Animal experiments",
+              "paragraph_sha256": "bfb8d00bb921ba13b698132e55583118a98bfad1f9510991e5c16e256784b67d"
+            }
+          ],
+          "visual_aspect_estimate": 0.8
+        },
+        {
+          "doi": "10.1016/j.cell.2022.08.019",
+          "pmcid": "PMC10387374",
+          "figure": "Figure 5",
+          "anchor": "F5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10387374/#F5",
+          "journal": "Cell",
+          "title": "Cell-type-specific population dynamics of diverse reward computations",
+          "xml_sha256": "f035c048a3aa6d04ea6fbc7305e06f5a1736d3436a791fbd642a789bd93382a1",
+          "image_sha256": "1feddf131f3a72217984cf9f2f5f463b55f3abe3204a06f8b7aa503a20977654",
+          "caption_sha256": "3e0777ded2ea8e3a7be213140e9303693ae3713dff7e8292038cb1d19ca5ef25",
+          "panel": "E",
+          "fit": "direct",
+          "observation": "浅灰个体曲线置后，深蓝均值线加粗。",
+          "method": "同一只小鼠随试次记录神经元活动，以首个展示试次归一化。",
+          "limits": "只看个体差异时可取消均值层。",
+          "method_anchors": [
+            {
+              "section": "QUANTIFICATION AND STATISTICAL ANALYSIS > Endoscopic two-photon calcium imaging",
+              "paragraph_sha256": "779f01e58c35195bfbd448aa3cdffac17f3d24c20c9d21b2bc2a3a49f9ba0298"
+            }
+          ],
+          "visual_aspect_estimate": 1.5
+        }
+      ],
+      "style": {
+        "aspect": 1.45,
+        "point_pt": 2.8,
+        "line_pt": 0.6,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "分面顶部写组名",
+        "geometry": "真实时间间距",
+        "marker": "一条线只属于一个对象",
+        "color_role": "同组共用颜色，缺测断线",
+        "layout": "个体过多时按组分面",
+        "logic": "跟踪每个对象的变化",
+        "palette": []
+      },
+      "avoid": "不同时间抽取不同个体时只比较汇总",
+      "caption": "图注注明随访次数和缺测规则",
+      "crowding": {
+        "n": 14,
+        "groups": 4
+      }
+    },
+    "trajectory.mean": {
+      "view": "trajectory.mean",
+      "status": "one_direct",
+      "sources": [
+        {
+          "doi": "10.1016/j.cell.2025.01.029",
+          "pmcid": "PMC12186697",
+          "figure": "Figure 5",
+          "anchor": "F5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186697/#F5",
+          "journal": "Cell",
+          "title": "HypoxyStat, a small-molecule form of hypoxia therapy that increases oxygen-hemoglobin affinity",
+          "xml_sha256": "0a24bda4d1c3f817dab963ba5f5e0a366dcf620f1fa613bc0c93615fc7fe19f9",
+          "image_sha256": "e5b2d58557c95dc41c2e9786bb3b88387042fc1809c73c49fdd748624f9ba190",
+          "caption_sha256": "a5cc048b5eee4944f0d0ba8a4df84a717c17c7f3aaf730e801ca7b01f02c708d",
+          "panel": "B",
+          "fit": "direct",
+          "observation": "蓝线穿过浅蓝误差带，竖虚线定位首次干预。",
+          "method": "每次给药测体重，图中按日龄给体重变化均值和SD。",
+          "limits": "保留体重变化的基线含义，未干预不画干预线。",
+          "method_anchors": [
+            {
+              "section": "STAR★METHODS > EXPERIMENTAL MODEL AND STUDY PARTICIPANT DETAILS > Animal Care",
+              "paragraph_sha256": "d0b902b178adb34c82bd4a09b406cf6e325efcb6ee6bfaf97d878e0bd6afeead"
+            },
+            {
+              "section": "STAR★METHODS > METHOD DETAILS > HypoxyStat Treatment",
+              "paragraph_sha256": "262a87be9ef0cb41060cfb80b1565c5878d771f234be12c1355cc744e3f4e697"
+            }
+          ],
+          "visual_aspect_estimate": 1.3
+        },
+        {
+          "doi": "10.1038/s41586-025-09539-1",
+          "pmcid": "PMC12657239",
+          "figure": "Fig. 5",
+          "anchor": "Fig5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12657239/#Fig5",
+          "journal": "Nature",
+          "title": "Proteotoxic stress response drives T cell exhaustion and immune evasion",
+          "xml_sha256": "8425f43a158b6207fecc7d213158382195e209240913663c28edcaa2302e71c0",
+          "image_sha256": "a9f6b14d91ca456bd6500afe1e6f45f68c728f8200b11a9565cc1410dc5a240c",
+          "caption_sha256": "fdbf237ca98d63f0664ecb979e2cccd4b78caedd5ab52865a963ef34c2f29eb7",
+          "panel": "k",
+          "fit": "partial",
+          "observation": "各组独立连线，点型与组色同时变化。",
+          "method": "多组小鼠随访肿瘤生长，图注指定此分图使用SEM。",
+          "limits": "分组和层次可借，SEM不能移作SD。",
+          "method_anchors": [
+            {
+              "section": "Methods > ACT experiment",
+              "paragraph_sha256": "6244e15a4bec4b8ddb2d52df6ac70e801aad42abd65ac307407947e0998d3644"
+            },
+            {
+              "section": "Methods > Statistical analysis",
+              "paragraph_sha256": "f8949bd262e0067d9aa19b0e5cfeec20ff20306b6f72790a55187d6cbbb5d687"
+            }
+          ],
+          "visual_aspect_estimate": 1.5
+        }
+      ],
+      "style": {
+        "aspect": 1.48,
+        "point_pt": 3.4,
+        "line_pt": 1.07,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "上方一行",
+        "geometry": "按时点对齐组内均值",
+        "marker": "均值线加粗，误差线细",
+        "color_role": "组色和点型同时区分",
+        "layout": "密集时优先分面，保留真实时间缺口",
+        "logic": "比较分组均值轨迹",
+        "palette": [],
+        "sample": {
+          "doi": "10.1038/s41586-025-09539-1",
+          "figure": "Fig. 5",
+          "window_percent": [
+            25,
+            67,
+            56,
+            88
+          ],
+          "samples": [
+            {
+              "bin": "#6CB484",
+              "pixels": 170,
+              "median": "#72B48A"
+            },
+            {
+              "bin": "#6CB4E4",
+              "pixels": 38,
+              "median": "#6CB2E2"
+            }
+          ]
+        }
+      },
+      "avoid": "失访后不能沿用最初样本量",
+      "caption": "图注列逐时点样本量和误差定义",
+      "crowding": {
+        "n": 30,
+        "groups": 4
+      }
+    },
+    "trajectory.delta": {
+      "view": "trajectory.delta",
+      "status": "analogy_only",
+      "sources": [
+        {
+          "doi": "10.1016/j.xcrm.2025.102349",
+          "pmcid": "PMC12629817",
+          "figure": "Figure 5",
+          "anchor": "fig5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12629817/#fig5",
+          "journal": "Cell Reports Medicine",
+          "title": "Therapeutic T cells with 3-in-1 strategy for the treatment of biliary tract cancer",
+          "xml_sha256": "3ef69a594ef3d033e51fce68731567aa905d058da69a7da11b7e04022db93918",
+          "image_sha256": "c1d5c1958f633b4e33bb5f31255871f05a70a9148f5c4557aefdc6ce6dad093c",
+          "caption_sha256": "6f486e5f13b70ab1a468b1f7963c16e0123ab8db3308a214ea8ce4da6899c0fe",
+          "panel": "C",
+          "fit": "partial",
+          "observation": "曲线从共同原点分出，横轴保留实际随访周数。",
+          "method": "以基线病灶直径总和为参照，图中按周展示个体百分比轨迹。",
+          "limits": "图注B和C的描述与图形顺序有出入，仅参考图中按周变化的坐标。",
+          "method_anchors": [
+            {
+              "section": "STAR★Methods > Experimental model and study participant details > Study participants",
+              "paragraph_sha256": "a34c838090e1a001fb69a865b15e39e981166ef68996a4812009f0b3849a8caa"
+            },
+            {
+              "section": "STAR★Methods > Quantification and statistical analysis",
+              "paragraph_sha256": "4c590e6e0a82ffdb33aef824503ee23c3cf0048960009eea9636d20538495091"
+            }
+          ],
+          "visual_aspect_estimate": 1.8
+        },
+        {
+          "doi": "10.1038/s43018-023-00544-9",
+          "pmcid": "PMC10212768",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10212768/#Fig2",
+          "journal": "Nature Cancer",
+          "title": "Ex vivo drug response heterogeneity reveals personalized therapeutic strategies for patients with multiple myeloma",
+          "xml_sha256": "93cf68af75f80ffa501288b37abdcdfd0226ad5cfc93596dcb1214df05e0a676",
+          "image_sha256": "86f5aabfb0601621f24baefd2f9eb159b2bc57c4763ffd95acd2d704b0017151",
+          "caption_sha256": "8b2609be72d56fd21372602cb2964fc4cd0a38a5823aa03f26f1dbc1666f0432",
+          "panel": "h",
+          "fit": "partial",
+          "observation": "原点向两组观测引出辅助线，颜色编码反应分层。",
+          "method": "骨髓样本中的骨髓瘤细胞比例以首次采样为参照，按临床反应分组。",
+          "limits": "仅借共同基线，两个时点不代表多次随访。",
+          "method_anchors": [
+            {
+              "section": "Methods > Convolutional neural networks > Quality control and cellular cleanup",
+              "paragraph_sha256": "4ee2c0c820ca6742fa8e42a509625fd4073c8447d4eaa4670991e52c1b2281a3"
+            }
+          ],
+          "visual_aspect_estimate": 1.5
+        }
+      ],
+      "style": {
+        "aspect": 1.43,
+        "point_pt": 3.0,
+        "line_pt": 0.86,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "行首说明组名",
+        "geometry": "共享零线及时间轴",
+        "marker": "逐个体计算再连线",
+        "color_role": "组色标记来源，零线用灰色",
+        "layout": "轨迹拥挤时共轴分面",
+        "logic": "对比共同基线后的变化",
+        "palette": []
+      },
+      "avoid": "无基线不补值，零基线不算百分比",
+      "caption": "图注说明首次测量的选择及单位",
+      "crowding": {
+        "n": 16,
+        "groups": 4
+      }
+    },
+    "dose.curves": {
+      "view": "dose.curves",
+      "status": "one_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s43018-023-00699-5",
+          "pmcid": "PMC10824666",
+          "figure": "Extended Data Fig. 5",
+          "anchor": "Fig11",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824666/#Fig11",
+          "journal": "Nature Cancer",
+          "title": "Small-molecule inhibition of kinesin KIF18A reveals a mitotic vulnerability enriched in chromosomally unstable cancers",
+          "xml_sha256": "32c6f549fc4cb109638a3ea358bce785f05fda989fba47e99ff99f1fef9cab0c",
+          "image_sha256": "a9b9a9a09d453bf49143dd177ba383568e6f28fec0d98512807aaf1b2f72bc1f",
+          "caption_sha256": "cff39a1b8039ce6d74ed9ff7a21a51befb58457f08a9d8c83d6e486fc968890e",
+          "panel": "c",
+          "fit": "direct",
+          "observation": "黑白圆点对应供体，按化合物分面，每位供体保留一条响应曲线。",
+          "method": "两位供体的T细胞分别测定各浓度下的胸腺嘧啶核苷掺入。",
+          "limits": "原图包含平滑线，未拟合时只连实测点。",
+          "method_anchors": [
+            {
+              "section": "Methods > Analysis of 3H-thymidine incorporation",
+              "paragraph_sha256": "d47b0025193ffbf2393c4dcfd0a2dd952cf629d0a992e854674620f97b9ba075"
+            }
+          ],
+          "visual_aspect_estimate": 1.4
+        },
+        {
+          "doi": "10.1038/s43018-022-00331-y",
+          "pmcid": "PMC8885417",
+          "figure": "Fig. 3",
+          "anchor": "Fig3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8885417/#Fig3",
+          "journal": "Nature Cancer",
+          "title": "Pharmacological targeting of MTHFD2 suppresses acute myeloid leukemia by inducing thymidine depletion and replication stress",
+          "xml_sha256": "6add60c298e411116c75589ae49e23a90279023f1c17c6f71815d6974a57e7e4",
+          "image_sha256": "ddd73a4fd83766ec7e76d24de24c5ce9e3bcc4856206f15a99bc267b152518ee",
+          "caption_sha256": "e812c619dee1edea3c6729f902cb717f6905cc9690b7fa233cf0fbbb0b850519",
+          "panel": "a",
+          "fit": "partial",
+          "observation": "多条曲线共用浓度和活性坐标，图例置于右侧。",
+          "method": "不同细胞系按药物浓度分别给出活性，每种细胞系汇总独立培养结果。",
+          "limits": "细胞系均值只支持分系列布局，不能用作供体曲线的证据。",
+          "method_anchors": [
+            {
+              "section": "Methods > Resazurin cell viability assay",
+              "paragraph_sha256": "fdd70d731307fe5a152b53d2c60a5dae961ea0b220fe5e088487a10ca70892af"
+            }
+          ],
+          "visual_aspect_estimate": 1.3
+        }
+      ],
+      "style": {
+        "aspect": 1.41,
+        "point_pt": 3.3,
+        "line_pt": 0.82,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "上方或分面标题",
+        "geometry": "每单位按实际浓度排序",
+        "marker": "实测点有序相连，拟合线另分",
+        "color_role": "同一单位线点一致",
+        "layout": "曲线过密按组分面",
+        "logic": "比较同一实验单位的浓度响应",
+        "palette": []
+      },
+      "avoid": "没有跨剂量单位键时不连接独立观察",
+      "caption": "图注说明重复键、浓度变换与拟合方法",
+      "crowding": {
+        "n": 9,
+        "groups": 4
+      }
+    },
+    "dose.response": {
+      "view": "dose.response",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41587-023-01680-4",
+          "pmcid": "PMC10635827",
+          "figure": "Fig. 1",
+          "anchor": "Fig1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10635827/#Fig1",
+          "journal": "Nature Biotechnology",
+          "title": "Engineered human hepatocyte organoids enable CRISPR-based target discovery and drug screening for steatosis",
+          "xml_sha256": "f16382a649b7ab2422cd3a7dd0acd7975e210a52b1b0ba48e2d63f6df14d97d6",
+          "image_sha256": "68de8bd386432559fbfe564ac19f1ef1616981535dbb95199f0204fb2637c54a",
+          "caption_sha256": "653013b9b1516938886f585d2b6c7b0bea358ac2291f0096f877f453930c7402",
+          "panel": "c",
+          "fit": "direct",
+          "observation": "黑点和细端帽随实测浓度展开，零浓度留在数值轴上。",
+          "method": "类器官脂肪变性随脂肪酸浓度变化，图注给六次独立重复和两位供体。",
+          "limits": "六次重复与两位供体分开交代。",
+          "method_anchors": [
+            {
+              "section": "Methods > Confocal imaging and lipid scoring",
+              "paragraph_sha256": "be32b68effce6c8c00a32ae5fcd7ef0335f19e32256f3f11743f923df160663a"
+            }
+          ],
+          "visual_aspect_estimate": 1.4
+        },
+        {
+          "doi": "10.1038/s43018-022-00331-y",
+          "pmcid": "PMC8885417",
+          "figure": "Fig. 3",
+          "anchor": "Fig3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8885417/#Fig3",
+          "journal": "Nature Cancer",
+          "title": "Pharmacological targeting of MTHFD2 suppresses acute myeloid leukemia by inducing thymidine depletion and replication stress",
+          "xml_sha256": "6add60c298e411116c75589ae49e23a90279023f1c17c6f71815d6974a57e7e4",
+          "image_sha256": "ddd73a4fd83766ec7e76d24de24c5ce9e3bcc4856206f15a99bc267b152518ee",
+          "caption_sha256": "e812c619dee1edea3c6729f902cb717f6905cc9690b7fa233cf0fbbb0b850519",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "同一系列逐剂量用线连接均值，误差线按浓度对齐。",
+          "method": "两种细胞系的剂量响应汇总为均值和SD，两次独立实验各有技术重复。",
+          "limits": "不沿原始表行号连接技术重复。",
+          "method_anchors": [
+            {
+              "section": "Methods > Annexin V apoptosis assay",
+              "paragraph_sha256": "a6346f4db631be17e5d8af9dc0c3465f448a9209437fe4517200db57c2519352"
+            }
+          ],
+          "visual_aspect_estimate": 1.2
+        }
+      ],
+      "style": {
+        "aspect": 1.34,
+        "point_pt": 3.6,
+        "line_pt": 1.0,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "上缘共享",
+        "geometry": "浓度轴保留真正零点",
+        "marker": "均值点叠加细端帽",
+        "color_role": "处理由色和点型标记",
+        "layout": "标签拥挤时减少次刻度",
+        "logic": "比较有序剂量均值",
+        "palette": [
+          "#FE2022"
+        ],
+        "sample": {
+          "doi": "10.1038/s43018-022-00331-y",
+          "figure": "Fig. 3",
+          "window_percent": [
+            0,
+            40,
+            100,
+            65
+          ],
+          "samples": [
+            {
+              "bin": "#FC2424",
+              "pixels": 146,
+              "median": "#FE2022"
+            }
+          ]
+        }
+      },
+      "avoid": "零不能直接进入对数坐标",
+      "caption": "图注给重复数及误差定义",
+      "crowding": {
+        "n": 28,
+        "groups": 4
+      }
+    },
+    "identity.classes": {
+      "view": "identity.classes",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41590-024-02064-9",
+          "pmcid": "PMC11785532",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785532/#Fig2",
+          "journal": "Nature Immunology",
+          "title": "Temporal profiling of human lymphoid tissues reveals coordinated defense against viral challenge",
+          "xml_sha256": "92c94a804133c4fbfcac18f278e5ddfb66c3036d07f83af6db07118246f2b572",
+          "image_sha256": "991df823f31199ccfe6b14ded60421436d49cfe70514924fa8d3d060e4caef43",
+          "caption_sha256": "88fdcd98ac176164d3881689338ae1327def46f1be1508db0fb1465524fd7ea9",
+          "panel": "a",
+          "fit": "direct",
+          "observation": "邻近亚群以离散色和短引线区分，方向轴退到左下角。",
+          "method": "单核吞噬细胞亚群重新聚类，身份文字标在投影附近。",
+          "limits": "注释密度过高时转为独立图例。",
+          "method_anchors": [
+            {
+              "section": "Methods > Quantification and statistical analysis > ScRNA-seq data processing",
+              "paragraph_sha256": "75f5dd02f51c461255b5c001783dba2fc1239965e0b808b8b34809208e203a88"
+            }
+          ],
+          "visual_aspect_estimate": 1.1
+        },
+        {
+          "doi": "10.1038/s41593-024-01616-4",
+          "pmcid": "PMC11156538",
+          "figure": "Fig. 1",
+          "anchor": "Fig1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11156538/#Fig1",
+          "journal": "Nature Neuroscience",
+          "title": "Single-cell long-read sequencing-based mapping reveals specialized splicing patterns in developing and adult mouse and human brain",
+          "xml_sha256": "a087275fcef3239b38c0453b3c4a365b9f7288138e6de02d44cc02f669b96e6b",
+          "image_sha256": "72be4bc68d7410c44abb02b0afa65d3324485ffd1d496d28b5beecabb0691b3d",
+          "caption_sha256": "a641ee54769352391c543404fb73b3aeb70abbeca72bffc156371ff54bfbf8e0",
+          "panel": "a",
+          "fit": "direct",
+          "observation": "稀有亚群在云团外标注，同类细胞颜色与分面保持一致。",
+          "method": "小鼠脑细胞按标志基因标注，后续分面回到同一坐标。",
+          "limits": "只保留已核实的注释，空间邻近不表示谱系关系。",
+          "method_anchors": [
+            {
+              "section": "Methods > Short-read assignment of cell types (mouse)",
+              "paragraph_sha256": "6794fea697e6596c70655691c988ad9906ed5cb2ef8ca4db09da9f7a1208aca6"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        }
+      ],
+      "style": {
+        "aspect": 1.0,
+        "point_pt": 1.1,
+        "line_pt": 0.64,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "左下方向轴，右侧类别键",
+        "geometry": "固定原嵌入等比例",
+        "marker": "均匀实心小点",
+        "color_role": "身份颜色跨分面固定",
+        "layout": "类别过多改分面，保留同一坐标范围",
+        "logic": "识别细胞身份",
+        "palette": []
+      },
+      "avoid": "嵌入距离不能作为谱系证据",
+      "caption": "图注说明注释、投影来源及细胞数",
+      "crowding": {
+        "n": 20000,
+        "groups": 10
+      }
+    },
+    "feature.signal": {
+      "view": "feature.signal",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41592-023-01986-w",
+          "pmcid": "PMC10555836",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10555836/#Fig4",
+          "journal": "Nature Methods",
+          "title": "Spatiotemporal, optogenetic control of gene expression in organoids",
+          "xml_sha256": "1e8cbf2fe8ab6581258a88c1c46bfefeb17482ccdaf13b3845d08032ab8d7ef9",
+          "image_sha256": "359a3ef90b0c47ac42f2aa5e54a49fcaa9b0dcb5fba40d911d4d6da3d3a3e7d6",
+          "caption_sha256": "f137499d32ff1d801ca050707411cfed9d56a51b4ff205e420033f133be78e04",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "三个小图采用一致的浅灰到蓝色色阶，各自标注范围。",
+          "method": "以神经类器官单细胞转录组的同一投影显示不同标志基因经归一化和对数变换后的表达。",
+          "limits": "先核实基因间的量程，颜色相同不足以直接比较数值。",
+          "method_anchors": [
+            {
+              "section": "Methods > scRNA-seq",
+              "paragraph_sha256": "4c8ccaf7126175d61ba6847c158416f597b8c1ebaff91fd9b4eda04356615a7d"
+            },
+            {
+              "section": "Methods > scRNA-seq",
+              "paragraph_sha256": "b1b2bbd23ed2ccd252633c99da659da9f9b911c2c954c6f98ca203c1fba437ce"
+            }
+          ],
+          "visual_aspect_estimate": 1.2
+        },
+        {
+          "doi": "10.1016/j.immuni.2020.03.011",
+          "pmcid": "PMC7156918",
+          "figure": "Figure 1",
+          "anchor": "fig1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7156918/#fig1",
+          "journal": "Immunity",
+          "title": "Stromal Cells Covering Omental Fat-Associated Lymphoid Clusters Trigger Formation of Neutrophil Aggregates to Capture Peritoneal Contaminants",
+          "xml_sha256": "c00de54d02918541eeb2b9b0a6de292d59fa6c40f1633ef4af39a6ff1a042dd1",
+          "image_sha256": "bb2cc12155560b789bdddcddef4c5c0e6dbcf96665bfc9a462a113cd11c9bdf4",
+          "caption_sha256": "4deb1d2ded78df552ee725c697110133d08b9ef94d6696907a5d57bc6b096847",
+          "panel": "E",
+          "fit": "direct",
+          "observation": "小图沿两行对齐，深紫色突出高表达细胞。",
+          "method": "原图将基因表达映射到同一UMAP投影，对每个基因单独缩放并标出对数归一化表达最大值。",
+          "limits": "逐基因缩放只适合比较分布，同基因跨组比较要统一标尺。",
+          "method_anchors": [
+            {
+              "section": "STAR★Methods > Method Details > Droplet based scRNaseq and data pre-processing",
+              "paragraph_sha256": "abd01e75ea4c86a198125430e6b044bbb7ca5ac5c33452ee90fed5655883e1d2"
+            },
+            {
+              "section": "STAR★Methods > Method Details > scRNaseq data analysis and visualization",
+              "paragraph_sha256": "ac75ba4f3ff243a90126b65a87c0fdb1aa02908261da6b9e9344a459ade588ab"
+            }
+          ],
+          "visual_aspect_estimate": 1.2
+        }
+      ],
+      "style": {
+        "aspect": 1.0,
+        "point_pt": 1.2,
+        "line_pt": 0.65,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "右侧标变换名与范围",
+        "geometry": "固定原嵌入等比例",
+        "marker": "高信号点后绘",
+        "color_role": "低到高单调明度",
+        "layout": "同层同变换时共享色标",
+        "logic": "显示单细胞信号定位",
+        "palette": []
+      },
+      "avoid": "逐基因缩放后只比较空间分布",
+      "caption": "图注声明表达层、截断和绘制顺序",
+      "crowding": {
+        "n": 20000,
+        "groups": 5
+      }
+    },
+    "markers.dots": {
+      "view": "markers.dots",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1126/science.abl5197",
+          "pmcid": "PMC7612735",
+          "figure": "Fig. 2",
+          "anchor": "F2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612735/#F2",
+          "journal": "Science (New York, N.Y.)",
+          "title": "Cross-tissue immune cell analysis reveals tissue-specific features in humans",
+          "xml_sha256": "da1e21ce88142cfdf175c39f8492c0ff4dc236bbd2d262d89f529daa675fd0ee",
+          "image_sha256": "bf4c1e48a60b3f7bf078d7d0974cd23dfd883efdf0ac3e2be7444390c3fddb12",
+          "caption_sha256": "d96e97cc33569c8be89d8807d37513fdc87ef9870ddef118bdefb9d71b3c8e45",
+          "panel": "B",
+          "fit": "direct",
+          "observation": "基因名斜排，大小键与连续色标在矩阵下缘并列。",
+          "method": "点大小表示表达该基因的细胞百分比，颜色表示阳性细胞平均表达经最大值归一化后的数值。",
+          "limits": "确认平均表达是否包含零值，气泡面积比例另行验算。",
+          "method_anchors": [
+            {
+              "section": "Materials and methods > scRNA-seq and scVDJ-seq data analysis",
+              "paragraph_sha256": "00e4a730f6bb638a560c072916b4f9cae6d152bc96830e4d881d2c279be7fd7d"
+            }
+          ],
+          "visual_aspect_estimate": 3.6
+        },
+        {
+          "doi": "10.1038/s41586-025-09829-8",
+          "pmcid": "PMC12872457",
+          "figure": "Fig. 3",
+          "anchor": "Fig3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12872457/#Fig3",
+          "journal": "Nature",
+          "title": "Human gut M cells resemble dendritic cells and present gluten antigen",
+          "xml_sha256": "1f122595499f067f2952b77b53333a1a1fdd3d8384854f75720b6f43d37fc308",
+          "image_sha256": "3b566e8fde7a60ce4ad209494482ccc9414479358ad058f9939b19e1e3764b6c",
+          "caption_sha256": "4d975045d848c482769f360b0af786cfe2a0c2bb7f7df7ec1187c4803e87bc4c",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "大小与颜色键并排放在矩阵下缘，指定亚群另有框线。",
+          "method": "归一化平均表达和表达阳性的细胞比例分别编码。",
+          "limits": "仅借双键布局，无预定比较时省去强调框。",
+          "method_anchors": [
+            {
+              "section": "Methods > Re-analysis of primary human intestinal scRNA-seq datasets",
+              "paragraph_sha256": "1429c6f3403b09506f8dd92dd8f054ccf68403e5c0219b8b111a941a5741bcfe"
+            }
+          ],
+          "visual_aspect_estimate": 1.3
+        }
+      ],
+      "style": {
+        "aspect": 1.47,
+        "point_pt": 6.2,
+        "line_pt": 0.6,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "顶部并列大小键和连续色标",
+        "geometry": "白底矩阵，点间距大于直径",
+        "marker": "气泡面积映射检出率",
+        "color_role": "单调色阶表示平均表达",
+        "layout": "基因标签按实测宽度右对齐斜排",
+        "logic": "同时读取检出率和平均表达",
+        "palette": []
+      },
+      "avoid": "缺测独立编码，检出率为零时不画点",
+      "caption": "图注说明分母、均值是否含零和变换",
+      "crowding": {
+        "n": 25,
+        "groups": 10
+      }
+    },
+    "composition.share": {
+      "view": "composition.share",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41590-024-02064-9",
+          "pmcid": "PMC11785532",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785532/#Fig2",
+          "journal": "Nature Immunology",
+          "title": "Temporal profiling of human lymphoid tissues reveals coordinated defense against viral challenge",
+          "xml_sha256": "92c94a804133c4fbfcac18f278e5ddfb66c3036d07f83af6db07118246f2b572",
+          "image_sha256": "991df823f31199ccfe6b14ded60421436d49cfe70514924fa8d3d060e4caef43",
+          "caption_sha256": "88fdcd98ac176164d3881689338ae1327def46f1be1508db0fb1465524fd7ea9",
+          "panel": "c",
+          "fit": "direct",
+          "observation": "堆叠柱等高，同色亚群在不同组织块中对应。",
+          "method": "各样本来源及疾病分组内展示细胞类型构成。",
+          "limits": "标清每柱分母，合并细胞时图注写明权重。",
+          "method_anchors": [
+            {
+              "section": "Methods > Quantification and statistical analysis > ScRNA-seq data processing",
+              "paragraph_sha256": "75f5dd02f51c461255b5c001783dba2fc1239965e0b808b8b34809208e203a88"
+            }
+          ],
+          "visual_aspect_estimate": 0.4
+        },
+        {
+          "doi": "10.1126/science.add7564",
+          "pmcid": "PMC7614978",
+          "figure": "Fig. 1",
+          "anchor": "F1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614978/#F1",
+          "journal": "Science (New York, N.Y.)",
+          "title": "Yolk sac cell atlas reveals multiorgan functions during human early development",
+          "xml_sha256": "7d535d4e90d06e33342d2ec00666d712b0deb5c79850991a145fb76bd2da88b0",
+          "image_sha256": "d4849f7ad15d11671c186b828d3c15a60c951ba918441975c7fa19fd781ccded",
+          "caption_sha256": "c6b0d6add70aa084399cf22e850cade8052b4ebdd1a947a19f2d0e97270497cf",
+          "panel": "G",
+          "fit": "direct",
+          "observation": "不同胎龄的堆叠柱等高，状态色在各柱间对应，类别键紧邻图形。",
+          "method": "人卵黄囊单细胞数据按胎龄分组，左图展示各细胞状态的比例。",
+          "limits": "只借左侧组成图，右侧邻域差异分析有独立的统计定义。",
+          "method_anchors": [
+            {
+              "section": "Materials and Methods > Clustering and annotation of scRNA-seq and CITE-seq data",
+              "paragraph_sha256": "f88661bcc2b2407032bceb6420e6d68d41ad72067bf053a163a386dc44b04bc9"
+            },
+            {
+              "section": "Materials and Methods > Differential abundance testing and FACS correction",
+              "paragraph_sha256": "9038d886c689dcba59b7032dd01945cd9c659a44bcc1803b4e7f3832b647a9c2"
+            }
+          ],
+          "visual_aspect_estimate": 0.6
+        }
+      ],
+      "style": {
+        "aspect": 1.12,
+        "point_pt": 3.2,
+        "line_pt": 0.53,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "右侧与堆叠次序一致",
+        "geometry": "百分比等高堆叠柱",
+        "marker": "窄分段按需加细边",
+        "color_role": "细胞类型跨样本保持颜色",
+        "layout": "样本多时按来源分块",
+        "logic": "比较同一分母内各部分占比",
+        "palette": []
+      },
+      "avoid": "分母未知或不构成整体时禁用堆叠比例",
+      "caption": "图注注明分母和供体权重",
+      "crowding": {
+        "n": 30,
+        "groups": 8
+      }
+    },
+    "composition.counts": {
+      "view": "composition.counts",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41593-024-01616-4",
+          "pmcid": "PMC11156538",
+          "figure": "Fig. 1",
+          "anchor": "Fig1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11156538/#Fig1",
+          "journal": "Nature Neuroscience",
+          "title": "Single-cell long-read sequencing-based mapping reveals specialized splicing patterns in developing and adult mouse and human brain",
+          "xml_sha256": "a087275fcef3239b38c0453b3c4a365b9f7288138e6de02d44cc02f669b96e6b",
+          "image_sha256": "72be4bc68d7410c44abb02b0afa65d3324485ffd1d496d28b5beecabb0691b3d",
+          "caption_sha256": "a641ee54769352391c543404fb73b3aeb70abbeca72bffc156371ff54bfbf8e0",
+          "panel": "d",
+          "fit": "direct",
+          "observation": "彩色实心柱共用零线，横轴样本顺序和相邻矩阵对应。",
+          "method": "记录每个单细胞实验实际获得的细胞数。",
+          "limits": "计数和供体数分开，同一供体有多个实验时保留对应表。",
+          "method_anchors": [
+            {
+              "section": "Methods > Short-read assignment of cell types (mouse)",
+              "paragraph_sha256": "6794fea697e6596c70655691c988ad9906ed5cb2ef8ca4db09da9f7a1208aca6"
+            }
+          ],
+          "visual_aspect_estimate": 1.1
+        },
+        {
+          "doi": "10.1038/s41592-023-02128-y",
+          "pmcid": "PMC10927541",
+          "figure": "Fig. 6",
+          "anchor": "Fig6",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927541/#Fig6",
+          "journal": "Nature Methods",
+          "title": "RNA structure profiling at single-cell resolution reveals new determinants of cell identity",
+          "xml_sha256": "03c5932564d0ce57d82bef69187f10437de7e853680f0c528fbbfcf4b8234dcb",
+          "image_sha256": "f23ddc5e5319cff183c59d9b76986241ce8e8914935e67c77b28fcc74246be6c",
+          "caption_sha256": "e55b41eed8d9bfa120a848846887ae17be7d0b264a011e7484f513164fc3a293",
+          "panel": "d",
+          "fit": "direct",
+          "observation": "同阶段两柱配对，颜色对应结构簇。",
+          "method": "比较分化阶段中两种RNA结构簇的细胞数。",
+          "limits": "借零线和固定组序，数字可放源表。",
+          "method_anchors": [
+            {
+              "section": "Methods > Structural modeling",
+              "paragraph_sha256": "59085a1a08b6f4821a62b3faf640eb6228cd86c7004d7c4a6fb95c3682c786a0"
+            }
+          ],
+          "visual_aspect_estimate": 1.6
+        }
+      ],
+      "style": {
+        "aspect": 1.43,
+        "point_pt": 3.0,
+        "line_pt": 0.6,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "横轴样本名，复合分组在上缘",
+        "geometry": "零起点竖柱",
+        "marker": "单类按位置比较，窄柱少描边",
+        "color_role": "组色固定，单类用单色",
+        "layout": "标签过长时错开或分面",
+        "logic": "比较采集数",
+        "palette": []
+      },
+      "avoid": "采集深度不能当作独立样本量",
+      "caption": "图注注明采集层级、过滤状态和供体数",
+      "crowding": {
+        "n": 30,
+        "groups": 8
+      }
+    },
+    "volcano.effect": {
+      "view": "volcano.effect",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1016/j.cell.2024.02.023",
+          "pmcid": "PMC11011246",
+          "figure": "Figure 4",
+          "anchor": "F4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11011246/#F4",
+          "journal": "Cell",
+          "title": "First-in-class MKK4 inhibitors enhance liver regeneration and prevent liver failure",
+          "xml_sha256": "718321966bd5ca967d3e360231ec62c18fbeaeb79ca2dc1eeb36db7c1df6b742",
+          "image_sha256": "170f745db0ed1ceb54c4988f61d220ebf4d50db6f7517b26f8c64fa2b3ec8e11",
+          "caption_sha256": "d5a56f385ccc6d762b277f9c49ac532605744706bc01d79ae2993db04ea4f19b",
+          "panel": "D",
+          "fit": "direct",
+          "observation": "两侧共用对数效应轴，浅灰背景保留未过阈值的特征，蓝色突出命中。",
+          "method": "液相色谱质谱数据按校正显著性和效应双阈值着色。",
+          "limits": "方向需要额外区分时再分两色，阈值由当前分析确定。",
+          "method_anchors": [
+            {
+              "section": "STAR★METHODS > METHOD DETAILS > Untargeted metabolomic profiling",
+              "paragraph_sha256": "fc6d3f9f05d6e7c1141174fd0eb20ad8355d7decb9f22867d99395c34d43fbb3"
+            },
+            {
+              "section": "STAR★METHODS > METHOD DETAILS > Untargeted metabolomic profiling",
+              "paragraph_sha256": "533b22fba73325a96844d73bf520c40a53027c2a23870274a7d8e329afcaf598"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        },
+        {
+          "doi": "10.1038/s41593-023-01326-3",
+          "pmcid": "PMC10244174",
+          "figure": "Fig. 3",
+          "anchor": "Fig3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10244174/#Fig3",
+          "journal": "Nature Neuroscience",
+          "title": "ARG1-expressing microglia show a distinct molecular signature and modulate postnatal development and function of the mouse brain",
+          "xml_sha256": "57cdde05a5b276118465b99731cb3995cc062d15463f9dc5e01b72cf81226704",
+          "image_sha256": "17703062fd19204b125be163a53e93e8565169d4f56d3befec3cd640acfbdf71",
+          "caption_sha256": "7be09ef65b5f61ebf4a60692eba39eba5a0bc9b55a625144bac31e87831effb3",
+          "panel": "c",
+          "fit": "direct",
+          "observation": "左右两侧以青色和红色突出，非重点点保留深色。",
+          "method": "两类小胶质细胞比较转录本，效应以倍数变化给出，纵轴为校正后P值的负对数。",
+          "limits": "因子倍数与对数阈值先换算，按输入决定严格或包含边界。",
+          "method_anchors": [
+            {
+              "section": "Methods > RNA-seq and RT–qPCR > RNA-seq data and computational analysis",
+              "paragraph_sha256": "89ba92dd4b26565aaf810424b110b1dabddf53266d07610134bda6fafea943ab"
+            }
+          ],
+          "visual_aspect_estimate": 1.3
+        }
+      ],
+      "style": {
+        "aspect": 1.22,
+        "point_pt": 2.0,
+        "line_pt": 0.65,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "上缘给出比较方向",
+        "geometry": "效应零点两侧保留支持范围",
+        "marker": "背景小点先绘，命中后绘",
+        "color_role": "两侧分色，未命中浅灰",
+        "layout": "密集区只标有依据的重点特征",
+        "logic": "同时辨认变化方向和显著性",
+        "palette": [
+          "#04FEFF",
+          "#FC0202"
+        ],
+        "sample": {
+          "doi": "10.1038/s41593-023-01326-3",
+          "figure": "Fig. 3",
+          "window_percent": [
+            34,
+            17,
+            68,
+            42
+          ],
+          "samples": [
+            {
+              "bin": "#0CFCFC",
+              "pixels": 13,
+              "median": "#04FEFF"
+            },
+            {
+              "bin": "#FC0C0C",
+              "pixels": 55,
+              "median": "#FC0202"
+            }
+          ]
+        }
+      },
+      "avoid": "原始P值不能标作校正结果",
+      "caption": "图注注明校正方法、双阈值与等号",
+      "crowding": {
+        "n": 12000,
+        "groups": 3
+      }
+    },
+    "cluster.rows": {
+      "view": "cluster.rows",
+      "status": "one_direct",
+      "sources": [
+        {
+          "doi": "10.1016/j.immuni.2023.06.007",
+          "pmcid": "PMC10649891",
+          "figure": "Figure 3",
+          "anchor": "F3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10649891/#F3",
+          "journal": "Immunity",
+          "title": "TCR-independent CD137 (4–1BB) signaling promotes CD8+-exhausted T cell proliferation and terminal differentiation",
+          "xml_sha256": "a464cb4d51e3ebd241d6b2293b2a81cd4377f8cc4ca57e75564bfa10762ae0a8",
+          "image_sha256": "aa714b5a8122d463340023a5e2c40bdea5892e97898cddcc4514f48dd8972e92",
+          "caption_sha256": "8f4a722407efdf11c869931be776ac44232086cdd89fe04f4d2fbef46969d6cd",
+          "panel": "K",
+          "fit": "direct",
+          "observation": "行在纵向紧凑排列，列名位于下方，窄色标挨着矩阵。",
+          "method": "细胞状态签名按行缩放，图注明确为聚类热图。",
+          "limits": "未见独立树枝时不能从原图反推距离或连接方法。",
+          "method_anchors": [
+            {
+              "section": "STAR★METHODS > QUANTIFICATION AND STATISTICAL ANALYSIS > Single-cell RNA-seq analysis > Cell-level quality control, dimensionality reduction, and clustering",
+              "paragraph_sha256": "a8e136fe319bbfb505f04289cc14cb1bcbd7ab43499901b36493dbaa42a51b25"
+            },
+            {
+              "section": "STAR★METHODS > QUANTIFICATION AND STATISTICAL ANALYSIS > Signature scores",
+              "paragraph_sha256": "848faca20695e6e118aa362ae647dc332bb636bd199b1c83a70e3ea99055a2d8"
+            }
+          ],
+          "visual_aspect_estimate": 0.4
+        },
+        {
+          "doi": "10.1038/s41551-025-01349-0",
+          "pmcid": "PMC12270904",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12270904/#Fig4",
+          "journal": "Nature Biomedical Engineering",
+          "title": "High-throughput multiplexed serology via the mass-spectrometric analysis of isotopically barcoded beads",
+          "xml_sha256": "8d74e3b94643721345e0d3aeecafab87f80a8cad44feb75c025697e32bd9b7ba",
+          "image_sha256": "fb60ffdbc908d8e3f10e166cfa5b2926e2b93c649425437e5ff608c249711bd2",
+          "caption_sha256": "c243f6645386e510a7ddbbc542db0fad3c31ea0e23d4d86826af7c276867bcda",
+          "panel": "b",
+          "fit": "partial",
+          "observation": "行树紧贴左边，列注释置顶，靶标文字靠右。",
+          "method": "抗体读数按靶标和样本双向聚类。",
+          "limits": "仅借树与图块对应，原图归一化水平与行标准化分开说明。",
+          "method_anchors": [
+            {
+              "section": "Methods > Automatic bead debarcoding",
+              "paragraph_sha256": "1e603a320b0f12dd3eb01193264495420e327222bc22a6f230fb9cda406d0881"
+            },
+            {
+              "section": "Methods > Data visualization",
+              "paragraph_sha256": "f5c6913b381514b19c7b10fb248ec36002baa4a3d45dea8068c81f2e5dbb0579"
+            }
+          ],
+          "visual_aspect_estimate": 2.7
+        }
+      ],
+      "style": {
+        "aspect": 1.02,
+        "point_pt": 1.8,
+        "line_pt": 0.55,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "右侧单独色标",
+        "geometry": "左侧行树对准矩阵",
+        "marker": "行内等高，矩阵不画网格",
+        "color_role": "行标准化值以零为中心，缺测留独立色",
+        "layout": "长矩阵增加高度或选预设特征",
+        "logic": "比较特征相对模式",
+        "palette": []
+      },
+      "avoid": "常数行不能静默当作零变化",
+      "caption": "图注给距离、连接法和标准化方向",
+      "crowding": {
+        "n": 80,
+        "groups": 12
+      }
+    },
+    "cluster.columns": {
+      "view": "cluster.columns",
+      "status": "one_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41551-025-01349-0",
+          "pmcid": "PMC12270904",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12270904/#Fig4",
+          "journal": "Nature Biomedical Engineering",
+          "title": "High-throughput multiplexed serology via the mass-spectrometric analysis of isotopically barcoded beads",
+          "xml_sha256": "8d74e3b94643721345e0d3aeecafab87f80a8cad44feb75c025697e32bd9b7ba",
+          "image_sha256": "fb60ffdbc908d8e3f10e166cfa5b2926e2b93c649425437e5ff608c249711bd2",
+          "caption_sha256": "c243f6645386e510a7ddbbc542db0fad3c31ea0e23d4d86826af7c276867bcda",
+          "panel": "c",
+          "fit": "direct",
+          "observation": "顶部树叶正对样本，临床注释夹在树与矩阵之间。",
+          "method": "样本和靶标按IgM水平聚类。",
+          "limits": "注释必须随列重排，原图未提供当前任务的排序参数。",
+          "method_anchors": [
+            {
+              "section": "Methods > Automatic bead debarcoding",
+              "paragraph_sha256": "1e603a320b0f12dd3eb01193264495420e327222bc22a6f230fb9cda406d0881"
+            },
+            {
+              "section": "Methods > Data visualization",
+              "paragraph_sha256": "f5c6913b381514b19c7b10fb248ec36002baa4a3d45dea8068c81f2e5dbb0579"
+            }
+          ],
+          "visual_aspect_estimate": 2.7
+        },
+        {
+          "doi": "10.1038/s41556-024-01403-0",
+          "pmcid": "PMC11098737",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11098737/#Fig2",
+          "journal": "Nature Cell Biology",
+          "title": "CD32 captures committed haemogenic endothelial cells during human embryonic development",
+          "xml_sha256": "31ec72a95bf6281275f6928641d5ddb23897c219b645f5046020feed3a662b47",
+          "image_sha256": "0b104a062883a32e3301b610b0074a1d8d330f42bc00ab10acfd3df8e68b93fa",
+          "caption_sha256": "6cda908a076cb08e02da176ab7c7a6a4c90bec29f4973b7497d9b6e880d387cf",
+          "panel": "a",
+          "fit": "partial",
+          "observation": "上方样本树与来源色带相邻，右侧独立色键区分表达和分类。",
+          "method": "RNA测序图用行表示基因，按样本分列，图注说明rlog变换。",
+          "limits": "只借树和注释布局，变换及连接规则按输入确定。",
+          "method_anchors": [
+            {
+              "section": "Methods > RNA-seq",
+              "paragraph_sha256": "7be9e311d20eb603f8b76ba82575f24fe284f1de9e37d11d6b63cd9107156e93"
+            },
+            {
+              "section": "Methods > RNA-seq",
+              "paragraph_sha256": "868a223f04b5252dd39d26ababea6c379d631f37cae3837107fe9ba61c9cf69b"
+            }
+          ],
+          "visual_aspect_estimate": 1.2
+        }
+      ],
+      "style": {
+        "aspect": 1.55,
+        "point_pt": 1.8,
+        "line_pt": 0.55,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "色标与分类键分开",
+        "geometry": "顶部列树对准矩阵",
+        "marker": "树叶与色带共用索引",
+        "color_role": "身份色带独立于数据色阶",
+        "layout": "列多时隐藏非必需编号，随图提供排序表",
+        "logic": "比较样本聚类和注释",
+        "palette": []
+      },
+      "avoid": "缺样本键不能按现有行号附注",
+      "caption": "图注给连接法与注释来源",
+      "crowding": {
+        "n": 80,
+        "groups": 10
+      }
+    },
+    "survival.km": {
+      "view": "survival.km",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s43018-023-00544-9",
+          "pmcid": "PMC10212768",
+          "figure": "Fig. 8",
+          "anchor": "Fig8",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10212768/#Fig8",
+          "journal": "Nature Cancer",
+          "title": "Ex vivo drug response heterogeneity reveals personalized therapeutic strategies for patients with multiple myeloma",
+          "xml_sha256": "93cf68af75f80ffa501288b37abdcdfd0226ad5cfc93596dcb1214df05e0a676",
+          "image_sha256": "3032faad34138904a0634364e722f6da898c07b9e7b09b362ec6d4f16f7d94e4",
+          "caption_sha256": "07d1b952961e2583d5606b0b9df716840dfdc0092aba565d84023cddf36251f6",
+          "panel": "d",
+          "fit": "direct",
+          "observation": "阶梯线与删失刻痕颜色一致，组名紧贴曲线范围。",
+          "method": "通过Kaplan–Meier法比较两组患者继续治疗的概率。",
+          "limits": "终点和删失定义以本次随访为准。",
+          "method_anchors": [
+            {
+              "section": "Methods > Statistical and computational analysis > Survival analysis",
+              "paragraph_sha256": "97d84ad6c9760f5471d4e7383b2a2cf4dfba5871208cc368b852222daa6d5a00"
+            }
+          ],
+          "visual_aspect_estimate": 2.2
+        },
+        {
+          "doi": "10.1038/s43018-023-00628-6",
+          "pmcid": "PMC10518256",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10518256/#Fig4",
+          "journal": "Nature Cancer",
+          "title": "Persister cell phenotypes contribute to poor patient outcomes after neoadjuvant chemotherapy in PDAC",
+          "xml_sha256": "e762c100e404dedaa7d3c222e8016c505dc4889381c3c61502e5a67b58a4e875",
+          "image_sha256": "ecf935e5d72c6a8b48f8ea46446a671d5a0349611c871fd40d023fcb6d497400",
+          "caption_sha256": "796638da8baf77f136e0ae7cc3bf5b23c8d7468535848231ab15168f6de54da3",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "三条曲线有删失标记，各分面时间单位一致。",
+          "method": "化疗后患者按蛋白表达三分位分层，用Kaplan–Meier法分析。",
+          "limits": "无须逐时点查数时可另附风险人数表。",
+          "method_anchors": [
+            {
+              "section": "Methods > Survival analysis",
+              "paragraph_sha256": "e5bc0e5c908a16f4c66aa9faeb3dd4dab44a1aad25c09e90623ce651fd4f49a9"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        }
+      ],
+      "style": {
+        "aspect": 1.38,
+        "point_pt": 3.2,
+        "line_pt": 1.05,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "空白角落或顶部",
+        "geometry": "共享时间轴的右连续阶梯",
+        "marker": "删失短刻痕略细于主线",
+        "color_role": "按组色和线型编码",
+        "layout": "拥挤时分面，保持相同随访单位",
+        "logic": "比较不同组的事件时间",
+        "palette": [
+          "#2A86C5",
+          "#BE3C2F"
+        ],
+        "sample": {
+          "doi": "10.1038/s43018-023-00544-9",
+          "figure": "Fig. 8",
+          "window_percent": [
+            2,
+            65,
+            90,
+            99
+          ],
+          "samples": [
+            {
+              "bin": "#2484CC",
+              "pixels": 138,
+              "median": "#2A86C5"
+            },
+            {
+              "bin": "#B43C24",
+              "pixels": 142,
+              "median": "#BE3C2F"
+            }
+          ]
+        }
+      },
+      "avoid": "竞争终点需先核实估计目标",
+      "caption": "图注给时间零点、事件和删失定义",
+      "crowding": {
+        "n": 12,
+        "groups": 4
+      }
+    },
+    "survival.risk": {
+      "view": "survival.risk",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s43018-023-00628-6",
+          "pmcid": "PMC10518256",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10518256/#Fig4",
+          "journal": "Nature Cancer",
+          "title": "Persister cell phenotypes contribute to poor patient outcomes after neoadjuvant chemotherapy in PDAC",
+          "xml_sha256": "e762c100e404dedaa7d3c222e8016c505dc4889381c3c61502e5a67b58a4e875",
+          "image_sha256": "ecf935e5d72c6a8b48f8ea46446a671d5a0349611c871fd40d023fcb6d497400",
+          "caption_sha256": "796638da8baf77f136e0ae7cc3bf5b23c8d7468535848231ab15168f6de54da3",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "分层行色与曲线一致，时间刻度逐列对齐。",
+          "method": "各分层患者数按预定随访时点列在生存曲线下。",
+          "limits": "不同标志物面板分别核对人数。",
+          "method_anchors": [
+            {
+              "section": "Methods > Survival analysis",
+              "paragraph_sha256": "e5bc0e5c908a16f4c66aa9faeb3dd4dab44a1aad25c09e90623ce651fd4f49a9"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        },
+        {
+          "doi": "10.1038/s43018-023-00544-9",
+          "pmcid": "PMC10212768",
+          "figure": "Fig. 8",
+          "anchor": "Fig8",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10212768/#Fig8",
+          "journal": "Nature Cancer",
+          "title": "Ex vivo drug response heterogeneity reveals personalized therapeutic strategies for patients with multiple myeloma",
+          "xml_sha256": "93cf68af75f80ffa501288b37abdcdfd0226ad5cfc93596dcb1214df05e0a676",
+          "image_sha256": "3032faad34138904a0634364e722f6da898c07b9e7b09b362ec6d4f16f7d94e4",
+          "caption_sha256": "07d1b952961e2583d5606b0b9df716840dfdc0092aba565d84023cddf36251f6",
+          "panel": "d",
+          "fit": "direct",
+          "observation": "两色阶梯曲线下方列出对应在险人数，各列共享同一时间位置。",
+          "method": "在治疗概率按患者群体比较，图注注明竖向刻痕为删失。",
+          "limits": "在治疗时间与总生存的终点定义不同。",
+          "method_anchors": [
+            {
+              "section": "Methods > Statistical and computational analysis > Survival analysis",
+              "paragraph_sha256": "97d84ad6c9760f5471d4e7383b2a2cf4dfba5871208cc368b852222daa6d5a00"
+            }
+          ],
+          "visual_aspect_estimate": 2.1
+        }
+      ],
+      "style": {
+        "aspect": 1.48,
+        "point_pt": 3.2,
+        "line_pt": 1.05,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "行首与曲线图例同序",
+        "geometry": "曲线下方独立人数行",
+        "marker": "阶梯与删失刻痕保留",
+        "color_role": "以相同组色和行序对应",
+        "layout": "时间标签过密先增宽或减少显示时点",
+        "logic": "同时检查生存和随访支持度",
+        "palette": [
+          "#2A86C5",
+          "#BE3C2F"
+        ],
+        "sample": {
+          "doi": "10.1038/s43018-023-00544-9",
+          "figure": "Fig. 8",
+          "window_percent": [
+            2,
+            65,
+            90,
+            99
+          ],
+          "samples": [
+            {
+              "bin": "#2484CC",
+              "pixels": 138,
+              "median": "#2A86C5"
+            },
+            {
+              "bin": "#B43C24",
+              "pixels": 142,
+              "median": "#BE3C2F"
+            }
+          ]
+        }
+      },
+      "avoid": "禁止用累计事件数替代在险人数",
+      "caption": "图注给同一时点事件与删失的计数约定",
+      "crowding": {
+        "n": 10,
+        "groups": 4
+      }
+    },
+    "forest.wilson": {
+      "view": "forest.wilson",
+      "status": "analogy_only",
+      "sources": [
+        {
+          "doi": "10.1038/s41556-022-01035-2",
+          "pmcid": "PMC9859758",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859758/#Fig4",
+          "journal": "Nature Cell Biology",
+          "title": "Multivalency ensures persistence of a +TIP body at specialized microtubule ends",
+          "xml_sha256": "ac63bd5134f36820cf1c9330d3264dbab0897af2dcbb42ec3a988d18961f6765",
+          "image_sha256": "5b642969a42118bba07964a5cacd202dde48dcd250f5a82ea11d7a5cd5f46765",
+          "caption_sha256": "39e9dfd983696f7d24f30305a45acbd1ec8c5c417baa13c3e87a4f09be188fd8",
+          "panel": "d",
+          "fit": "partial",
+          "observation": "纵向比例柱配双向端帽，低发生率组仍保留区间和数量。",
+          "method": "酵母细胞有多根纺锤体的比例使用二项分布Wilson/Brown区间。",
+          "limits": "原文为柱图，仅借比例区间，水平点区间为本版设计。",
+          "method_anchors": [
+            {
+              "section": "Methods > Yeast live-cell time-lapse fluorescent microscopy",
+              "paragraph_sha256": "a781059dad37b520ed479185bbc0e12979416d3119050bfb008696bb61fbccb0"
+            },
+            {
+              "section": "Methods > Microscopy data analysis",
+              "paragraph_sha256": "a3dee247ba237b78e5424f8b5f26c319a05bd5453d3d770ff6b4b826643908da"
+            }
+          ],
+          "visual_aspect_estimate": 1.6
+        },
+        {
+          "doi": "10.1016/j.cell.2023.09.017",
+          "pmcid": "PMC10842264",
+          "figure": "Figure 5",
+          "anchor": "F5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10842264/#F5",
+          "journal": "Cell",
+          "title": "De novo protein identification in mammalian sperm using in situ cryo-electron tomography and AlphaFold2 docking",
+          "xml_sha256": "4a26551a3e42eefcef1b2ca677d258c33575bc298277d783de4c4930d665a15e",
+          "image_sha256": "086dbba64742b7e724ea2e4ba1573436d8adc23a6076fd46b500fa9d7eaf1d1e",
+          "caption_sha256": "35cca41690d08e0f8d9beedcd69563bb5e7554fe2352e93ce3676533650558b6",
+          "panel": "A",
+          "fit": "partial",
+          "observation": "灰阶区分两组，误差线在柱中线。",
+          "method": "比较两组小鼠精子的运动比例，图注说明合并计数并用Wilson/Brown区间。",
+          "limits": "合并精子事件的区间不能充当小鼠间差异的区间。",
+          "method_anchors": [
+            {
+              "section": "STAR METHODS > METHOD DETAILS > Generation of Tektin-5 knockout mice and functional/structural analyses of mutant sperm.",
+              "paragraph_sha256": "2114a5257e6367926cc5ab86c3558a2e80511db5c06308312aeafad72f33d9a3"
+            }
+          ],
+          "visual_aspect_estimate": 0.8
+        }
+      ],
+      "style": {
+        "aspect": 1.32,
+        "point_pt": 4.2,
+        "line_pt": 0.83,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "左侧层名，轴名标明比例",
+        "geometry": "区间轴限于0到1",
+        "marker": "各层点和区间水平对齐",
+        "color_role": "点色统一，区间线减重",
+        "layout": "层数多时加高，分母悬殊时旁列分母",
+        "logic": "比较分层二项比例",
+        "palette": []
+      },
+      "avoid": "分母为零时不估计，零事件仍画上限",
+      "caption": "图注说明事件、总数及Wilson置信水平",
+      "crowding": {
+        "n": 15,
+        "groups": 5
+      }
+    },
+    "roc.curve": {
+      "view": "roc.curve",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41591-024-03280-4",
+          "pmcid": "PMC11645270",
+          "figure": "Fig. 6",
+          "anchor": "Fig6",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645270/#Fig6",
+          "journal": "Nature Medicine",
+          "title": "Noninvasive, microbiome-based diagnosis of inflammatory bowel disease",
+          "xml_sha256": "3655e675ef1b708efa34d52722169cebc8c80b62f0b42cb6a26b936dce2d7c07",
+          "image_sha256": "89f6e5ef77c74388bee19ebf7a248fbaa3a7b2a259d9326d7ed948d5566ba9c7",
+          "caption_sha256": "c1ff1dc26b1f735e30b90793c29cba14fd6e3ce9ce8c8e5897876d907344a8c8",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "多队列的阶梯线共享对角虚线，曲线用颜色区别。",
+          "method": "诊断模型在测试集及独立队列评估，图注明确AUC区间。",
+          "limits": "曲线置信带和AUC置信区间分别核实。",
+          "method_anchors": [
+            {
+              "section": "Methods > Construction of random forest-based diagnostic models",
+              "paragraph_sha256": "fa4350405717b32e61f0507ef1a186f1e6d6fae6c7c4e7f289812b06ee961637"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        },
+        {
+          "doi": "10.1038/s41586-025-09812-3",
+          "pmcid": "PMC12851938",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12851938/#Fig2",
+          "journal": "Nature",
+          "title": "Whole-genome landscapes of 1,364 breast cancers",
+          "xml_sha256": "f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d",
+          "image_sha256": "243f29f5815d90eb87a715d30ba361c17b1ab73977af249b6b3ee9887edbf642",
+          "caption_sha256": "a09136d84ac5e58f1f78a5bb92bfc923ab0beef93c478c29390e669121ba6df0",
+          "panel": "c",
+          "fit": "direct",
+          "observation": "ROC曲线与同一评分的分布上下对齐，灰色对角线弱于数据。",
+          "method": "用HRD评分区分是否携带胚系BRCA突变。",
+          "limits": "阈值只能对应实际评分，不能根据图上距离补点。",
+          "method_anchors": [
+            {
+              "section": "Methods > HRD and MSI",
+              "paragraph_sha256": "667a139687c3f894c2bd53bbd51857c4844438593391f934b0ec343d6f009584"
+            }
+          ],
+          "visual_aspect_estimate": 1.1
+        }
+      ],
+      "style": {
+        "aspect": 1.0,
+        "point_pt": 3.1,
+        "line_pt": 1.0,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "右下角或上缘",
+        "geometry": "等比例的单位方框",
+        "marker": "阶梯曲线与浅灰对角虚线",
+        "color_role": "线型和颜色按模型固定",
+        "layout": "多队列分面使用同一方向",
+        "logic": "比较分类器区分能力",
+        "palette": []
+      },
+      "avoid": "未指定阈值时不标最佳点",
+      "caption": "图注说明阳性定义、评分方向及验证集",
+      "crowding": {
+        "n": 12,
+        "groups": 4
+      }
+    },
+    "field.full": {
+      "view": "field.full",
+      "status": "analogy_only",
+      "sources": [
+        {
+          "doi": "10.1038/s41586-025-09440-x",
+          "pmcid": "PMC12727512",
+          "figure": "Fig. 1",
+          "anchor": "Fig1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727512/#Fig1",
+          "journal": "Nature",
+          "title": "Inhibitory PD-1 axis maintains high-avidity stem-like CD8+ T cells",
+          "xml_sha256": "cc08da7f44ada994c67f4932be116031d298746e936b52dfd0ba28aee55c36ed",
+          "image_sha256": "a8249e95730b8124382aaa2c5d9929b9b1491871eaf3024d72e20602e2b71a4d",
+          "caption_sha256": "c40e6d6d009d216d19151f6f67a2e247d80c45015630dd25679a9a02c49dd4d2",
+          "panel": "a",
+          "fit": "partial",
+          "observation": "组织周界和内部标记同时可见，放大框很小。",
+          "method": "透明化淋巴结切片按已知厚度显示全景，图注给出标尺。",
+          "limits": "借用全景构图，原文没有验证相机原始画幅边界。",
+          "method_anchors": [
+            {
+              "section": "Methods > Tissue preparation for 3D imaging",
+              "paragraph_sha256": "860297e0053bdbf71d72e8712ac119f49d049027ac41dd193b99ae93b04f4978"
+            },
+            {
+              "section": "Methods > Immunostaining and Ce3D clearing of tissue slices",
+              "paragraph_sha256": "63cf219b6380ef158405d44cd91f1006bed8563c427fd12a0e824ecd9bf3af7d"
+            }
+          ],
+          "visual_aspect_estimate": 2.0
+        },
+        {
+          "doi": "10.1038/s41556-024-01403-0",
+          "pmcid": "PMC11098737",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11098737/#Fig2",
+          "journal": "Nature Cell Biology",
+          "title": "CD32 captures committed haemogenic endothelial cells during human embryonic development",
+          "xml_sha256": "31ec72a95bf6281275f6928641d5ddb23897c219b645f5046020feed3a662b47",
+          "image_sha256": "0b104a062883a32e3301b610b0074a1d8d330f42bc00ab10acfd3df8e68b93fa",
+          "caption_sha256": "6cda908a076cb08e02da176ab7c7a6a4c90bec29f4973b7497d9b6e880d387cf",
+          "panel": "b",
+          "fit": "partial",
+          "observation": "保留主动脉腔作为跨切片解剖参照。",
+          "method": "对连续切片做免疫组化，主图和插图分别标尺。",
+          "limits": "连续切片只能比较解剖位置，不能做像素配准。",
+          "method_anchors": [
+            {
+              "section": "Methods > Immunohistochemistry and immunofluorescence",
+              "paragraph_sha256": "2c754b0b41cf4f775f52870ef863fd8093a4a0f4e4058024e27b4dbbc208af12"
+            }
+          ],
+          "visual_aspect_estimate": 1.4
+        }
+      ],
+      "style": {
+        "aspect": 1.0,
+        "point_pt": 1.5,
+        "line_pt": 0.64,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "标尺置边角",
+        "geometry": "原始长宽比",
+        "marker": "不覆盖目标的比例尺",
+        "color_role": "保留原始通道或染色",
+        "layout": "视野多时用共轴小图",
+        "logic": "识别组织或器官整体位置",
+        "palette": []
+      },
+      "avoid": "缺少标定时只保留像素信息",
+      "caption": "图注给尺度及样本来源",
+      "crowding": {
+        "n": 6,
+        "groups": 3
+      }
+    },
+    "field.detail": {
+      "view": "field.detail",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41586-025-09440-x",
+          "pmcid": "PMC12727512",
+          "figure": "Fig. 1",
+          "anchor": "Fig1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12727512/#Fig1",
+          "journal": "Nature",
+          "title": "Inhibitory PD-1 axis maintains high-avidity stem-like CD8+ T cells",
+          "xml_sha256": "cc08da7f44ada994c67f4932be116031d298746e936b52dfd0ba28aee55c36ed",
+          "image_sha256": "a8249e95730b8124382aaa2c5d9929b9b1491871eaf3024d72e20602e2b71a4d",
+          "caption_sha256": "c40e6d6d009d216d19151f6f67a2e247d80c45015630dd25679a9a02c49dd4d2",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "两行局部共享视野，不同标志物的名字置于角落。",
+          "method": "从主图方框放大同一微环境，各通道按自身范围显示。",
+          "limits": "色阶各自缩放时不比较不同蛋白的绝对强度。",
+          "method_anchors": [
+            {
+              "section": "Methods > Tissue preparation for 3D imaging",
+              "paragraph_sha256": "860297e0053bdbf71d72e8712ac119f49d049027ac41dd193b99ae93b04f4978"
+            },
+            {
+              "section": "Methods > Immunostaining and Ce3D clearing of tissue slices",
+              "paragraph_sha256": "63cf219b6380ef158405d44cd91f1006bed8563c427fd12a0e824ecd9bf3af7d"
+            }
+          ],
+          "visual_aspect_estimate": 1.1
+        },
+        {
+          "doi": "10.1038/s41556-024-01403-0",
+          "pmcid": "PMC11098737",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11098737/#Fig2",
+          "journal": "Nature Cell Biology",
+          "title": "CD32 captures committed haemogenic endothelial cells during human embryonic development",
+          "xml_sha256": "31ec72a95bf6281275f6928641d5ddb23897c219b645f5046020feed3a662b47",
+          "image_sha256": "0b104a062883a32e3301b610b0074a1d8d330f42bc00ab10acfd3df8e68b93fa",
+          "caption_sha256": "6cda908a076cb08e02da176ab7c7a6a4c90bec29f4973b7497d9b6e880d387cf",
+          "panel": "b",
+          "fit": "direct",
+          "observation": "高倍细节紧贴原图角落，空心和实心箭头区分对象。",
+          "method": "免疫染色局部突出造血细胞簇和周围内皮，比例尺为25微米。",
+          "limits": "独立裁图需保留在母图中的坐标。",
+          "method_anchors": [
+            {
+              "section": "Methods > Immunohistochemistry and immunofluorescence",
+              "paragraph_sha256": "2c754b0b41cf4f775f52870ef863fd8093a4a0f4e4058024e27b4dbbc208af12"
+            }
+          ],
+          "visual_aspect_estimate": 0.8
+        }
+      ],
+      "style": {
+        "aspect": 1.0,
+        "point_pt": 1.5,
+        "line_pt": 0.64,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "独立标尺",
+        "geometry": "连续裁切并标注母图位置",
+        "marker": "短引线只指向目标",
+        "color_role": "保留原图通道范围",
+        "layout": "细节过小时增加面板面积",
+        "logic": "检查特定区域结构",
+        "palette": []
+      },
+      "avoid": "多个不连续区域不能拼成同一视野",
+      "caption": "图注给区域选取依据",
+      "crowding": {
+        "n": 6,
+        "groups": 3
+      }
+    },
+    "registration.separate": {
+      "view": "registration.separate",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41556-024-01403-0",
+          "pmcid": "PMC11098737",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11098737/#Fig2",
+          "journal": "Nature Cell Biology",
+          "title": "CD32 captures committed haemogenic endothelial cells during human embryonic development",
+          "xml_sha256": "31ec72a95bf6281275f6928641d5ddb23897c219b645f5046020feed3a662b47",
+          "image_sha256": "0b104a062883a32e3301b610b0074a1d8d330f42bc00ab10acfd3df8e68b93fa",
+          "caption_sha256": "6cda908a076cb08e02da176ab7c7a6a4c90bec29f4973b7497d9b6e880d387cf",
+          "panel": "c",
+          "fit": "direct",
+          "observation": "单标图中核染保持蓝色，红绿标志物与合并图对应。",
+          "method": "同一行是同一视野的两种标志物及合并图，两行来自连续切片。",
+          "limits": "只比较同行，跨行不能逐像素配准。",
+          "method_anchors": [
+            {
+              "section": "Methods > Immunohistochemistry and immunofluorescence",
+              "paragraph_sha256": "2c754b0b41cf4f775f52870ef863fd8093a4a0f4e4058024e27b4dbbc208af12"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        },
+        {
+          "doi": "10.1038/s41590-024-02064-9",
+          "pmcid": "PMC11785532",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785532/#Fig2",
+          "journal": "Nature Immunology",
+          "title": "Temporal profiling of human lymphoid tissues reveals coordinated defense against viral challenge",
+          "xml_sha256": "92c94a804133c4fbfcac18f278e5ddfb66c3036d07f83af6db07118246f2b572",
+          "image_sha256": "991df823f31199ccfe6b14ded60421436d49cfe70514924fa8d3d060e4caef43",
+          "caption_sha256": "88fdcd98ac176164d3881689338ae1327def46f1be1508db0fb1465524fd7ea9",
+          "panel": "e",
+          "fit": "direct",
+          "observation": "各列等大且标尺一致，箭头只指向关注区域。",
+          "method": "一张共聚焦切片按标志物分列，核染为跨列位置参照。",
+          "limits": "不能凭目视相似声称亚像素配准。",
+          "method_anchors": [
+            {
+              "section": "Methods > Immunofluorescence microscopy",
+              "paragraph_sha256": "7ddac4a0c34c3e2e17906107aefd481c7241827cfcfc0dea7c0082c53753b8e9"
+            },
+            {
+              "section": "Methods > Immunofluorescence microscopy",
+              "paragraph_sha256": "0c01ff89f2461bf81391c708a22be140e60f488df224f5642a4f4517fa34d61e"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        }
+      ],
+      "style": {
+        "aspect": 1.0,
+        "point_pt": 1.5,
+        "line_pt": 0.6,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "通道列名只标一次",
+        "geometry": "一列一通道，共用裁切框",
+        "marker": "同尺度对齐",
+        "color_role": "通道色跨样本固定",
+        "layout": "通道多时等比例换行",
+        "logic": "比对同视野通道",
+        "palette": []
+      },
+      "avoid": "缺配准依据不得判断像素共定位",
+      "caption": "图注说明显示上下限和空间变换",
+      "crowding": {
+        "n": 6,
+        "groups": 4
+      }
+    },
+    "registration.merge": {
+      "view": "registration.merge",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41556-024-01403-0",
+          "pmcid": "PMC11098737",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11098737/#Fig2",
+          "journal": "Nature Cell Biology",
+          "title": "CD32 captures committed haemogenic endothelial cells during human embryonic development",
+          "xml_sha256": "31ec72a95bf6281275f6928641d5ddb23897c219b645f5046020feed3a662b47",
+          "image_sha256": "0b104a062883a32e3301b610b0074a1d8d330f42bc00ab10acfd3df8e68b93fa",
+          "caption_sha256": "6cda908a076cb08e02da176ab7c7a6a4c90bec29f4973b7497d9b6e880d387cf",
+          "panel": "c",
+          "fit": "direct",
+          "observation": "合并图在行末，颜色角色可由前两列追溯。",
+          "method": "上行叠加CD34和CD32，下行叠加RUNX1和ACE。",
+          "limits": "只借叠图布局，合成函数和显示上限另核。",
+          "method_anchors": [
+            {
+              "section": "Methods > Immunohistochemistry and immunofluorescence",
+              "paragraph_sha256": "2c754b0b41cf4f775f52870ef863fd8093a4a0f4e4058024e27b4dbbc208af12"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        },
+        {
+          "doi": "10.1038/s41590-024-02064-9",
+          "pmcid": "PMC11785532",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785532/#Fig2",
+          "journal": "Nature Immunology",
+          "title": "Temporal profiling of human lymphoid tissues reveals coordinated defense against viral challenge",
+          "xml_sha256": "92c94a804133c4fbfcac18f278e5ddfb66c3036d07f83af6db07118246f2b572",
+          "image_sha256": "991df823f31199ccfe6b14ded60421436d49cfe70514924fa8d3d060e4caef43",
+          "caption_sha256": "88fdcd98ac176164d3881689338ae1327def46f1be1508db0fb1465524fd7ea9",
+          "panel": "e",
+          "fit": "direct",
+          "observation": "末列叠加蓝色核染与各标志物，文字键只放一次。",
+          "method": "多标志物共聚焦成像的单标列与合并列对应。",
+          "limits": "合并颜色不能代替定量共定位。",
+          "method_anchors": [
+            {
+              "section": "Methods > Immunofluorescence microscopy",
+              "paragraph_sha256": "7ddac4a0c34c3e2e17906107aefd481c7241827cfcfc0dea7c0082c53753b8e9"
+            },
+            {
+              "section": "Methods > Immunofluorescence microscopy",
+              "paragraph_sha256": "0c01ff89f2461bf81391c708a22be140e60f488df224f5642a4f4517fa34d61e"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        }
+      ],
+      "style": {
+        "aspect": 1.0,
+        "point_pt": 1.5,
+        "line_pt": 0.6,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "独立出现须保留通道色键",
+        "geometry": "同一视野末列单列叠图",
+        "marker": "标尺统一按原像素换算",
+        "color_role": "继承各单通道伪彩",
+        "layout": "信号遮蔽时同时给单通道",
+        "logic": "查看多通道空间关系",
+        "palette": []
+      },
+      "avoid": "连续切片不能冒充同一视野",
+      "caption": "图注说明合成方法和饱和范围",
+      "crowding": {
+        "n": 6,
+        "groups": 4
+      }
+    },
+    "cycle.loop": {
+      "view": "cycle.loop",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1038/s41467-025-57310-x",
+          "pmcid": "PMC11868394",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11868394/#Fig2",
+          "journal": "Nature Communications",
+          "title": "Electrochemically in situ formed rocksalt phase in titanium dioxide determines pseudocapacitive sodium-ion storage",
+          "xml_sha256": "d5aea56639f60c37bbec7d7c28265b701b204349676a5153d54234d9c456ae99",
+          "image_sha256": "5b5107eefe5590e84a8b24f7cc3c4177b40500d1919b0e1e51ad4c52a24258ee",
+          "caption_sha256": "8bac22ebc3a0e2211b6ed9df5516e6b92bf717e60d1d8e4865e2b6d31f79fc34",
+          "panel": "a",
+          "fit": "direct",
+          "observation": "同一电位保留两个扫描支，周期用离散颜色，图例靠空白角。",
+          "method": "二氧化钛电极按不同循环序号展示循环伏安曲线。",
+          "limits": "先保留电位方向，再按数据决定标注哪一圈。",
+          "method_anchors": [
+            {
+              "section": "Methods > Electrochemical measurements",
+              "paragraph_sha256": "9a65bdf5f0ad24d592c5400505640759d9951db4048d47a63d812e160dfe6fd3"
+            }
+          ],
+          "visual_aspect_estimate": 1.3
+        },
+        {
+          "doi": "10.1126/sciadv.adx4850",
+          "pmcid": "PMC12680062",
+          "figure": "Fig. 3",
+          "anchor": "F3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12680062/#F3",
+          "journal": "Science Advances",
+          "title": "Mitochondria-localized photocatalyst of biomimetic organic semiconductor nanoparticles for NIR-activatable photocatalytic immunotherapy",
+          "xml_sha256": "cbc9e52e59fa370fe645c3bf8127f66a6131f58f0b03add47beef156c8b2c581",
+          "image_sha256": "40bc012fd0f12b50391c0243985545c93fecf123417b9ac1fb74c369511c8252",
+          "caption_sha256": "e25f28be3c1dba370ed7caedef3f70ef62d55490bc08f47b3f452a84237d046b",
+          "panel": "B",
+          "fit": "direct",
+          "observation": "单条黑色回线保留相反扫描方向的峰，电位参照写入横轴。",
+          "method": "电化学方法用三电极系统记录氧化还原过程。",
+          "limits": "未核实峰位时只保留回线。",
+          "method_anchors": [
+            {
+              "section": "MATERIALS AND METHODS > Cyclic voltammetry curve",
+              "paragraph_sha256": "2e57ebe3e2a1e02ff6a23d09fcfeae655d48fb48ea8522d36b8f5ec916fa1c53"
+            }
+          ],
+          "visual_aspect_estimate": 1.3
+        }
+      ],
+      "style": {
+        "aspect": 1.34,
+        "point_pt": 2.7,
+        "line_pt": 0.91,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "低密度角落",
+        "geometry": "横轴电位，纵轴电流",
+        "marker": "顺采集顺序连线并标方向",
+        "color_role": "周期用离散色且正反支同色",
+        "layout": "过密按周期分面",
+        "logic": "对比扫描回线",
+        "palette": [
+          "#80D1E9",
+          "#9F6CC2",
+          "#E3707F"
+        ],
+        "sample": {
+          "doi": "10.1038/s41467-025-57310-x",
+          "figure": "Fig. 2",
+          "window_percent": [
+            3,
+            0,
+            36,
+            32
+          ],
+          "samples": [
+            {
+              "bin": "#84CCE4",
+              "pixels": 68,
+              "median": "#80D1E9"
+            },
+            {
+              "bin": "#9C6CCC",
+              "pixels": 63,
+              "median": "#9F6CC2"
+            },
+            {
+              "bin": "#E46C84",
+              "pixels": 73,
+              "median": "#E3707F"
+            }
+          ]
+        }
+      },
+      "avoid": "不能全局按电位排序",
+      "caption": "图注说明扫描速率及参比电极",
+      "crowding": {
+        "n": 12,
+        "groups": 5
+      }
+    },
+    "cycle.branch": {
+      "view": "cycle.branch",
+      "status": "analogy_only",
+      "sources": [
+        {
+          "doi": "10.1038/s41467-025-57310-x",
+          "pmcid": "PMC11868394",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11868394/#Fig2",
+          "journal": "Nature Communications",
+          "title": "Electrochemically in situ formed rocksalt phase in titanium dioxide determines pseudocapacitive sodium-ion storage",
+          "xml_sha256": "d5aea56639f60c37bbec7d7c28265b701b204349676a5153d54234d9c456ae99",
+          "image_sha256": "5b5107eefe5590e84a8b24f7cc3c4177b40500d1919b0e1e51ad4c52a24258ee",
+          "caption_sha256": "8bac22ebc3a0e2211b6ed9df5516e6b92bf717e60d1d8e4865e2b6d31f79fc34",
+          "panel": "a",
+          "fit": "partial",
+          "observation": "同一周期两支共用颜色并保留两条路径的峰差。",
+          "method": "不同循环的前扫与回扫在一张图中显示。",
+          "limits": "只借电位对应关系，分支拆图是本版设计。",
+          "method_anchors": [
+            {
+              "section": "Methods > Electrochemical measurements",
+              "paragraph_sha256": "9a65bdf5f0ad24d592c5400505640759d9951db4048d47a63d812e160dfe6fd3"
+            }
+          ],
+          "visual_aspect_estimate": 1.3
+        },
+        {
+          "doi": "10.1126/sciadv.adx4850",
+          "pmcid": "PMC12680062",
+          "figure": "Fig. 3",
+          "anchor": "F3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12680062/#F3",
+          "journal": "Science Advances",
+          "title": "Mitochondria-localized photocatalyst of biomimetic organic semiconductor nanoparticles for NIR-activatable photocatalytic immunotherapy",
+          "xml_sha256": "cbc9e52e59fa370fe645c3bf8127f66a6131f58f0b03add47beef156c8b2c581",
+          "image_sha256": "40bc012fd0f12b50391c0243985545c93fecf123417b9ac1fb74c369511c8252",
+          "caption_sha256": "e25f28be3c1dba370ed7caedef3f70ef62d55490bc08f47b3f452a84237d046b",
+          "panel": "B",
+          "fit": "partial",
+          "observation": "两个方向在同一电位处可取不同电流。",
+          "method": "单个氧化和还原过程各有峰位标记。",
+          "limits": "原图没有拆成独立面板，分支边界须从采集记录确定。",
+          "method_anchors": [
+            {
+              "section": "MATERIALS AND METHODS > Cyclic voltammetry curve",
+              "paragraph_sha256": "2e57ebe3e2a1e02ff6a23d09fcfeae655d48fb48ea8522d36b8f5ec916fa1c53"
+            }
+          ],
+          "visual_aspect_estimate": 1.3
+        }
+      ],
+      "style": {
+        "aspect": 1.32,
+        "point_pt": 2.7,
+        "line_pt": 0.91,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "各分面标注方向",
+        "geometry": "分面共享电位范围",
+        "marker": "线型和方向箭头区分扫描支",
+        "color_role": "周期色保持一致",
+        "layout": "过密时按周期列分面",
+        "logic": "比较相同电位下两扫描支",
+        "palette": []
+      },
+      "avoid": "缺采集顺序时无法恢复支路",
+      "caption": "图注说明转折点和停留段规则",
+      "crowding": {
+        "n": 12,
+        "groups": 4
+      }
+    },
+    "residue.neighborhood": {
+      "view": "residue.neighborhood",
+      "status": "two_direct",
+      "sources": [
+        {
+          "doi": "10.1126/science.ade2216",
+          "pmcid": "PMC9912939",
+          "figure": "Fig. 4",
+          "anchor": "F4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9912939/#F4",
+          "journal": "Science (New York, N.Y.)",
+          "title": "Molecular Structures Reveal Synergistic Rescue of Δ508 CFTR by Trikafta Modulators",
+          "xml_sha256": "ddc87be2eca662fb5b8010052fd57ea9e721cfddf5d430eb68e47be440ffb8b1",
+          "image_sha256": "a01e4de572f89182a6b6440d9e07fa36283b851425d50aa42b3ceae0b381b98f",
+          "caption_sha256": "696a82b9a756927fd13aac39fb328b238cee15c6f320a2cd4551142e04c85ee0",
+          "panel": "A",
+          "fit": "direct",
+          "observation": "整体结构旁放局部图，黄色配体衬托周围绿色侧链，关键残基就地标注。",
+          "method": "作者将冷冻电镜图中的药物和蛋白建模，图注说明以棒图展示距药物4.5 Å以内的残基。",
+          "limits": "半径是该论文的展示标准，接触原子与阈值以当前任务定义为准。",
+          "method_anchors": [
+            {
+              "section": "Supplementary Materials, p. 4, Model building and refinement",
+              "file": "NIHMS1867864-supplement-1.pdf",
+              "source_sha256": "83809298ab63020fa4bcdb762995e917f2552b32d2c405359b8074e79ddeaa7f",
+              "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9912939.1/NIHMS1867864-supplement-1.pdf"
+            }
+          ],
+          "visual_aspect_estimate": 0.6
+        },
+        {
+          "doi": "10.1038/s41594-021-00693-4",
+          "pmcid": "PMC8660638",
+          "figure": "Fig. 2",
+          "anchor": "Fig2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8660638/#Fig2",
+          "journal": "Nature Structural & Molecular Biology",
+          "title": "Cryo-EM structures of human RNA polymerase I",
+          "xml_sha256": "722047b38d323cce2dba730aa94333e2ae1630a504a0db36c390a46c8c0c1c42",
+          "image_sha256": "fa38eb6966802fed5f7410aaeda9f3253006d5630b6d07c5499f8abd808b5805",
+          "caption_sha256": "0f9362ef7f5abe7a3b18e06fa315fd4235548c69b05979c947fe956ab4edfb00",
+          "panel": "c",
+          "fit": "direct",
+          "observation": "灰色蛋白背景与有色RNA形成对照，关键接触残基单独标出。",
+          "method": "作者将模型拟合至冷冻电镜图，图注说明以棒图展示距RNA不超过5 Å的残基。",
+          "limits": "采用任务指定参照对象，距离小不能单独证明功能相互作用。",
+          "method_anchors": [
+            {
+              "section": "Methods > Model building and refinement",
+              "paragraph_sha256": "b1fb4ecfef5183496d67f8796c2ad7e5ff37263f1fe9fad68916fbfe45bfc022"
+            },
+            {
+              "section": "Methods > Model building and refinement",
+              "paragraph_sha256": "5e5814c640aecfefc34c1d5ca42942d704f850c6f996216781e320559690e657"
+            }
+          ],
+          "visual_aspect_estimate": 1.1
+        }
+      ],
+      "style": {
+        "aspect": 1.0,
+        "point_pt": 3.0,
+        "line_pt": 0.68,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "邻近残基旁标链号和编号",
+        "geometry": "保持投影方向和尺度",
+        "marker": "侧链高于骨架层级",
+        "color_role": "灰色骨架衬托配体和关键位点",
+        "layout": "位点拥挤时增加局部视角",
+        "logic": "定位特定残基周围的邻居",
+        "palette": []
+      },
+      "avoid": "对接模型不能当作实验结构",
+      "caption": "图注交代参照原子、阈值与结构来源",
+      "crowding": {
+        "n": 18,
+        "groups": 4
+      }
+    },
+    "contact.binary": {
+      "view": "contact.binary",
+      "status": "analogy_only",
+      "sources": [
+        {
+          "doi": "10.1038/s41467-021-25316-w",
+          "pmcid": "PMC8373938",
+          "figure": "Fig. 4",
+          "anchor": "Fig4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8373938/#Fig4",
+          "journal": "Nature Communications",
+          "title": "Improving fragment-based ab initio protein structure assembly using low-accuracy contact-map predictions",
+          "xml_sha256": "e1437c07304525e2afd5e929d33a031acdedc20f9fab60b3e97af60e6b083188",
+          "image_sha256": "49358694e6f341f7715286f29c049bee4f8c5fac590dc7a7108c047f3059b0d8",
+          "caption_sha256": "cd13d2ae2b80bae4174c717ec3c35b2a4ee2d8f069ad9a213026b4f1fed0de5c",
+          "panel": "d",
+          "fit": "partial",
+          "observation": "原生结构和预测接触采用不同颜色，并排比较不同结构。",
+          "method": "残基索引两轴对应，上下三角比较不同模型的接触。",
+          "limits": "单个对称矩阵不借用双模型三角布局。",
+          "method_anchors": [
+            {
+              "section": "Methods > Multi-program contact prediction",
+              "paragraph_sha256": "8fefd1e324b64373896ba88284146ed9975e4ff3780bc5302fc7e694e8a3ca6d"
+            },
+            {
+              "section": "Methods > C-QUARK force field",
+              "paragraph_sha256": "a58653fdde08e1c31f621dd9b052845bb42443e651588ceb9e9b09da19897ec7"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        },
+        {
+          "doi": "10.1038/s41467-026-76361-2",
+          "pmcid": "PMC13554154",
+          "figure": "Fig. 3",
+          "anchor": "Fig3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13554154/#Fig3",
+          "journal": "Nature Communications",
+          "title": "ESMDynamic: Fast and accurate prediction of protein dynamic contact maps from single sequences",
+          "xml_sha256": "18b8fae683c132cf4272e81948a73f00f3ac424ca4d447f4f708aa16b004ad53",
+          "image_sha256": "fd587866922d2cfc70667928ae1b51ff9eca50c9770f450bbacf2bc16d0589c2",
+          "caption_sha256": "c1e3a4279ced4ac9d1f322576b858fa45df2e77b5331608f8e58b2302f1c6849",
+          "panel": "C",
+          "fit": "partial",
+          "observation": "预测、参照分置两个三角，放大区指向特定残基对。",
+          "method": "作者以两构象的Cα距离定义动态接触。",
+          "limits": "动态判据含两个距离界限，不能当作单结构二值阈值。",
+          "method_anchors": [
+            {
+              "section": "Methods > Definition of dynamic contacts",
+              "paragraph_sha256": "9002166db12eade6efd3cdd7ec229d93dbf96096bbfbad8aa444164631f26dc4"
+            }
+          ],
+          "visual_aspect_estimate": 1.0
+        }
+      ],
+      "style": {
+        "aspect": 1.0,
+        "point_pt": 1.9,
+        "line_pt": 0.6,
+        "axis_pt": 0.62,
+        "label_pt": 7.5,
+        "legend": "右侧列出状态键",
+        "geometry": "方形矩阵，同序双轴",
+        "marker": "单元格区分接触与非接触",
+        "color_role": "缺原子和排除区分别编码",
+        "layout": "规模大时只简化刻度，保留完整矩阵",
+        "logic": "判别非邻接残基接触",
+        "palette": []
+      },
+      "avoid": "缺失坐标不能记为未接触",
+      "caption": "图注给阈值、原子定义和邻接排除规则",
+      "crowding": {
+        "n": 180,
+        "groups": 4
+      }
+    }
+  }
+}

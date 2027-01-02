@@ -19,21 +19,58 @@ def swarm(ax, artist, center):
     unit = abs(ax.transData.transform((1, 0))[0] - ax.transData.transform((0, 0))[0])
     if not unit:
         return 0
-    radius = scale * 1.07
-    last = {}
+    # Reserve the central stem, both caps and the summary in physical coordinates.
+    ymid = []
+    for mark in ax.collections:
+        if not isinstance(mark, LineCollection):
+            continue
+        for segment in mark.get_segments():
+            if (
+                len(segment) == 2
+                and abs(segment[:, 0].mean() - center) < 1e-5
+                and segment[0, 1] == segment[1, 1]
+            ):
+                ymid.append(
+                    (
+                        ax.transData.transform(segment[0])[1],
+                        np.ptp(segment[:, 0]) * unit / 2,
+                    )
+                )
     overlaps = 0
-    for i, y in enumerate(yp):
-        preferred = 1 if i % 2 else -1
-        candidates = [
-            side * (radius * 0.64 + step * radius)
-            for step in range(max(1, int(unit * 0.42 / radius + 0.36)))
-            for side in (preferred, -preferred)
-        ]
-        x = min(candidates, key=lambda a: last.get(a, -1e20))
-        if y - last.get(x, -1e20) < radius:
-            overlaps += 1
-        last[x] = y
-        xy[i, 0] = center + x / unit
+    for size in np.linspace(scale, min(scale, 2.45 * ax.figure.dpi / 72), 6):
+        placed = []
+        overlaps = 0
+        radius = size * 1.075
+        for rank, i in enumerate(np.argsort(yp, kind="stable")):
+            y = yp[i]
+            sign = 1 if rank % 2 else -1
+            margin = max(
+                [0.67 * radius]
+                + [w + 0.7 * radius for h, w in ymid if abs(h - y) < 0.7 * radius]
+            )
+            near = [(px, py) for px, py in placed if y - py < radius]
+            options = {margin, -margin}
+            for px, py in near:
+                dx = np.sqrt(max(0, radius**2 - (y - py) ** 2))
+                options.update([px + dx, px - dx])
+            good = [
+                x
+                for x in options
+                if margin - 1e-6 <= abs(x) <= unit * 0.46 - size * 0.5
+                and all(
+                    (x - px) ** 2 + (y - py) ** 2 >= radius**2 - 1e-5 for px, py in near
+                )
+            ]
+            if not good:
+                overlaps += 1
+                x = sign * min(margin, unit * 0.42)
+            else:
+                x = min(good, key=lambda x: (round(abs(x), 4), -sign * x))
+            xy[i, 0] = center + x / unit
+            placed.append((x, y))
+        if not overlaps:
+            break
+    artist.set_sizes([(size * 72 / ax.figure.dpi) ** 2])
     artist.set_offsets(xy)
     return overlaps
 
@@ -150,7 +187,8 @@ def proof(fig, j):
                     )
                 arr = a.get_offsets()
             elif isinstance(a, LineCollection):
-                arr = np.vstack(a.get_segments()) if len(a.get_segments()) else None
+                pieces = [seg for seg in a.get_segments() if len(seg)]
+                arr = np.vstack(pieces) if pieces else None
             elif hasattr(a, "get_xydata"):
                 arr = a.get_xydata()
             elif hasattr(a, "get_array"):
@@ -196,8 +234,10 @@ def numeric(svg_path, table, j, scale):
         residuals.extend(np.abs(e - observed).flatten().tolist())
 
     if j["family"] == "column":
-        for i, g in enumerate(table[opts["group"]].unique()):
-            values = table.loc[table[opts["group"]] == g, opts["y"]].to_numpy(float)
+        for i, g in enumerate(opts.get("order") or table[opts["group"]].unique()):
+            values = table.loc[
+                table[opts["group"]].astype(str) == str(g), opts["y"]
+            ].to_numpy(float)
             dots = groups[f"bfw-0-{3 * i + 2}"].findall(".//{*}use")
             check(
                 np.sort(values),

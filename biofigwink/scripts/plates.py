@@ -300,8 +300,25 @@ def build(config, target):
                 draw = {"matched_blot": blot, "structure_function": structure}[kind]
             before = set(plt.get_fignums())
             try:
-                fig, m = draw(files, j, j["width_mm"])
-                if "_v4" in j:
+                if j.get("version") == 5 and kind == "library":
+                    if __package__:
+                        from .v5_style import drafts
+                    else:
+                        from v5_style import drafts
+                    fig, m = drafts(draw, files, j, folder)
+                    if __package__:
+                        from .source_check import artists
+                    else:
+                        from source_check import artists
+                    m["source_audit"] = artists(fig, j, m, files)
+                    if __package__:
+                        from .mark_record import capture
+                    else:
+                        from mark_record import capture
+                    m["recorded_arrays"] = capture(fig, folder)
+                else:
+                    fig, m = draw(files, j, j["width_mm"])
+                if "_v4" in j and "print" not in m:
                     if __package__:
                         from .printproof import proof
                     else:

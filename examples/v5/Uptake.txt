@@ -1,0 +1,2 @@
+Photosynthetic response of Echinochloa crus-galli. Thin lines connect repeated measurements of each plant across seven ambient concentrations. Symbols and heavier lines show the arithmetic mean of three plants per treatment and population. Controls and chilled plants were matched in advance within each population. Lines interpolate observed concentrations, with no fitted model.
+R datasets::CO2. Units verified against Potvin, Lechowicz & Tardif (1990), Ecology 71, Table 1. https://biology.mcgill.ca/faculty/potvin/articles/PotvinLech_90.pdf#page=4

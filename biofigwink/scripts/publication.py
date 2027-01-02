@@ -166,11 +166,15 @@ def export_figure(fig: Figure, stem, expected_mm, dpi=600,
         text_fonts.append({'text': artist.get_text(), 'size_pt': artist.get_fontsize(),
                            'font_path': font_manager.findfont(
                                artist.get_fontproperties(), fallback_to_default=False)})
-    with mpl.rc_context({'savefig.bbox': None, 'pdf.fonttype': 42,
+    with warnings.catch_warnings(), mpl.rc_context({'savefig.bbox': None, 'pdf.fonttype': 42,
                          'svg.fonttype': 'none', 'savefig.transparent': False}):
+        warnings.filterwarnings("error", message="Glyph .* missing from font.*")
         for ext, path in paths.items():
-            fig.savefig(path, format=ext, dpi=dpi, bbox_inches=None,
-                        facecolor='white', transparent=False)
+            try:
+                fig.savefig(path, format=ext, dpi=dpi, bbox_inches=None,
+                            facecolor='white', transparent=False)
+            except UserWarning as error:
+                raise ValueError(f"Resolve missing glyph in {ext} export: {error}") from error
     checks = []
 
     def check(name, passed, observed):

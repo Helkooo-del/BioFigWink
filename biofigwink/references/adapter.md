@@ -1,4 +1,6 @@
-# Native adapters in 4.0.0
+# Native software adapters
+
+For the R integration and current execution path, see the [v5 guide](v5.md). The interfaces below remain available for existing projects.
 
 ## Contract
 

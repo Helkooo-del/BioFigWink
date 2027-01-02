@@ -18,10 +18,10 @@ The optional Prism bridge uses a separately installed Windows application. No Gr
 
 The [public-data gallery](examples/atlas/README.md) additionally uses h5py, SciPy and xlrd. R datasets, Bioconductor DESeq2 and PyMOL are separate tools for regenerating the tables and structures. Source data require network access on first use. The annotated BBBC014 fields are adapted from Ilya Ravkin (CC BY 3.0). The 10x Genomics tissue image and count-based figures use CC BY 4.0 data. See the linked captions for attribution, changes and original terms.
 
-The optional development audit in benchmarks/pilot/audit.py uses [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) in a separate environment to inspect exported PDFs. Review the upstream terms before use. Neither the renderer nor the installed skill requires it.
+BioFigWink 5.0.0 uses [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) for PDF proof checks and panel assembly. The Python requirements install it separately. Review the upstream terms before redistributing an environment. The optional R workflow uses Rscript, ggplot2, ragg, svglite, jsonlite, digest, systemfonts and scales. Additional packages depend on the operation. See the [v5 examples](examples/v5/README.md) for the data sources and regeneration steps.
 
 The optional [real-data suite](benchmarks/real/README.md) additionally uses R survival and Bioconductor DESeq2, FlowKit and FlowUtils to compare archived cytometry workspaces, and PyMuPDF for extracting image streams from source PDFs. Structure examples use PyMOL with PDB entries 4HHB and 1HHO. See the case table for upstream attributions, image changes and reuse conditions. These programs and the downloaded source archives are excluded from the skill ZIP.
 
-## Version 3
+## Earlier workflows
 
 Pandas and SciPy support the task library. For imported plate assembly install PyMuPDF separately. No MuPDF binaries, application licenses, source scans or fonts are distributed. Check the [upstream terms](https://pymupdf.readthedocs.io/en/latest/about.html) for your use. R, Prism and Origin are optional, independent installations.

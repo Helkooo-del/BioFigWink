@@ -1,5 +1,14 @@
 # BioFigWink changes
 
+## 5.0.0
+
+- Start with the biological comparison, unit and data before selecting a rendering method. The assistant preserves the request and supplies a structured analysis. Existing jobs retain their original entry points.
+- Draw with R and ggplot2 for 24 supported operations. Reopen the saved R object and check its layers against the source table.
+- Compare layouts at publication width while preserving the analysis. Custom Python layouts support independent checks of plotted coordinates, summary statistics and other mapped quantities.
+- Find relevant panel designs from 41 Cell, Nature and Science papers. Each record explains what the authors measured, how the panel communicates it and where the design may mislead.
+- Record scientific, visual and export decisions separately. Detect changes to the files after review.
+- Publish four worked examples with PNG, SVG, PDF, captions and reproduction instructions. Update both language editions, both portable instruction lengths and the release packaging checks.
+
 ## 4.0.0
 
 - Fit categorical labels to the available space at print size. Measure rotated text at 0°, 30°, 45° and 60°, retain the first readable layout, and check the exported SVG against the selected angle and label order.

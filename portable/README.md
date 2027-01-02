@@ -1,4 +1,4 @@
-# BioFigWink for chat, coding assistants and local models
+# BioFigWink 5.0.0 for chat, coding assistants and local models
 
 Choose an entry point by the tools available in the session. The same model may have different access in another client. Copy the instructions into the current conversation or attach the file as project guidance. Attach a de-identified table and the question separately.
 

@@ -1,6 +1,6 @@
-# BioFigWink 4.0.0 gallery
+# Archive of the BioFigWink 4.0.0 gallery
 
-[Run the paired example](../../README.md#quick-start)　[中文说明](../../README.zh-CN.md)　[15 earlier examples](../v3/README.md)
+[Current paired example](../v5/README.md)　[中文说明](../../README.zh-CN.md)　[15 earlier examples](../v3/README.md)
 
 ## Does expression change in the same direction in each line?
 

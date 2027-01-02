@@ -14,6 +14,7 @@ def adapters():
         "matlab": "matlab",
         "prism": "prism_EN_10.exe",
         "origin": "Origin64.exe",
+        "rscript": "Rscript",
         "seurat": "Rscript",
         "pymol": "pymol",
         "fiji": "ImageJ-win64.exe",
@@ -32,7 +33,7 @@ def adapters():
             }.get(k)
             if candidate and Path(candidate).is_file():
                 hit = candidate
-        if not hit and k == "seurat" and platform.system() == "Windows":
+        if not hit and k in ("rscript","seurat") and platform.system() == "Windows":
             hit = next(
                 iter(
                     sorted(
@@ -70,6 +71,7 @@ def inspect(chinese=False):
         "numpy",
         "Pillow",
         "pypdf",
+        "PyMuPDF",
         "colorspacious",
         "pandas",
         "scipy",
@@ -106,6 +108,7 @@ def inspect(chinese=False):
         except Exception as exc:
             failure = type(exc).__name__
     return dict(
+        skill_version="5.0.0",
         python=platform.python_version(),
         system=platform.system(),
         packages=packages,

@@ -1,4 +1,6 @@
-# BioFigWink 4.0.0
+# Studio 列映射与旧版项目复现
+
+新项目从 [BioFigWink 5.0.0 工作流](v5.md)开始，使用 analysis 和 art_direction。下文的 comparison 输入和第 4 版命令供复现旧工程使用。
 
 ## 研究者输入
 

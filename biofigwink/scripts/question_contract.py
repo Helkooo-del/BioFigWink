@@ -17,7 +17,11 @@ def question(request):
         )
     ):
         raise ValueError("Use a short scientific statement, never a routing directive")
-    return text.strip()
+    if __package__:
+        from .study_contract import resolve
+    else:
+        from study_contract import resolve
+    return resolve(raw, request.get("comparison"))[0]
 
 
 def contract(request, q, d, o, files, k, candidates):
@@ -74,30 +78,38 @@ def contract(request, q, d, o, files, k, candidates):
     kind = (
         "structure"
         if "pdb" in files
-        else "registered measurements"
-        if "image" in files and d is not None
-        else "image"
-        if "image" in files
-        else "events"
-        if "events" in files
-        else "analysis output"
-        if k
-        in (
-            "ma",
-            "multiplicity",
-            "volcano",
-            "ranking",
-            "identity",
-            "feature",
-            "markers",
-            "composition",
+        else (
+            "registered measurements"
+            if "image" in files and d is not None
+            else (
+                "image"
+                if "image" in files
+                else (
+                    "events"
+                    if "events" in files
+                    else (
+                        "analysis output"
+                        if k
+                        in (
+                            "ma",
+                            "multiplicity",
+                            "volcano",
+                            "ranking",
+                            "identity",
+                            "feature",
+                            "markers",
+                            "composition",
+                        )
+                        else "observations"
+                    )
+                )
+            )
         )
-        else "observations"
     )
     return dict(
         material=kind,
         claim=q,
-        interpretation="host" if "comparison" in request else "verbatim",
+        interpretation="assistant" if "analysis" in request else "legacy",
         roles=roles,
         measured=obs,
         scope="descriptive only; IDs do not establish independent replication",
@@ -105,9 +117,11 @@ def contract(request, q, d, o, files, k, candidates):
         alternatives=[
             dict(
                 purpose=x["meaning"],
-                reason="ineligible on supplied material"
-                if not x["eligible"]
-                else "lower evidence for requested comparison",
+                reason=(
+                    "ineligible on supplied material"
+                    if not x["eligible"]
+                    else "lower evidence for requested comparison"
+                ),
                 score=x["score"],
             )
             for x in candidates[1:]

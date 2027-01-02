@@ -1,0 +1,2 @@
+One trajectory per Rat. Only adjacent observations are connected. No interpolation or model fit.
+nlme::BodyWeight. Hand and Crowder (1996), Practical Longitudinal Data Analysis. Repeated weights for 16 rats.

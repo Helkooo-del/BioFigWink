@@ -5,3 +5,4 @@ pypdf>=6.0
 colorspacious>=1.1.2
 pandas>=2.0
 scipy>=1.10
+PyMuPDF>=1.24.4

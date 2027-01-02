@@ -1,4 +1,4 @@
-"""Transactional v4 paper revisions. Build immutable, self-contained local snapshots."""
+"""Transactional paper revisions. Build immutable, self-contained local snapshots."""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -87,7 +87,7 @@ def copy_seurat(base, out, request):
     save(
         out / "result.json",
         dict(
-            version=4,
+            version=5,
             metrics={"family": "markers", "view": "dots", "cells": a["cells"]},
             flags=[],
             state=a["state"],
@@ -104,24 +104,30 @@ def copy_seurat(base, out, request):
     )
 
 
-def sheet(path, name, rows):
+def sheet(path, name, rows, page_width=183):
     """Stack panel rows while retaining vector labels. Use PDF form objects for native pages."""
     import pymupdf as fitz
 
     require(hasattr(fitz, "open"), "Install PyMuPDF in an isolated environment")
     mm = 72 / 25.4
     pdf = fitz.open()
+    require(75 <= page_width <= 210, "Unsupported final paper width")
     boxes = []
     y = 0
     for row in rows:
         require(1 <= len(row) <= 4, "One to four panels per row")
-        width = (183 - 4 * (len(row) - 1)) / len(row) * mm
+        width = (page_width - 4 * (len(row) - 1)) / len(row) * mm
         h = 0
         for i, key in enumerate(row):
             doc = fitz.open(str(path / key / "figure.pdf"))
             require(len(doc) == 1, "Expected one PDF artboard")
             size = doc[0].rect
             scale = min(1, width / size.width)
+            # Narrowing a sheet must not silently shrink type or line weights.
+            require(
+                scale >= 0.985,
+                "Reflow panel " + key + " to its allocated width before assembly",
+            )
             height = scale * size.height
             boxes.append(
                 (
@@ -138,13 +144,13 @@ def sheet(path, name, rows):
             h = max(h, height)
         y += h + 18
     require(y <= 260 * mm and len(boxes) <= 26, "Split the sheet to retain legibility")
-    page = pdf.new_page(width=183 * mm, height=y)
+    page = pdf.new_page(width=page_width * mm, height=y)
     for i, (key, doc, box) in enumerate(boxes):
         page.show_pdf_page(box, doc, 0)
         page.insert_text((box.x0, box.y0 - 4), chr(i + 97), fontname="hebo", fontsize=8)
         doc.close()
     pdf.save(str(path / (name + ".pdf")), garbage=4, deflate=True)
-    page.get_pixmap(dpi=360).save(str(path / (name + ".png")))
+    page.get_pixmap(dpi=600).save(str(path / (name + ".png")))
     (path / (name + ".svg")).write_text(
         page.get_svg_image(text_as_path=False), encoding="utf8"
     )
@@ -157,7 +163,7 @@ def sheet(path, name, rows):
         encoding="utf8",
     )
     return {
-        "width_mm": 183,
+        "width_mm": page_width,
         "height_mm": y / mm,
         "panels": {k: list(b) for k, _, b in boxes},
         "review": "Inspect fonts and source scales in placed panels. Edit native sources.",
@@ -178,12 +184,35 @@ def build(config, target, previous=None):
     )
     require(prior["study"] == spec["study"], "Wrong study lineage")
     panels = spec["panels"]
+    domains = dict(prior.get("color_domains", {}))
+    domains.update(spec.get("color_domains", {}))
     decisions = {}
     ids = {}
     rebuild = []
     for key, item in panels.items():
         safe(key)
         j = dict(item)
+        domain = j.pop("color_domain", None)
+        if domain:
+            safe(domain)
+            if domain not in domains:
+                if __package__:
+                    from .studio import plan
+                else:
+                    from studio import plan
+                proposal = plan(j, base)
+                names = proposal["groups"]
+                colors = proposal["_v4"]["palette"]
+                require(
+                    names and len(names) == len(colors),
+                    "Need a categorical project palette",
+                )
+                domains[domain] = dict(zip(names, colors))
+            require(
+                not j.get("colors") or j["colors"] == domains[domain],
+                "Inconsistent color mapping",
+            )
+            j["colors"] = domains[domain]
         if j.pop("shared_colors", False):
             j["colors"] = spec["colors"]
         files = local(base, j["files"])
@@ -230,15 +259,17 @@ def build(config, target, previous=None):
                 run_request(j, base, stage / key)
         papers = {}
         for name, rows in sheets.items():
+            page_width = spec.get("sheet_widths", {}).get(name, 183)
             if (
-                not (set(sum(rows, [])) & set(rebuild))
+                prior["papers"].get(name, {}).get("width_mm") == page_width
+                and not (set(sum(rows, [])) & set(rebuild))
                 and prior["papers"].get(name, {}).get("layout") == rows
             ):
                 for ext in [".png", ".pdf", ".svg", ".txt"]:
                     shutil.copyfile(Path(previous) / (name + ext), stage / (name + ext))
                 papers[name] = prior["papers"][name]
             else:
-                papers[name] = dict(layout=rows, **sheet(stage, name, rows))
+                papers[name] = dict(layout=rows, **sheet(stage, name, rows, page_width))
         save(stage / "project.json", spec)
         events = {}
         for k in rebuild:
@@ -284,6 +315,7 @@ def build(config, target, previous=None):
             stage / "lock.json",
             dict(
                 study=spec["study"],
+                color_domains=domains,
                 ids=ids,
                 papers=papers,
                 hashes=index(stage),

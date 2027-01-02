@@ -1,4 +1,4 @@
-"""BioFigWink v4. Infer intent within the capabilities of the actual source."""
+"""BioFigWink v5. Infer intent within the capabilities of the actual source."""
 
 from pathlib import Path
 import argparse
@@ -11,8 +11,9 @@ import numpy as np
 import pandas as pd
 
 if __package__:
-    from . import library_views as views, paper_rules, plates
+    from . import library_views as views, paper_rules, plates, study_contract as study
 else:
+    import study_contract as study
     import library_views as views
     import paper_rules
     import plates
@@ -271,7 +272,15 @@ def intent(q, files, o, d):
         "标定|标准曲线|标准品|校准|灵敏度|标准液|standard curve|calibrat"
     ):
         return "standard"
-    if o.get("id") and o.get("x"):
+    if (
+        o.get("id")
+        and o.get("x")
+        and (
+            not d[o["id"]].is_unique
+            or not o.get("group")
+            or has("配对|匹配|paired|matched|前后|before.*after")
+        )
+    ):
         if d[o["id"]].is_unique and has(
             "变化.*平均|平均.*变化量|增减量.*关系|相对.*起始值|基线.*(增加量|减少量|增量)"
         ):
@@ -552,7 +561,7 @@ def validate(k, v, o, d, files, info):
         if o.get("id"):
             keys = [o["id"]] + (
                 [o["x"]]
-                if k in ("dose", "trajectory", "availability", "kinetics")
+                if k in ("dose", "trajectory", "availability", "kinetics", "grouped")
                 else []
             )
             require(not d.duplicated(keys).any(), "Repeated unit or ambiguous pairing")
@@ -575,12 +584,17 @@ def validate(k, v, o, d, files, info):
                     and np.all(m.sum(1) <= d[o["total"]].to_numpy() + 1e-6),
                     "Expression exceeds library total",
                 )
+        if k == "grouped" and o.get("id"):
+            require(
+                d.groupby(o["id"])[o["group"]].nunique().max() == 1,
+                "Check whether the same subject crosses experimental groups",
+            )
         if k in ("calibration", "roc", "classification", "precision", "forest"):
             require(
                 set(d.y) == {0, 1}
                 and d.score.between(0, 1).all()
-                and d.group.notna().all(),
-                "Both classes, valid score and subgroup needed",
+                and (k != "forest" or d.group.notna().all()),
+                "Verify both classes and probability scores. Stratum estimates also require group labels",
             )
             if "cutoff" in o:
                 require(0 < o["cutoff"] < 1, "Check decision threshold")
@@ -628,7 +642,7 @@ def validate(k, v, o, d, files, info):
                 "Normalized counts must be finite and nonnegative",
             )
             require(
-                (np.ptp(mat, axis=1) > 0).all(),
+                k == "intersection" or (np.ptp(mat, axis=1) > 0).all(),
                 "Constant feature cannot be standardized. Review filtering.",
             )
         if k == "ma":
@@ -700,9 +714,11 @@ def validate(k, v, o, d, files, info):
             )
             o.setdefault(
                 "rgb",
-                [[1, 0, 0], [0, 1, 0]]
-                if o.get("xlabel") == "Red"
-                else [[0.09, 0.28, 1], [1, 0.64, 0]],
+                (
+                    [[1, 0, 0], [0, 1, 0]]
+                    if o.get("xlabel") == "Red"
+                    else [[0.09, 0.28, 1], [1, 0.64, 0]]
+                ),
             )
     if "pdb" in files:
         require(
@@ -717,12 +733,38 @@ def validate(k, v, o, d, files, info):
 
 
 def plan(request, base):
+    if (
+        isinstance(request.get("analysis"), dict)
+        and request["analysis"].get("companion") is not None
+    ):
+        if __package__:
+            from .story import plan_pair
+        else:
+            from story import plan_pair
+        return plan_pair(request, base)
+    if "alternatives" in request:
+        raise ValueError("Use studio.py explore for multiple deliberate layouts")
     base = Path(base).resolve()
     if __package__:
         from .question_contract import question, contract
     else:
         from question_contract import question, contract
-    q = question(request)
+    from_model = "analysis" in request or (
+        request.get("version") == 5 and request.get("interpretation") != "legacy"
+    )
+    if from_model:
+        require(
+            isinstance(request.get("prompt"), str) and request["prompt"].strip(),
+            "Supply the original question",
+        )
+        if __package__:
+            from . import prerequisites
+        else:
+            import prerequisites
+        k, preferred, note, candidates = prerequisites.resolve(request)
+        q = request["prompt"].strip()
+    else:
+        q = question(request)
     require(
         not set(request) & {"family", "view", "question", "caption", "_v4"},
         "Use observations and prompt, or use v3 explicit recipes",
@@ -755,18 +797,67 @@ def plan(request, base):
         "Reserved file name",
     )
     info = {k: inspect(p) for k, p in files.items()}
+    for role, want in request.get("source_hashes", {}).items():
+        require(
+            role in info and info[role]["sha256"] == want,
+            "Changed source or channel mapping: " + role,
+        )
     o = dict(request.get("data", {}))
-    d = pd.read_csv(files["table"]) if "table" in files else None
-    infer(d, o)
-    k = intent(q, files, o, d)
-    require(len(q) > 2, "Specify a scientific comparison")
+    if not from_model:
+        _, note = study.resolve(request["prompt"], request.get("comparison"))
+        note["interpretation"] = "legacy"
+    d = study.normalize(files["table"], o) if "table" in files else None
+    if (
+        d is not None
+        and not o.get("y")
+        and not o.get("features")
+        and not set(d).intersection({"pvalue", "score", "days", "event", "parent"})
+        and o.get("unit_id")
+    ):
+        o.setdefault("id", o["unit_id"])
+    if from_model:
+        prerequisites.check(
+            k, preferred, note["analysis"], files, d, o, request.get("facts", {})
+        )
+        for axis in ("x", "y"):
+            if o.get(axis):
+                o.setdefault(axis + "label", o[axis])
+    else:
+        infer(d, o)
+        k = intent(q, files, o, d)
+        k, preferred = study.decide(k, q, o, d, note)
+        if request.get("comparison") and not note.get("conflicts"):
+            # Only use a compatible paraphrase to refine a default within the same design.
+            host = study.split(request["comparison"])[0]
+            try:
+                hk = intent(host, files, o, d)
+                if hk == k and not preferred:
+                    raw_options = choose(k, q, o, len(d) if d is not None else 0)
+                    hint = choose(k, host, o, len(d) if d is not None else 0)
+                    if (
+                        raw_options[0]["score"] < 8
+                        and hint[0]["score"] >= 8
+                        and not note["omissions"]
+                        and not set(note["forbidden"])
+                        and study.concepts(host) <= study.concepts(q)
+                    ):
+                        preferred = hint[0]["view"]
+                        note["resolution"] = "compatible within-design clarification"
+            except (ValueError, KeyError):
+                note["resolution"] = "unverified paraphrase ignored"
+    require(from_model or len(q) > 2, "Specify a scientific comparison")
     if "maxgap" in o and d is not None:
         for c in ("subject", "Subject", "donor", "patient"):
             if c in d:
                 require(d[c].nunique() == 1, "Split independent recordings first")
     if k in ("paired", "change"):
         require(o.get("id") and o.get("unit"), "Specify matching key and common unit")
-    if "features" in o and o.get("features") and "image" not in files:
+    if (
+        not from_model
+        and "features" in o
+        and o.get("features")
+        and "image" not in files
+    ):
         selected = [
             a
             for a in o["features"]
@@ -774,31 +865,49 @@ def plan(request, base):
                 r"(?<![a-zA-Z0-9])" + re.escape(a) + r"(?![a-zA-Z0-9])", q, re.I
             )
         ]
-        if selected and k == "feature":
+        if selected and k in ("feature", "spatial"):
             o["features"] = selected
+    if k in ("identity", "feature") and o.get("embedding"):
+        o.update(axis_x=o["embedding"] + " 1", axis_y=o["embedding"] + " 2")
     if k == "column" and not o.get("y"):
         raise ValueError("Identify the independent outcome")
     n = len(d) if d is not None else 0
-    candidates = choose(k, q, o, n)
+    if not from_model:
+        candidates = choose(k, q, o, n)
+    if preferred and not from_model:
+        choices = [
+            item
+            for item in candidates
+            if item["view"] == preferred and item["eligible"]
+        ]
+        require(choices, "Requested comparison lacks necessary data")
+        choices[0]["reason"] = "explicit estimand and design"
+        candidates.sort(key=lambda item: item["view"] != preferred)
     v = candidates[0]["view"]
+    for role in ("id", "x", "y", "group", "unit_id", "donor"):
+        if d is not None and o.get(role):
+            require(o[role] in d, "Missing column for " + role)
+    study.guard(k, v, "" if from_model else q, d, o, note, request.get("facts", {}))
+    if k == "survival" or k == "followup":
+        o["order"] = study.order(d.arm, o.get("order"))
     validate(k, v, o, d, files, info)
     groups = (
-        [str(i) for i in d[o["group"]].unique()]
+        o.get("order") or [str(i) for i in d[o["group"]].unique()]
         if d is not None and o.get("group")
         else []
     )
     if k in ("survival", "followup"):
-        groups = list(d.arm.astype(str).unique())
+        groups = o["order"]
     if k in ("paired", "change"):
         groups = [o["xlabel"], o["ylabel"]]
     width = float(
         request.get(
             "width_mm",
-            145
-            if len(groups) > 5 or k in ("spatial", "cluster", "markers", "identity")
-            else 55
-            if k in ("field", "registration", "blot")
-            else 110,
+            (
+                145
+                if len(groups) > 5 or k in ("spatial", "cluster", "markers", "identity")
+                else 55 if k in ("field", "registration", "blot") else 110
+            ),
         )
     )
     if (
@@ -817,7 +926,7 @@ def plan(request, base):
         **request.get("facts", {}),
         **{a: b for a, b in o.items() if type(b) == bool},
         "groups": groups or 1,
-        "terms": q,
+        "terms": "" if from_model else q,
         "density": "high" if n > 800 else "low" if n < 50 else "medium",
         "width_mm": width,
     }
@@ -840,6 +949,39 @@ def plan(request, base):
             "Complete, distinct project colors needed",
         )
         design["palette"] = [locked[t] for t in groups]
+    if __package__:
+        from . import native_bridge
+        from .v5_style import refine
+    else:
+        import native_bridge
+        from v5_style import refine
+    engine, why = native_bridge.select(request, k, v)
+    design["engine_reason"] = why
+    refine(design, k, v, width, groups, d, o, facts, locked)
+    if from_model:
+        if __package__:
+            from .measurement_profile import profile, style
+        else:
+            from measurement_profile import profile, style
+        vp = profile(k, v, d, o, width, info, facts)
+        design["visual"] = vp
+        if engine != "r":
+            style(design, vp, k, v, groups, width)
+        if __package__:
+            from .cns_atlas import bind
+        else:
+            from cns_atlas import bind
+        bind(
+            design,
+            request.get("art_direction"),
+            k,
+            v,
+            groups,
+            width,
+            locked,
+            facts.get("monochrome"),
+            engine,
+        )
     spec = views.catalog()[k]
     notes = []
     if k in ("cluster", "similarity", "pca", "intersection"):
@@ -848,10 +990,22 @@ def plan(request, base):
         notes.append("Cells or nuclei are display units, not donor replicates.")
     if k in ("trajectory", "response", "variability"):
         notes.append("No interpolation over missing observations.")
+    if k == "variability" and v == "moving":
+        notes.append(
+            f"Rolling windows contain {o['window']} consecutive readings, reset after gaps."
+        )
+    if k == "change":
+        notes.append(
+            "Descriptive association. The change shares terms with its reference."
+        )
+    if k == "kinetics":
+        notes.append(
+            "Observed samples only. Areas use trapezoids on the actual time scale."
+        )
     if k in ("paired", "change"):
         notes.append("Within-unit matching by " + o["id"] + ".")
     if k == "survival":
-        notes.append("Right censoring. Time in days.")
+        notes.append("Right censoring. Time in " + o.get("time_unit", "days") + ".")
     if k in ("trajectory", "dose", "grouped") and v in (
         "mean",
         "response",
@@ -859,12 +1013,53 @@ def plan(request, base):
         "interaction",
     ):
         notes.append("Mean and sample SD where error bars are shown.")
+    if k == "markers":
+        notes.append(
+            "Detection is the fraction above zero within each class. Means include measured zeros. Scale: "
+            + o["ylabel"]
+            + "."
+        )
+    if k == "composition":
+        notes.append(
+            "Denominator: "
+            + (
+                "cells within each " + o["donor"]
+                if o.get("donor")
+                else "all supplied cells"
+            )
+            + "."
+        )
+    if k == "roc":
+        notes.append(
+            "Positive class "
+            + str(o.get("positive", 1))
+            + ". Positive scores are "
+            + o.get("direction", "higher")
+            + "."
+        )
+    if k == "volcano" and v == "effect":
+        notes.append(
+            f"Adjusted P {'≤' if o.get('alpha_inclusive') else '<'} {o['alpha']:g} and absolute log2 fold change {'≥' if o.get('effect_inclusive', True) else '>'} {o['effect']:g}."
+        )
+    if k == "grouped" and v == "contrast":
+        notes.append(groups[1] + " minus " + groups[0] + ".")
+    if k == "association" and v == "conditional":
+        notes.append(
+            "Median and interquartile range per quantile bin. Shared boundaries enter the higher bin."
+        )
+    if o.get("subset"):
+        notes.append(
+            "Subset: "
+            + ", ".join(f"{key} = {val}" for key, val in o["subset"].items())
+            + "."
+        )
     if k in ("field", "registration", "blot"):
         notes.append("Display range " + str(o["range"]) + ".")
         if k == "registration":
             notes.append("Channel order: " + o["xlabel"] + ", " + o["ylabel"] + ".")
     return dict(
-        version=4,
+        version=5,
+        constraints=note,
         prompt=request["prompt"].strip(),
         evidence=contract(request, q, d, o, files, k, candidates),
         design="library",
@@ -884,7 +1079,7 @@ def plan(request, base):
         candidates=candidates,
         observations=info,
         groups=groups,
-        backend="matplotlib",
+        backend=engine,
         declarations=request.get("facts", {}),
     )
 
@@ -909,7 +1104,9 @@ def readback(folder, j, r):
         require(np.unique(np.asarray(im.convert("L"))).size > 3, "Empty export")
     if j["family"] in ("identity", "feature"):
         require(
-            all(x in tags for x in ("UMAP 1", "UMAP 2")),
+            all(
+                j["data"].get("embedding", "UMAP") + idx in tags for idx in (" 1", " 2")
+            ),
             "UMAP axes missing from export",
         )
     return dict(
@@ -924,6 +1121,15 @@ def readback(folder, j, r):
 
 
 def run_request(request, base, destination):
+    if (
+        isinstance(request.get("analysis"), dict)
+        and request["analysis"].get("companion") is not None
+    ):
+        if __package__:
+            from .story import render_pair
+        else:
+            from story import render_pair
+        return render_pair(request, base, destination)
     base = Path(base).resolve()
     if set(request["files"]) & {"signal", "h5ad"} or request.get("backend") == "fiji":
         if __package__:
@@ -931,11 +1137,20 @@ def run_request(request, base, destination):
         else:
             from source_bridge import dispatch
         return dispatch(request, base, destination)
-    require(
-        request.get("backend", "matplotlib") in ("auto", "matplotlib"),
-        "Requested native backend requires its verified bridge. No silent conversion.",
-    )
     j = plan(request, base)
+    if j["backend"] == "r":
+        if __package__:
+            from .native_bridge import render
+        else:
+            from native_bridge import render
+        result = render(j, request, base, destination)
+        if "visual" in j["_v4"]:
+            if __package__:
+                from .proof_review import prepare
+            else:
+                from proof_review import prepare
+            prepare(Path(destination), request, j, result)
+        return result
     dest = Path(destination).resolve()
     dest.parent.mkdir(parents=True, exist_ok=True)
     require(not dest.exists(), "Use a fresh destination")
@@ -956,7 +1171,7 @@ def run_request(request, base, destination):
         save(src / "_bfw_plan.json", j)
         folder = tmp / "panel"
         r = plates.build(src / "_bfw_plan.json", folder)
-        r.update(version=4, objects=readback(folder, j, r))
+        r.update(version=5, objects=readback(folder, j, r))
         if "axis_y_pt" in r["metrics"]["print"]:
             if __package__:
                 from .printproof import numeric
@@ -964,7 +1179,7 @@ def run_request(request, base, destination):
                 from printproof import numeric
             r["objects"]["numeric"] = numeric(
                 folder / "figure.svg",
-                pd.read_csv(src / j["files"]["table"]),
+                study.read(src / j["files"]["table"], j["data"]),
                 j,
                 r["metrics"]["print"]["axis_y_pt"],
             )
@@ -984,7 +1199,10 @@ def run_request(request, base, destination):
                     request.get("article", "research"),
                 ),
             )
-        save(src / "request.json", dict(request, version=4))
+        save(
+            src / "request.json",
+            dict(request, version=5, interpretation=j["constraints"]["interpretation"]),
+        )
         (src / "_bfw_plan.json").unlink()
         src.rename(folder / "source")
         m = r["metrics"]
@@ -1003,6 +1221,16 @@ def run_request(request, base, destination):
             )
             if key in m
         )
+        if "series" in m:
+            details = (
+                "Observed units per visit ("
+                + ", ".join(f"{x:g}" for x in m["time_or_dose"])
+                + "). "
+                + " ".join(
+                    f"{x['group']} (n = {', '.join(map(str, x['observed']))})."
+                    for x in m["series"]
+                )
+            )
         if j["family"] == "column":
             counts = ", ".join(
                 f"{g} (n = {n})" for g, n in zip(j["groups"], m["sizes"])
@@ -1021,6 +1249,16 @@ def run_request(request, base, destination):
         )
         with (folder / "caption.txt").open("a", encoding="utf8") as f:
             f.write(details + "\n")
+            for message in m.get("display_notes", []):
+                f.write(message + "\n")
+        if "matrix_order" in m:
+            save(folder / "order.json", m["matrix_order"])
+        if "visual" in j["_v4"]:
+            if __package__:
+                from .proof_review import prepare
+            else:
+                from proof_review import prepare
+            prepare(folder, request, j, r)
         require(
             all(sha(p) == j["observations"][k]["sha256"] for k, p in files.items()),
             "Input changed",
@@ -1038,11 +1276,17 @@ def run(config, destination):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=["inspect", "plan", "render"])
-    cli.add_argument("input", type=Path)
+    cli.add_argument(
+        "action", choices=["catalog", "inspect", "plan", "render", "explore"]
+    )
+    cli.add_argument("input", type=Path, nargs="?")
     cli.add_argument("output", type=Path, nargs="?")
     a = cli.parse_args()
-    if a.action == "inspect":
+    if a.action == "catalog":
+        result = views.catalog()
+    elif not a.input:
+        cli.error("Supply an input path")
+    elif a.action == "inspect":
         result = inspect(a.input)
     elif a.action == "plan":
         result = plan(
@@ -1052,5 +1296,13 @@ if __name__ == "__main__":
     else:
         if not a.output:
             cli.error("Supply new output directory")
-        result = run(a.input, a.output)
+        if a.action == "explore":
+            if __package__:
+                from .figure_book import explore
+            else:
+                from figure_book import explore
+            config = json.loads(a.input.read_text(encoding="utf-8-sig"))
+            result = explore(config, a.input.resolve().parent, a.output)
+        else:
+            result = run(a.input, a.output)
     print(json.dumps(result, ensure_ascii=False, indent=2))

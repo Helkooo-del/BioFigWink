@@ -652,7 +652,7 @@ def run(config, destination):
     config = Path(config).resolve()
     dest = Path(destination)
     job = json.loads(config.read_text(encoding="utf-8-sig"))
-    if job.get("version") == 4:
+    if job.get("version") in (4, 5):
         if __package__:
             from .studio import run as run4
         else:

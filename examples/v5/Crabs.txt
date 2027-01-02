@@ -1,0 +1,2 @@
+Rock crab morphology (Leptograpsus variegatus). Each point represents one animal, 50 per sex and colour morph. Panels a and b show the two raw measurements. Panel c shows rear width divided by carapace width per animal, expressed as a percentage. Horizontal strokes mark medians and vertical strokes the middle 50%. Horizontal displacement in c separates points. Ratios describe shape and do not adjust for allometry.
+MASS::crabs. Campbell & Mahon (1974), Australian Journal of Zoology 22, 417–425. https://stat.ethz.ch/R-manual/R-devel/library/MASS/html/crabs.html

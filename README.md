@@ -2,141 +2,83 @@
   <img src="assets/brand/header-green-wink.png" width="320" alt="BioFigWink">
 </p>
 
-<p align="center"><strong>BioFigWink is an AI skill for creating editable figures from biological data and experimental designs.</strong></p>
+<p align="center"><strong>Turn biological data and experimental designs into editable figures you can verify.</strong></p>
 
 <p align="center">
   <a href="README.zh-CN.md">简体中文</a>&nbsp;&nbsp;
   <a href="#quick-start">Quick start</a>&nbsp;&nbsp;
-  <a href="examples/v4/README.md">Gallery</a>&nbsp;&nbsp;
+  <a href="examples/v5/README.md">Gallery</a>&nbsp;&nbsp;
   <a href="https://github.com/Helkooo-del/BioFigWink/releases/latest">Latest release</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Helkooo-del/BioFigWink/stargazers"><img src="https://img.shields.io/github/stars/Helkooo-del/BioFigWink?style=flat&amp;color=efba39&amp;label=stars" alt="GitHub stars"></a>&nbsp;
   <a href="https://github.com/Helkooo-del/BioFigWink/releases"><img src="https://img.shields.io/github/downloads/Helkooo-del/BioFigWink/total?style=flat&amp;color=56c68e&amp;label=downloads" alt="Release asset downloads across all versions"></a>&nbsp;
-  <a href="https://github.com/Helkooo-del/BioFigWink/releases/latest"><img src="https://img.shields.io/github/v/release/Helkooo-del/BioFigWink?style=flat&amp;color=5d62ef&amp;label=release" alt="Latest release"></a>&nbsp;
+  <a href="https://github.com/Helkooo-del/BioFigWink/releases/latest"><img src="https://img.shields.io/github/v/release/Helkooo-del/BioFigWink?style=flat&amp;color=5d62ef&amp;label=release&amp;logo=github" alt="Latest release"></a>&nbsp;
   <a href="https://github.com/Helkooo-del/BioFigWink/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Helkooo-del/BioFigWink?style=flat&amp;color=78ad32&amp;label=license" alt="License"></a>
 </p>
 
-Choosing a plot, checking the data and reformatting panels for submission take time. Give BioFigWink your data and tell it what you want to compare.
+An average can hide a paired response. A tidy grid can make the most important comparison hard to see. Give **BioFigWink** your measurements, study design and question. The skill guides an AI assistant through the choice of evidence, layout and export.
 
-- **Choose a plot** from [153 views](biofigwink/references/view-index.json) and use published panels to guide color and layout.
-- **Keep samples paired** by ID and distinguish biological replicates from repeat measurements.
-- **Check the exported SVG** against the source table for paired endpoints and supported group summaries.
-- **Fit the journal column** by adjusting labels and bar outlines. Export PNG, SVG, PDF and a caption.
-- **Revise one panel** while keeping approved figures and supplements frozen.
+- **Start with the experiment.** Keep subject IDs, repeated measures, missing visits and denominators explicit.
+- **Choose the layout at print size.** Compare alternative arrangements without changing the analysis.
+- **Use Python or R.** Create original layouts in Python or reopen native ggplot2 objects for 24 supported operations.
+- **Learn from published figures.** Explore [41 annotated panel studies](biofigwink/references/cns_atlas.json) from Cell, Nature and Science.
+- **Check the final files.** Compare supported marks with the source table, then review scientific meaning, visual clarity and production quality separately.
 
-## What do the group averages hide?
+**[Get v5.0.0](https://github.com/Helkooo-del/BioFigWink/releases/tag/v5.0.0)** / [Skill](https://github.com/Helkooo-del/BioFigWink/releases/download/v5.0.0/BioFigWink-5.0.0-skill.zip) / [Portable prompts](https://github.com/Helkooo-del/BioFigWink/releases/download/v5.0.0/BioFigWink-5.0.0-portable.zip) / [Editable figures](https://github.com/Helkooo-del/BioFigWink/releases/download/v5.0.0/BioFigWink-5.0.0-Figures.zip) / [Source](https://github.com/Helkooo-del/BioFigWink/releases/download/v5.0.0/BioFigWink-5.0.0-source.zip)
 
-Attach [the GSE52778 table](examples/v4/expression.csv) and try this prompt.
+## One dataset, two ways to read it
 
-> We measured CRISPLD2 expression in four airway smooth muscle cell lines with and without dexamethasone. Show the change in each line. Does expression change in the same direction in all four?
+> We measured rear width and carapace width in 200 rock crabs. How do absolute size and relative width vary by sex and colour morph?
 
-<p align="center">
-  <a href="examples/v4/Airway.svg"><img src="examples/v4/Airway.png" width="360" alt="Paired CRISPLD2 expression from GSE52778"></a>
-</p>
+[![Two scatter plots and a distribution of individual width ratios](examples/v5/Crabs.png)](examples/v5/Crabs.svg)
 
-**Expression rose in all four lines, but one showed a much smaller increase.** Each segment connects two measurements from the same cell line. BioFigWink checks all eight endpoints in the exported SVG against the original table.
-
-[Input file](examples/v4/request.json)　[Editable SVG](examples/v4/Airway.svg)　[PDF](examples/v4/Airway.pdf)
+The first two panels share the same scales. The third shows the ratio for each animal. Circles and triangles distinguish the colour morphs even in grayscale. [Data and code](examples/v5/README.md) / [Editable SVG](examples/v5/Crabs.svg) / [PDF](examples/v5/Crabs.pdf)
 
 ## Quick start
 
-**Download v4.0.0**　[Skill](https://github.com/Helkooo-del/BioFigWink/releases/download/v4.0.0/BioFigWink-4.0.0-skill.zip)　[Portable prompts](https://github.com/Helkooo-del/BioFigWink/releases/download/v4.0.0/BioFigWink-4.0.0-portable.zip)　[Editable figures](https://github.com/Helkooo-del/BioFigWink/releases/download/v4.0.0/BioFigWink-4.0.0-Figures.zip)
+**Codex.** Extract the skill ZIP and place the inner `biofigwink` folder in `~/.codex/skills/`. Keep any customized copy separately. Start a new session, attach [expression.csv](examples/v5/expression.csv) and try this prompt.
 
-| Environment | How to start |
-| --- | --- |
-| Codex | Install the inner [biofigwink](biofigwink/) folder in your skills directory. Invoke `$biofigwink` with your data and question. |
-| Other assistants | Paste [Lite](portable/BioFigWink-Lite.en.md) or attach [Universal](portable/BioFigWink-Universal.en.md). [Choose by tool access](portable/README.md). |
-| Python | Run the example below with Arial installed. The repository includes the input table and configuration. |
+> $biofigwink We measured CRISPLD2 expression in four airway smooth muscle cell lines with and without dexamethasone. Show the change in each line. Did all four respond in the same direction?
+
+**Other assistants.** Paste [Lite](portable/BioFigWink-Lite.en.md) or attach [Universal](portable/BioFigWink-Universal.en.md). The [portable guide](portable/README.md) explains which steps require code execution or image inspection.
+
+**Run the example locally.** Use Python 3.11 or 3.12 with Arial installed. The repository contains the [request](examples/v5/request.json) and the table.
 
 ```bash
-git clone https://github.com/Helkooo-del/BioFigWink.git
+git clone --branch v5.0.0 --depth 1 https://github.com/Helkooo-del/BioFigWink.git
 cd BioFigWink
 python -m pip install -r biofigwink/requirements.txt
-python biofigwink/scripts/doctor.py
-python biofigwink/scripts/studio.py render examples/v4/request.json geo-output
+python biofigwink/scripts/studio.py render examples/v5/request.json airway-output
 ```
 
-Open `geo-output/figure.pdf` to check the four matched cell lines. The folder also contains a PNG, an editable SVG, a caption and check reports. Use a fresh output folder for a second run.
+<a href="examples/v5/Airway.svg"><img src="examples/v5/Airway.png" width="340" alt="Four matched cell lines with higher expression under dexamethasone"></a>
 
-<details>
-<summary>Install the skill in Codex</summary>
+Expression increased in every line. The renderer checks all eight endpoints in the exported SVG against the GSE52778 table. Open `airway-output/figure.pdf` to inspect the result. Use a fresh output directory for each run. [Source study](https://doi.org/10.1371/journal.pone.0099625)
 
-From the repository root, copy the folder with the command for your system. Back up any local customizations first.
+## More examples
 
-**macOS or Linux**
+**Plant gas exchange.** Thin lines follow individual plants. The mean curves show a wider treatment gap in the Mississippi population at higher concentrations.
 
-```bash
-mkdir -p ~/.codex/skills
-cp -R biofigwink ~/.codex/skills/
-```
+[![Plant responses with shared axes for the two populations](examples/v5/Uptake.png)](examples/v5/Uptake.svg)
 
-**Windows PowerShell**
+**Longitudinal measurements in R.** The three panels preserve the actual observation days and a common weight scale. The example reopens the R object to check 176 records.
 
-```powershell
-New-Item -ItemType Directory -Force "$HOME/.codex/skills" | Out-Null
-Copy-Item -Recurse biofigwink "$HOME/.codex/skills/"
-```
+[![Weights of 16 rats across eleven dates](examples/v5/Growth.png)](examples/v5/Growth.svg)
 
-Restart Codex if needed. Try this with the [included table](examples/v4/expression.csv).
+[Rebuild the gallery](examples/v5/README.md) / [Earlier single-cell examples](examples/v3/README.md#kidney-cell-atlas) / [Graphical abstracts](biofigwink/references/ga-review.md) / [Earlier lab figures](examples/v4/README.md)
 
-> $biofigwink Each of four airway cell lines was measured under control and dexamethasone treatment. Use examples/v4/expression.csv to show how CRISPLD2 expression changes within each line.
+## How it works
 
-</details>
+The [view index](biofigwink/references/view-index.json) covers 153 views across 50 tasks. When a comparison calls for a different structure, the [custom layout API](biofigwink/scripts/figure_book.py) compares measurements supplied independently with the actual plotted objects. The [literature index](biofigwink/references/atlas.md) covers 1,000 papers. The 41 focal studies come from that library.
 
-## More figure examples
-
-**When should labels rotate?**
-
-Eight long cell-type names need a 30° tilt on the left. Sixteen short labels fit horizontally on the right. BioFigWink measures the text and spacing at the final figure width. [Data sources and editable figures](examples/v4/README.md)
-
-<p align="center">
-  <a href="examples/v4/PBMC.svg"><img src="examples/v4/PBMC.png" width="49%" alt="PBMC counts for eight cell types with angled labels"></a>
-  <a href="examples/v4/Kidney.svg"><img src="examples/v4/Kidney.png" width="49%" alt="Kidney counts for sixteen cell types with horizontal labels"></a>
-</p>
-
-**Which kidney cell types express these four genes?**
-
-[![Kidney cell identities, matched expression maps and marker matrix](examples/v3/KidneyAtlas.png)](examples/v3/README.md#kidney-cell-atlas)
-
-The same 172,847 nuclei from [Lake et al., Nature (2023)](https://doi.org/10.1038/s41586-023-05769-3) appear across 16 classes. The four expression maps share UMAP coordinates. Dot area shows the fraction detected. Color shows mean expression including zeros.
-
-**One finding in a graphical abstract**
-
-<img src="examples/v3/Overview.png" width="615" alt="CRISPLD2 knockdown and IL6 and IL8 induction in airway smooth muscle cells">
-
-In IL-1β-stimulated airway smooth muscle cells, CRISPLD2 knockdown increased IL6 and IL8 mRNA induction relative to the non-targeting control. [Himes et al.](https://doi.org/10.1371/journal.pone.0099625)　[Evidence and runnable job](biofigwink/references/overview-example)
-
-[Explore 15 more figures](examples/v3/README.md)　[Choose a view](biofigwink/references/release.md)　[Explore the view index](biofigwink/references/view-index.json)
-
-[Studio and revision guide](biofigwink/references/studio.md)　[Adapters](biofigwink/references/adapter.md)　[Graphical abstracts](biofigwink/references/ga-review.md)　[MATLAB example](examples/native/README.md)
-
-## How the assistant chooses a figure
-
-Paired measurements can show the original levels or the change for each unit. For longitudinal data, check the observation times, experimental units and missing visits before choosing individual paths, group means or an availability matrix. The [view index](biofigwink/references/view-index.json) lists each question and the data it requires. The library spans 50 research tasks. All 153 views ran locally with two different inputs each, for 306 renders.
-
-The [literature index](biofigwink/references/atlas.md) spans 1,000 papers in 26 journals. Of 1,100 records, 151 contribute [visual rules](biofigwink/references/paper-rules.md), 598 are comparisons, 280 were excluded and 71 have insufficient evidence. Among 153 views, 50 have same-view precedents, 95 use limited visual analogies and 8 retain engineering defaults.
-
-## From one figure to a manuscript
-
-![A developmental timeline with immunoblots, R-generated expression curves and phenotype measurements](examples/v3/Development.png)
-
-The blot strips, R plots and phenotype measurements come from one study. Resizing the companion figure left the main figure and the frozen supplement unchanged. [Brunner et al.](https://doi.org/10.5281/zenodo.20787133) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Companion and supplement](examples/v3/README.md#companion-figure)
-
-- [Panel assembly and revision](biofigwink/references/release.md) supports PDFs with embedded fonts, standalone static SVGs and raster images. Imported plate assembly requires a separate PyMuPDF installation.
-- [Prism 10.6](biofigwink/references/verification.md) reopened six projects across paired measurements, geometric means of two independent positive groups and complete longitudinal series.
-- [Origin](biofigwink/references/alpha2.md#origin) handoff checks covered 62 means in two worksheets. Native project execution requires a licensed installation and was not tested for this release.
+For a multi-panel paper, keep group identity consistent and freeze approved panels during revision. R and specialist applications require separate installations. Check the supported operations in the [R bridge](biofigwink/scripts/native_bridge.py), [native adapters](biofigwink/references/adapter.md) and [dependency notes](DEPENDENCIES.md).
 
 ## Checks and limits
 
-<a href="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml"><img src="https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main" alt="Figure checks"></a>
+[![Figure checks](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml)
 
-- **Development checks.** Version 4.0.0 passed 264 tests in each of two local Python environments. See [first-pass results and limits](biofigwink/references/verification.md). [CI runs](https://github.com/Helkooo-del/BioFigWink/actions/workflows/checks.yml) report platform-specific results. [Earlier real-data exercises](benchmarks/real/README.md) document export and revision checks.
-- **Literature review.** A second AI session rechecked each of 100 sampled papers. The library flags 42 readings from 39 papers for source discrepancies or unclear definitions. Check the original panel before borrowing its design.
-- **First drafts.** A three-task pilot with one reader identified redundant colour keys in fluorescence panels. Review channel labels at final size. The pilot provides no general ranking. [Reader protocol](benchmarks/reader/README.md)
-- **Privacy.** Python rendering runs locally after setup. Inspect reports for paths and identifiers before sharing. Scientific interpretation and final visual approval remain with the researcher.
+This release passed 296 tests locally. Coverage depends on the operation and the marks bound to source values. Inspect the actual files and confirm the interpretation and target journal requirements. Check reports for paths and sample IDs before sharing.
 
-[Example configurations](examples/jobs/README.md)　[Python tools](biofigwink/references/tools.md)　[Journal checks](biofigwink/references/journal-specs.md)　[Dependencies](DEPENDENCIES.md)　[Changes](CHANGELOG.md)　[Contributing](CONTRIBUTING.md)
-
-[Skill](biofigwink/SKILL.md)　[Portable prompts](portable/README.md)　[Design guide](biofigwink/references/art-direction.md)　[Brand](assets/brand/README.md)　[MIT license](LICENSE)
+[Workflow](biofigwink/SKILL.md) / [Design and review](biofigwink/references/visual-reasoning.md) / [Journal checks](biofigwink/references/journal-specs.md) / [Changes](CHANGELOG.md) / [Contributing](CONTRIBUTING.md) / [Brand](assets/brand/README.md) / [MIT license](LICENSE)

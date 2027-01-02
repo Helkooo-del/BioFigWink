@@ -210,7 +210,7 @@ CATALOG = {
     ),
     "calibration": (
         "Held-out probabilities on the unit interval",
-        "reliability:equal-count bins, observed against predicted",
+        "reliability:observed against predicted, quantile bins preserving tied scores",
         "error:observed minus expected by bin",
         "cumulative:cumulative observed minus expected",
     ),
@@ -432,6 +432,12 @@ def draw(files, j, w):
         "#87684A",
     ]
     decision = j.get("_v4", {})
+    visual = decision.get("visual")
+    if visual is not None:
+        if __package__:
+            from . import domain_views
+        else:
+            import domain_views
     style = decision.get("style", {})
     palette = decision.get("palette", [])
     colors[: len(palette)] = palette
@@ -491,7 +497,14 @@ def draw(files, j, w):
     yl = opts.get("ylabel", "")
     meta = dict(family=k, view=v, meaning=spec["views"][v], requires=spec["requires"])
     if "table" in files:
-        d = pd.read_csv(files["table"])
+        if j.get("version") == 5:
+            if __package__:
+                from .study_contract import read
+            else:
+                from study_contract import read
+            d = read(files["table"], opts)
+        else:
+            d = pd.read_csv(files["table"])
         need(len(d) > 1)
         meta["n"] = len(d)
 
@@ -499,7 +512,7 @@ def draw(files, j, w):
             return scale(d[opts[role]])
 
     if k in ("column", "grouped", "box", "violin", "histogram", "ecdf"):
-        names = list(map(str, d[opts["group"]].unique()))
+        names = opts.get("order") or list(map(str, d[opts["group"]].unique()))
         need(1 < len(names) <= 8 and not d[opts["group"]].isna().any())
         y = col("y")
         mask = d[opts["group"]].astype(str)
@@ -533,6 +546,8 @@ def draw(files, j, w):
                 )
             tidy(a, names)
             a.set_xlim(-0.55, len(names) - 0.45)
+            if all(x.isnumeric() for x in names):
+                a.set_xlabel(opts.get("group_label", opts["group"]))
         elif k == "grouped":
             x = col("x")
             levels = np.unique(x)
@@ -634,9 +649,11 @@ def draw(files, j, w):
                     a.hist(
                         s,
                         bins,
-                        weights=np.full(len(s), 100 / len(s))
-                        if v == "probability"
-                        else None,
+                        weights=(
+                            np.full(len(s), 100 / len(s))
+                            if v == "probability"
+                            else None
+                        ),
                         color=colors[i],
                         label=names[i],
                         histtype="step",
@@ -664,17 +681,44 @@ def draw(files, j, w):
                     a.set_yscale("log")
                 else:
                     cdf(a, s, colors[i], False, names[i])
-            label("Quantile", yl) if v == "quantile" else label(
-                yl, "Fraction at or above" if v == "above" else "Cumulative fraction"
+            (
+                label("Quantile", yl)
+                if v == "quantile"
+                else label(
+                    yl,
+                    "Fraction at or above" if v == "above" else "Cumulative fraction",
+                )
             )
             key()
     elif k in ("association", "paired", "change"):
         x, y = col("x"), col("y")
         label(xl, yl)
         if k == "association":
-            if v == "scatter":
+            if (
+                v in ("scatter", "rank")
+                and opts.get("group")
+                and "separate" in j.get("constraints", {}).get("requested", [])
+            ):
+                for ci, g in enumerate(opts["order"]):
+                    ix = (d[opts["group"]].astype(str) == g).to_numpy()
+                    xx, yy = x[ix], y[ix]
+                    if v == "rank":
+                        xx, yy = stats.rankdata(xx), stats.rankdata(yy)
+                    a.scatter(
+                        xx,
+                        yy,
+                        s=9,
+                        c=colors[ci],
+                        alpha=0.76,
+                        edgecolors="none",
+                        label=g,
+                    )
+                if v == "rank":
+                    label("Within-group rank of " + xl, "Within-group rank of " + yl)
+                key()
+            elif v == "scatter":
                 a.scatter(x, y, s=9, c=blue, alpha=0.7, edgecolors="none")
-            if v == "rank":
+            elif v == "rank":
                 a.scatter(
                     stats.rankdata(x),
                     stats.rankdata(y),
@@ -695,6 +739,12 @@ def draw(files, j, w):
                 lo, m, hi = np.array(
                     [np.quantile(y[b == i], [0.25, 0.5, 0.75]) for i in strata]
                 ).T
+                meta["bins"] = dict(
+                    edges=edges.tolist(),
+                    index=strata.tolist(),
+                    n=[int((b == i).sum()) for i in strata],
+                    median=m.tolist(),
+                )
                 a.fill_between(xs, lo, hi, color=blue, alpha=0.2)
                 a.plot(xs, m, color=blue)
         else:
@@ -757,7 +807,14 @@ def draw(files, j, w):
         need(len(times) >= 2)
         meta.update(units=len(m), observed=np.isfinite(m).sum(0).tolist())
         label(xl, yl)
-        if k == "kinetics":
+        if k in ("trajectory", "dose") and j.get("version") == 5 and v != "matrix":
+            if __package__:
+                from .series import draw_series
+            else:
+                from series import draw_series
+            meta.update(draw_series(f, a, j, d, colors))
+            tab = tab.reindex(columns=meta["visits"])
+        elif k == "kinetics":
             val = []
             for uid in ids.unique():
                 i = np.where(ids == uid)[0]
@@ -767,9 +824,11 @@ def draw(files, j, w):
                 val.append(
                     y[pos]
                     if v == "peak"
-                    else x[pos]
-                    if v == "peak_time"
-                    else np.sum(np.diff(x[i]) * (y[i[:-1]] + y[i[1:]]) / 2)
+                    else (
+                        x[pos]
+                        if v == "peak_time"
+                        else np.sum(np.diff(x[i]) * (y[i[:-1]] + y[i[1:]]) / 2)
+                    )
                 )
             a.bar(np.arange(len(val)) + 1, val, color=blue)
             label(
@@ -945,7 +1004,7 @@ def draw(files, j, w):
     elif k in ("identity", "feature", "markers", "composition"):
         need(d[opts["id"]].is_unique and d[opts["group"]].notna().all())
         groups = d[opts["group"]].astype(str)
-        names = list(groups.unique())
+        names = opts.get("order") or list(groups.unique())
         need(1 < len(names) <= len(colors))
         counts = groups.value_counts()
         feats = opts["features"]
@@ -958,7 +1017,27 @@ def draw(files, j, w):
             if idx is None:
                 idx = slice(None)
             axis.set_aspect("equal")
-            axis.set(xticks=[], yticks=[], xlabel="UMAP 1", ylabel="UMAP 2")
+            coord = opts.get("embedding", "UMAP")
+            axis.set(xticks=[], yticks=[], xlabel=coord + " 1", ylabel=coord + " 2")
+            if j.get("version") == 5:
+                axis.spines[:].set_visible(False)
+                axis.set_xlabel(coord + " 1", loc="left", labelpad=3)
+                axis.set_ylabel(coord + " 2", loc="bottom", labelpad=3)
+                for end in [(0.19, 0), (0, 0.19)]:
+                    axis.annotate(
+                        "",
+                        xy=end,
+                        xytext=(0, 0),
+                        xycoords="axes fraction",
+                        arrowprops=dict(
+                            arrowstyle="->",
+                            linewidth=0.7,
+                            shrinkA=0,
+                            shrinkB=0,
+                            mutation_scale=6,
+                            color="black",
+                        ),
+                    )
             axis.set_xlim(x.min() - 0.05 * np.ptp(x), x.max() + 0.05 * np.ptp(x))
             axis.set_ylim(y.min() - 0.05 * np.ptp(y), y.max() + 0.05 * np.ptp(y))
             return axis.scatter(
@@ -992,9 +1071,13 @@ def draw(files, j, w):
                 for i, name in enumerate(names):
                     scatter(a, colors[i], groups == name, label=name)
                 a.legend(
-                    ncol=2 if len(names) > 10 else 1,
-                    loc="center left",
-                    bbox_to_anchor=(1, 0.5),
+                    ncol=(
+                        min(4, len(names))
+                        if j.get("layout") == "top"
+                        else 2 if len(names) > 10 else 1
+                    ),
+                    loc="lower center" if j.get("layout") == "top" else "center left",
+                    bbox_to_anchor=(0.5, 1) if j.get("layout") == "top" else (1, 0.5),
                     markerscale=3 if s >= 1 else 10,
                     handlelength=0.75,
                 )
@@ -1036,9 +1119,11 @@ def draw(files, j, w):
                     ax=f.axes,
                     label=yl,
                     shrink=0.75,
-                    extend="max"
-                    if vals[:, : 2 if v == "paired_maps" else 1].max() > limit
-                    else "neither",
+                    extend=(
+                        "max"
+                        if vals[:, : 2 if v == "paired_maps" else 1].max() > limit
+                        else "neither"
+                    ),
                 )
         elif k == "markers":
             m = np.array([vals[groups == name].mean(0) for name in names])
@@ -1048,17 +1133,39 @@ def draw(files, j, w):
                 art = a.scatter(
                     xi, yi, s=78 * fraction, c=m, cmap="viridis", edgecolors="none"
                 )
-                bar(art, yl)
+                if j.get("layout") == "side":
+                    cbar = f.colorbar(
+                        art,
+                        ax=a,
+                        orientation="horizontal",
+                        shrink=0.67,
+                        aspect=30,
+                        pad=0.09,
+                    )
+                    cbar.set_label("Mean " + yl)
+                else:
+                    bar(art, "Mean " + yl)
                 for t in (0.1, 0.5, 1):
                     a.scatter(
                         [],
                         [],
                         s=78 * t,
                         c=".3",
-                        label=f"{100 * t:g}%",
+                        label=f"{100 * t:g}",
                         edgecolors="none",
                     )
-                key()
+                a.legend(
+                    loc="center left" if j.get("layout") == "side" else "lower center",
+                    bbox_to_anchor=(
+                        (1.02, 0.5) if j.get("layout") == "side" else (0.5, 1)
+                    ),
+                    ncol=1 if j.get("layout") == "side" else 3,
+                    handlelength=1,
+                    handletextpad=0.35,
+                    columnspacing=1.1,
+                    title="Cells expressing (%)",
+                    title_fontsize=7,
+                )
                 a.set(
                     yticks=range(len(names)),
                     yticklabels=names,
@@ -1087,7 +1194,28 @@ def draw(files, j, w):
                         "Fraction detected",
                     )
         else:
-            if v == "dominance":
+            if opts.get("donor") and v in ("share", "counts"):
+                units = sorted(set(d[opts["donor"]].astype(str)))
+                tbl = pd.crosstab(d[opts["donor"]].astype(str), groups).reindex(
+                    index=units, columns=names, fill_value=0
+                )
+                if v == "share":
+                    tbl = tbl.div(tbl.sum(axis=1), axis=0) * 100
+                off = np.zeros(len(tbl))
+                for i, g in enumerate(names):
+                    a.bar(
+                        np.arange(len(tbl)),
+                        tbl[g],
+                        bottom=off.copy(),
+                        width=0.73,
+                        color=colors[i],
+                        label=g,
+                    )
+                    off += tbl[g].to_numpy()
+                tidy(a, units)
+                label(opts["donor"], "Cells (%)" if v == "share" else "Cells")
+                key()
+            elif v == "dominance":
                 a.step(
                     np.arange(len(names)) + 1,
                     counts.cumsum() / len(d),
@@ -1125,12 +1253,22 @@ def draw(files, j, w):
                     )
                 if v == "counts":
                     tidy(a, names)
-                    a.set_ylabel("Observations")
+                    a.set_ylabel(
+                        "Number of cells"
+                        if visual is not None and k == "composition"
+                        else "Observations"
+                    )
     elif k in ("spatial", "coexpression"):
         x, y = col("x"), col("y")
         den = col("total")
         need((den > 0).all() and d["barcode"].is_unique)
-        u, z = [np.log1p(1e4 * scale(d[i]) / den) for i in opts["features"][:2]]
+        need(
+            opts["features"] and (k == "spatial" or len(opts["features"]) == 2),
+            "Identify the required spatial feature(s)",
+        )
+        u = np.log1p(1e4 * scale(d[opts["features"][0]]) / den)
+        if k == "coexpression":
+            z = np.log1p(1e4 * scale(d[opts["features"][1]]) / den)
         with Image.open(files["image"]) as original:
             im = original.copy()
         W, H = im.size
@@ -1151,20 +1289,39 @@ def draw(files, j, w):
                 pic.axis("off")
             if v == "registered":
                 a.imshow(im)
+            elif visual is not None and v in ("joint", "balance"):
+                a.imshow(im, alpha=0.47, zorder=0)
+                meta.setdefault("display_notes", []).append(
+                    "Original registered tissue image displayed at 47% opacity behind the measurements."
+                )
             a.set(xlim=(0, W), ylim=(H, 0), aspect="equal")
             a.axis("off")
             if v == "joint":
                 state = (u > 0).astype(int) + 2 * (z > 0)
-                for i, name in enumerate(["Neither", *opts["features"][:2], "Both"]):
-                    a.scatter(
-                        x[state == i],
-                        y[state == i],
-                        s=5,
-                        color=["#CACDCF", blue, red, "#5C2584"][i],
-                        label=name,
-                        edgecolors="none",
+                if visual is not None:
+                    domain_views.state_marks(
+                        a,
+                        x,
+                        y,
+                        state,
+                        ["Neither", *opts["features"][:2], "Both"],
+                        colors,
+                        meta,
+                        True,
                     )
-                key(a)
+                else:
+                    for i, name in enumerate(
+                        ["Neither", *opts["features"][:2], "Both"]
+                    ):
+                        a.scatter(
+                            x[state == i],
+                            y[state == i],
+                            s=5,
+                            color=["#CACDCF", blue, red, "#5C2584"][i],
+                            label=name,
+                            edgecolors="none",
+                        )
+                    key(a)
             elif v == "balance":
                 lim = np.max(abs(u - z))
                 bar(
@@ -1212,9 +1369,13 @@ def draw(files, j, w):
         )
         need(0 < cut < 1)
         e = -np.log10(q)
-        mask = q < cut
+        mask = q <= cut if opts.get("alpha_inclusive") else q < cut
         if v == "effect":
-            mask &= abs(fc) >= opts["effect"]
+            mask &= (
+                abs(fc) >= opts["effect"]
+                if opts.get("effect_inclusive", True)
+                else abs(fc) > opts["effect"]
+            )
         c = np.where(mask, np.where(fc > 0, red, blue), "#C7CBD2")
         if k in ("ma", "volcano"):
             meta.update(highlighted=int(mask.sum()))
@@ -1243,7 +1404,9 @@ def draw(files, j, w):
                 )
                 a.axhline(0, c=".3", lw=0.6)
             else:
-                bins = np.array_split(x.argsort(), 36)
+                bins = np.array_split(
+                    x.argsort(kind="stable"), min(36, max(1, len(x) // 5))
+                )
                 centers = [np.median(x[i]) for i in bins]
                 if v == "bands":
                     lo, m, hi = np.array(
@@ -1255,9 +1418,11 @@ def draw(files, j, w):
                     a.plot(centers, [np.median(abs(fc[i])) for i in bins], color=green)
             label(
                 "log10 mean normalized count",
-                "Median absolute log2 fold change"
-                if v == "dispersion"
-                else "log2 fold change",
+                (
+                    "Median absolute log2 fold change"
+                    if v == "dispersion"
+                    else "log2 fold change"
+                ),
             )
         elif k == "multiplicity":
             if v == "discoveries":
@@ -1287,7 +1452,7 @@ def draw(files, j, w):
                 if v == "strongest"
                 else np.r_[fc.argsort()[:4], fc.argsort()[-4:]]
             )
-            names = d.symbol.fillna(d.id).iloc[idx]
+            names = d.symbol.fillna(d.id).iloc[idx] if "symbol" in d else d.id.iloc[idx]
             a.barh(range(len(idx)), fc[idx], color=np.where(fc[idx] > 0, red, blue))
             a.set_yticks(range(len(idx)), names)
             a.set_xlabel("log2 fold change")
@@ -1295,17 +1460,41 @@ def draw(files, j, w):
         need(d.id.is_unique)
         cols = d.columns[1:]
         names = ["S" + str(i + 1) for i in range(len(cols))]
+        if visual is not None:
+            mapped = opts.get("sample_labels", {})
+            if mapped:
+                need(
+                    set(mapped) == set(cols) and len(set(mapped.values())) == len(cols),
+                    "Ambiguous sample labels",
+                )
+                names = [str(mapped[c]) for c in cols]
+            elif max(map(len, cols)) <= 14 and len(cols) <= 18:
+                names = list(cols)
+            if len(names) != len(set(names)):
+                raise ValueError("Sample identity collision")
+            meta.setdefault("display_notes", []).append(
+                "Samples: "
+                + ", ".join(
+                    f"{n} = {c}" if n != c else str(c) for n, c in zip(names, cols)
+                )
+                + "."
+            )
         meta["samples"] = dict(zip(names, cols))
         raw = scale(d[cols])
         need(raw.min() >= 0 and min(raw.shape) >= 3)
         m = np.log2(1 + raw)
-        need((m.std(1) > 0).all())
-        z = stats.zscore(m, axis=1)
+        if k != "intersection":
+            need((m.std(1) > 0).all())
+            z = stats.zscore(m, axis=1)
         if k == "pca":
             u, s, t = np.linalg.svd(z.T, full_matrices=False)
             exp = s**2 / (s @ s)
             if v == "scores":
                 xy = u[:, :2] * s[:2]
+                if visual is not None and len(names) > len(colors):
+                    raise ValueError(
+                        "Provide sample grouping for this many scores, or use a labelled PCA workflow."
+                    )
                 for n, pt, c in zip(names, xy, colors):
                     a.scatter(*pt, c=c, s=22, edgecolors="none", label=n)
                 a.legend(loc="center left", bbox_to_anchor=(1, 0.5), handlelength=1)
@@ -1318,11 +1507,28 @@ def draw(files, j, w):
             elif v == "variance":
                 a.bar(np.arange(len(s)) + 1, 100 * exp, color=blue)
                 label("Principal component", "Explained variance (%)")
+                if visual is not None:
+                    stride = max(1, int(np.ceil(len(s) / (w / 10))))
+                    ticks = np.arange(1, len(s) + 1, stride)
+                    a.set_xticks(ticks, [f"PC{u}" for u in ticks])
+                    a.set_xlabel("")
+                    meta["variance_percent"] = (exp * 100).tolist()
             else:
                 idx = np.argsort(abs(t[0]))[-8:]
-                a.barh(range(8), t[0, idx], color=np.where(t[0, idx] > 0, red, blue))
-                a.set_yticks(range(8), d.id.iloc[idx])
+                a.barh(
+                    range(len(idx)), t[0, idx], color=np.where(t[0, idx] > 0, red, blue)
+                )
+                a.set_yticks(range(len(idx)), d.id.iloc[idx])
                 a.set_xlabel("PC1 loading")
+        elif k == "cluster" and visual is not None:
+            gene_labels = opts.get("feature_labels", {})
+            aliases = [str(gene_labels.get(str(g), g)) for g in d.id]
+            need(
+                len(set(aliases)) == len(aliases) and all(s.strip() for s in aliases),
+                "Duplicate or empty feature labels",
+            )
+            domain_views.matrix(f, a, m, z, names, aliases, v, w, meta)
+            meta["matrix_order"]["original_ids"] = dict(zip(aliases, map(str, d.id)))
         elif k == "cluster":
             rows = leaves_list(linkage(z, method="average"))
             idx = np.arange(len(cols))
@@ -1409,7 +1615,10 @@ def draw(files, j, w):
                     color=blue if v == "inclusive" else green,
                     width=0.64,
                 )
-                tidy(a, ["S1, S2", "S1, S3", "S2, S3"])
+                tidy(
+                    a,
+                    [f"{names[u]}, {names[vv]}" for u, vv in [(0, 1), (0, 2), (1, 2)]],
+                )
                 a.set_ylabel("Shared genes" if v == "inclusive" else "Jaccard index")
 
     elif k in ("survival", "followup"):
@@ -1420,7 +1629,7 @@ def draw(files, j, w):
             and set(event) <= {0, 1}
             and d.arm.notna().all()
         )
-        names = list(d.arm.unique())
+        names = opts.get("order") or list(d.arm.unique())
         from matplotlib.ticker import MaxNLocator
 
         ticks = MaxNLocator(nbins=5, integer=True).tick_values(0, days.max())
@@ -1483,9 +1692,7 @@ def draw(files, j, w):
             out = (
                 np.cumsum(events / n)
                 if v == "hazard"
-                else 1 - surv
-                if v == "loss"
-                else surv
+                else 1 - surv if v == "loss" else surv
             )
             a.step(
                 np.r_[0, times],
@@ -1494,7 +1701,7 @@ def draw(files, j, w):
                 color=colors[i],
                 label=name,
             )
-            if v == "km":
+            if v in ("km", "risk"):
                 pos = np.searchsorted(times, x[y == 0])
                 a.scatter(
                     times[pos],
@@ -1517,7 +1724,7 @@ def draw(files, j, w):
                 a.set_xticks(ticks)
         key(a)
         label(
-            "Time (days)",
+            "Time (" + opts.get("time_unit", "days") + ")",
             dict(
                 reverse="Follow-up probability",
                 exit="Exits per interval",
@@ -1529,7 +1736,10 @@ def draw(files, j, w):
     elif k in ("roc", "calibration", "classification", "forest", "precision"):
         y, p = scale(d.y), scale(d.score)
         need(set(y) == {0, 1} and np.min(p) >= 0 and np.max(p) <= 1)
-        idx = np.argsort(-p)
+        reverse_score = k == "roc" and opts.get("direction") == "lower"
+        if k == "roc" and opts.get("positive", 1) == 0:
+            y = 1 - y
+        idx = np.argsort(p if reverse_score else -p)
         x = p[idx]
         take = np.r_[x[1:] != x[:-1], True]
         tp = np.cumsum(y[idx])[take]
@@ -1564,13 +1774,33 @@ def draw(files, j, w):
                 a.plot(np.r_[0, share], np.r_[0, sens], color=red)
                 label("Selected fraction", "Positive fraction captured")
         elif k == "calibration":
-            bins = np.array_split(idx[::-1], min(10, len(p) // 10))
+            bins = np.array_split(idx[::-1], min(10, max(1, len(p) // 10)))
+            if visual is not None and v in ("reliability", "error"):
+                # An equal score must always go into one bin. Collapse coincident boundaries.
+                order = np.argsort(p, kind="stable")
+                cuts = np.searchsorted(
+                    p[order],
+                    p[order][np.cumsum(list(map(len, bins)))[:-1] - 1],
+                    side="right",
+                )
+                bins = np.split(order, np.unique(cuts[cuts < len(p)]))
+                meta["risk_bins"] = [
+                    dict(n=len(b), low=float(p[b].min()), high=float(p[b].max()))
+                    for b in bins
+                ]
+                meta.setdefault("display_notes", []).append(
+                    "Risk bins are ordered by predicted probability. Equal predictions share a bin."
+                )
             x = np.array([p[i].mean() for i in bins])
             z = np.array([y[i].mean() for i in bins])
             if v == "reliability":
                 a.plot([0, 1], [0, 1], c=".45", ls="--", lw=0.65)
                 a.plot(x, z, marker="o", c=blue)
                 label("Mean predicted probability", "Observed proportion")
+                if visual is not None:
+                    domain_views.bounded_pair(
+                        a, x, z, visual.get("full_domain", False), meta
+                    )
             elif v == "error":
                 a.bar(np.arange(len(z)) + 1, z - x, color=np.where(z > x, red, blue))
                 label("Predicted risk bin", "Observed − expected")
@@ -1764,7 +1994,29 @@ def draw(files, j, w):
                     p.set_title(t)
             elif v == "merge":
                 plate(a, np.minimum(1, first + second))
-                a.set_title(xl + "   " + yl)
+                if j.get("version") == 5:
+                    # Adjacent channel names use measured channel hues. No extra key boxes.
+                    for text, x, c, align in [
+                        (xl, 0.485, opts["rgb"][0], "right"),
+                        (yl, 0.515, opts["rgb"][1], "left"),
+                    ]:
+                        c = np.asarray(c, float)
+                        ink = c * min(
+                            1, 0.45 / max(0.05, float(c @ [0.2126, 0.7152, 0.0722]))
+                        )
+                        a.text(
+                            x,
+                            1.02,
+                            text,
+                            transform=a.transAxes,
+                            ha=align,
+                            va="bottom",
+                            color=ink,
+                            fontsize=7,
+                            fontweight="bold",
+                        )
+                else:
+                    a.set_title(xl + "   " + yl)
             else:
                 bar(
                     a.hexbin(
@@ -2066,7 +2318,8 @@ def draw(files, j, w):
                             )
                         )
                     else:
-                        art.set_cmap(style["cmap"])
+                        if not (visual is not None and k == "cluster"):
+                            art.set_cmap(style["cmap"])
                     applied.append([i, "cmap", n, art.get_cmap().name])
                 if (
                     isinstance(art, PathCollection)
@@ -2095,7 +2348,10 @@ def draw(files, j, w):
                 ):
                     size = style["point_area_pt2"]
                     if k in ("identity", "feature"):
-                        size = min(size, max(0.08, 8500 / len(d)))
+                        if visual is None:
+                            size = min(size, max(0.08, 8500 / len(d)))
+                    if getattr(art, "_keep_visual_size", False):
+                        continue
                     art.set_sizes([size])
                     art.set_edgecolor("none")
                     applied.append([i, "points", n, float(art.get_sizes()[0])])
@@ -2116,6 +2372,8 @@ def draw(files, j, w):
             "objects": applied,
             "actual_aspect": f.get_figheight() / f.get_figwidth(),
         }
+    if visual is not None:
+        domain_views.finish(f, j, meta)
     if not decision:
         tick_layout.fit(f)
     return f, meta
